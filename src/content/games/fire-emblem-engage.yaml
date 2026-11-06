@@ -1,0 +1,15 @@
+title: 火焰纹章：结合
+summary: 按角色查阅超难经典模式的职业路线、武器刻印与技能继承，比较本篇和邪龙之章的 41 名角色，以及 19 个纹章士的搭配。
+published: true
+order: 10
+guideEntry: /games/fire-emblem-engage/guide/introduction/
+guideGroups:
+  - id: firene-brodia
+    label: 四、费列聂与布罗迪亚
+    order: 40
+  - id: elusia-solm
+    label: 五、伊尔席恩与索尔姆
+    order: 50
+  - id: fell-xenologue
+    label: 六、邪龙之章（DLC）
+    order: 60
