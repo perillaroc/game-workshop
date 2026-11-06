@@ -28,6 +28,11 @@
 .sl-markdown-content :is(pre, img) { max-width: 100%; }
 
 @media (max-width: 48rem) {
+  /* Keep party and equipment columns readable in the Octopath guide. */
+  html:has(meta[data-pagefind-filter][content="octopath-traveler-0"]) .sl-markdown-content table:has(thead th:nth-child(4)) {
+    th { min-width: 9em; white-space: nowrap; }
+    td:first-child a { display: inline-block; padding-block: .5em; white-space: nowrap; }
+  }
   .sl-markdown-content table:has(thead th:nth-child(7)) th {
     min-width: 6em;
     white-space: nowrap;
