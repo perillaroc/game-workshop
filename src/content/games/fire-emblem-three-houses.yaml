@@ -1,0 +1,24 @@
+title: 火焰纹章 风花雪月
+summary: 按学级和阵营查阅 39 名角色的职业路线、招募条件与超难评价，或从速查表比较培养成本，为四条故事路线搭配队伍。
+published: true
+order: 20
+guideEntry: /games/fire-emblem-three-houses/guide/introduction/
+guideGroups:
+  - id: black-eagles
+    label: 黑鹫学级
+    order: 40
+  - id: blue-lions
+    label: 青狮子学级
+    order: 50
+  - id: golden-deer
+    label: 金鹿学级
+    order: 60
+  - id: church
+    label: 教会 / 赛罗司骑士团 / 主角
+    order: 70
+  - id: ashen-wolves
+    label: 灰狼学级 / DLC 角色
+    order: 80
+  - id: summary
+    label: 第三篇：横向总结
+    order: 90

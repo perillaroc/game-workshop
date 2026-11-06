@@ -26,3 +26,15 @@
 .sl-markdown-content { line-height: 1.85; overflow-wrap: anywhere; }
 .sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; }
 .sl-markdown-content :is(pre, img) { max-width: 100%; }
+
+@media (max-width: 48rem) {
+  .sl-markdown-content table:has(thead th:nth-child(7)) th {
+    min-width: 6em;
+    white-space: nowrap;
+  }
+  .sl-markdown-content table:has(thead th:nth-child(7)) td:first-child a {
+    display: inline-block;
+    padding-block: .5em;
+    white-space: nowrap;
+  }
+}
