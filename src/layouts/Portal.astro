@@ -1,0 +1,60 @@
+---
+import Brand from '../components/Brand.astro';
+import Search from '../components/Search.astro';
+import '../styles/portal.css';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: 'home' | 'games' | 'about';
+  gameId?: string;
+  index?: { kind: 'game' | 'tool'; games: string[] };
+  noindex?: boolean;
+}
+const { title, description, active, gameId, index, noindex = false } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const pageTitle = active === 'home' ? 'Perillaroc 游戏工坊 · 游戏攻略与工具' : title + ' · Perillaroc 游戏工坊';
+const nav = [
+  { key: 'home', href: '/', text: '首页' },
+  { key: 'games', href: '/games/', text: '游戏' },
+  { key: 'about', href: '/about/', text: '关于' },
+];
+---
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore={index ? undefined : 'all'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ed" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {index?.games.map((id) => <meta data-pagefind-filter="game[content]" content={id} />)}
+    {index && <meta data-pagefind-meta="kind[content]" content={index.kind} />}
+    <slot name="head" />
+  </head>
+  <body class="portal">
+    <a class="skip-main" href="#main-content">跳至正文</a>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <Brand />
+        <nav aria-label="主导航" class="site-nav">
+          {nav.map(({ key, href, text }) => <a href={href} aria-current={active === key ? (Astro.url.pathname === href ? 'page' : 'location') : undefined}>{text}</a>)}
+        </nav>
+        <div class="header-search"><Search gameId={gameId} /></div>
+      </div>
+    </header>
+    <main id="main-content" class="wrap main-content" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <Brand compact />
+        <nav aria-label="页脚导航"><a href="/games/">游戏目录</a><a href="/about/">关于工坊</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>

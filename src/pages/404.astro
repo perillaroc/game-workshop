@@ -1,0 +1,10 @@
+---
+import Portal from '../layouts/Portal.astro';
+import Icon from '../components/Icon.astro';
+---
+<Portal title="页面未找到" description="当前地址没有对应页面。" noindex>
+  <section class="about-panel error-panel"><p class="error-code">404</p><h1>页面未找到</h1>
+    <p class="lead">这个地址可能已更改。可以从游戏目录重新找到攻略或工具。</p>
+    <div class="tool-actions"><a href="/games/" class="button button-green">浏览游戏 <Icon name="arrow" size={18} /></a><a href="/" class="button button-outline">回到首页</a></div>
+  </section>
+</Portal>

@@ -1,0 +1,52 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Portal from '../../../layouts/Portal.astro';
+import Icon from '../../../components/Icon.astro';
+import GuideTree from '../../../components/GuideTree.astro';
+import { getCatalog, toolUrl } from '../../../lib/content';
+import { getGuideNavigation } from '../../../lib/navigation';
+
+export async function getStaticPaths() {
+  const { games, docs, tools, links } = await getCatalog();
+  return games.map((game) => ({
+    params: { game: game.id },
+    props: {
+      game,
+      navigation: getGuideNavigation(game, docs),
+      tools: tools.filter((tool) => tool.data.games.includes(game.id)),
+      links: links.filter((link) => link.data.games.includes(game.id)),
+    },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { game, navigation, tools, links } = Astro.props;
+---
+<Portal title={game.data.title} description={game.data.summary} active="games" gameId={game.id} index={{ kind: 'game', games: [game.id] }}>
+  <nav class="crumbs" aria-label="面包屑"><a href="/games/">游戏目录</a><Icon name="chevron" size={12} /><span aria-current="page">{game.data.title}</span></nav>
+  <article data-pagefind-body>
+    <section class:list={['game-banner', { 'without-cover': !game.data.cover }]}>
+      <div class="game-banner-copy"><h1>{game.data.title}</h1><p>{game.data.summary}</p>
+        {navigation.startHref && <a class="button button-orange" href={navigation.startHref}>开始阅读 <Icon name="arrow" size={18} /></a>}
+      </div>
+      {game.data.cover && <img src={game.data.cover} alt="" width="720" height="440" />}
+    </section>
+    {navigation.tree.length > 0 && <section class="directory-section">
+      <div class="section-heading"><h2>攻略目录</h2><span class="section-total">{navigation.chapters.length} 篇</span></div>
+      <GuideTree nodes={navigation.tree} />
+    </section>}
+    {links.length > 0 && <section class="directory-section">
+      <div class="section-heading"><h2>外部作品</h2></div>
+      <div class="resource-list">{links.map((entry) => <a class="resource" href={entry.data.url}>
+        <div><span class="resource-type">{entry.data.kind === 'guide' ? '外部攻略' : '外部工具'}</span><h3>{entry.data.title}</h3><p>{entry.data.summary}</p></div>
+        <Icon name="up-right" size={22} />
+      </a>)}</div>
+    </section>}
+    {tools.length > 0 && <section class="directory-section">
+      <div class="section-heading"><h2>相关工具</h2></div>
+      <div class="resource-list">{tools.map((tool) => <a class="resource" href={toolUrl(tool.id)}>
+        <div><span class="resource-type">{tool.data.delivery === 'desktop' ? '桌面工具' : tool.data.delivery === 'web' ? '在线工具' : '在线与桌面工具'}</span><h3>{tool.data.title}</h3><p>{tool.data.summary}</p></div>
+        <Icon name="arrow" size={22} />
+      </a>)}</div>
+    </section>}
+  </article>
+</Portal>

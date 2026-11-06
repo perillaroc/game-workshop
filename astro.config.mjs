@@ -1,0 +1,22 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  site: process.env.SITE_URL || process.env.URL || undefined,
+  output: 'static',
+  cacheDir: './.astro/cache',
+  vite: { cacheDir: './.astro/vite' },
+  trailingSlash: 'always',
+  prerenderConflictBehavior: 'error',
+  integrations: [
+    starlight({
+      title: 'Perillaroc 游戏工坊',
+      locales: { root: { label: '简体中文', lang: 'zh-CN' } },
+      disable404Route: true,
+      routeMiddleware: './src/routeData.ts',
+      components: { Search: './src/components/starlight/Search.astro' },
+      customCss: ['./src/styles/reading.css'],
+      favicon: '/favicon.svg',
+    }),
+  ],
+});

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { gameUrl } from '../lib/content';
+import Icon from './Icon.astro';
+interface Props {
+  game: CollectionEntry<'games'>;
+  guideCount: number;
+  toolCount: number;
+}
+const { game, guideCount, toolCount } = Astro.props;
+---
+<a href={gameUrl(game.id)} class="game-card">
+  <div class:list={['card-art', { 'art-fallback': !game.data.cover }]}>
+    {game.data.cover ? <img src={game.data.cover} loading="lazy" alt="" width="640" height="400" /> : <Icon name="layers" size={60} />}
+  </div>
+  <div class="card-copy">
+    <div class="card-heading"><h3>{game.data.title}</h3><span class="card-arrow"><Icon name="arrow" size={20} /></span></div>
+    <p>{game.data.summary}</p>
+    {(guideCount > 0 || toolCount > 0) && <div class="card-meta">
+      {guideCount > 0 && <span><Icon name="book" size={15} />{guideCount} 篇攻略</span>}
+      {toolCount > 0 && <span><Icon name="wrench" size={15} />{toolCount} 个工具</span>}
+    </div>}
+  </div>
+</a>

@@ -1,0 +1,220 @@
+---
+interface Props {
+  gameId?: string;
+}
+const { gameId } = Astro.props;
+---
+
+<workshop-search data-game={gameId} data-pagefind-ignore>
+  <button class="trigger" type="button" aria-haspopup="dialog" aria-label="搜索">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" stroke-linecap="round" />
+    </svg>
+    <span>搜索</span>
+  </button>
+  <dialog aria-label="搜索游戏与攻略">
+    <div class="panel">
+      <div class="heading">
+        <strong>搜索</strong>
+        <button class="close" type="button" aria-label="关闭搜索">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <form role="search">
+        <input type="search" aria-label="搜索关键词" placeholder="搜索攻略、游戏或工具" autocomplete="off" autofocus />
+        {gameId && (
+          <fieldset>
+            <legend>搜索范围</legend>
+            <label><input type="radio" name="scope" value="game" checked />本游戏</label>
+            <label><input type="radio" name="scope" value="all" />全站</label>
+          </fieldset>
+        )}
+      </form>
+      <p class="status" role="status" aria-live="polite"></p>
+      <ul class="results" aria-label="搜索结果"></ul>
+      <button class="more" type="button" hidden>显示更多结果</button>
+    </div>
+  </dialog>
+</workshop-search>
+
+<script>
+  interface SearchResult {
+    url: string;
+    meta: { title?: string };
+    excerpt: string;
+  }
+  interface Hit {
+    data(): Promise<SearchResult>;
+  }
+  interface Pagefind {
+    search(term: string, options?: { filters: { game: string } }): Promise<{ results: Hit[] }>;
+  }
+
+  const bundle = '/pagefind/pagefind.js';
+  const pageSize = 10;
+
+  class WorkshopSearch extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const open = this.querySelector<HTMLButtonElement>('.trigger')!;
+      const form = this.querySelector('form')!;
+      const input = this.querySelector<HTMLInputElement>('input[type="search"]')!;
+      const local = this.querySelector<HTMLInputElement>('input[value="game"]');
+      const status = this.querySelector<HTMLElement>('.status')!;
+      const list = this.querySelector('ul')!;
+      const more = this.querySelector<HTMLButtonElement>('.more')!;
+      let hits: Hit[] = [];
+      let shown = 0;
+      let revision = 0;
+      let timer: number;
+
+      function showError() {
+        status.textContent = import.meta.env.DEV
+          ? '完整搜索索引在构建后生成，请在构建预览中搜索。'
+          : '暂时无法加载搜索结果，请刷新后重试。';
+        more.hidden = true;
+      }
+
+      async function appendPage(current: number) {
+        more.disabled = true;
+        try {
+          const page = await Promise.all(hits.slice(shown, shown + pageSize).map(hit => hit.data()));
+          if (revision !== current) return;
+          for (const result of page) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = result.url;
+            link.textContent = result.meta.title || result.url;
+            const excerpt = document.createElement('p');
+            for (const part of result.excerpt.split(/(<mark>.*?<\/mark>)/gs)) {
+              if (part.startsWith('<mark>')) {
+                const mark = document.createElement('mark');
+                mark.textContent = part.slice(6, -7);
+                excerpt.append(mark);
+              } else {
+                excerpt.append(part);
+              }
+            }
+            item.append(link, excerpt);
+            list.append(item);
+          }
+          shown += page.length;
+          status.textContent = hits.length ? `找到 ${hits.length} 条结果` : '没有找到匹配的结果。';
+          more.hidden = shown >= hits.length;
+        } catch {
+          if (revision === current) showError();
+        } finally {
+          if (revision === current) more.disabled = false;
+        }
+      }
+
+      const schedule = () => {
+        const current = ++revision;
+        window.clearTimeout(timer);
+        hits = [];
+        shown = 0;
+        list.replaceChildren();
+        more.hidden = true;
+        status.textContent = '';
+        const term = input.value.trim();
+        if (!term) return;
+        status.textContent = '正在搜索…';
+        timer = window.setTimeout(async () => {
+          try {
+            const index: Pagefind = await import(/* @vite-ignore */ bundle);
+            const game = local?.checked && this.dataset.game;
+            const response = await index.search(term, game ? { filters: { game } } : undefined);
+            if (revision !== current) return;
+            hits = response.results;
+            await appendPage(current);
+          } catch {
+            if (revision === current) showError();
+          }
+        }, 120);
+      };
+
+      open.addEventListener('click', () => {
+        if (dialog.open) return;
+        form.reset();
+        schedule();
+        dialog.showModal();
+        input.focus();
+      });
+      dialog.addEventListener('close', () => {
+        window.clearTimeout(timer);
+        revision++;
+        open.focus();
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('keydown', event => {
+        // Search inputs may consume Escape to clear the query before the native dialog closes.
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      this.querySelector('.close')!.addEventListener('click', () => dialog.close());
+      input.addEventListener('input', schedule);
+      form.addEventListener('change', event => {
+        if ((event.target as HTMLInputElement).name === 'scope') schedule();
+      });
+      form.addEventListener('submit', event => event.preventDefault());
+      more.addEventListener('click', () => appendPage(revision));
+    }
+  }
+
+  customElements.define('workshop-search', WorkshopSearch);
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      const trigger = document.querySelector<HTMLButtonElement>('workshop-search .trigger');
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+    }
+  });
+</script>
+
+<style>
+  workshop-search { display: inline-flex; align-items: center; font: inherit; }
+  .trigger, .close, .more { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font: inherit; color: inherit; }
+  .trigger { gap: .45rem; min-height: 2.25rem; padding: .3rem .6rem; border: 0; border-radius: .35rem; background: transparent; }
+  .trigger:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+  dialog {
+    --surface: #fffdf6; --ink: #223b31; --muted: #56695d; --rule: #d4dcd2; --accent: #326647;
+    box-sizing: border-box; position: fixed; inset: 0; width: min(37rem, calc(100% - 2rem));
+    max-height: min(75dvh, 42rem); margin: auto; padding: 0; border: 1px solid var(--rule);
+    border-radius: .8rem; background: var(--surface); color: var(--ink);
+    box-shadow: 0 1.3rem 4rem #101e1640; font: 400 1rem/1.6 system-ui, sans-serif; text-align: left;
+  }
+  :global(html[data-theme='dark']) dialog {
+    --surface: #1c2923; --ink: #f1f4ed; --muted: #bac9bd; --rule: #45584a; --accent: #a8dbad;
+  }
+  dialog::backdrop { background: #10231ab3; }
+  .panel { padding: clamp(1rem, 4vw, 1.7rem); }
+  .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: .9rem; }
+  .heading strong { font-size: 1.3rem; color: var(--ink); }
+  .close, .more { border-radius: .35rem; background: transparent; }
+  .close { width: 2.25rem; height: 2.25rem; border: none; }
+  .close:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+  input[type='search'] { box-sizing: border-box; width: 100%; padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; background: var(--surface); color: var(--ink); font: inherit; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 1rem; margin: .75rem 0 0; padding: 0; border: none; }
+  legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+  input[type='radio'] { accent-color: var(--accent); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .status { margin: .85rem 0 0; color: var(--muted); font-size: .9rem; }
+  .status:empty { margin: 0; }
+  .results { padding: 0; margin: 0; list-style: none; }
+  .results :global(li) { margin: .7rem 0 0; padding: .7rem 0 0; border-top: 1px solid var(--rule); }
+  .results :global(a) { color: var(--accent); text-underline-offset: .2em; font-weight: 650; }
+  .results :global(p) { margin: .25rem 0 0; color: var(--muted); overflow-wrap: anywhere; font-size: .9rem; }
+  .results :global(mark) { background: #daeac2; color: #1c3624; }
+  .more { margin-top: 1rem; padding: .4rem .8rem; border: 1px solid var(--rule); }
+  .more[hidden] { display: none; }
+</style>

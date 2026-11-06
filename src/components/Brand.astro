@@ -1,0 +1,8 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<a href="/" aria-label="Perillaroc 游戏工坊首页" class:list={['workshop-brand', { compact }]}>
+  <img src="/favicon.svg" alt="" width="40" height="40" />
+  <span><strong>Perillaroc</strong><span class="brand-cn">游戏工坊</span></span>
+</a>

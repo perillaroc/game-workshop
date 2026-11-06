@@ -1,0 +1,9 @@
+title: 余烬驿站
+summary: 沿山间古道传递最后一盏炉火，在废弃的驿站中寻找灯油和下一段路。
+published: true
+order: 20
+cover: /images/ember-relay.webp
+guideGroups:
+  - id: trail
+    label: 山道行旅
+    order: 20

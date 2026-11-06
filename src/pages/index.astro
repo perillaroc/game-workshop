@@ -1,0 +1,20 @@
+---
+import Portal from '../layouts/Portal.astro';
+import GameDirectory from '../components/GameDirectory.astro';
+import Icon from '../components/Icon.astro';
+---
+<Portal active="home" title="Perillaroc 游戏工坊" description="Perillaroc 的个人游戏攻略、游玩笔记与相关工具。按游戏浏览攻略、网页作品与下载入口。">
+  <Fragment slot="head"><link rel="preload" as="image" href="/images/workshop-hero.webp" /></Fragment>
+  <section class="home-hero" aria-labelledby="hero-title">
+    <img class="hero-print" src="/images/workshop-hero.webp" fetchpriority="high" alt="" />
+    <div class="hero-copy">
+      <h1 id="hero-title">游戏攻略<br /><em>与实用工具</em></h1>
+      <p>跟着攻略探索游戏，找到趁手的工具。<br class="hero-break" />这里收录了 Perillaroc 的游玩笔记与个人作品。</p>
+      <a class="button button-orange" href="/games/">浏览游戏 <Icon name="arrow" size={19} /></a>
+    </div>
+  </section>
+  <section class="directory-section" aria-labelledby="games-title">
+    <div class="section-heading"><h2 id="games-title">游戏专区</h2><a class="text-link" href="/games/">全部游戏 <Icon name="arrow" size={17} /></a></div>
+    <GameDirectory />
+  </section>
+</Portal>

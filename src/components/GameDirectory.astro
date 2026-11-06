@@ -1,0 +1,11 @@
+---
+import { getCatalog } from '../lib/content';
+import GameCard from './GameCard.astro';
+import Icon from './Icon.astro';
+const { games, docs, tools, links } = await getCatalog();
+---
+{games.length > 0 ? <div class="game-grid">{games.map((game) => <GameCard
+  game={game}
+  guideCount={docs.filter((doc) => doc.data.gameId === game.id).length + links.filter((entry) => entry.data.games.includes(game.id) && entry.data.kind === 'guide').length}
+  toolCount={tools.filter((tool) => tool.data.games.includes(game.id)).length + links.filter((entry) => entry.data.games.includes(game.id) && entry.data.kind === 'tool').length}
+/>)}</div> : <div class="empty-state"><Icon name="archive" size={30} /><div><h3>首批游戏资料整理中</h3><p>攻略或作品整理完成后，对应的游戏专区会列在这里。</p></div></div>}

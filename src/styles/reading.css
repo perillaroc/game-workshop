@@ -1,0 +1,28 @@
+:root {
+  --sl-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sl-color-accent-low: #233f32;
+  --sl-color-accent: #90b99c;
+  --sl-color-accent-high: #c6e9cd;
+  --sl-color-bg: #172620;
+  --sl-color-bg-nav: #1a2d25;
+  --sl-color-bg-sidebar: #172620;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe6d7;
+  --sl-color-accent: #295140;
+  --sl-color-accent-high: #153a2e;
+  --sl-color-bg: #faf8f1;
+  --sl-color-bg-nav: #f8f6ee;
+  --sl-color-bg-sidebar: #f4f2e9;
+  --sl-color-text: #384a3e;
+  --sl-color-text-accent: #864027;
+  --sl-color-white: #18392e;
+  --sl-color-hairline-light: #d4d6c7;
+  --sl-color-hairline-shade: #d4d6c7;
+}
+.site-title, .sl-markdown-content :is(h1, h2, h3), #_top {
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+}
+.sl-markdown-content { line-height: 1.85; overflow-wrap: anywhere; }
+.sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; }
+.sl-markdown-content :is(pre, img) { max-width: 100%; }

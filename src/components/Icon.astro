@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: 'arrow' | 'up-right' | 'chevron' | 'book' | 'wrench' | 'grid' | 'layers' | 'archive';
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+const paths = {
+  arrow: ['M4 12h15', 'm13 6 6 6-6 6'],
+  'up-right': ['M6 18 18 6', 'M7 6h11v11'],
+  chevron: ['m9 5 7 7-7 7'],
+  book: ['M12 6c-3-2-6-2.2-9-1v14c3-1.2 6-1 9 1 3-2 6-2.2 9-1V5c-3-1.2-6-1-9 1Z', 'M12 6v14'],
+  wrench: ['M14.3 6.7a5 5 0 0 0-6.1 6.1l-5 5a2.2 2.2 0 0 0 3.1 3.1l5-5a5 5 0 0 0 6.1-6.1l-3 3-3.1-3.1z'],
+  grid: ['M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z'],
+  layers: ['m12 3 9 5-9 5-9-5z', 'm3 12 9 5 9-5', 'm3 16 9 5 9-5'],
+  archive: ['M4 4h16v4H4zM6 8v12h12V8', 'M10 12h4'],
+};
+---
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {paths[name].map((d) => <path {d} />)}
+</svg>

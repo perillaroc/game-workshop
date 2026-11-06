@@ -1,0 +1,10 @@
+title: 潮汐图志
+summary: 随一艘小测绘船穿过雾湾，记录退潮时显露的礁岸、航标与返港航线。
+published: true
+order: 10
+cover: /images/tide-atlas.webp
+guideEntry: /games/tide-atlas/guide/first-chart/
+guideGroups:
+  - id: survey
+    label: 雾湾测绘
+    order: 20

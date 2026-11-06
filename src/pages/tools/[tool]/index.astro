@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import Portal from '../../../layouts/Portal.astro';
+import Icon from '../../../components/Icon.astro';
+import { getCatalog, gameUrl } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const { tools, games } = await getCatalog();
+  return tools.map((tool) => ({
+    params: { tool: tool.id },
+    props: { tool, relatedGames: games.filter((game) => tool.data.games.includes(game.id)) },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { tool, relatedGames } = Astro.props;
+const { data } = tool;
+const { Content } = await render(tool);
+const delivery = { web: '在线工具', desktop: '桌面工具', hybrid: '在线与桌面工具' };
+const status = { released: '已发布', beta: '测试版', development: '开发中', archived: '已归档' };
+---
+<Portal title={data.title} description={data.summary} active="games" index={{ kind: 'tool', games: data.games }}>
+  <nav class="crumbs" aria-label="面包屑"><a href="/games/">游戏目录</a><Icon name="chevron" size={12} /><span aria-current="page">{data.title}</span></nav>
+  <article data-pagefind-body>
+    <header class="tool-heading"><p class="resource-type">{delivery[data.delivery]}<span class="metadata-dot">·</span>{status[data.status]}</p>
+      <h1>{data.title}</h1><p class="lead">{data.summary}</p>
+      <div class="tool-actions">
+        {data.links?.open && <a class="button button-green" href={data.links.open}>在线使用 <Icon name="up-right" size={17} /></a>}
+        {data.links?.releases && <a class="button button-outline" href={data.links.releases}>查看发布与下载 <Icon name="up-right" size={17} /></a>}
+      </div>
+    </header>
+    <div class="tool-columns">
+      <section class="prose"><Content />
+        {data.screenshots?.map((shot) => <figure><img src={shot.src} alt={shot.alt} loading="lazy" /></figure>)}
+      </section>
+      <aside class="tool-facts">
+        <h2>工具信息</h2>
+        <dl><dt>关联游戏</dt><dd>{relatedGames.map((game) => <a href={gameUrl(game.id)}>{game.data.title} <Icon name="arrow" size={14} /></a>)}</dd>
+          {data.platforms?.length > 0 && <><dt>支持平台</dt><dd>{data.platforms?.join('、')}</dd></>}
+          {data.version && <><dt>版本</dt><dd>{data.version}</dd></>}
+          {(data.links?.source || data.links?.help) && <><dt>相关链接</dt><dd>
+            {data.links.source && <a href={data.links.source}>项目地址 <Icon name="up-right" size={14} /></a>}
+            {data.links.help && <a href={data.links.help}>使用帮助 <Icon name="up-right" size={14} /></a>}
+          </dd></>}
+        </dl>
+      </aside>
+    </div>
+  </article>
+</Portal>

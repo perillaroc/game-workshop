@@ -1,0 +1,12 @@
+---
+import type { GuideNode } from '../lib/navigation';
+import Icon from './Icon.astro';
+interface Props { nodes: GuideNode[] }
+const { nodes } = Astro.props;
+---
+<ul class="guide-tree">
+  {nodes.map((node) => <li>
+    {node.type === 'link' ? <a href={node.href}><span>{node.label}</span><Icon name="arrow" size={17} /></a>
+      : <div class="tree-group"><strong>{node.label}</strong><Astro.self nodes={node.children} /></div>}
+  </li>)}
+</ul>

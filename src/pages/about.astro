@@ -1,0 +1,13 @@
+---
+import Portal from '../layouts/Portal.astro';
+import Icon from '../components/Icon.astro';
+---
+<Portal active="about" title="关于工坊" description="了解 Perillaroc 游戏工坊的攻略、工具与作品收录方式。">
+  <section class="about-panel">
+    <img src="/favicon.svg" width="66" height="66" alt="" />
+    <h1>关于工坊</h1>
+    <div class="prose"><p>我是 Perillaroc。这里是我整理游戏攻略、游玩笔记和自制工具的地方。</p>
+    <p>从游戏专区可以按顺序阅读攻略，也可以直接打开相关网页作品。桌面工具的使用说明和下载入口收录在工具详情页，版本更新以原项目的发布记录为准。</p></div>
+    <a href="/games/" class="button button-green">浏览游戏 <Icon name="arrow" size={18} /></a>
+  </section>
+</Portal>
