@@ -16,6 +16,7 @@
     "check": "node scripts/validate-content.mjs && astro check",
     "build": "node scripts/validate-content.mjs && astro build && node scripts/check-output.mjs",
     "preview": "astro preview",
+    "deploy": "pnpm build && wrangler deploy",
     "demo:build": "node scripts/demo.mjs build",
     "demo": "node scripts/demo.mjs preview",
     "test": "node scripts/demo.mjs test"
@@ -32,6 +33,7 @@
     "@types/node": "^24",
     "cheerio": "1.2.0",
     "playwright": "1.65.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "wrangler": "4.171.0"
   }
 }

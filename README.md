@@ -51,9 +51,40 @@ pnpm demo
 
 本地静态资源的 URL 从 `public/` 根开始。该目录里的文件都会发布，仅放可公开的素材。测试游戏专用封面在 `tests/fixtures/public/images/`，普通构建不会复制。页面默认采用中文，无已发布游戏时展示空目录。
 
-## 部署
+## 部署到 Cloudflare Workers
 
-Netlify 构建命令为 `pnpm build`，发布目录为 `dist`。生产网址优先读取 `SITE_URL`，其次使用 Netlify 的 `URL`。本地需要检查 sitemap 与 canonical 时，先设定 `SITE_URL` 为预期的生产源站地址。当前使用本机预览，正式发布前核对攻略和站点地址。
+Wrangler 从 `dist/` 发布 Astro 生成的静态页面、搜索索引和资源。部署命令会先构建站点并校验内容与站内链接。
+
+### 从本机发布
+
+在仓库根目录安装依赖并登录 Cloudflare。首次部署可使用 Wrangler 返回的 `workers.dev` 地址。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm exec wrangler login
+pnpm run deploy
+```
+
+本地检查部署配置与构建产物可运行 `pnpm run deploy --dry-run`。
+
+### 通过 Workers Builds 自动发布
+
+将项目和 `wrangler.jsonc` 推送到 GitHub。在 Cloudflare 打开 **Workers & Pages → Create application → GitHub**，授权 Cloudflare 访问该仓库。已有同名 Worker 时，从该 Worker 的 **Settings → Builds → Connect** 连接仓库。 [Workers Builds 接入步骤](https://developers.cloudflare.com/workers/ci-cd/builds/#get-started)
+
+| 设置 | 值 |
+| --- | --- |
+| Worker 名称 | `perillaroc-game-workshop` |
+| 生产分支 | `main` |
+| 根目录 | 留空（仓库根目录） |
+| 构建命令 | `pnpm build` |
+| 部署命令 | `pnpm exec wrangler deploy` |
+| API token | 使用 Cloudflare 自动生成的构建令牌 |
+
+保存后，向 `main` 推送会触发生产构建与发布。Cloudflare 在所选账户下管理构建令牌，构建环境会从 `.node-version` 和 `package.json` 读取 Node.js 与 pnpm 版本。 [构建设置](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [构建工具版本](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+
+### 设置正式网址
+
+可在 Worker 的 **Settings → Domains & Routes → Add → Custom Domain** 绑定自己的域名。确认正式网址后，在 Workers Builds 的 **Build variables and secrets** 中将 `SITE_URL` 设为完整的 HTTPS 地址（例如 `https://games.example.com`），再重新部署以生成对应的站点地图和规范链接。本机发布时，在运行 `pnpm run deploy` 前设置 PowerShell 的 `$env:SITE_URL`。 [自定义域名配置](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
 
 <details>
 <summary>插画来源与生成提示</summary>
