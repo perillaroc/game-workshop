@@ -1,22 +1,22 @@
 ---
-title: "第4篇 主角专篇"
-description: "先了解主角的跨职业培养路线，再查阅八种职业的技能、装备、配对与投入顺序。"
+title: "第四篇　主角开局与转职"
+description: "从主角总论进入八种职业的开局、转职、技能和跨职业培养指南。"
 gameId: octopath-traveler-0
 draft: false
 sidebar:
-  label: "本篇目录"
+  order: 0
+  label: "篇目录"
 ---
 
+<a id="section-第四篇-主角开局与转职"></a>
 <a id="part_4"></a>
 
-先了解主角的跨职业培养路线，再查阅八种职业的技能、装备、配对与投入顺序。
-
-- [主角总论与跨职业培养路线](/games/octopath-traveler-0/guide/protagonist/training-route/)
-- [主角剑士](/games/octopath-traveler-0/guide/protagonist/warrior/)
-- [主角商人](/games/octopath-traveler-0/guide/protagonist/merchant/)
-- [主角盗贼](/games/octopath-traveler-0/guide/protagonist/thief/)
-- [主角药师](/games/octopath-traveler-0/guide/protagonist/apothecary/)
-- [猎人职业详解](/games/octopath-traveler-0/guide/protagonist/hunter/)
-- [神官职业详解](/games/octopath-traveler-0/guide/protagonist/cleric/)
-- [学者职业详解](/games/octopath-traveler-0/guide/protagonist/scholar/)
-- [舞娘职业详解](/games/octopath-traveler-0/guide/protagonist/dancer/)
+- [4.1　主角总论与跨职业培养路线](/games/octopath-traveler-0/guide/protagonist/training-route/)
+- [4.2　主角剑士](/games/octopath-traveler-0/guide/protagonist/warrior/)
+- [4.3　主角商人](/games/octopath-traveler-0/guide/protagonist/merchant/)
+- [4.4　主角盗贼](/games/octopath-traveler-0/guide/protagonist/thief/)
+- [4.5　主角药师](/games/octopath-traveler-0/guide/protagonist/apothecary/)
+- [4.6　主角猎人](/games/octopath-traveler-0/guide/protagonist/hunter/)
+- [4.7　主角神官](/games/octopath-traveler-0/guide/protagonist/cleric/)
+- [4.8　主角学者](/games/octopath-traveler-0/guide/protagonist/scholar/)
+- [4.9　主角舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/)

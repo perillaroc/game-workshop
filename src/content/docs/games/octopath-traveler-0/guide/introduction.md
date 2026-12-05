@@ -1,104 +1,29 @@
 ---
-title: "《歧路旅人0》角色培养与队伍攻略"
-description: "全书目录，涵盖 36 名角色、主角八职业、分阶段队伍、配对和技能索引。"
+title: "歧路旅人0　角色培养与队伍攻略"
+description: "第三版全书入口。按任务进度找队伍，也可按角色、精粹、装备和技能查表。"
 gameId: octopath-traveler-0
 draft: false
 sidebar:
-  label: "全书目录与适用范围"
   order: 10
+  label: "按当前存档找队伍"
 ---
 
-36名角色 · 主角8职业 · 分阶段队伍与独立配对
+<a id="section-歧路旅人0-角色培养与队伍攻略"></a>
 
-资料整理日期：2026年10月19日。攻略版本：第二版。
 
-从可用角色与当前难关出发，先补齐破盾、恢复和资源循环，再决定主攻与长期培养。首次阅读可按基础机制、阶段阵容、角色详解的顺序推进；查配置时直接使用目录和技能索引。
+第三版 · 全书修订于 2026 年 12 月 3 日 · 一周目至通关后
 
-## 目录
+<a id="party-progress"></a>
 
-- [第1篇 阅读指南与基础机制](/games/octopath-traveler-0/guide/basics/)
-  - [阅读指南](/games/octopath-traveler-0/guide/basics/reading-guide/)
-  - [前后排与行动规则](/games/octopath-traveler-0/guide/basics/front-and-back-rows/)
-  - [增幅与破防](/games/octopath-traveler-0/guide/basics/boost-and-break/)
-  - [技能 精粹 训练所与必杀](/games/octopath-traveler-0/guide/basics/skills-and-training/)
-  - [属性 装备与资源分配](/games/octopath-traveler-0/guide/basics/stats-and-equipment/)
-- [第2篇 角色推荐与职责速查](/games/octopath-traveler-0/guide/rankings/)
-  - [角色培养推荐排序](/games/octopath-traveler-0/guide/rankings/training-priorities/)
-  - [角色职责速查](/games/octopath-traveler-0/guide/rankings/role-index/)
-- [第3篇 配队思路与分阶段阵容推荐](/games/octopath-traveler-0/guide/teams/)
-  - [前后排配对的基本思路](/games/octopath-traveler-0/guide/teams/pairing-basics/)
-  - [剑士主角／梅西：保留救援出口的输出列](/games/octopath-traveler-0/guide/teams/pair-01/)
-  - [阿蕾可西雅／凯路扎斯：在魔法与短剑之间切换](/games/octopath-traveler-0/guide/teams/pair-02/)
-  - [维阿特鲁／特蕾莎：防线稳住后再补给](/games/octopath-traveler-0/guide/teams/pair-03/)
-  - [斯蒂娅／弗恩：按需要切换补给与防护](/games/octopath-traveler-0/guide/teams/pair-04/)
-  - [戴莉蒂娅／梅西：弓输出的应急治疗出口](/games/octopath-traveler-0/guide/teams/pair-05/)
-  - [阿蕾可西雅／维阿特鲁：法师与保护者分时接力](/games/octopath-traveler-0/guide/teams/pair-06/)
-  - [前期探索安全队](/games/octopath-traveler-0/guide/teams/early-exploration/)
-  - [前期攻坚队](/games/octopath-traveler-0/guide/teams/early-bosses/)
-  - [西尔莎／凯路扎斯：持续恢复与短剑轮换](/games/octopath-traveler-0/guide/teams/pair-07/)
-  - [皮乌斯／斯蒂娅：治疗与异常保护的取舍](/games/octopath-traveler-0/guide/teams/pair-08/)
-  - [欧尔贝克／赛拉斯：剑枪与三属性的覆盖列](/games/octopath-traveler-0/guide/teams/pair-09/)
-  - [盗贼主角／海德内：弱化与短剑的轮班列](/games/octopath-traveler-0/guide/teams/pair-10/)
-  - [中期续航队](/games/octopath-traveler-0/guide/teams/midgame-sustain/)
-  - [中期进阶队](/games/octopath-traveler-0/guide/teams/midgame-advanced/)
-  - [利夏尔／雷梅：先铺强化，再接剑连击](/games/octopath-traveler-0/guide/teams/pair-11/)
-  - [赛拉斯／斯蒂娅：保护法师，也保留补给出口](/games/octopath-traveler-0/guide/teams/pair-12/)
-  - [巴鲁杰罗／盗贼主角：爆发与低消耗短剑轮换](/games/octopath-traveler-0/guide/teams/pair-13/)
-  - [欧菲莉亚／埃斯佩路：治疗与状态防护的紧急切换](/games/octopath-traveler-0/guide/teams/pair-14/)
-  - [利夏尔／赛拉斯：同列统筹物法增益](/games/octopath-traveler-0/guide/teams/pair-15/)
-  - [艾特里克斯／斯蒂娅：让保护者稳住前排](/games/octopath-traveler-0/guide/teams/pair-16/)
-  - [后期主线推进队](/games/octopath-traveler-0/guide/teams/late-story/)
-  - [后期强化与攻坚队](/games/octopath-traveler-0/guide/teams/late-bosses/)
-  - [高难战：按机制重排四列](/games/octopath-traveler-0/guide/teams/high-difficulty/)
-- [第4篇 主角专篇](/games/octopath-traveler-0/guide/protagonist/)
-  - [主角总论与跨职业培养路线](/games/octopath-traveler-0/guide/protagonist/training-route/)
-  - [主角剑士](/games/octopath-traveler-0/guide/protagonist/warrior/)
-  - [主角商人](/games/octopath-traveler-0/guide/protagonist/merchant/)
-  - [主角盗贼](/games/octopath-traveler-0/guide/protagonist/thief/)
-  - [主角药师](/games/octopath-traveler-0/guide/protagonist/apothecary/)
-  - [猎人职业详解](/games/octopath-traveler-0/guide/protagonist/hunter/)
-  - [神官职业详解](/games/octopath-traveler-0/guide/protagonist/cleric/)
-  - [学者职业详解](/games/octopath-traveler-0/guide/protagonist/scholar/)
-  - [舞娘职业详解](/games/octopath-traveler-0/guide/protagonist/dancer/)
-- [第5篇 其余三十五名角色详解](/games/octopath-traveler-0/guide/characters/)
-  - [斯蒂娅](/games/octopath-traveler-0/guide/characters/c02/)
-  - [弗恩](/games/octopath-traveler-0/guide/characters/c03/)
-  - [罗拉娜](/games/octopath-traveler-0/guide/characters/c04/)
-  - [凯路扎斯](/games/octopath-traveler-0/guide/characters/c05/)
-  - [梅西](/games/octopath-traveler-0/guide/characters/c06/)
-  - [阿蕾可西雅](/games/octopath-traveler-0/guide/characters/c07/)
-  - [维阿特鲁](/games/octopath-traveler-0/guide/characters/c08/)
-  - [路德](/games/octopath-traveler-0/guide/characters/c09/)
-  - [皮乌斯](/games/octopath-traveler-0/guide/characters/c10/)
-  - [西尔莎](/games/octopath-traveler-0/guide/characters/c11/)
-  - [卡琳达](/games/octopath-traveler-0/guide/characters/c12/)
-  - [赛卢克](/games/octopath-traveler-0/guide/characters/c13/)
-  - [雷梅](/games/octopath-traveler-0/guide/characters/c14/)
-  - [古德温](/games/octopath-traveler-0/guide/characters/c15/)
-  - [埃斯佩路](/games/octopath-traveler-0/guide/characters/c16/)
-  - [戴莉蒂娅](/games/octopath-traveler-0/guide/characters/c17/)
-  - [海德内](/games/octopath-traveler-0/guide/characters/c18/)
-  - [欧菲莉亚](/games/octopath-traveler-0/guide/characters/c19/)
-  - [特蕾莎](/games/octopath-traveler-0/guide/characters/c20/)
-  - [赛拉斯](/games/octopath-traveler-0/guide/characters/c21/)
-  - [欧尔贝克](/games/octopath-traveler-0/guide/characters/c22/)
-  - [普里姆萝洁](/games/octopath-traveler-0/guide/characters/c23/)
-  - [亚芬](/games/octopath-traveler-0/guide/characters/c24/)
-  - [泰里翁](/games/octopath-traveler-0/guide/characters/c25/)
-  - [海茵特](/games/octopath-traveler-0/guide/characters/c26/)
-  - [巴鲁杰罗](/games/octopath-traveler-0/guide/characters/c27/)
-  - [阿拉乌妮](/games/octopath-traveler-0/guide/characters/c28/)
-  - [利夏尔](/games/octopath-traveler-0/guide/characters/c29/)
-  - [索隆](/games/octopath-traveler-0/guide/characters/c30/)
-  - [艾特里克斯](/games/octopath-traveler-0/guide/characters/c31/)
-  - [隆德](/games/octopath-traveler-0/guide/characters/c32/)
-  - [艾拉](/games/octopath-traveler-0/guide/characters/c33/)
-  - [萨赞特斯](/games/octopath-traveler-0/guide/characters/c34/)
-  - [艾尔](/games/octopath-traveler-0/guide/characters/c35/)
-  - [塔图洛克](/games/octopath-traveler-0/guide/characters/c36/)
-- [第6篇 附录与来源](/games/octopath-traveler-0/guide/appendix/)
-  - [关键精粹与获取](/games/octopath-traveler-0/guide/appendix/masteries/)
-  - [装备成长与获取](/games/octopath-traveler-0/guide/appendix/equipment/)
-  - [技能 支援与必杀索引](/games/octopath-traveler-0/guide/appendix/skill-index/)
-  - [角色 配对 队伍与解锁交叉索引](/games/octopath-traveler-0/guide/appendix/cross-reference/)
-  - [术语、来源与版本修订](/games/octopath-traveler-0/guide/appendix/sources-and-revisions/)
+**按当前存档找队伍**
+
+| 进度 | 从正在做的事进入 |
+|---|---|
+| 前期 | [1.1 序章到四人](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1) · [1.2 六到八人](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2) · [1.3 初始三条主线](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3) |
+| 中期 | [1.4 穷极一切与故乡复兴](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4) · [1.5 三条授予线](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5) |
+| 后期 | [1.6 授予一切第 1～4 章](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6) · [1.7 第 5 章至决战](/games/octopath-traveler-0/guide/teams/finale/#section-1-7) |
+| 通关后 | [1.8 通关存档与隐藏强敌（剧透）](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8) |
+
+**按手里的角色或资源查**　[附表 1　查一对搭档](/games/octopath-traveler-0/guide/teams/pair-index/#section-%E9%99%84%E8%A1%A8-1-%E6%90%AD%E6%A1%A3%E7%B4%A2%E5%BC%95) · [招募事件与职责替补](/games/octopath-traveler-0/guide/rankings/#section-%E7%AC%AC%E4%B8%89%E7%AF%87-%E7%8E%B0%E9%98%B6%E6%AE%B5%E8%83%BD%E6%8B%9B%E8%B0%81-%E7%BC%BA%E5%B2%97%E6%8D%A2%E8%B0%81) · [4.1　主角八职业与转职](/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1) · [6.1　精粹的用途与来源](/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1) · [6.2　武器、防具、饰品](/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2)
+
+[一　按进度配队](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E) · [二　战斗与培养规则](/games/octopath-traveler-0/guide/basics/#section-%E7%AC%AC%E4%BA%8C%E7%AF%87-%E6%88%98%E6%96%97%E4%B8%8E%E5%9F%B9%E5%85%BB%E8%A7%84%E5%88%99) · [三　招募与职责](/games/octopath-traveler-0/guide/rankings/#section-%E7%AC%AC%E4%B8%89%E7%AF%87-%E7%8E%B0%E9%98%B6%E6%AE%B5%E8%83%BD%E6%8B%9B%E8%B0%81-%E7%BC%BA%E5%B2%97%E6%8D%A2%E8%B0%81) · [四　主角开局与转职](/games/octopath-traveler-0/guide/protagonist/#section-%E7%AC%AC%E5%9B%9B%E7%AF%87-%E4%B8%BB%E8%A7%92%E5%BC%80%E5%B1%80%E4%B8%8E%E8%BD%AC%E8%81%8C) · [五　同伴培养手册](/games/octopath-traveler-0/guide/characters/#section-%E7%AC%AC%E4%BA%94%E7%AF%87-%E5%90%8C%E4%BC%B4%E5%9F%B9%E5%85%BB%E6%89%8B%E5%86%8C) · [六　装备与精粹](/games/octopath-traveler-0/guide/appendix/#section-%E7%AC%AC%E5%85%AD%E7%AF%87-%E8%A3%85%E5%A4%87%E4%B8%8E%E7%B2%BE%E7%B2%B9) · [术语、来源与版本](/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-%E5%8D%B7%E6%9C%AB-%E6%9C%AF%E8%AF%AD-%E6%9D%A5%E6%BA%90%E4%B8%8E%E7%89%88%E6%9C%AC)

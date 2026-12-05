@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { guideRedirects } from './scripts/guide-redirects.mjs';
 
 export default defineConfig({
   site: process.env.SITE_URL || process.env.URL || undefined,
@@ -8,6 +9,7 @@ export default defineConfig({
   vite: { cacheDir: './.astro/vite' },
   trailingSlash: 'always',
   prerenderConflictBehavior: 'error',
+  redirects: guideRedirects(),
   integrations: [
     starlight({
       title: 'Perillaroc 游戏工坊',

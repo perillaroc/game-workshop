@@ -1,17 +1,19 @@
 ---
-title: "术语、来源与版本修订"
-description: "查阅本攻略的用词、资料来源、整理日期和第二版修订说明。"
+title: "卷末　术语、来源与版本"
+description: "查阅常用术语、资料入口、实测范围与第三版的版本修订记录。"
 gameId: octopath-traveler-0
 draft: false
 sidebar:
-  label: "术语、来源与版本修订"
-  order: 50
+  order: 80
 ---
 
+<a id="section-卷末-术语-来源与版本"></a>
 <a id="chapter_A05"></a>
 
-<a id="section_A05_01"></a>
-## 一、常用术语
+
+<a id="section-a-1"></a>
+
+## A.1　常用术语
 
 - **HP**：生命值。最大值、生存阈值、恢复上限与触发条件需要分别阅读，不能把“恢复量提高”当作“最大生命值提高”。
 - **SP**：施放技能消耗的资源。最大值提高、消耗降低、主动回复与回合结束回复是不同的续航手段。
@@ -24,29 +26,33 @@ sidebar:
 - **战斗技能、支援技能与必杀**：战斗技能用于行动，支援技能提供相应条件下的效果，必杀有独立的取得与蓄力要求。人物先天能力与额外三个主动、两个支援槽分开计算。
 - **前排、后排与同列搭档**：队伍由四组前后排组成。后排回复、作用于搭档的能力、整排效果与全体效果范围各不相同；两人同列也不意味着同时获得两次普通行动。
 
-<a id="section_A05_02"></a>
-## 二、名称与资料的使用边界
+<a id="section-a-2"></a>
+
+## A.2　名称与资料的使用边界
 
 本攻略使用经核对的简体中文角色、技能和装备名称。游戏本身使用的字母保留，说明以中文为主。名称与效果若来自不同资料，分别核对：相同条目的多语言文本有助于确认名称，技能表和机制说明用于确认实际作用，任务或商店资料用于确认获取条件。
 
 社区整理的游戏文本有较高检索价值，但发布渠道仍属于社区资料。本攻略不把社区数据库称为官方发布，也不把技能图表与已核界面样本以外未展示的增幅规律、隐藏条件或制作资格靠印象补齐。同名技能能否制作精粹，最终仍须按持有者查看。
 
-主角仍有五项必杀的完整简体中文技能名未完成证据闭环，分别对应狩猎女王的全体弓攻击、硕学王的暂免SP消耗、绅商伯的伤害与金钱、舞姬的技能范围扩展、灵药公的道具范围扩展。因此总论以已核戒指名称和功能说明定位，不将这些功能描述冒充正式技能名，也不声称全部名称均已经过官方界面核验。
+主角共用必杀已逐条对照日文的取得条件和公开简中技能文本。「狩猎女王德雷芳朵的猛追」「硕学王阿雷芬的连环」「绅商伯比菲尔根的心眼」「舞姬希尔缇吉的耳语」「灵药公德塔的恩惠」的文本编号依次为 152424、152626、152425、152780、152779。制作精粹或装备效果仍须另外核对。[中文文本发布包](https://github.com/wdfk-prog/OT0_DetailedDescriptions_ZH-CN/blob/a8691a01a911d72e72a9e73eda8260a7614b5a20/OT0_DetailedDescriptions_ZH-CN.zip) · [日文作用对照](https://monogamer.net/games/ot0-ultimate/#all)
 
 各角色和配队篇保留相关事实的直接来源。以下是按用途整理的总入口，阅读某个具体数值或获取条件时，优先使用该段旁边的链接，以免从综合首页推导出它没有说明的结论。
 
-<a id="section_A05_03"></a>
-## 三、主要来源入口
+<a id="section-a-3"></a>
 
-<a id="section_A05_04"></a>
-### 官方系统说明
+## A.3　主要来源入口
+
+<a id="section-a-3-1"></a>
+
+### A.3.1　官方系统说明
 
 [官方战斗与培养介绍](https://www.square-enix.com/asia/newsportal/en/topics/octopathtraveler0/post04.html)：用于了解作品的队伍战斗、培养与必杀等系统框架。具体角色数值仍需查看对应资料。
 
-[官方角色介绍](https://www.square-enix.com/asia/newsportal/zh-tw/topics/octopathtraveler0/post08.html)：用于核对作品角色与可招募人物的介绍范围；该页面语言与本攻略简体中文用词不完全一致，不直接据此猜译所有名称。
+[官方角色介绍](https://www.square-enix.com/asia/newsportal/zh-CHT/topics/octopathtraveler0/post08.html)：用于核对作品角色与可招募人物的介绍范围；该页面语言与本攻略简体中文用词不完全一致，不直接据此猜译所有名称。
 
-<a id="section_A05_05"></a>
-### 技能与名称核对
+<a id="section-a-3-2"></a>
+
+### A.3.2　技能与名称核对
 
 [社区游戏文本资料库](https://github.com/Ruimusume/Octopath_Traveler0_DataBase)：用于按对应条目校对简体中文名字、物品与精粹文本。它并不单独证明取得地点或技能制作资格。
 
@@ -54,8 +60,11 @@ sidebar:
 
 [角色资料索引](https://octopathtraveler0.gamertw.com/zh-TW/characters)：作为人物与技能资料的辅助检索入口。招募时点需另用相应剧情、招募或任务说明核实，不将概览字段直接当作流程结论。
 
-<a id="section_A05_06"></a>
-### 机制与获取条件
+技能反查中的制作资格对应原始技能板上的自有战技、支援以及各自的禁止制作标记。同名技能按职业或同伴逐一核对，例如「预习」与「紧急回避」。[未修改的技能板](https://github.com/dustintchan/OT0-Modding-Job-Skills/blob/main/SkillsUnedited_P.pak) · [持有人编号与技能名对照说明](https://github.com/dustintchan/OT0-Modding-Job-Skills)
+
+<a id="section-a-3-3"></a>
+
+### A.3.3　机制与获取条件
 
 [主角转职条件与职业点说明](https://lushgreengame.com/octora0-jobchange/)：用于交叉核对主角职业解锁与学习条件。
 
@@ -67,8 +76,11 @@ sidebar:
 
 其他武器、饰品、角色技能与制作资格的直接页面，分别置于装备附录和角色技能段，避免用单一入口替代具体证据。
 
-<a id="section_A05_07"></a>
-## 四、建议、规则推演与实测
+终章地图名、宝箱落点和祖龙队的开场分别查地图与战斗记录。[突然必杀充能的享欲沙楼宝箱](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%AA%81%E7%84%B6%E5%BF%85%E6%9D%80%E5%85%85%E8%83%BD)与[毁灭破坏者的授富砂宫宝箱](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E6%AF%81%E7%81%AD%E7%A0%B4%E5%9D%8F%E8%80%85)属于不同迷宫。[中文神界地图](https://www.gamersky.com/handbook/202511/2049773_122.shtml) · [享欲沙楼宝箱图](https://game8.jp/octopathtraveler0/755934) · [祖龙猎人队实战](https://bozumemo.jp/octopathtraveler0/ot0-ura-boss/)
+
+<a id="section-a-4"></a>
+
+## A.4　建议、规则推演与实测
 
 培养排序、搭档选择、出手顺序与唯一装备分配属于策略建议。它们建立在明确的技能与获取条件之上，仍会受玩家已招募角色、当前装备、敌人弱点和行动顺序影响。同一套队伍能够用于很多战斗，不代表每场都应照抄同样的技能顺序。
 
@@ -76,11 +88,18 @@ sidebar:
 
 唯一装备若被多个角色推荐，应按当前队伍的主要输出与生存需求分配。角色篇的完整配置是可逐步实现的目标，不等于招募后立即拥有，也不要求为了照表而绕过本来尚未解锁的获取条件。
 
-<a id="section_A05_08"></a>
-## 五、版本与修订说明
+<a id="section-a-5"></a>
 
-资料整理日期为2026年10月19日，攻略修订版本为第二版。这里的版本号指攻略自身，不代表已经核对某个游戏补丁版本。来源的发布日期也不直接等于玩家正在运行的版本。
+## A.5　版本与修订说明
 
-本版围绕独立角色、独立配对和分阶段队伍展开，补充全部自有技能、完整额外技能目标、装备获取前置与跨章节检索。名称采用核对后的简体中文用词，技能制作资格与技能名称分开说明。
+| 日期（北京时间） | 核验或修订范围 |
+|---|---|
+| 2026 年 12 月 1 日 | 第三版全书资料核验，以周年更新前的主线、结局、35 名战斗同伴与可选高难为基准。Steam 已发布的 1.0.7.0 补丁调整训练所可训练人数、开放特定首领重战。各平台版本号分别记录。[Steam 补丁公告](https://steamcommunity.com/games/3014320/announcements/detail/527620984317936422) |
+| 12 月 2 日 | 第一篇修订为八个进度节点、36 张四列开战表与 19 组搭档详解，按招募时点选择。[按存档进度选队](/games/octopath-traveler-0/guide/introduction/#party-progress) |
+| 12 月 3 日 | 订正享欲沙楼宝箱与三处神界地名。补全招募、八职业及 35 张人物卡通往队表或替补的入口，复核技能反查的逐人制作资格。[宝箱与首枚分配](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%AA%81%E7%84%B6%E5%BF%85%E6%9D%80%E5%85%85%E8%83%BD) · [按技能名反查](/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3) |
 
-如果游戏界面与文字不同，先检查语言、技能等级、剧情进度、作用对象与触发条件。仍存在差异时，以当前游戏界面和可复现的操作结果重新核对。涉及取得前置、作用范围、角色可用时段或名称的修订，须同步检查角色、配对、队伍与索引，避免只修一处而留下矛盾。
+**（1）猎人「一之箭」**　说明写下次攻击必定暴击。2026 年 1 月 14 日收录的中文玩家记录报告数次未触发，文中没有给出平台、补丁号或逐次所用招式。截至 12 月 3 日，当前版本的实机结果仍待补。排盾时用[五月雨之箭](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E4%BA%94%E6%9C%88%E9%9B%A8%E4%B9%8B%E7%AE%AD)的保底段数或让另一列补最后一盾。[技能说明](https://game8.jp/octopathtraveler0/753372) · [玩家的测试记录](https://www.gamersky.com/handbook/202601/2075428_9.shtml)
+
+复测时记下日期、平台、界面显示的补丁号与敌人。同一目标先记录普通弓击作为对照，再用「一之箭」，分别记录同一角色下一次普通攻击、下一次弓战技的实际暴击提示。每组写出次数、是否换排、是否有额外攻击插入，方便判断是哪一次行动消耗了效果。
+
+**（2）周年竞技场强敌**　官方预告北京时间 **2026 年 12 月 4 日 09:00** 推出免费更新，内容包括城镇居民和一名魔物竞技场隐藏强敌。居民按城镇系统记录。12 月 3 日的祖龙攻略适用于原有隐藏战。新强敌实装后分别补平台和版本、解锁条件、逐阶段弱点、行动顺序与胜利奖励，再据实战决定是否增列通关后方案。[官方发布时间](https://x.com/HD2DGames/status/2127251534220251424) · [公告原文及时间换算依据](https://www.nintendolife.com/news/2026/12/octopath-traveler-0-free-update-launches-this-week-adds-new-residents-and-secret-boss) · [居民与竞技场预告](https://www.rpgsite.net/news/21648-december-update-coming-to-octopath-traveler-0-adds-wishvale-residents-new-monster-arena-superboss)

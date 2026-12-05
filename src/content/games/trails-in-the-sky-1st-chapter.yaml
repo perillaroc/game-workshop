@@ -1,0 +1,18 @@
+title: "空之轨迹 the 1st"
+summary: 按六个存档阶段查队伍配装，比较八名角色的培养路线和结晶回路，再查料理、宝箱、委托与通关存档。
+published: true
+order: 40
+guideEntry: /games/trails-in-the-sky-1st-chapter/guide/introduction/
+guideGroups:
+  - id: basics
+    label: 第一部分　配装与战斗基础
+    order: 20
+  - id: progress
+    label: 第二部分　按游戏进度整备
+    order: 30
+  - id: characters
+    label: 第三部分　八名角色的培养路线
+    order: 40
+  - id: appendix
+    label: 第四部分　实用附录
+    order: 50

@@ -1,37 +1,39 @@
 ---
-title: "第3篇 配队思路与分阶段阵容推荐"
-description: "按游戏进度查看 7 套队伍及 16 组前后排搭档，对照成形条件、成员配置和实战行动。"
+title: "第一篇　按进度配队：从序章四列到通关后"
+description: "按任务日志和队伍人数查八个进度阶段的阵容、搭档和逐人配装。"
 gameId: octopath-traveler-0
 draft: false
 sidebar:
-  label: "本篇目录"
+  order: 0
+  label: "篇目录"
 ---
 
+<a id="section-第一篇-按进度配队-从序章四列到通关后"></a>
 <a id="part_3"></a>
 
-按游戏进度查看 7 套队伍及 16 组前后排搭档，对照成形条件、成员配置和实战行动。
 
-- [前后排配对的基本思路](/games/octopath-traveler-0/guide/teams/pairing-basics/)
-- [剑士主角／梅西：保留救援出口的输出列](/games/octopath-traveler-0/guide/teams/pair-01/)
-- [阿蕾可西雅／凯路扎斯：在魔法与短剑之间切换](/games/octopath-traveler-0/guide/teams/pair-02/)
-- [维阿特鲁／特蕾莎：防线稳住后再补给](/games/octopath-traveler-0/guide/teams/pair-03/)
-- [斯蒂娅／弗恩：按需要切换补给与防护](/games/octopath-traveler-0/guide/teams/pair-04/)
-- [戴莉蒂娅／梅西：弓输出的应急治疗出口](/games/octopath-traveler-0/guide/teams/pair-05/)
-- [阿蕾可西雅／维阿特鲁：法师与保护者分时接力](/games/octopath-traveler-0/guide/teams/pair-06/)
-- [前期探索安全队](/games/octopath-traveler-0/guide/teams/early-exploration/)
-- [前期攻坚队](/games/octopath-traveler-0/guide/teams/early-bosses/)
-- [西尔莎／凯路扎斯：持续恢复与短剑轮换](/games/octopath-traveler-0/guide/teams/pair-07/)
-- [皮乌斯／斯蒂娅：治疗与异常保护的取舍](/games/octopath-traveler-0/guide/teams/pair-08/)
-- [欧尔贝克／赛拉斯：剑枪与三属性的覆盖列](/games/octopath-traveler-0/guide/teams/pair-09/)
-- [盗贼主角／海德内：弱化与短剑的轮班列](/games/octopath-traveler-0/guide/teams/pair-10/)
-- [中期续航队](/games/octopath-traveler-0/guide/teams/midgame-sustain/)
-- [中期进阶队](/games/octopath-traveler-0/guide/teams/midgame-advanced/)
-- [利夏尔／雷梅：先铺强化，再接剑连击](/games/octopath-traveler-0/guide/teams/pair-11/)
-- [赛拉斯／斯蒂娅：保护法师，也保留补给出口](/games/octopath-traveler-0/guide/teams/pair-12/)
-- [巴鲁杰罗／盗贼主角：爆发与低消耗短剑轮换](/games/octopath-traveler-0/guide/teams/pair-13/)
-- [欧菲莉亚／埃斯佩路：治疗与状态防护的紧急切换](/games/octopath-traveler-0/guide/teams/pair-14/)
-- [利夏尔／赛拉斯：同列统筹物法增益](/games/octopath-traveler-0/guide/teams/pair-15/)
-- [艾特里克斯／斯蒂娅：让保护者稳住前排](/games/octopath-traveler-0/guide/teams/pair-16/)
-- [后期主线推进队](/games/octopath-traveler-0/guide/teams/late-story/)
-- [后期强化与攻坚队](/games/octopath-traveler-0/guide/teams/late-bosses/)
-- [高难战：按机制重排四列](/games/octopath-traveler-0/guide/teams/high-difficulty/)
+先按[任务日志或队伍人数](/games/octopath-traveler-0/guide/introduction/#party-progress)选进度，再在该节选能凑出的阵容。各套阵容都按竖直方向读一列，上格是开战前排，下格是同列后排。一个普通回合每列选一人出手。四个人分占四列，就能各做一件事。缺少后卫可以留空。尚未招到某人，直接看同一套里的替补。
+
+<a id="stage-routes"></a>
+
+**按打法选路线**　箭头表示可沿用部分角色或装备。先看招募条件，进度可以跳过。
+
+| 想延续的打法 | 可接续的阵容 |
+|---|---|
+| 剑士探索 | [1.1.1 瓦洛雷起步](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-1) → [1.2.3 八人轮换](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3) → [1.3.4 剑弓法齐攻](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-4) |
+| 单体物理 | [1.1.2 舞娘和弗恩](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2) → [1.3.2 双猎人](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2) → [1.4.2 泰里翁降防](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-2) → [1.5.7 雷梅主攻](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-7) → [1.7.2 双主攻](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-2) |
+| 长路续战 | [1.3.3 西尔莎回血](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-3) → [1.4.4 商人双治疗](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-4) → [1.5.4 异常防护](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-4) → [1.7.1 保护前排](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1) |
+| 法术破盾 | [1.2.1 雷暗清杂](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-1) → [1.4.1 法师主攻](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-1) → [1.5.1 火冰雷](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-1) → [1.7.3 双法师决战](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-3) |
+
+[1.4.5 临时伙伴离队](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5) · [1.5.9 历战之剑挑战](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-9)。标注玩家实战的队伍会注明采用了哪些站位。其余阵容、轮换与替补均按招募条件、技能和行动规则推演。
+
+- [1.0　第一次排四列：怎么看搭档、装备和精粹](/games/octopath-traveler-0/guide/teams/pairing-basics/)
+- [1.1　序章后只有两三人，第四列先让谁上场](/games/octopath-traveler-0/guide/teams/prologue/)
+- [1.2　初始三城跑完，先补整排治疗还是 BP](/games/octopath-traveler-0/guide/teams/six-to-eight/)
+- [1.3　初始三条主线，按已经打完的章节换人](/games/octopath-traveler-0/guide/teams/opening-stories/)
+- [1.4　穷极一切之人 × 点燃圣火之人，主线与故乡进度分开看](/games/octopath-traveler-0/guide/teams/master-of-all/)
+- [1.5　授予财富、权力、名望，按先完成的支线换人](/games/octopath-traveler-0/guide/teams/bestower-stories/)
+- [1.6　授予一切之人第 1～4 章，谁加入就换哪一列](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/)
+- [1.7　授予一切之人第 5 章至决战：守前排、双主攻或法术破盾](/games/octopath-traveler-0/guide/teams/finale/)
+- [1.8　通关后怎样补另一结局，怎样打祖龙](/games/octopath-traveler-0/guide/teams/postgame/)
+- [附表 1　搭档索引](/games/octopath-traveler-0/guide/teams/pair-index/)

@@ -1,24 +1,24 @@
-title: 歧路旅人0
-summary: 查阅主角八种职业和 35 名同伴的培养路线，按游戏进度选择前后排搭档、八人阵容、技能与装备。
+title: "歧路旅人0"
+summary: 第三版按八个进度阶段查队伍、搭档与配装，覆盖主角八种职业、35 名同伴，以及装备、精粹和技能索引。
 published: true
 order: 30
 guideEntry: /games/octopath-traveler-0/guide/introduction/
 guideGroups:
-  - id: basics
-    label: 第1篇 阅读指南与基础机制
-    order: 20
-  - id: rankings
-    label: 第2篇 角色推荐与职责速查
-    order: 30
   - id: teams
-    label: 第3篇 配队思路与分阶段阵容推荐
+    label: 第一篇　按进度配队
+    order: 20
+  - id: basics
+    label: 第二篇　战斗与培养规则
+    order: 30
+  - id: rankings
+    label: 第三篇　现阶段能招谁、缺岗换谁
     order: 40
   - id: protagonist
-    label: 第4篇 主角专篇
+    label: 第四篇　主角开局与转职
     order: 50
   - id: characters
-    label: 第5篇 其余三十五名角色详解
+    label: 第五篇　同伴培养手册
     order: 60
   - id: appendix
-    label: 第6篇 附录与来源
+    label: 第六篇　装备与精粹
     order: 70

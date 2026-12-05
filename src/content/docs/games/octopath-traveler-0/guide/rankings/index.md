@@ -1,15 +1,17 @@
 ---
-title: "第2篇 角色推荐与职责速查"
-description: "查看 36 名角色的培养优先级，按削盾、输出、恢复和支援等职责寻找可替换的队员。"
+title: "第三篇　现阶段能招谁、缺岗换谁"
+description: "按任务日志找同伴，按职责筛选替补，比较不同进度的培养投入。"
 gameId: octopath-traveler-0
 draft: false
 sidebar:
-  label: "本篇目录"
+  order: 0
+  label: "篇目录"
 ---
 
+<a id="section-第三篇-现阶段能招谁-缺岗换谁"></a>
 <a id="part_2"></a>
 
-查看 36 名角色的培养优先级，按削盾、输出、恢复和支援等职责寻找可替换的队员。
-
-- [角色培养推荐排序](/games/octopath-traveler-0/guide/rankings/training-priorities/)
-- [角色职责速查](/games/octopath-traveler-0/guide/rankings/role-index/)
+- [3.1　按任务日志找同伴](/games/octopath-traveler-0/guide/rankings/recruitment/)
+- [3.2　同期资源先投给谁](/games/octopath-traveler-0/guide/rankings/stage-investment/)
+- [3.3　角色职责速查](/games/octopath-traveler-0/guide/rankings/role-index/)
+- [3.4　全流程培养投入参考](/games/octopath-traveler-0/guide/rankings/training-priorities/)

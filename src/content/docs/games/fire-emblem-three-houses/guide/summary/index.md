@@ -1,14 +1,12 @@
 ---
-title: "第三篇：横向总结"
-description: "从全角色速查表、专题评选和四条路线队伍构筑三个角度比较角色培养结论。"
+title: "路线与选人"
+description: "从当前学院篇或战争路线安排出击，也可按兵种和队伍缺口查选人专题。"
 gameId: fire-emblem-three-houses
 draft: false
 sidebar:
-  label: "横向总结导读"
+  order: 0
+  label: "路线与选人目录"
 ---
 
-> 全部角色章节完成后的横向比较：速查表、专题评选与四条路线的推荐队伍构筑。
-
-- [全角色速查表](/games/fire-emblem-three-houses/guide/summary/roster/)
-- [专题总结](/games/fire-emblem-three-houses/guide/summary/topics/)
-- [推荐队伍构筑](/games/fire-emblem-three-houses/guide/summary/teams/)
+- [第 9 章　学院篇与四条战争路线](/games/fire-emblem-three-houses/guide/summary/teams/)
+- [第 10 章　十个跨角色选人专题](/games/fire-emblem-three-houses/guide/summary/topics/)

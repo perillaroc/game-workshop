@@ -1,25 +1,31 @@
 ---
-title: 《火焰纹章 风花雪月》全角色培养攻略
-description: 从总目录查阅培养系统、39 名角色的个人攻略、速查表与四条路线的队伍构筑。
+title: "《火焰纹章 风花雪月》全角色培养攻略（完整版）"
+description: "完整版入口。按进度与学级查阅培养系统、40 名角色、四条战争路线、招募和个人习得资料。"
 gameId: fire-emblem-three-houses
-sidebar:
-  label: 全书目录与适用范围
-  order: 10
 draft: false
+sidebar:
+  order: 10
+  label: "全书目录与适用范围"
 ---
 
-> 范围：Nintendo Switch 正篇（含 DLC「暗煤之章」），全部名称采用官方简体中文版正式名称。覆盖全部 39 名可培养角色。
+<a id="home"></a>
 
-## 总目录
 
-- **[第一篇：培养系统总论](/games/fire-emblem-three-houses/guide/systems/)**
-- **[第二篇：角色培养详解](/games/fire-emblem-three-houses/guide/characters/)**
-  - [黑鹫学级](/games/fire-emblem-three-houses/guide/black-eagles/)：[艾黛尔贾特](/games/fire-emblem-three-houses/guide/black-eagles/edelgard/)、[修伯特](/games/fire-emblem-three-houses/guide/black-eagles/hubert/)、[多洛缇雅](/games/fire-emblem-three-houses/guide/black-eagles/dorothea/)、[菲尔迪南特](/games/fire-emblem-three-houses/guide/black-eagles/ferdinand/)、[贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/)、[卡斯帕尔](/games/fire-emblem-three-houses/guide/black-eagles/caspar/)、[佩托拉](/games/fire-emblem-three-houses/guide/black-eagles/petra/)、[林哈尔特](/games/fire-emblem-three-houses/guide/black-eagles/linhardt/)
-  - [青狮子学级](/games/fire-emblem-three-houses/guide/blue-lions/)：[帝弥托利](/games/fire-emblem-three-houses/guide/blue-lions/dimitri/)、[杜笃](/games/fire-emblem-three-houses/guide/blue-lions/dedue/)、[菲力克斯](/games/fire-emblem-three-houses/guide/blue-lions/felix/)、[梅尔赛德司](/games/fire-emblem-three-houses/guide/blue-lions/mercedes/)、[亚修](/games/fire-emblem-three-houses/guide/blue-lions/ashe/)、[雅妮特](/games/fire-emblem-three-houses/guide/blue-lions/annette/)、[希尔凡](/games/fire-emblem-three-houses/guide/blue-lions/sylvain/)、[英谷莉特](/games/fire-emblem-three-houses/guide/blue-lions/ingrid/)
-  - [金鹿学级](/games/fire-emblem-three-houses/guide/golden-deer/)：[库罗德](/games/fire-emblem-three-houses/guide/golden-deer/claude/)、[洛廉兹](/games/fire-emblem-three-houses/guide/golden-deer/lorenz/)、[希尔妲](/games/fire-emblem-three-houses/guide/golden-deer/hilda/)、[拉斐尔](/games/fire-emblem-three-houses/guide/golden-deer/raphael/)、[莉丝缇亚](/games/fire-emblem-three-houses/guide/golden-deer/lysithea/)、[伊古纳兹](/games/fire-emblem-three-houses/guide/golden-deer/ignatz/)、[玛莉安奴](/games/fire-emblem-three-houses/guide/golden-deer/marianne/)、[雷欧妮](/games/fire-emblem-three-houses/guide/golden-deer/leonie/)
-  - [教会 / 赛罗司骑士团 / 主角](/games/fire-emblem-three-houses/guide/church/)：[贝雷特／贝雷丝（主角）](/games/fire-emblem-three-houses/guide/church/byleth/)、[西提司（Seteth）](/games/fire-emblem-three-houses/guide/church/seteth/)、[芙莲（Flayn）](/games/fire-emblem-three-houses/guide/church/flayn/)、[卡多莉奴（Catherine）](/games/fire-emblem-three-houses/guide/church/catherine/)、[萨米亚（Shamir）](/games/fire-emblem-three-houses/guide/church/shamir/)、[阿罗伊斯](/games/fire-emblem-three-houses/guide/church/alois/)、[吉尔伯特](/games/fire-emblem-three-houses/guide/church/gilbert/)、[汉尼曼](/games/fire-emblem-three-houses/guide/church/hanneman/)、[玛努艾拉](/games/fire-emblem-three-houses/guide/church/manuela/)
-  - [灰狼学级 / DLC 角色](/games/fire-emblem-three-houses/guide/ashen-wolves/)：[尤里斯](/games/fire-emblem-three-houses/guide/ashen-wolves/yuri/)、[巴鲁塔扎尔](/games/fire-emblem-three-houses/guide/ashen-wolves/balthus/)、[康丝坦洁](/games/fire-emblem-three-houses/guide/ashen-wolves/constance/)、[哈琵](/games/fire-emblem-three-houses/guide/ashen-wolves/hapi/)、[安娜](/games/fire-emblem-three-houses/guide/ashen-wolves/anna/)、[伊艾里扎](/games/fire-emblem-three-houses/guide/ashen-wolves/jeritza/)
-- **[第三篇：横向总结](/games/fire-emblem-three-houses/guide/summary/)**
-  - [《火焰纹章 风花雪月》全角色速查表](/games/fire-emblem-three-houses/guide/summary/roster/)
-  - [《火焰纹章 风花雪月》专题总结](/games/fire-emblem-three-houses/guide/summary/topics/)
-  - [《火焰纹章 风花雪月》推荐队伍构筑](/games/fire-emblem-three-houses/guide/summary/teams/)
+适用 Nintendo Switch 本篇，一周目、无继承、无付费 DLC 为默认。普通和困难可以沿人物的首选练法通关。超难、晚招、继承与扩展票改变选择时，正文另作说明。男女主角共用一篇。查看招募表、战争篇、人物的路线变动及末尾勘误前，请留意分线与后期剧情提示。
+
+**章节目录**
+
+- 入门与整备　[第 1 章　40 人目录](/games/fire-emblem-three-houses/guide/characters/#characters) · [第 2 章　培养系统](/games/fire-emblem-three-houses/guide/systems/#growth) · [第 3 章　职业、战技与出击整备](/games/fire-emblem-three-houses/guide/certification/#certification)
+- 人物详解　[第 4 章　黑鹫](/games/fire-emblem-three-houses/guide/black-eagles/#house-be) · [第 5 章　青狮子](/games/fire-emblem-three-houses/guide/blue-lions/#house-bl) · [第 6 章　金鹿](/games/fire-emblem-three-houses/guide/golden-deer/#house-gd) · [第 7 章　主角与教会](/games/fire-emblem-three-houses/guide/church/#house-church) · [第 8 章　追加角色](/games/fire-emblem-three-houses/guide/ashen-wolves/#house-extra)
+- 路线与选人　[第 9 章　学院篇与四条战争路线](/games/fire-emblem-three-houses/guide/summary/teams/#routes) · [第 10 章　跨角色选人专题](/games/fire-emblem-three-houses/guide/summary/topics/#topics)
+- 查表与实战　[第 11 章　招募与外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruitment) · [第 12 章　个人战技与法术](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets) · [第 13 章　社区实战与培养争议](/games/fire-emblem-three-houses/guide/reference/community-cases/#cases) · [第 14 章　按自己的存档走读](/games/fire-emblem-three-houses/guide/reference/scenarios/#scenarios) · [第 15 章　修订与核验说明](/games/fire-emblem-three-houses/guide/reference/revision-notes/#audit)
+
+| 你正在做什么 | 从这里开始 |
+|---|---|
+| 刚选班，想排本月指导 | [三班开局](/games/fire-emblem-three-houses/guide/summary/teams/#academy) · [成长与认证](/games/fire-emblem-three-houses/guide/systems/#growth) · [战斗预报算例](/games/fire-emblem-three-houses/guide/systems/#forecast) |
+| 已经知道想培养谁 | [40 人目录](/games/fire-emblem-three-houses/guide/characters/#characters) · [四线招募条件（含去留）](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruit) · [个人战技与法术](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets) |
+| 一个位置有两三个人可选 | [十个跨角色选人专题](/games/fire-emblem-three-houses/guide/summary/topics/#topics) · [实战存档与不同练法](/games/fire-emblem-three-houses/guide/reference/community-cases/#cases) |
+| 想按进度组队 | [学院](/games/fire-emblem-three-houses/guide/summary/teams/#academy) · [黑鹫分线](/games/fire-emblem-three-houses/guide/summary/teams/#black-eagles) · [红花](/games/fire-emblem-three-houses/guide/summary/teams/#cf) · [银雪](/games/fire-emblem-three-houses/guide/summary/teams/#ss) · [苍月](/games/fire-emblem-three-houses/guide/summary/teams/#am) · [翠风](/games/fire-emblem-three-houses/guide/summary/teams/#vw) · [四线实战](/games/fire-emblem-three-houses/guide/summary/teams/#route-cases)。战争篇含剧情与强制出击名单 |
+| 想核对当前配置 | [职业、精通、特技槽](/games/fire-emblem-three-houses/guide/certification/#classes) · [战场配置](/games/fire-emblem-three-houses/guide/certification/#loadout) · [稀有装备和骑士团分配](/games/fire-emblem-three-houses/guide/systems/#equipment-budget) · [外传与错过后的替代](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) · [原稿勘误](/games/fire-emblem-three-houses/guide/reference/community-cases/#errata) |
+
+**人物数据怎么读。** 人物前半保留本月的训练和配置，随后列科目强弱、开花与个人习得特技、九项属性和进阶实战。Lv.1 是平民／贵族的资料基准。教职员及晚招学生实际入队时会有更高等级和不同职业。成长率为个人值，升级时还要叠加当前职业修正。锥里尔另计个人特技。表中角色特有的科目奖励与全员通用能力分开列。[基础值](https://serenesforest.net/three-houses/characters/base-stats/) · [个人成长率](https://serenesforest.net/three-houses/characters/growth-rates/) · [科目强弱](https://serenesforest.net/three-houses/characters/skill-levels/) · [才能开花](https://serenesforest.net/three-houses/characters/budding-talents/) · [个人习得特技](https://serenesforest.net/three-houses/characters/learned-abilities-arts/) · [个人特技原文](https://serenesforest.net/three-houses/miscellaneous/abilities/) · [中文名称对照](https://www.a9vg.com/article/51936)
