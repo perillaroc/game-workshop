@@ -33,6 +33,11 @@ export const collections = {
         gameId: id,
         draft: z.boolean(),
         gameVersion: text.optional(),
+        handbook: z.object({
+          title: text,
+          section: text,
+          anchor: text,
+        }).optional(),
         verifiedAt: z.union([z.iso.date(), z.date()]).pipe(z.coerce.date()).optional(),
       }),
     }),

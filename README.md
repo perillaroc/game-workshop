@@ -17,6 +17,14 @@
 
 《歧路旅人0》的[第二版锚点映射](docs/migrations/octopath-traveler-0-anchors.json)记录了旧篇章在 `/games/octopath-traveler-0/guide/` 下对应的第三版地址。旧配队和搭档页面会跳转到第三版对应小节。旧角色书签 `characters/c06/#section_C06_03` 仍可直达梅西的自有战斗技能。
 
+### 更新《歧路旅人0》攻略手册
+
+编辑工作区的 `games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md`，在网站仓库运行 `pnpm build`。专区入口取自卷首的存档进度表。六到八人配队页读取 1.2 节的前后排站位表与打法，斯蒂娅页读取 5.1 节的培养建议与技能，并按角色链接从同一批站位表查出她的位置、搭档和对应详解。
+
+本地运行 `pnpm dev` 时也会监听原稿。原稿在其他位置时，可设置 `OCTOPATH_GUIDE_SOURCE` 为其完整路径。提交网站更新时，一并提交构建生成的 `src/data/octopath-handbook.json`、`teams/six-to-eight.mdx` 和 `characters/c02.mdx`。独立检出仓库或在 Cloudflare 构建时会直接使用这些文件。
+
+原稿可用时，运行 `pnpm test:handbook` 会在临时副本里交换六人阵容的两名队员，分别构建改动前后的网页，并核对配队页与斯蒂娅页显示的搭档。
+
 ## 打开测试站
 
 在本仓库目录运行以下命令。使用 pnpm 10.33.2，安装时会同时获取项目锁定的 Node.js 24.22.2。
@@ -89,7 +97,9 @@ pnpm run deploy
 <details>
 <summary>插画来源与生成提示</summary>
 
-三张插画由内置 ImageGen 生成并转换为 WebP。
+插画由内置 ImageGen 生成并转换为 WebP。
+
+- `public/images/octopath-handbook.webp` — Wide 2:1 full-bleed editorial woodcut landscape for a Chinese RPG travel handbook. At soft morning a winding ochre road leads across an arched stone bridge into an imaginary medieval river market, with tiny travelers and distant terraced ridges. Strong readable silhouettes, fine linocut strokes and paper grain. Limited ink palette of warm wheat, terracotta, moss and darkest pine green. The bridge, hamlet and rising sun sit in the right two thirds; left shaded by a dark forest slope for page typography. Original illustration, no text, border, logo or game characters.
 
 - `public/images/workshop-hero.webp`：Premium editorial illustration for a quiet personal independent videogame field guide website. Wide full-bleed limited-ink print, tactile paper grain, hand carved woodcut detail, low view across a dark forest-green coastal archipelago with a cream lighthouse on the RIGHT third projecting a very pale beam, tiny vermillion cabin on a trail, distant terraced islands and broad calm bay in cold seafoam, soft cream sky and muted orange rising sun. Restrained graphic silhouette, refined atmospheric mid-century travel poster, layered depth. Panorama composition 2:1, most interest and focal lighthouse at right, left is spare and quiet. No text or lettering whatsoever, no logos, no badges, no border, no mockup.
 - `tests/fixtures/public/images/tide-atlas.webp`：Wide landscape printmaking cover art, no text. A lonely vermilion-sailed research skiff charts the flooding stairs leading to a white beacon on a sea stack; soft seafoam layers of curling tidal contours, very dark pine-green islets, deep distant mountains, pale coral evening disc. Limited spot-ink risograph / Japanese woodcut, gorgeous flat cut-paper silhouettes, finely imperfect ink grain, brave negative space, art directed for a real independent expedition videogame. Full bleed edge to edge, horizontal 3:2 composition. No margins, frames, typography, lettering, logos or mockup.

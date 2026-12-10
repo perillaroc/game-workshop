@@ -3,6 +3,7 @@ import type { InferGetStaticPropsType } from 'astro';
 import Portal from '../../../layouts/Portal.astro';
 import Icon from '../../../components/Icon.astro';
 import GuideTree from '../../../components/GuideTree.astro';
+import HandbookHub from '../../../components/octopath/HandbookHub.astro';
 import { getCatalog, toolUrl } from '../../../lib/content';
 import { getGuideNavigation } from '../../../lib/navigation';
 
@@ -24,6 +25,7 @@ const { game, navigation, tools, links } = Astro.props;
 <Portal title={game.data.title} description={game.data.summary} active="games" gameId={game.id} index={{ kind: 'game', games: [game.id] }}>
   <nav class="crumbs" aria-label="面包屑"><a href="/games/">游戏目录</a><Icon name="chevron" size={12} /><span aria-current="page">{game.data.title}</span></nav>
   <article data-pagefind-body>
+    {game.id === 'octopath-traveler-0' ? <HandbookHub title={game.data.title} navigation={navigation} /> : <Fragment>
     <section class:list={['game-banner', { 'without-cover': !game.data.cover }]}>
       <div class="game-banner-copy"><h1>{game.data.title}</h1><p>{game.data.summary}</p>
         {navigation.startHref && <a class="button button-orange" href={navigation.startHref}>开始阅读 <Icon name="arrow" size={18} /></a>}
@@ -34,6 +36,7 @@ const { game, navigation, tools, links } = Astro.props;
       <div class="section-heading"><h2>攻略目录</h2><span class="section-total">{navigation.chapters.length} 篇</span></div>
       <GuideTree nodes={navigation.tree} />
     </section>}
+    </Fragment>}
     {links.length > 0 && <section class="directory-section">
       <div class="section-heading"><h2>外部作品</h2></div>
       <div class="resource-list">{links.map((entry) => <a class="resource" href={entry.data.url}>

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { guideRedirects } from './scripts/guide-redirects.mjs';
+import { syncOctopathHandbook } from './scripts/octopath-handbook.mjs';
 
 export default defineConfig({
   site: process.env.SITE_URL || process.env.URL || undefined,
@@ -11,12 +12,25 @@ export default defineConfig({
   prerenderConflictBehavior: 'error',
   redirects: guideRedirects(),
   integrations: [
+    {
+      name: 'octopath-handbook-source',
+      hooks: {
+        'astro:config:setup': ({ addWatchFile, command }) => {
+          if (command === 'preview') return;
+          const source = syncOctopathHandbook();
+          if (source) addWatchFile(source);
+        },
+      },
+    },
     starlight({
       title: 'Perillaroc 游戏工坊',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       disable404Route: true,
       routeMiddleware: './src/routeData.ts',
-      components: { Search: './src/components/starlight/Search.astro' },
+      components: {
+        Search: './src/components/starlight/Search.astro',
+        PageTitle: './src/components/starlight/PageTitle.astro',
+      },
       customCss: ['./src/styles/reading.css'],
       favicon: '/favicon.svg',
     }),

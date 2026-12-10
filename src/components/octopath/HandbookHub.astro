@@ -1,0 +1,152 @@
+---
+import type { getGuideNavigation } from '../../lib/navigation';
+import { docUrl } from '../../lib/content';
+import handbook from '../../data/octopath-handbook.json';
+import GuideTree from '../GuideTree.astro';
+import Icon from '../Icon.astro';
+
+interface Props { title: string; navigation: ReturnType<typeof getGuideNavigation> }
+const { title, navigation } = Astro.props;
+const guide = '/games/octopath-traveler-0/guide/';
+const companions = navigation.chapters.filter(chapter => /\/characters\/c\d+$/.test(chapter.id));
+---
+<section class="atlas-hero">
+  <img src="/images/octopath-handbook.webp" alt="" width="1440" height="720" fetchpriority="high" />
+  <div class="atlas-hero-copy">
+    <p class="edition"><Icon name="book" size={19} />角色与队伍攻略 · {handbook.edition}</p>
+    <h1>{title}</h1>
+    <p class="hero-summary">从序章走到通关后，按当前存档找阵容，<br />按同伴与装备查培养。</p>
+    <nav aria-label="攻略速查入口">
+      <a class="primary" href="#party-stages">按进度配队 <Icon name="arrow" size={16} /></a>
+      <a href="#companions">查同伴</a><a href="#equipment">查装备与精粹</a>
+    </nav>
+  </div>
+</section>
+
+<div class="hub-columns">
+  <section id="party-stages">
+    <div class="hub-heading"><h2>按存档选进度</h2><a href={guide + 'teams/'}>配队总览 <Icon name="arrow" size={16} /></a></div>
+    <ol class="stages" role="list">
+      {handbook.stages.map(stage => <li>
+        <a href={stage.href}>
+          <span class="chapter-ref">{stage.number}</span>
+          <span><strong>{stage.name}</strong><small>{stage.title}</small></span>
+          <Icon name="chevron" size={15} />
+        </a>
+      </li>)}
+    </ol>
+  </section>
+  <div class="quick-panels">
+    <section id="companions" class="lookup">
+      <div class="hub-heading"><h2>同伴速查</h2><a href={guide + 'characters/'}>{companions.length} 人全目录 <Icon name="arrow" size={15}/></a></div>
+      <companion-lookup>
+        <input hidden type="search" aria-label="按名字查同伴" placeholder="输入同伴名字" />
+        <ul role="list">{companions.map((doc, i) => <li hidden={i >= 4}>
+          <a href={docUrl(doc.id)}>{doc.data.sidebar.label ?? doc.data.title}<Icon name="chevron" size={13}/></a>
+        </li>)}</ul>
+        <p class="matches" role="status"></p>
+      </companion-lookup>
+    </section>
+    <section id="equipment" class="lookup">
+      <div class="hub-heading"><h2>装备与精粹</h2></div>
+      <div class="equipment-links">
+        <a href={guide + 'appendix/equipment/'}>武器、防具与饰品 <Icon name="arrow" size={16}/></a>
+        <a href={guide + 'appendix/masteries/'}>精粹用途与来源 <Icon name="arrow" size={16}/></a>
+        <a href={guide + 'appendix/skill-index/'}>按技能名称查找 <Icon name="arrow" size={16}/></a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="full-index" id="guide-index">
+  <div class="hub-heading"><h2>完整攻略目录</h2><span>{navigation.chapters.length} 篇</span></div>
+  <div class="index-groups">
+    {navigation.tree.map(node => node.type === 'group' ? (
+      <details><summary>{node.label}<Icon name="chevron" size={16} /></summary><GuideTree nodes={node.children} /></details>
+    ) : <a href={node.href}>{node.label}<Icon name="arrow" size={16} /></a>)}
+  </div>
+</section>
+
+<script>
+  class CompanionLookup extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      const entries = [...this.querySelectorAll('li')];
+      const status = this.querySelector('[role="status"]')!;
+      const filter = () => {
+        const query = input.value.trim().toLocaleLowerCase();
+        let matches = 0;
+        entries.forEach((entry, index) => {
+          entry.hidden = query ? !entry.textContent.toLocaleLowerCase().includes(query) : index >= 4;
+          if (!entry.hidden) matches++;
+        });
+        status.textContent = query ? (matches ? `找到 ${matches} 名同伴` : '没有找到这名同伴，试试名字中的一个字。') : '';
+      };
+      input.hidden = false;
+      input.addEventListener('input', filter);
+      filter();
+    }
+  }
+  customElements.define('companion-lookup', CompanionLookup);
+</script>
+
+<style>
+  .atlas-hero { position: relative; isolation: isolate; overflow: hidden; background: #243d30; color: #fff6df; border-radius: .35rem; }
+  .atlas-hero > img { position: absolute; inset: 0 0 0 auto; z-index: -2; height: 100%; width: 78%; object-fit: cover; object-position: 64% 55%; }
+  .atlas-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#213b2e 8%,#213b2e 24%,rgb(33 59 46 / 95%) 32%,rgb(33 59 46 / 60%) 46%,transparent 68%); }
+  .atlas-hero-copy { padding: clamp(1.6rem,4.1vw,3.7rem); }
+  .edition { display: flex; align-items: center; gap: .55rem; color: #ead8ac; font-size: .85rem; font-weight: 650; }
+  .atlas-hero h1 { margin: .45rem 0 .65rem; font-family: "Times New Roman",var(--display); font-size: clamp(2.75rem,5.4vw,5rem); line-height: 1.14; }
+  .hero-summary { font-size: clamp(.95rem,1.16vw,1.12rem); line-height: 1.75; }
+  .atlas-hero nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.3rem; }
+  .atlas-hero nav a { display: inline-flex; gap: .65rem; align-items: center; justify-content: center; padding: .5rem .85rem; min-height: 2.75rem; border: 1px solid #aeb9a4; border-radius: .2rem; background: #233c2fdc; font-size: .9rem; text-decoration: none; font-weight: 600; }
+  .atlas-hero nav .primary { color: #243526; background: #f0d39a; border-color: #f0d39a; }
+  .atlas-hero nav a:hover { background: #384f3d; }
+  .atlas-hero nav .primary:hover { background: #ffe7b6; }
+  .hub-columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(15rem, 1fr); gap: clamp(1.25rem, 3vw, 2.8rem); margin-top: clamp(1.8rem,3.3vw,3rem); }
+  .hub-heading, .hub-heading a, .equipment-links a, companion-lookup li a, .index-groups > a, .index-groups summary { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
+  .hub-heading { margin-bottom: .85rem; flex-wrap: wrap; }
+  .hub-heading h2 { font-size: clamp(1.45rem,2.25vw,2rem); line-height: 1.3; }
+  .hub-heading a, .hub-heading > span { color: var(--muted); font-size: .84rem; }
+  .hub-heading a, .stages a, .lookup a, .index-groups a { text-decoration: none; }
+  .hub-heading a:hover, .lookup a:hover { color: var(--rust); text-decoration: underline; }
+  .stages { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .stages li { border-bottom: 1px solid var(--line); }
+  .stages a { height: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .65rem; padding: 1rem .7rem; }
+  .stages a:hover, .index-groups summary:hover, .index-groups > a:hover { background: #edeedf; }
+  .chapter-ref { align-self: start; font: italic 1.1rem/1.7 Georgia, serif; color: var(--rust); }
+  .stages strong { font-size: 1.03rem; }
+  .stages small { display: block; margin-top: .12rem; font-size: .82rem; color: var(--muted); }
+  .quick-panels { display: grid; align-content: start; gap: 1rem; }
+  .lookup { background: var(--surface); border: 1px solid var(--line); border-radius: .3rem; padding: 1.1rem 1.25rem; }
+  .lookup h2 { font-size: 1.35rem; }
+  companion-lookup { display: block; }
+  companion-lookup input { width: 100%; border: 1px solid var(--line); border-radius: .2rem; background: var(--paper); color: var(--ink); padding: .65rem .7rem; font: inherit; font-size: .9rem; }
+  companion-lookup ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .8rem; list-style: none; margin: .45rem 0 0; padding: 0; }
+  companion-lookup li a, .equipment-links a { color: var(--ink); min-height: 2.75rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  companion-lookup .matches { color: var(--muted); font-size: .85rem; }
+  companion-lookup .matches:not(:empty) { margin-top: .65rem; }
+  .equipment-links a:last-child { border: 0; }
+  .full-index { margin-top: clamp(2rem,4vw,4rem); }
+  .index-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1rem; align-items: start; }
+  .index-groups > a, .index-groups details { background: var(--surface); border: 1px solid var(--line); border-radius: .2rem; }
+  .index-groups > a, .index-groups summary { min-height: 3rem; padding: .6rem .9rem; font-weight: 650; cursor: pointer; }
+  .index-groups summary::-webkit-details-marker { display: none; }
+  .index-groups details[open] summary svg { transform: rotate(90deg); }
+  .index-groups details :global(.guide-tree) { margin-inline: .7rem; }
+  @media (max-width: 60rem) {
+    .hub-columns { grid-template-columns: 1fr; }
+    .quick-panels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 38rem) {
+    .atlas-hero > img { inset: 0 0 auto; width: 100%; height: 58%; object-position: 63% 55%; }
+    .atlas-hero::before { background: linear-gradient(0deg,#213b2e 0 42%,rgb(33 59 46 / 95%) 49%,rgb(33 59 46 / 28%) 66%,transparent 78%); }
+    .atlas-hero-copy { padding: clamp(6.5rem,30vw,10rem) 1rem 1.15rem; }
+    .atlas-hero h1 { margin-block: .3rem; }
+    .atlas-hero nav { margin-top: .8rem; }
+    .atlas-hero nav a { gap: .35rem; padding-inline: .57rem; font-size: .83rem; }
+    .stages, .quick-panels, .index-groups { grid-template-columns: 1fr; }
+    .stages a { padding: .65rem .35rem; }
+    .lookup { padding: 1rem; }
+  }
+</style>

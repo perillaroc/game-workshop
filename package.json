@@ -19,7 +19,8 @@
     "deploy": "pnpm build && wrangler deploy",
     "demo:build": "node scripts/demo.mjs build",
     "demo": "node scripts/demo.mjs preview",
-    "test": "node scripts/demo.mjs test"
+    "test": "node scripts/demo.mjs test",
+    "test:handbook": "node tests/octopath-handbook.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.9",

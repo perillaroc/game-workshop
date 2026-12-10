@@ -1,0 +1,40 @@
+---
+import handbook from '../../data/octopath-handbook.json';
+import { columnLabels } from '../../lib/octopath-formation';
+interface Props { id: string }
+const formation = handbook.formations.find(item => item.id === Astro.props.id);
+if (!formation) throw new Error('找不到开战站位 ' + Astro.props.id);
+---
+<figure class="formation not-content" data-formation={formation.id}>
+  <figcaption><strong>开战站位</strong><span>每列每回合一人行动</span></figcaption>
+  <ol aria-label="四列搭档" role="list">
+    {formation.columns.map((pair, index) => <li>
+      <b class="pair-heading">{columnLabels[index]}</b>
+      <dl>{pair.map((member, row) => <div class:list={['rank', { reserve: row === 1 }]}>
+        <dt>{row === 0 ? '前排' : '后排'}</dt>
+        <dd>{member ? <a href={member.href}>{member.name}</a> : <span>空位</span>}</dd>
+      </div>)}</dl>
+    </li>)}
+  </ol>
+</figure>
+
+<style>
+  .formation { container-type: inline-size; margin: 1rem 0; color: var(--sl-color-white); }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .65rem; margin-bottom: .5rem; }
+  figcaption strong { font-size: 1rem; }
+  figcaption span, dt, dd > span { color: var(--manual-muted); font-size: .8rem; }
+  ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; list-style: none; padding: 0; margin: 0; }
+  li { min-width: 0; border: 1px solid var(--manual-line); border-radius: .35rem; overflow: hidden; background: var(--manual-surface); }
+  .pair-heading { display: block; padding: .25rem .7rem; background: var(--manual-forest); color: #fff9e9; font-size: .8rem; letter-spacing: .06em; }
+  dl, dt, dd { margin: 0; padding: 0; }
+  .rank { display: flex; align-items: center; gap: .38rem; position: relative; padding: .12rem .6rem; min-height: 2.75rem; }
+  .reserve { border-top: 1px dashed var(--manual-line); background: var(--manual-tint); }
+  dt { flex-shrink: 0; font-size: .73rem; }
+  dd { min-width: 0; font-size: .95rem; font-weight: 650; }
+  dd a { color: var(--sl-color-white); text-decoration: underline; text-decoration-color: var(--manual-line); text-underline-offset: .22em; }
+  dd a::after { content: ''; position: absolute; inset: 0; }
+  .rank:has(a:hover), .rank:has(a:focus-visible) { background: var(--manual-hover); }
+  @container (min-width: 35rem) {
+    ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

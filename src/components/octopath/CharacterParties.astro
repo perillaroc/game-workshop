@@ -1,0 +1,42 @@
+---
+import { formationsFor } from '../../lib/octopath-formation';
+interface Props { memberId: string }
+const rows = formationsFor(Astro.props.memberId);
+const teams = '/games/octopath-traveler-0/guide/teams/six-to-eight/';
+---
+<section class="party-index not-content" aria-labelledby="party-index-title">
+  <header>
+    <h3 id="party-index-title">六到八人阶段的搭档</h3>
+    <a href={teams}>配队手册 →</a>
+  </header>
+  {rows.length ? <ul role="list">
+    {rows.map(row => <li data-formation={row.id}>
+      <a class="party-name" href={teams + '#' + row.id}>{row.label}</a>
+      <span class="position">{row.position}</span>
+      <span class="partner">同列{row.partner ? <a href={row.partner.href}>{row.partner.name}</a> : '空位'}</span>
+      {row.detail && <a class="tactics" href={teams + '#' + row.detail}>搭档详解</a>}
+    </li>)}
+  </ul> : <p>此阶段的开战阵容未安排这名同伴。</p>}
+</section>
+
+<style>
+  .party-index { margin: 1.2rem 0; }
+  header, li { display: flex; gap: .4rem .8rem; align-items: baseline; }
+  header { justify-content: space-between; padding-bottom: .45rem; border-bottom: 2px solid var(--manual-forest); }
+  h3 { margin: 0; color: var(--sl-color-white); font-size: 1.05rem; }
+  header a, .tactics { color: var(--manual-copper); font-size: .83rem; text-underline-offset: .2em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(8rem,1.4fr) minmax(6.4rem,1fr) minmax(7rem,1fr) 4em; align-items: center; min-height: 2.8rem; padding: .2rem .55rem; border-bottom: 1px solid var(--manual-line); }
+  li:nth-child(odd) { background: var(--manual-tint); }
+  .party-name { color: var(--sl-color-white); font-weight: 650; text-underline-offset: .2em; }
+  .position, .partner { font-size: .88rem; color: var(--manual-muted); }
+  .partner a { margin-left: .35em; color: var(--sl-color-white); }
+  .party-name, .tactics { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  @media (max-width: 40rem) {
+    li { grid-template-columns: minmax(0,1fr) auto; gap: 0 .45rem; padding-block: .35rem; }
+    .party-name { grid-column: 1; grid-row: 1; min-height: 2rem; }
+    .position { grid-column: 1; grid-row: 2; }
+    .partner { grid-column: 2; grid-row: 1; text-align: end; }
+    .tactics { grid-column: 2; grid-row: 2; min-height: 1.8rem; justify-self: end; }
+  }
+</style>

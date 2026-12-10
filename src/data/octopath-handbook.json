@@ -1,0 +1,202 @@
+{
+  "edition": "第三版",
+  "stages": [
+    {
+      "number": "1.1",
+      "name": "序章到四人",
+      "title": "序章后只有两三人，第四列先让谁上场",
+      "href": "/games/octopath-traveler-0/guide/teams/prologue/"
+    },
+    {
+      "number": "1.2",
+      "name": "六到八人",
+      "title": "初始三城跑完，先补整排治疗还是 BP",
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/"
+    },
+    {
+      "number": "1.3",
+      "name": "初始三条主线",
+      "title": "初始三条主线，按已经打完的章节换人",
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/"
+    },
+    {
+      "number": "1.4",
+      "name": "穷极一切与故乡复兴",
+      "title": "穷极一切之人 × 点燃圣火之人，主线与故乡进度分开看",
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/"
+    },
+    {
+      "number": "1.5",
+      "name": "三条授予线",
+      "title": "授予财富、权力、名望，按先完成的支线换人",
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/"
+    },
+    {
+      "number": "1.6",
+      "name": "授予一切第 1～4 章",
+      "title": "授予一切之人第 1～4 章，谁加入就换哪一列",
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/"
+    },
+    {
+      "number": "1.7",
+      "name": "第 5 章至决战",
+      "title": "授予一切之人第 5 章至决战：守前排、双主攻或法术破盾",
+      "href": "/games/octopath-traveler-0/guide/teams/finale/"
+    },
+    {
+      "number": "1.8",
+      "name": "通关存档与隐藏强敌（剧透）",
+      "title": "通关后怎样补另一结局，怎样打祖龙",
+      "href": "/games/octopath-traveler-0/guide/teams/postgame/"
+    }
+  ],
+  "formations": [
+    {
+      "id": "section-1-2-1",
+      "label": "六人清杂",
+      "columns": [
+        [
+          {
+            "name": "剑士主角",
+            "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2"
+          },
+          {
+            "name": "凯路扎斯",
+            "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4"
+          }
+        ],
+        [
+          {
+            "name": "阿蕾可西雅",
+            "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6"
+          },
+          null
+        ],
+        [
+          {
+            "name": "弗恩",
+            "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2"
+          },
+          null
+        ],
+        [
+          {
+            "name": "梅西",
+            "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5"
+          },
+          {
+            "name": "斯蒂娅",
+            "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1"
+          }
+        ]
+      ],
+      "pairGuides": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "section-1-2-2",
+      "label": "七人整排急救",
+      "columns": [
+        [
+          {
+            "name": "剑士主角",
+            "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2"
+          },
+          {
+            "name": "凯路扎斯",
+            "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4"
+          }
+        ],
+        [
+          {
+            "name": "阿蕾可西雅",
+            "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6"
+          },
+          {
+            "name": "梅西",
+            "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5"
+          }
+        ],
+        [
+          {
+            "name": "弗恩",
+            "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2"
+          },
+          null
+        ],
+        [
+          {
+            "name": "皮乌斯",
+            "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9"
+          },
+          {
+            "name": "斯蒂娅",
+            "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1"
+          }
+        ]
+      ],
+      "pairGuides": [
+        null,
+        null,
+        null,
+        "section-1-2-2-1"
+      ]
+    },
+    {
+      "id": "section-1-2-3",
+      "label": "八人探索（可选）",
+      "columns": [
+        [
+          {
+            "name": "剑士主角",
+            "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2"
+          },
+          {
+            "name": "梅西",
+            "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5"
+          }
+        ],
+        [
+          {
+            "name": "阿蕾可西雅",
+            "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6"
+          },
+          {
+            "name": "凯路扎斯",
+            "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4"
+          }
+        ],
+        [
+          {
+            "name": "维阿特鲁",
+            "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7"
+          },
+          {
+            "name": "特蕾莎",
+            "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19"
+          }
+        ],
+        [
+          {
+            "name": "斯蒂娅",
+            "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1"
+          },
+          {
+            "name": "弗恩",
+            "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2"
+          }
+        ]
+      ],
+      "pairGuides": [
+        "section-1-2-3-1",
+        "section-1-2-3-2",
+        "section-1-2-3-3",
+        "section-1-2-3-4"
+      ]
+    }
+  ]
+}
