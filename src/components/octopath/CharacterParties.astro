@@ -2,21 +2,21 @@
 import { formationsFor } from '../../lib/octopath-formation';
 interface Props { memberId: string }
 const rows = formationsFor(Astro.props.memberId);
-const teams = '/games/octopath-traveler-0/guide/teams/six-to-eight/';
+const teams = '/games/octopath-traveler-0/#party-stages';
 ---
 <section class="party-index not-content" aria-labelledby="party-index-title">
   <header>
-    <h3 id="party-index-title">六到八人阶段的搭档</h3>
+    <h3 id="party-index-title">开战阵容与搭档</h3>
     <a href={teams}>配队手册 →</a>
   </header>
   {rows.length ? <ul role="list">
     {rows.map(row => <li data-formation={row.id}>
-      <a class="party-name" href={teams + '#' + row.id}>{row.label}</a>
+      <a class="party-name" href={row.href}>{row.label}</a>
       <span class="position">{row.position}</span>
       <span class="partner">同列{row.partner ? <a href={row.partner.href}>{row.partner.name}</a> : '空位'}</span>
-      {row.detail && <a class="tactics" href={teams + '#' + row.detail}>搭档详解</a>}
+      {row.detail && <a class="tactics" href={row.detail}>搭档详解</a>}
     </li>)}
-  </ul> : <p>此阶段的开战阵容未安排这名同伴。</p>}
+  </ul> : <p>原稿的开战阵容未安排这名同伴。</p>}
 </section>
 
 <style>

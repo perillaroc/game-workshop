@@ -1,6 +1,8 @@
 ---
 import handbook from '../../data/octopath-handbook.json';
+interface Props { stage: string }
+const choices = handbook.formations.filter(f => f.stage === Astro.props.stage);
 ---
 <nav class="manual-jumps not-content" aria-label="按队伍人数选阵容">
-  {handbook.formations.map(team => <a href={'#' + team.id}>{team.label}</a>)}
+  {choices.map(team => <a href={'#' + team.id}>{team.label}</a>)}
 </nav>

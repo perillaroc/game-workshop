@@ -21,6 +21,7 @@
     "demo": "node scripts/demo.mjs preview",
     "test": "node scripts/demo.mjs test",
     "test:handbook": "node tests/octopath-handbook.mjs",
+    "handbook:import": "node scripts/octopath-handbook.mjs",
     "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },
   "dependencies": {

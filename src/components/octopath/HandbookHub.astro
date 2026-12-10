@@ -1,6 +1,5 @@
 ---
 import type { getGuideNavigation } from '../../lib/navigation';
-import { docUrl } from '../../lib/content';
 import handbook from '../../data/octopath-handbook.json';
 import GuideTree from '../GuideTree.astro';
 import Icon from '../Icon.astro';
@@ -8,7 +7,7 @@ import Icon from '../Icon.astro';
 interface Props { title: string; navigation: ReturnType<typeof getGuideNavigation> }
 const { title, navigation } = Astro.props;
 const guide = '/games/octopath-traveler-0/guide/';
-const companions = navigation.chapters.filter(chapter => /\/characters\/c\d+$/.test(chapter.id));
+const companions = handbook.companions;
 ---
 <section class="atlas-hero">
   <img src="/images/octopath-handbook.webp" alt="" width="1440" height="720" fetchpriority="high" />
@@ -41,8 +40,8 @@ const companions = navigation.chapters.filter(chapter => /\/characters\/c\d+$/.t
       <div class="hub-heading"><h2>同伴速查</h2><a href={guide + 'characters/'}>{companions.length} 人全目录 <Icon name="arrow" size={15}/></a></div>
       <companion-lookup>
         <input hidden type="search" aria-label="按名字查同伴" placeholder="输入同伴名字" />
-        <ul role="list">{companions.map((doc, i) => <li hidden={i >= 4}>
-          <a href={docUrl(doc.id)}>{doc.data.sidebar.label ?? doc.data.title}<Icon name="chevron" size={13}/></a>
+        <ul role="list">{companions.map((actor, i) => <li hidden={i >= 4}>
+          <a href={actor.href.split('#')[0]}>{actor.name}<Icon name="chevron" size={13}/></a>
         </li>)}</ul>
         <p class="matches" role="status"></p>
       </companion-lookup>

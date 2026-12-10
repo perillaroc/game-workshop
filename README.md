@@ -19,11 +19,15 @@
 
 ### 更新《歧路旅人0》攻略手册
 
-编辑工作区的 `games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md`，在网站仓库运行 `pnpm build`。专区入口取自卷首的存档进度表。六到八人配队页读取 1.2 节的前后排站位表与打法，斯蒂娅页读取 5.1 节的培养建议与技能，并按角色链接从同一批站位表查出她的位置、搭档和对应详解。
+编辑工作区的 `games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md`，运行 `pnpm handbook:import` 可单独导入，`pnpm build` 会先导入再构建。原稿在其他位置时，用 `OCTOPATH_GUIDE_SOURCE` 指定文件路径。`pnpm dev` 也会监听该原稿。
 
-本地运行 `pnpm dev` 时也会监听原稿。原稿在其他位置时，可设置 `OCTOPATH_GUIDE_SOURCE` 为其完整路径。提交网站更新时，一并提交构建生成的 `src/data/octopath-handbook.json`、`teams/six-to-eight.mdx` 和 `characters/c02.mdx`。独立检出仓库或在 Cloudflare 构建时会直接使用这些文件。
+导入器按卷首进度和章节编号生成 `src/data/octopath-handbook.json`。`stages` 保存分组入口，`formations` 保存开战站位、回合打法、替补与变阵。`companions` 和 `jobs` 用 `identity` 对应队员，`openingPositions` 可反查阵容、列、排与搭档。每名同伴有六节正文和逐项战技，`skills[].sp` 为 `null` 时，模板应显示原稿的 `cost` 说明。`sections` 按源编号保存带公开链接的 Markdown、原稿行号与章节地址。[生成的数据](src/data/octopath-handbook.json)
 
-原稿可用时，运行 `pnpm test:handbook` 会在临时副本里交换六人阵容的两名队员，分别构建改动前后的网页，并核对配队页与斯蒂娅页显示的搭档。
+随仓库保存 JSON 与两个样板 `teams/six-to-eight.mdx`、`characters/c02.mdx`。默认位置没有原稿时，独立检出或 Cloudflare 构建会使用仓库快照。若工作区原稿正在修订，可在构建进程中设置 `OCTOPATH_GUIDE_MODE=snapshot` 使用上一次完整结果。
+
+改章节标题时保留源编号即可沿用原地址。发现重复编号、未登记的增删、失效引用或表格错误时，导入器报告原稿位置并保留上次结果。整版迁移时，先准备新版覆盖清单及地址映射，同页合并登记旧锚点，整页退役登记重定向。导入器按快照中的 `managedPages` 核对生成文件的归属和旧页去向。
+
+运行 `pnpm test:handbook` 会在临时副本中核对全部阵容、技能格式、改名删章、异常输入和重复导入，再交换六人队的两名成员。测试分别使用原稿和快照构建，核对配队页与斯蒂娅页显示的站位、搭档和链接。
 
 核对全稿覆盖与迁移书签时，先运行 `pnpm build`，再运行 `pnpm handbook:inventory`。命令按阶段核对开战表，并从构建出的 HTML 提取公开地址、锚点和旧页跳转，将本次结果写入 `.workshop-demo/octopath-inventory/`。第三版迁移前的两份归档供后续导入与比对使用。[原稿覆盖清单](docs/migrations/octopath-traveler-0-v3/content-inventory.json) · [地址与书签基线](docs/migrations/octopath-traveler-0-v3/url-baseline.json)
 

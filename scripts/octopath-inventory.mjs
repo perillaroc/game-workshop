@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gamePath, inspectPublished } from './octopath-published-urls.mjs';
+import { cells, entryGroups, headingParts, progressTable, numberedLinks } from './octopath-source.mjs';
 
 // The reviewed third-edition checklist. 1.4.5 and 1.7.5 are story notes.
 const stagePlan = {
@@ -12,9 +13,6 @@ const stagePlan = {
   '1.7': ['finale', [1, 2, 3, 4, 6]], '1.8': ['postgame', [1, 2, 3, 4]],
 };
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
-const cells = row => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(cell => cell.trim());
-const numberedLinks = text => Array.from(text.matchAll(/\[\[#(\d+(?:\.\d+)+)\s+([^\]|\n]+?)(?:\\?\|([^\]\n]+))?\]\]/g),
-  ([, section, title, alias]) => ({ section, label: alias ?? title }));
 
 function compare(scope, expected, actual, diff) {
   const seen = new Set();
@@ -24,36 +22,6 @@ function compare(scope, expected, actual, diff) {
     seen.add(id);
   }
   for (const id of expected) if (!seen.has(id)) diff.missing.push(scope + ' ' + id);
-}
-
-function progressTable(lines, diff) {
-  const marker = lines.findIndex(line => /\^party-progress\s*$/.test(line));
-  if (marker < 0) {
-    diff.missing.push('卷首 ^party-progress');
-    return [];
-  }
-  let i = marker + 1;
-  while (i < lines.length && !lines[i].trim()) i++;
-  const progress = [];
-  for (; i < lines.length && lines[i].startsWith('|'); i++) {
-    const [period, entries] = cells(lines[i]);
-    for (const link of numberedLinks(entries ?? '')) progress.push({ ...link, period, line: i + 1 });
-  }
-  return progress;
-}
-
-function entryGroups(stage, body, headingLine) {
-  const groups = new Map();
-  let label = '阶段入口';
-  body.forEach((line, i) => {
-    label = line.match(/^(?:-\s+)?\*\*([^*]+)\*\*/)?.[1] ?? label;
-    const links = numberedLinks(line).filter(link => link.section.startsWith(stage + '.') && link.section.split('.').length === 3);
-    if (!links.length) return;
-    const entries = groups.get(label) ?? [];
-    for (const link of links) entries.push({ ...link, line: headingLine + i + 1 });
-    groups.set(label, entries);
-  });
-  return Array.from(groups, ([label, entries]) => ({ label, entries }));
 }
 
 function sectionType(id, title, depth, stage, tables) {
@@ -107,9 +75,7 @@ function scanSections(lines, site, diff) {
   const starts = new Map(); // Only occupants of the two opening rows count as deployed.
   const parents = [];
   const sections = headings.map((h, index) => {
-    const parsed = h.text.match(/^((?:附表\s+\d+(?:\.\d+)*|(?:\d+|A)(?:\.\d+)+|第[一二三四五六]+篇|卷末))\s+(.+)$/);
-    const id = parsed?.[1] ?? h.text;
-    const title = parsed?.[2] ?? h.text;
+    const { id, title } = headingParts(h.text);
     const stage = id.match(/^(1\.[1-9]\d*)(?:\.|$)/)?.[1];
     const body = lines.slice(h.line, (headings[index + 1]?.line ?? lines.length + 1) - 1);
     const tables = [];

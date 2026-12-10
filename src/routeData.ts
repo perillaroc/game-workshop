@@ -2,6 +2,7 @@ import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlig
 import { docUrl, gameUrl, getCatalog } from './lib/content';
 import { getGuideNavigation, type GuideNode } from './lib/navigation';
 import handbook from './data/octopath-handbook.json';
+import { formationsFor } from './lib/octopath-formation';
 
 export const onRequest = defineRouteMiddleware(async (context) => {
   const route = context.locals.starlightRoute;
@@ -28,20 +29,24 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
   if (game && gameId === 'octopath-traveler-0' && route.entry.data.handbook) {
     const hub = gameUrl(gameId);
-    const team = hub + 'guide/teams/six-to-eight/';
+    const stage = handbook.stages.find(s => s.href === path);
+    const actor = handbook.companions.find(c => c.href.split('#')[0] === path);
+    const formations = stage ? handbook.formations.filter(f => f.stage === stage.number) : [];
     const members = new Map<string, string>();
-    for (const formation of handbook.formations) {
+    for (const formation of formations) {
       for (const member of formation.columns.flat()) {
         if (member) members.set(member.href.split('#')[0], member.name);
       }
     }
     route.sidebar = [
       link('返回' + game.data.title + '专区', hub),
-      link('六到八人配队', team),
-      { type: 'group', label: '按人数选阵容', collapsed: false, badge: undefined,
-        entries: handbook.formations.map(formation => link(formation.label, team + '#' + formation.id)) },
-      { type: 'group', label: '本阶段队员', collapsed: path === team, badge: undefined,
-        entries: [...members].map(([href, name]) => link(name, href)) },
+      ...(stage ? [link(stage.name + '配队', stage.href),
+        { type: 'group' as const, label: '本阶段阵容', collapsed: false, badge: undefined,
+          entries: formations.map(f => link(f.label, f.href)) },
+        { type: 'group' as const, label: '本阶段队员', collapsed: true, badge: undefined,
+          entries: [...members].map(([href, name]) => link(name, href)) }] : []),
+      ...(actor?.openingPositions.length ? [{ type: 'group' as const, label: '参战阵容', collapsed: true, badge: undefined,
+        entries: formationsFor(actor.identity).map(f => link(f.label, f.href)) }] : []),
       link('其他存档进度', hub + '#party-stages'),
       link('装备与精粹', hub + '#equipment'),
       link('完整攻略目录', hub + '#guide-index'),

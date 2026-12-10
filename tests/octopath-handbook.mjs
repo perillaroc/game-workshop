@@ -4,6 +4,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/pr
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
+import { verifyImport } from './octopath-import.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const original = process.env.OCTOPATH_GUIDE_SOURCE ?? path.resolve(root, '../../games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md');
@@ -14,9 +15,13 @@ const project = await mkdtemp(path.join(temp, 'handbook-'));
 const copy = path.join(project, 'manuscript.md');
 const guide = 'games/octopath-traveler-0/guide/';
 
-async function build() {
+async function build(withSource) {
+  const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' };
+  delete env.OCTOPATH_GUIDE_MODE;
+  if (withSource) env.OCTOPATH_GUIDE_SOURCE = copy;
+  else delete env.OCTOPATH_GUIDE_SOURCE;
   const child = spawn(process.execPath, [process.env.npm_execpath, 'run', 'build'], {
-    cwd: project, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', OCTOPATH_GUIDE_SOURCE: copy },
+    cwd: project, stdio: 'inherit', env,
   });
   await new Promise((resolve, reject) => {
     child.on('error', reject);
@@ -39,11 +44,12 @@ async function verify(partner, boardColumn, partnerRow, anchor) {
 }
 
 try {
-  for (const item of ['src', 'public', 'scripts', 'package.json', 'astro.config.mjs', 'tsconfig.json']) {
+  for (const item of ['src', 'public', 'scripts', 'docs/migrations', 'package.json', 'astro.config.mjs', 'tsconfig.json']) {
     await cp(path.join(root, item), path.join(project, item), { recursive: true });
   }
   await symlink(path.join(root, 'node_modules'), path.join(project, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   await writeFile(copy, manuscript);
+  const importCopy = await verifyImport(project, copy, manuscript);
   const lines = manuscript.split(/\r?\n/);
   const start = lines.findIndex(line => /^#### 1\.2\.1\s/.test(line));
   assert.ok(start >= 0);
@@ -59,12 +65,16 @@ try {
   assert.ok(replacement >= 2 && row[seat].includes('[['));
   const name = cell => cell.match(/\\\|([^\]]+)\]\]/)[1];
   const anchor = 'section-1-2-1';
-  await build();
+  await build(true);
   await verify(name(row[seat]), seat - 2, otherRow, anchor);
   [row[seat], row[replacement]] = [row[replacement], row[seat]];
   lines[firstRow + otherRow] = row.join('|');
   await writeFile(copy, lines.join(manuscript.includes('\r\n') ? '\r\n' : '\n'));
-  await build();
+  importCopy();
+  await writeFile(copy, lines.join('\n').replace(/^#### 1\.2\.1[^\n]*/m, '$&\n$&'));
+  assert.match(importCopy(true), /重复编号/);
+  await rm(copy);
+  await build(false);
   await verify(name(row[seat]), seat - 2, otherRow, anchor);
   assert.equal(await readFile(original, 'utf8'), manuscript);
 } finally {

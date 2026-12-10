@@ -1,16 +1,20 @@
 import handbook from '../data/octopath-handbook.json';
 
 export const columnLabels = ['第一列', '第二列', '第三列', '第四列'];
+const formations = new Map(handbook.formations.map(f => [f.id, f]));
+
 export function formationsFor(memberId: string) {
-  return handbook.formations.flatMap(formation => formation.columns.flatMap((pair, column) => {
-    const row = pair.findIndex(member => member?.href.endsWith('#' + memberId));
-    if (row < 0) return [];
-    return [{
+  const actor = [...handbook.companions, ...handbook.jobs].find(a => a.identity === memberId || a.href.endsWith('#' + memberId));
+  return (actor?.openingPositions ?? []).map(seat => {
+    const formation = formations.get(seat.formation)!;
+    const pair = formation.columns[seat.column - 1];
+    return {
       id: formation.id,
+      href: seat.href,
       label: formation.label,
-      position: columnLabels[column] + ' · ' + (row === 0 ? '前排' : '后排'),
-      partner: pair[1 - row],
-      detail: formation.pairGuides[column],
-    }];
-  }));
+      position: columnLabels[seat.column - 1] + ' · ' + seat.rank,
+      partner: pair[seat.rank === '前排' ? 1 : 0],
+      detail: formation.pairGuides[seat.column - 1],
+    };
+  });
 }
