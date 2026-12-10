@@ -1,0 +1,6381 @@
+{
+  "source": {
+    "file": "歧路旅人0 角色培养与队伍攻略.md",
+    "edition": "第三版 · 全书修订于 2026 年 12 月 3 日 · 一周目至通关后",
+    "sha256LF": "3c9ea47488f62f34787b6a0e2383b90f742afb3d05ae7cbc649acc015869426f"
+  },
+  "counts": {
+    "stages": 8,
+    "formations": 36,
+    "pairGuides": 19,
+    "loadouts": 7,
+    "jobs": 8,
+    "companions": 35,
+    "deployedCompanions": 30,
+    "skillLists": 15,
+    "skillTables": 20
+  },
+  "coverage": [
+    {
+      "section": "1.1",
+      "expected": 2,
+      "counted": 2,
+      "formations": [
+        "1.1.1",
+        "1.1.2"
+      ]
+    },
+    {
+      "section": "1.2",
+      "expected": 3,
+      "counted": 3,
+      "formations": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.3"
+      ]
+    },
+    {
+      "section": "1.3",
+      "expected": 5,
+      "counted": 5,
+      "formations": [
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5"
+      ]
+    },
+    {
+      "section": "1.4",
+      "expected": 4,
+      "counted": 4,
+      "formations": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4"
+      ]
+    },
+    {
+      "section": "1.5",
+      "expected": 9,
+      "counted": 9,
+      "formations": [
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.4",
+        "1.5.5",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "1.5.9"
+      ]
+    },
+    {
+      "section": "1.6",
+      "expected": 4,
+      "counted": 4,
+      "formations": [
+        "1.6.1",
+        "1.6.2",
+        "1.6.3",
+        "1.6.4"
+      ]
+    },
+    {
+      "section": "1.7",
+      "expected": 5,
+      "counted": 5,
+      "formations": [
+        "1.7.1",
+        "1.7.2",
+        "1.7.3",
+        "1.7.4",
+        "1.7.6"
+      ]
+    },
+    {
+      "section": "1.8",
+      "expected": 4,
+      "counted": 4,
+      "formations": [
+        "1.8.1",
+        "1.8.2",
+        "1.8.3",
+        "1.8.4"
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "section": "1.1",
+      "label": "1.1 序章到四人",
+      "period": "前期",
+      "line": 9
+    },
+    {
+      "section": "1.2",
+      "label": "1.2 六到八人",
+      "period": "前期",
+      "line": 9
+    },
+    {
+      "section": "1.3",
+      "label": "1.3 初始三条主线",
+      "period": "前期",
+      "line": 9
+    },
+    {
+      "section": "1.4",
+      "label": "1.4 穷极一切与故乡复兴",
+      "period": "中期",
+      "line": 10
+    },
+    {
+      "section": "1.5",
+      "label": "1.5 三条授予线",
+      "period": "中期",
+      "line": 10
+    },
+    {
+      "section": "1.6",
+      "label": "1.6 授予一切第 1～4 章",
+      "period": "后期",
+      "line": 11
+    },
+    {
+      "section": "1.7",
+      "label": "1.7 第 5 章至决战",
+      "period": "后期",
+      "line": 11
+    },
+    {
+      "section": "1.8",
+      "label": "1.8 通关存档与隐藏强敌（剧透）",
+      "period": "通关后",
+      "line": 12
+    }
+  ],
+  "sections": [
+    {
+      "id": "第一篇",
+      "title": "按进度配队：从序章四列到通关后",
+      "type": "part",
+      "line": 18,
+      "href": "/games/octopath-traveler-0/guide/teams/#section-第一篇-按进度配队-从序章四列到通关后"
+    },
+    {
+      "id": "1.0",
+      "title": "第一次排四列：怎么看搭档、装备和精粹",
+      "type": "chapter",
+      "parent": "第一篇",
+      "line": 33,
+      "href": "/games/octopath-traveler-0/guide/teams/pairing-basics/#section-1-0"
+    },
+    {
+      "id": "1.1",
+      "title": "序章后只有两三人，第四列先让谁上场",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.1",
+      "line": 51,
+      "href": "/games/octopath-traveler-0/guide/teams/prologue/#section-1-1",
+      "entryGroups": [
+        {
+          "label": "本节选队",
+          "entries": [
+            {
+              "section": "1.1.1",
+              "label": "1.1.1 剑士＋短剑",
+              "line": 55
+            },
+            {
+              "section": "1.1.2",
+              "label": "1.1.2 舞娘扶持弗恩",
+              "line": 55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.1.1",
+      "title": "剑士打剑弱点，先走瓦洛雷补短剑",
+      "type": "formation",
+      "parent": "1.1",
+      "stage": "1.1",
+      "line": 57,
+      "href": "/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-1",
+      "tableLines": [
+        61
+      ]
+    },
+    {
+      "id": "1.1.2",
+      "title": "舞娘辅助弗恩，先走恩波格洛保留独立急救",
+      "type": "formation",
+      "parent": "1.1",
+      "stage": "1.1",
+      "line": 82,
+      "href": "/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2",
+      "tableLines": [
+        86
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "初始三城跑完，先补整排治疗还是 BP",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.2",
+      "line": 111,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2",
+      "entryGroups": [
+        {
+          "label": "本节选队",
+          "entries": [
+            {
+              "section": "1.2.1",
+              "label": "1.2.1 六人清杂",
+              "line": 115
+            },
+            {
+              "section": "1.2.2",
+              "label": "1.2.2 七人整排急救",
+              "line": 115
+            },
+            {
+              "section": "1.2.3",
+              "label": "1.2.3 八人探索（可选）",
+              "line": 115
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.2.1",
+      "title": "只有六人，法师清杂、弗恩守前",
+      "type": "formation",
+      "parent": "1.2",
+      "stage": "1.2",
+      "line": 117,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-1",
+      "tableLines": [
+        121
+      ]
+    },
+    {
+      "id": "1.2.2",
+      "title": "无钥匙七人，皮乌斯专管整排急救",
+      "type": "formation",
+      "parent": "1.2",
+      "stage": "1.2",
+      "line": 152,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2",
+      "tableLines": [
+        156
+      ]
+    },
+    {
+      "id": "1.2.2.1",
+      "title": "搭档详解　皮乌斯／斯蒂娅：治疗与异常保护的取舍",
+      "type": "pair-guide",
+      "parent": "1.2.2",
+      "stage": "1.2",
+      "line": 189,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2-1"
+    },
+    {
+      "id": "1.2.3",
+      "title": "有钥匙、已招特蕾莎，八人轮换探索",
+      "type": "formation",
+      "parent": "1.2",
+      "stage": "1.2",
+      "line": 209,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3",
+      "tableLines": [
+        213
+      ]
+    },
+    {
+      "id": "1.2.3.1",
+      "title": "搭档详解　剑士主角／梅西：保留救援出口的输出列",
+      "type": "pair-guide",
+      "parent": "1.2.3",
+      "stage": "1.2",
+      "line": 244,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3-1"
+    },
+    {
+      "id": "1.2.3.2",
+      "title": "搭档详解　阿蕾可西雅／凯路扎斯：在魔法与短剑之间切换",
+      "type": "pair-guide",
+      "parent": "1.2.3",
+      "stage": "1.2",
+      "line": 264,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3-2"
+    },
+    {
+      "id": "1.2.3.3",
+      "title": "搭档详解　维阿特鲁／特蕾莎：防线稳住后再补给",
+      "type": "pair-guide",
+      "parent": "1.2.3",
+      "stage": "1.2",
+      "line": 284,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3-3"
+    },
+    {
+      "id": "1.2.3.4",
+      "title": "搭档详解　斯蒂娅／弗恩：按需要切换补给与防护",
+      "type": "pair-guide",
+      "parent": "1.2.3",
+      "stage": "1.2",
+      "line": 304,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3-4"
+    },
+    {
+      "id": "1.2.3.5",
+      "title": "逐人配装　前期探索安全队",
+      "type": "loadout",
+      "parent": "1.2.3",
+      "stage": "1.2",
+      "line": 324,
+      "href": "/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-3-5"
+    },
+    {
+      "id": "1.3",
+      "title": "初始三条主线，按已经打完的章节换人",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.3",
+      "line": 362,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3",
+      "entryGroups": [
+        {
+          "label": "本节选队",
+          "entries": [
+            {
+              "section": "1.3.1",
+              "label": "1.3.1 财富线剑法分列",
+              "line": 366
+            },
+            {
+              "section": "1.3.2",
+              "label": "1.3.2 权力线双猎人轮换",
+              "line": 366
+            },
+            {
+              "section": "1.3.3",
+              "label": "1.3.3 名望线持续恢复",
+              "line": 366
+            },
+            {
+              "section": "1.3.4",
+              "label": "1.3.4 剑弓法三列攻坚",
+              "line": 366
+            },
+            {
+              "section": "1.3.5",
+              "label": "1.3.5 双猎人＋独立法师",
+              "line": 366
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.3.1",
+      "title": "先走财富，保留剑、法两列独立输出",
+      "type": "formation",
+      "parent": "1.3",
+      "stage": "1.3",
+      "line": 368,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-1",
+      "tableLines": [
+        372
+      ]
+    },
+    {
+      "id": "1.3.2",
+      "title": "先走权力，戴莉蒂娅射完让弗恩留前",
+      "type": "formation",
+      "parent": "1.3",
+      "stage": "1.3",
+      "line": 397,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2",
+      "tableLines": [
+        401
+      ]
+    },
+    {
+      "id": "1.3.2.1",
+      "title": "搭档详解　弗恩／戴莉蒂娅：射完退后，让弗恩接下一击",
+      "type": "pair-guide",
+      "parent": "1.3.2",
+      "stage": "1.3",
+      "line": 434,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2-1"
+    },
+    {
+      "id": "1.3.3",
+      "title": "先走名望，西尔莎持续回血、法师同时打弱点",
+      "type": "formation",
+      "parent": "1.3",
+      "stage": "1.3",
+      "line": 454,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-3",
+      "tableLines": [
+        458
+      ]
+    },
+    {
+      "id": "1.3.3.1",
+      "title": "搭档详解　西尔莎／凯路扎斯：持续恢复与短剑轮换",
+      "type": "pair-guide",
+      "parent": "1.3.3",
+      "stage": "1.3",
+      "line": 488,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-3-1"
+    },
+    {
+      "id": "1.3.4",
+      "title": "前期攻坚队｜剑士、戴莉蒂娅与阿蕾可西雅分列",
+      "type": "formation",
+      "parent": "1.3",
+      "stage": "1.3",
+      "line": 508,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-4",
+      "tableLines": [
+        512
+      ]
+    },
+    {
+      "id": "1.3.4.1",
+      "title": "搭档详解　戴莉蒂娅／梅西：弓输出的应急治疗出口",
+      "type": "pair-guide",
+      "parent": "1.3.4",
+      "stage": "1.3",
+      "line": 541,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-4-1"
+    },
+    {
+      "id": "1.3.4.2",
+      "title": "搭档详解　阿蕾可西雅／维阿特鲁：法师与保护者分时接力",
+      "type": "pair-guide",
+      "parent": "1.3.4",
+      "stage": "1.3",
+      "line": 561,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-4-2"
+    },
+    {
+      "id": "1.3.4.3",
+      "title": "逐人配装　前期攻坚队",
+      "type": "loadout",
+      "parent": "1.3.4",
+      "stage": "1.3",
+      "line": 581,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-4-3"
+    },
+    {
+      "id": "1.3.5",
+      "title": "双猎人探索队｜保留独立法师，斯蒂娅与梅西共用一列",
+      "type": "formation",
+      "parent": "1.3",
+      "stage": "1.3",
+      "line": 617,
+      "href": "/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-5",
+      "tableLines": [
+        621
+      ]
+    },
+    {
+      "id": "1.4",
+      "title": "穷极一切之人 × 点燃圣火之人，主线与故乡进度分开看",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.4",
+      "line": 648,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4",
+      "entryGroups": [
+        {
+          "label": "本节选队",
+          "entries": [
+            {
+              "section": "1.4.1",
+              "label": "1.4.1 雷暗法师主攻",
+              "line": 652
+            },
+            {
+              "section": "1.4.2",
+              "label": "1.4.2 舞娘＋泰里翁",
+              "line": 652
+            },
+            {
+              "section": "1.4.3",
+              "label": "1.4.3 商人＋路德枪队",
+              "line": 652
+            },
+            {
+              "section": "1.4.4",
+              "label": "1.4.4 商人＋双治疗",
+              "line": 652
+            }
+          ]
+        },
+        {
+          "label": "剧情提示",
+          "entries": [
+            {
+              "section": "1.4.5",
+              "label": "1.4.5 临时剑手离队",
+              "line": 653
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.4.1",
+      "title": "雷暗法师队｜主线跑在复兴前面，继续用阿蕾可西雅",
+      "type": "formation",
+      "parent": "1.4",
+      "stage": "1.4",
+      "line": 655,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-1",
+      "tableLines": [
+        659
+      ]
+    },
+    {
+      "id": "1.4.2",
+      "title": "舞娘物理队｜泰里翁先降物防，弗恩打破防窗口",
+      "type": "formation",
+      "parent": "1.4",
+      "stage": "1.4",
+      "line": 684,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-2",
+      "tableLines": [
+        688
+      ]
+    },
+    {
+      "id": "1.4.3",
+      "title": "商人探索队｜路德接枪，新城镇之间少回旅馆",
+      "type": "formation",
+      "parent": "1.4",
+      "stage": "1.4",
+      "line": 718,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-3",
+      "tableLines": [
+        722
+      ]
+    },
+    {
+      "id": "1.4.4",
+      "title": "商人续航队｜西尔莎持续恢复，皮乌斯整排急救",
+      "type": "formation",
+      "parent": "1.4",
+      "stage": "1.4",
+      "line": 757,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-4",
+      "tableLines": [
+        761
+      ]
+    },
+    {
+      "id": "1.4.4.1",
+      "title": "逐人配装　商人续航队",
+      "type": "loadout",
+      "parent": "1.4.4",
+      "stage": "1.4",
+      "line": 788,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-4-1"
+    },
+    {
+      "id": "1.4.5",
+      "title": "临时剑手离队时换谁（含同行时段剧透）",
+      "type": "note",
+      "parent": "1.4",
+      "stage": "1.4",
+      "line": 824,
+      "href": "/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5"
+    },
+    {
+      "id": "1.5",
+      "title": "授予财富、权力、名望，按先完成的支线换人",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.5",
+      "line": 832,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5",
+      "entryGroups": [
+        {
+          "label": "只推一路",
+          "entries": [
+            {
+              "section": "1.5.1",
+              "label": "1.5.1 名望先行：赛拉斯入队",
+              "line": 836
+            },
+            {
+              "section": "1.5.2",
+              "label": "1.5.2 权力先行：弓补 SP、法师打冰风",
+              "line": 836
+            },
+            {
+              "section": "1.5.3",
+              "label": "1.5.3 财富先行：海茵特控行动",
+              "line": 836
+            }
+          ]
+        },
+        {
+          "label": "多线伙伴到齐",
+          "entries": [
+            {
+              "section": "1.5.4",
+              "label": "1.5.4 两线交会：护法师、备解异常",
+              "line": 837
+            },
+            {
+              "section": "1.5.5",
+              "label": "1.5.5 跨线进阶：弓、剑枪与短剑",
+              "line": 837
+            }
+          ]
+        },
+        {
+          "label": "竞技场前后",
+          "entries": [
+            {
+              "section": "1.5.6",
+              "label": "1.5.6 雷梅招募战：应对反击",
+              "line": 838
+            },
+            {
+              "section": "1.5.7",
+              "label": "1.5.7 招到雷梅：单剑主攻",
+              "line": 838
+            }
+          ]
+        },
+        {
+          "label": "实战与取剑",
+          "entries": [
+            {
+              "section": "1.5.8",
+              "label": "1.5.8 玩家路线：四列齐攻",
+              "line": 839
+            },
+            {
+              "section": "1.5.9",
+              "label": "1.5.9 可选挑战：历战之剑",
+              "line": 839
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.5.1",
+      "title": "名望先走｜赛拉斯已经能招，欧菲莉亚还没到",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 841,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-1",
+      "tableLines": [
+        845
+      ]
+    },
+    {
+      "id": "1.5.2",
+      "title": "权力先走｜卡琳达补前排 SP，赛卢克打冰风",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 875,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-2",
+      "tableLines": [
+        879
+      ]
+    },
+    {
+      "id": "1.5.2.1",
+      "title": "搭档详解　卡琳达／阿蕾可西雅：弓手在前，法师退后补资源",
+      "type": "pair-guide",
+      "parent": "1.5.2",
+      "stage": "1.5",
+      "line": 908,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-2-1"
+    },
+    {
+      "id": "1.5.3",
+      "title": "财富先走｜海茵特控速，弗恩定点削弓盾",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 928,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-3",
+      "tableLines": [
+        932
+      ]
+    },
+    {
+      "id": "1.5.4",
+      "title": "名望与财富交会｜保护赛拉斯，欧菲莉亚和埃斯佩路轮换",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 959,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-4",
+      "tableLines": [
+        963
+      ]
+    },
+    {
+      "id": "1.5.4.1",
+      "title": "搭档详解　赛拉斯／斯蒂娅：保护法师，也保留补给出口",
+      "type": "pair-guide",
+      "parent": "1.5.4",
+      "stage": "1.5",
+      "line": 992,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-4-1"
+    },
+    {
+      "id": "1.5.4.2",
+      "title": "搭档详解　欧菲莉亚／埃斯佩路：治疗与状态防护的紧急切换",
+      "type": "pair-guide",
+      "parent": "1.5.4",
+      "stage": "1.5",
+      "line": 1012,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-4-2"
+    },
+    {
+      "id": "1.5.5",
+      "title": "跨线进阶队｜海茵特、欧尔贝克与盗贼主角分列",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 1032,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-5",
+      "tableLines": [
+        1036
+      ]
+    },
+    {
+      "id": "1.5.5.1",
+      "title": "搭档详解　欧尔贝克／赛拉斯：剑枪与三属性的覆盖列",
+      "type": "pair-guide",
+      "parent": "1.5.5",
+      "stage": "1.5",
+      "line": 1071,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-5-1"
+    },
+    {
+      "id": "1.5.5.2",
+      "title": "搭档详解　盗贼主角／海德内：弱化与短剑的轮班列",
+      "type": "pair-guide",
+      "parent": "1.5.5",
+      "stage": "1.5",
+      "line": 1091,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-5-2"
+    },
+    {
+      "id": "1.5.5.3",
+      "title": "逐人配装　跨线进阶队",
+      "type": "loadout",
+      "parent": "1.5.5",
+      "stage": "1.5",
+      "line": 1117,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-5-3"
+    },
+    {
+      "id": "1.5.6",
+      "title": "财富第 3 章，雷梅挑战前｜撑过反击再削她的 29 盾",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 1153,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-6",
+      "tableLines": [
+        1157
+      ]
+    },
+    {
+      "id": "1.5.7",
+      "title": "雷梅挑战胜利后｜把剑交给雷梅，独立一列维持补给",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 1195,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-7",
+      "tableLines": [
+        1199
+      ]
+    },
+    {
+      "id": "1.5.8",
+      "title": "玩家实例　从开荒法师过渡到四列分别输出",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 1230,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-8",
+      "tableLines": [
+        1234
+      ]
+    },
+    {
+      "id": "1.5.9",
+      "title": "可选挑战　牧人岩的历战之剑持有者（可在通关前准备）",
+      "type": "formation",
+      "parent": "1.5",
+      "stage": "1.5",
+      "line": 1271,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-9",
+      "tableLines": [
+        1275
+      ]
+    },
+    {
+      "id": "1.6",
+      "title": "授予一切之人第 1～4 章，谁加入就换哪一列",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.6",
+      "line": 1313,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6",
+      "entryGroups": [
+        {
+          "label": "本节选队",
+          "entries": [
+            {
+              "section": "1.6.1",
+              "label": "1.6.1 第 1 章开场：旧队续推",
+              "line": 1317
+            },
+            {
+              "section": "1.6.2",
+              "label": "1.6.2 第 1 章后：强化雷梅",
+              "line": 1317
+            },
+            {
+              "section": "1.6.3",
+              "label": "1.6.3 第 2～4 章：短剑与剧情伙伴",
+              "line": 1317
+            },
+            {
+              "section": "1.6.4",
+              "label": "1.6.4 第 2 章起：剑法与短剑齐攻",
+              "line": 1317
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.6.1",
+      "title": "第 1 章开场｜保留早期法师和弓手，直接继续主线",
+      "type": "formation",
+      "parent": "1.6",
+      "stage": "1.6",
+      "line": 1319,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-1",
+      "tableLines": [
+        1323
+      ]
+    },
+    {
+      "id": "1.6.2",
+      "title": "第 1 章结束后｜利夏尔强化后排，雷梅接剑连击",
+      "type": "formation",
+      "parent": "1.6",
+      "stage": "1.6",
+      "line": 1348,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-2",
+      "tableLines": [
+        1352
+      ]
+    },
+    {
+      "id": "1.6.2.1",
+      "title": "搭档详解　利夏尔／雷梅：先铺强化，再接剑连击",
+      "type": "pair-guide",
+      "parent": "1.6.2",
+      "stage": "1.6",
+      "line": 1385,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-2-1"
+    },
+    {
+      "id": "1.6.3",
+      "title": "第 2～4 章｜巴鲁杰罗和盗贼主角共用短剑列，按剧情补后两列",
+      "type": "formation",
+      "parent": "1.6",
+      "stage": "1.6",
+      "line": 1405,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-3",
+      "tableLines": [
+        1409
+      ]
+    },
+    {
+      "id": "1.6.3.1",
+      "title": "搭档详解　巴鲁杰罗／盗贼主角：爆发与低消耗短剑轮换",
+      "type": "pair-guide",
+      "parent": "1.6.3",
+      "stage": "1.6",
+      "line": 1442,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-3-1"
+    },
+    {
+      "id": "1.6.4",
+      "title": "第 2 章起的主线推进队｜雷梅、赛拉斯与巴鲁杰罗分列",
+      "type": "formation",
+      "parent": "1.6",
+      "stage": "1.6",
+      "line": 1462,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4",
+      "tableLines": [
+        1466
+      ]
+    },
+    {
+      "id": "1.6.4.1",
+      "title": "逐人配装　后期主线推进队",
+      "type": "loadout",
+      "parent": "1.6.4",
+      "stage": "1.6",
+      "line": 1499,
+      "href": "/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4-1"
+    },
+    {
+      "id": "1.7",
+      "title": "授予一切之人第 5 章至决战：守前排、双主攻或法术破盾",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.7",
+      "line": 1537,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7",
+      "entryGroups": [
+        {
+          "label": "主线与高难战",
+          "entries": [
+            {
+              "section": "1.7.1",
+              "label": "1.7.1 守住前排",
+              "line": 1541
+            },
+            {
+              "section": "1.7.2",
+              "label": "1.7.2 剑与短剑双主攻",
+              "line": 1541
+            },
+            {
+              "section": "1.7.4",
+              "label": "1.7.4 高难调整：控速与抗异常",
+              "line": 1541
+            }
+          ]
+        },
+        {
+          "label": "普通决战",
+          "entries": [
+            {
+              "section": "1.7.3",
+              "label": "1.7.3 普通决战：双法师",
+              "line": 1542
+            },
+            {
+              "section": "1.7.6",
+              "label": "1.7.6 决战备选：阿拉乌妮＋艾拉",
+              "line": 1542
+            }
+          ]
+        },
+        {
+          "label": "剧情提示",
+          "entries": [
+            {
+              "section": "1.7.5",
+              "label": "1.7.5 结局分歧（剧透）",
+              "line": 1543
+            },
+            {
+              "section": "1.7.6",
+              "label": "1.7.6",
+              "line": 1543
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.7.1",
+      "title": "守前排：艾特里克斯承伤，斯蒂娅在后保护她",
+      "type": "formation",
+      "parent": "1.7",
+      "stage": "1.7",
+      "line": 1545,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1",
+      "tableLines": [
+        1549
+      ]
+    },
+    {
+      "id": "1.7.1.1",
+      "title": "搭档详解　艾特里克斯／斯蒂娅：让保护者稳住前排",
+      "type": "pair-guide",
+      "parent": "1.7.1",
+      "stage": "1.7",
+      "line": 1580,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-1"
+    },
+    {
+      "id": "1.7.1.2",
+      "title": "搭档详解　利夏尔／赛拉斯：同列统筹物法增益",
+      "type": "pair-guide",
+      "parent": "1.7.1",
+      "stage": "1.7",
+      "line": 1600,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-2"
+    },
+    {
+      "id": "1.7.1.3",
+      "title": "逐人配装　后期强化与攻坚队",
+      "type": "loadout",
+      "parent": "1.7.1",
+      "stage": "1.7",
+      "line": 1620,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-3"
+    },
+    {
+      "id": "1.7.2",
+      "title": "抢一个破防窗口：让雷梅与巴鲁杰罗分列出手",
+      "type": "formation",
+      "parent": "1.7",
+      "stage": "1.7",
+      "line": 1656,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-2",
+      "tableLines": [
+        1660
+      ]
+    },
+    {
+      "id": "1.7.3",
+      "title": "普通决战与多目标：学者主角打法术，留一列专门救人",
+      "type": "formation",
+      "parent": "1.7",
+      "stage": "1.7",
+      "line": 1687,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-3",
+      "tableLines": [
+        1691
+      ]
+    },
+    {
+      "id": "1.7.4",
+      "title": "高难调整队｜古德温控速，治疗与异常防护按需拆列",
+      "type": "formation",
+      "parent": "1.7",
+      "stage": "1.7",
+      "line": 1730,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-4",
+      "tableLines": [
+        1734
+      ]
+    },
+    {
+      "id": "1.7.4.1",
+      "title": "逐人配装　高难调整队与三种改阵",
+      "type": "loadout",
+      "parent": "1.7.4",
+      "stage": "1.7",
+      "line": 1765,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-4-1"
+    },
+    {
+      "id": "1.7.5",
+      "title": "结局分歧和真结局最终战的准备（剧情剧透）",
+      "type": "note",
+      "parent": "1.7",
+      "stage": "1.7",
+      "line": 1809,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-5"
+    },
+    {
+      "id": "1.7.6",
+      "title": "决战备选　阿拉乌妮与艾拉轮换，隆德补剑与光",
+      "type": "formation",
+      "parent": "1.7",
+      "stage": "1.7",
+      "line": 1815,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-6",
+      "tableLines": [
+        1819
+      ]
+    },
+    {
+      "id": "1.7.6.1",
+      "title": "搭档详解　阿拉乌妮／艾拉：换上打彗星，下一回合抢先手",
+      "type": "pair-guide",
+      "parent": "1.7.6",
+      "stage": "1.7",
+      "line": 1848,
+      "href": "/games/octopath-traveler-0/guide/teams/finale/#section-1-7-6-1"
+    },
+    {
+      "id": "1.8",
+      "title": "通关后怎样补另一结局，怎样打祖龙",
+      "type": "stage",
+      "parent": "第一篇",
+      "stage": "1.8",
+      "line": 1870,
+      "href": "/games/octopath-traveler-0/guide/teams/postgame/#section-1-8",
+      "entryGroups": [
+        {
+          "label": "只看过一个结局",
+          "entries": [
+            {
+              "section": "1.8.1",
+              "label": "1.8.1　祠堂试炼队",
+              "line": 1872
+            }
+          ]
+        },
+        {
+          "label": "祖龙选哪队",
+          "entries": [
+            {
+              "section": "1.8.2",
+              "label": "1.8.2 按弱点循环破防",
+              "line": 1878
+            },
+            {
+              "section": "1.8.3",
+              "label": "1.8.3 果酱与断影",
+              "line": 1879
+            },
+            {
+              "section": "1.8.4",
+              "label": "1.8.4 猎人箭雨",
+              "line": 1880
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.8.1",
+      "title": "普通结局后补真结局：在祠堂用短剑与暗连续打三轮",
+      "type": "formation",
+      "parent": "1.8",
+      "stage": "1.8",
+      "line": 1882,
+      "href": "/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-1",
+      "tableLines": [
+        1886
+      ]
+    },
+    {
+      "id": "1.8.2",
+      "title": "祖龙首胜：雷梅打破防窗口，其他三列追下一组弱点",
+      "type": "formation",
+      "parent": "1.8",
+      "stage": "1.8",
+      "line": 1925,
+      "href": "/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-2",
+      "tableLines": [
+        1929
+      ]
+    },
+    {
+      "id": "1.8.3",
+      "title": "祖龙资源队：让道具覆盖全队，连续给萨赞特斯开断影",
+      "type": "formation",
+      "parent": "1.8",
+      "stage": "1.8",
+      "line": 1971,
+      "href": "/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-3",
+      "tableLines": [
+        1975
+      ]
+    },
+    {
+      "id": "1.8.4",
+      "title": "祖龙猎人队｜西尔莎先开必杀，箭雨连削本体和龙玉",
+      "type": "formation",
+      "parent": "1.8",
+      "stage": "1.8",
+      "line": 2010,
+      "href": "/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4",
+      "tableLines": [
+        2014
+      ]
+    },
+    {
+      "id": "附表 1",
+      "title": "搭档索引",
+      "type": "pair-index",
+      "parent": "第一篇",
+      "line": 2056,
+      "href": "/games/octopath-traveler-0/guide/teams/pair-index/#section-附表-1-搭档索引"
+    },
+    {
+      "id": "附表 1.1",
+      "title": "主角在前",
+      "type": "pair-index",
+      "parent": "附表 1",
+      "line": 2062,
+      "href": "/games/octopath-traveler-0/guide/teams/pair-index/#section-附表-1-1-主角在前"
+    },
+    {
+      "id": "附表 1.2",
+      "title": "主角在后",
+      "type": "pair-index",
+      "parent": "附表 1",
+      "line": 2085,
+      "href": "/games/octopath-traveler-0/guide/teams/pair-index/#section-附表-1-2-主角在后"
+    },
+    {
+      "id": "附表 1.3",
+      "title": "同伴搭档",
+      "type": "pair-index",
+      "parent": "附表 1",
+      "line": 2094,
+      "href": "/games/octopath-traveler-0/guide/teams/pair-index/#section-附表-1-3-同伴搭档"
+    },
+    {
+      "id": "附表 1.4",
+      "title": "不在开战表里的常用变阵",
+      "type": "prebattle-variants",
+      "parent": "附表 1",
+      "line": 2162,
+      "href": "/games/octopath-traveler-0/guide/teams/pair-index/#section-附表-1-4-不在开战表里的常用变阵",
+      "variants": [
+        {
+          "pair": "梅西／皮乌斯",
+          "references": [
+            {
+              "section": "1.5.1",
+              "label": "1.5.1 ④ 轮换"
+            }
+          ],
+          "condition": "梅西借群疗续强化，皮乌斯退后支援",
+          "line": 2168
+        },
+        {
+          "pair": "海德内／猎人主角",
+          "references": [
+            {
+              "section": "1.5.5.2",
+              "label": "1.5.5.2 三职业摆法"
+            }
+          ],
+          "condition": "保留猎人职业，想让海德内吃戒指增益",
+          "line": 2169
+        },
+        {
+          "pair": "巴鲁杰罗／雷梅",
+          "references": [
+            {
+              "section": "1.7.1",
+              "label": "1.7.1 ③ 反向开战"
+            }
+          ],
+          "condition": "先驱先降防，正常回合换剑手",
+          "line": 2170
+        },
+        {
+          "pair": "古德温／弗恩",
+          "references": [
+            {
+              "section": "1.7.4",
+              "label": "1.7.4 ② 换搭档"
+            }
+          ],
+          "condition": "控速和主攻分列，士气献歌让护卫接手",
+          "line": 2171
+        },
+        {
+          "pair": "欧菲莉亚／亚芬",
+          "references": [
+            {
+              "section": "1.5.4",
+              "label": "1.5.4 ④ 缺埃斯佩路时替补"
+            }
+          ],
+          "condition": "亚芬提前用健全化保护一人。若要同轮群疗与预防异常，就拆列。",
+          "line": 2172
+        }
+      ]
+    },
+    {
+      "id": "第二篇",
+      "title": "战斗与培养规则",
+      "type": "part",
+      "line": 2176,
+      "href": "/games/octopath-traveler-0/guide/basics/#section-第二篇-战斗与培养规则"
+    },
+    {
+      "id": "2.1",
+      "title": "阅读指南",
+      "type": "chapter",
+      "parent": "第二篇",
+      "line": 2184,
+      "href": "/games/octopath-traveler-0/guide/basics/reading-guide/#section-2-1"
+    },
+    {
+      "id": "2.2",
+      "title": "前后排与行动规则",
+      "type": "chapter",
+      "parent": "第二篇",
+      "line": 2192,
+      "href": "/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2"
+    },
+    {
+      "id": "2.2.1",
+      "title": "八人队伍要按四组搭档规划",
+      "type": "reference-section",
+      "parent": "2.2",
+      "line": 2194,
+      "href": "/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2-1"
+    },
+    {
+      "id": "2.2.2",
+      "title": "后排恢复是轮换工具",
+      "type": "reference-section",
+      "parent": "2.2",
+      "line": 2213,
+      "href": "/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2-2"
+    },
+    {
+      "id": "2.3",
+      "title": "增幅与破防",
+      "type": "chapter",
+      "parent": "第二篇",
+      "line": 2225,
+      "href": "/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3"
+    },
+    {
+      "id": "2.3.1",
+      "title": "增幅点要为下一次有效行动服务",
+      "type": "reference-section",
+      "parent": "2.3",
+      "line": 2227,
+      "href": "/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3-1"
+    },
+    {
+      "id": "2.3.2",
+      "title": "破防既能创造输出窗口也能保命",
+      "type": "reference-section",
+      "parent": "2.3",
+      "line": 2237,
+      "href": "/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3-2"
+    },
+    {
+      "id": "2.4",
+      "title": "技能 精粹 训练所与必杀",
+      "type": "chapter",
+      "parent": "第二篇",
+      "line": 2252,
+      "href": "/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4"
+    },
+    {
+      "id": "2.4.1",
+      "title": "自身技能与额外精粹分开计算",
+      "type": "reference-section",
+      "parent": "2.4",
+      "line": 2254,
+      "href": "/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-1"
+    },
+    {
+      "id": "2.4.2",
+      "title": "学习顺序要连同训练所一起规划",
+      "type": "reference-section",
+      "parent": "2.4",
+      "line": 2271,
+      "href": "/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2"
+    },
+    {
+      "id": "2.4.3",
+      "title": "必杀技要接进队伍的回合安排",
+      "type": "reference-section",
+      "parent": "2.4",
+      "line": 2284,
+      "href": "/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-3"
+    },
+    {
+      "id": "2.5",
+      "title": "属性 装备与资源分配",
+      "type": "chapter",
+      "parent": "第二篇",
+      "line": 2294,
+      "href": "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5"
+    },
+    {
+      "id": "2.5.1",
+      "title": "先区分伤害 生存和行动顺序",
+      "type": "reference-section",
+      "parent": "2.5",
+      "line": 2298,
+      "href": "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5-1"
+    },
+    {
+      "id": "2.5.2",
+      "title": "装备取得阶段与使用阶段要分开",
+      "type": "reference-section",
+      "parent": "2.5",
+      "line": 2308,
+      "href": "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5-2"
+    },
+    {
+      "id": "2.5.3",
+      "title": "职业点与精粹的投入顺序",
+      "type": "reference-section",
+      "parent": "2.5",
+      "line": 2318,
+      "href": "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5-3"
+    },
+    {
+      "id": "2.5.4",
+      "title": "永久成长资源与稀有物品",
+      "type": "reference-section",
+      "parent": "2.5",
+      "line": 2326,
+      "href": "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5-4"
+    },
+    {
+      "id": "2.5.5",
+      "title": "用一场战斗检查培养是否奏效",
+      "type": "reference-section",
+      "parent": "2.5",
+      "line": 2332,
+      "href": "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5-5"
+    },
+    {
+      "id": "第三篇",
+      "title": "现阶段能招谁、缺岗换谁",
+      "type": "part",
+      "line": 2342,
+      "href": "/games/octopath-traveler-0/guide/rankings/#section-第三篇-现阶段能招谁-缺岗换谁"
+    },
+    {
+      "id": "3.1",
+      "title": "按任务日志找同伴",
+      "type": "chapter",
+      "parent": "第三篇",
+      "line": 2344,
+      "href": "/games/octopath-traveler-0/guide/rankings/recruitment/#section-3-1"
+    },
+    {
+      "id": "3.1.1",
+      "title": "序章、起始城镇与圣火线",
+      "type": "reference-section",
+      "parent": "3.1",
+      "line": 2348,
+      "href": "/games/octopath-traveler-0/guide/rankings/recruitment/#section-3-1-1"
+    },
+    {
+      "id": "3.1.2",
+      "title": "三条初始主线、穷极一切与航海",
+      "type": "reference-section",
+      "parent": "3.1",
+      "line": 2363,
+      "href": "/games/octopath-traveler-0/guide/rankings/recruitment/#section-3-1-2"
+    },
+    {
+      "id": "3.1.3",
+      "title": "授予财富、权力、名望",
+      "type": "reference-section",
+      "parent": "3.1",
+      "line": 2378,
+      "href": "/games/octopath-traveler-0/guide/rankings/recruitment/#section-3-1-3"
+    },
+    {
+      "id": "3.1.4",
+      "title": "授予一切与特殊可用时段（后期剧透）",
+      "type": "reference-section",
+      "parent": "3.1",
+      "line": 2390,
+      "href": "/games/octopath-traveler-0/guide/rankings/recruitment/#section-3-1-4"
+    },
+    {
+      "id": "3.2",
+      "title": "同期资源先投给谁",
+      "type": "chapter",
+      "parent": "第三篇",
+      "line": 2403,
+      "href": "/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2"
+    },
+    {
+      "id": "3.3",
+      "title": "角色职责速查",
+      "type": "chapter",
+      "parent": "第三篇",
+      "line": 2418,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3"
+    },
+    {
+      "id": "3.3.1",
+      "title": "先找缺失动作 再找替代角色",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2420,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-1"
+    },
+    {
+      "id": "3.3.2",
+      "title": "物理输出与属性输出",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2426,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-2"
+    },
+    {
+      "id": "3.3.3",
+      "title": "多段破盾与弱点覆盖",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2435,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-3"
+    },
+    {
+      "id": "3.3.4",
+      "title": "即时治疗 持续恢复与复活",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2444,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-4"
+    },
+    {
+      "id": "3.3.5",
+      "title": "承伤保护与异常应对",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2453,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-5"
+    },
+    {
+      "id": "3.3.6",
+      "title": "BP补给 SP补给与必杀支援",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2462,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-6"
+    },
+    {
+      "id": "3.3.7",
+      "title": "强化 削弱与特殊机制",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2471,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-7"
+    },
+    {
+      "id": "3.3.8",
+      "title": "阶段与投入筛选",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2480,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-8"
+    },
+    {
+      "id": "3.3.9",
+      "title": "特殊可用时段",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2486,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-9"
+    },
+    {
+      "id": "3.3.10",
+      "title": "交叉检索",
+      "type": "reference-section",
+      "parent": "3.3",
+      "line": 2490,
+      "href": "/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3-10"
+    },
+    {
+      "id": "3.4",
+      "title": "全流程培养投入参考",
+      "type": "chapter",
+      "parent": "第三篇",
+      "line": 2494,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4"
+    },
+    {
+      "id": "3.4.1",
+      "title": "排序用途与评价标准",
+      "type": "reference-section",
+      "parent": "3.4",
+      "line": 2496,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-1"
+    },
+    {
+      "id": "3.4.2",
+      "title": "全角色推荐顺序",
+      "type": "reference-section",
+      "parent": "3.4",
+      "line": 2504,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-2"
+    },
+    {
+      "id": "3.4.3",
+      "title": "前期先把队伍补完整",
+      "type": "reference-section",
+      "parent": "3.4",
+      "line": 2549,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-3"
+    },
+    {
+      "id": "3.4.4",
+      "title": "中期围绕关键角色成型",
+      "type": "reference-section",
+      "parent": "3.4",
+      "line": 2557,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-4"
+    },
+    {
+      "id": "3.4.5",
+      "title": "后期按敌人和资源调整",
+      "type": "reference-section",
+      "parent": "3.4",
+      "line": 2563,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-5"
+    },
+    {
+      "id": "3.4.6",
+      "title": "资源与替代的判断方法",
+      "type": "reference-section",
+      "parent": "3.4",
+      "line": 2569,
+      "href": "/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-6"
+    },
+    {
+      "id": "第四篇",
+      "title": "主角开局与转职",
+      "type": "part",
+      "line": 2575,
+      "href": "/games/octopath-traveler-0/guide/protagonist/#section-第四篇-主角开局与转职"
+    },
+    {
+      "id": "4.1",
+      "title": "主角总论与跨职业培养路线",
+      "type": "chapter",
+      "parent": "第四篇",
+      "line": 2577,
+      "href": "/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1"
+    },
+    {
+      "id": "4.1.1",
+      "title": "开局选职与第一次换职",
+      "type": "reference-section",
+      "parent": "4.1",
+      "line": 2579,
+      "href": "/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-1"
+    },
+    {
+      "id": "4.1.2",
+      "title": "跨职业学习与精粹继承",
+      "type": "reference-section",
+      "parent": "4.1",
+      "line": 2600,
+      "href": "/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-2"
+    },
+    {
+      "id": "4.1.3",
+      "title": "换职后的装备与站位",
+      "type": "reference-section",
+      "parent": "4.1",
+      "line": 2610,
+      "href": "/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-3"
+    },
+    {
+      "id": "4.1.4",
+      "title": "全部自有战斗技能的阅读与学习方法",
+      "type": "reference-section",
+      "parent": "4.1",
+      "line": 2634,
+      "href": "/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-4"
+    },
+    {
+      "id": "4.1.5",
+      "title": "自有辅助技能与共用必杀",
+      "type": "reference-section",
+      "parent": "4.1",
+      "line": 2651,
+      "href": "/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-5"
+    },
+    {
+      "id": "4.2",
+      "title": "主角剑士",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 2670,
+      "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2",
+      "identity": "warrior",
+      "openingFormations": [
+        "1.1.1",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.5.1",
+        "1.5.4",
+        "1.6.1"
+      ]
+    },
+    {
+      "id": "4.2.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.2",
+      "line": 2672,
+      "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2-1"
+    },
+    {
+      "id": "4.2.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.2",
+      "line": 2686,
+      "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2-2"
+    },
+    {
+      "id": "4.2.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.2",
+      "line": 2712,
+      "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2-3"
+    },
+    {
+      "id": "4.2.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.2",
+      "line": 2734,
+      "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2-4"
+    },
+    {
+      "id": "4.2.5",
+      "title": "全部自有辅助技能与必杀选择",
+      "type": "reference-section",
+      "parent": "4.2",
+      "line": 2748,
+      "href": "/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2-5"
+    },
+    {
+      "id": "4.3",
+      "title": "主角商人",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 2754,
+      "href": "/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3",
+      "identity": "merchant",
+      "openingFormations": [
+        "1.4.3",
+        "1.4.4",
+        "1.5.2",
+        "1.5.3",
+        "1.5.9",
+        "1.8.2"
+      ]
+    },
+    {
+      "id": "4.3.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.3",
+      "line": 2756,
+      "href": "/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-1"
+    },
+    {
+      "id": "4.3.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.3",
+      "line": 2770,
+      "href": "/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-2"
+    },
+    {
+      "id": "4.3.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.3",
+      "line": 2800,
+      "href": "/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-3"
+    },
+    {
+      "id": "4.3.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.3",
+      "line": 2822,
+      "href": "/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-4"
+    },
+    {
+      "id": "4.3.5",
+      "title": "全部自有辅助技能与必杀选择",
+      "type": "reference-section",
+      "parent": "4.3",
+      "line": 2838,
+      "href": "/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-5"
+    },
+    {
+      "id": "4.4",
+      "title": "主角盗贼",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 2844,
+      "href": "/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4",
+      "identity": "thief",
+      "openingFormations": [
+        "1.5.5",
+        "1.6.3",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.7.4",
+        "1.8.1",
+        "1.8.3"
+      ]
+    },
+    {
+      "id": "4.4.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.4",
+      "line": 2846,
+      "href": "/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4-1"
+    },
+    {
+      "id": "4.4.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.4",
+      "line": 2860,
+      "href": "/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4-2"
+    },
+    {
+      "id": "4.4.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.4",
+      "line": 2888,
+      "href": "/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4-3"
+    },
+    {
+      "id": "4.4.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.4",
+      "line": 2910,
+      "href": "/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4-4"
+    },
+    {
+      "id": "4.4.5",
+      "title": "全部自有辅助技能与必杀选择",
+      "type": "reference-section",
+      "parent": "4.4",
+      "line": 2924,
+      "href": "/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4-5"
+    },
+    {
+      "id": "4.5",
+      "title": "主角药师",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 2930,
+      "href": "/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5",
+      "identity": "apothecary",
+      "openingFormations": []
+    },
+    {
+      "id": "4.5.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.5",
+      "line": 2932,
+      "href": "/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5-1"
+    },
+    {
+      "id": "4.5.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.5",
+      "line": 2946,
+      "href": "/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5-2"
+    },
+    {
+      "id": "4.5.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.5",
+      "line": 2974,
+      "href": "/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5-3"
+    },
+    {
+      "id": "4.5.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.5",
+      "line": 2996,
+      "href": "/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5-4"
+    },
+    {
+      "id": "4.5.5",
+      "title": "全部自有辅助技能与必杀选择",
+      "type": "reference-section",
+      "parent": "4.5",
+      "line": 3010,
+      "href": "/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5-5"
+    },
+    {
+      "id": "4.6",
+      "title": "主角猎人",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 3018,
+      "href": "/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6",
+      "identity": "hunter",
+      "openingFormations": [
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "4.6.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.6",
+      "line": 3020,
+      "href": "/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6-1"
+    },
+    {
+      "id": "4.6.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.6",
+      "line": 3034,
+      "href": "/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6-2"
+    },
+    {
+      "id": "4.6.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.6",
+      "line": 3060,
+      "href": "/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6-3"
+    },
+    {
+      "id": "4.6.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.6",
+      "line": 3078,
+      "href": "/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6-4"
+    },
+    {
+      "id": "4.6.5",
+      "title": "全部自有支援技能与必杀",
+      "type": "reference-section",
+      "parent": "4.6",
+      "line": 3092,
+      "href": "/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6-5"
+    },
+    {
+      "id": "4.7",
+      "title": "主角神官",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 3101,
+      "href": "/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7",
+      "identity": "cleric",
+      "openingFormations": []
+    },
+    {
+      "id": "4.7.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.7",
+      "line": 3103,
+      "href": "/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7-1"
+    },
+    {
+      "id": "4.7.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.7",
+      "line": 3117,
+      "href": "/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7-2"
+    },
+    {
+      "id": "4.7.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.7",
+      "line": 3145,
+      "href": "/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7-3"
+    },
+    {
+      "id": "4.7.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.7",
+      "line": 3163,
+      "href": "/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7-4"
+    },
+    {
+      "id": "4.7.5",
+      "title": "全部自有支援技能与必杀",
+      "type": "reference-section",
+      "parent": "4.7",
+      "line": 3177,
+      "href": "/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7-5"
+    },
+    {
+      "id": "4.8",
+      "title": "主角学者",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 3186,
+      "href": "/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8",
+      "identity": "scholar",
+      "openingFormations": [
+        "1.5.7",
+        "1.5.8",
+        "1.6.2",
+        "1.7.3",
+        "1.7.6"
+      ]
+    },
+    {
+      "id": "4.8.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.8",
+      "line": 3188,
+      "href": "/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8-1"
+    },
+    {
+      "id": "4.8.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.8",
+      "line": 3202,
+      "href": "/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8-2"
+    },
+    {
+      "id": "4.8.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.8",
+      "line": 3230,
+      "href": "/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8-3"
+    },
+    {
+      "id": "4.8.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.8",
+      "line": 3248,
+      "href": "/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8-4"
+    },
+    {
+      "id": "4.8.5",
+      "title": "全部自有支援技能与必杀",
+      "type": "reference-section",
+      "parent": "4.8",
+      "line": 3262,
+      "href": "/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8-5"
+    },
+    {
+      "id": "4.9",
+      "title": "主角舞娘",
+      "type": "protagonist-job",
+      "parent": "第四篇",
+      "line": 3271,
+      "href": "/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9",
+      "identity": "dancer",
+      "openingFormations": [
+        "1.1.2",
+        "1.3.2",
+        "1.4.2",
+        "1.5.6"
+      ]
+    },
+    {
+      "id": "4.9.1",
+      "title": "入职先做什么",
+      "type": "reference-section",
+      "parent": "4.9",
+      "line": 3273,
+      "href": "/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-1"
+    },
+    {
+      "id": "4.9.2",
+      "title": "阶段培养、装备与换槽",
+      "type": "reference-section",
+      "parent": "4.9",
+      "line": 3287,
+      "href": "/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-2"
+    },
+    {
+      "id": "4.9.3",
+      "title": "搭档、实战与换人",
+      "type": "reference-section",
+      "parent": "4.9",
+      "line": 3315,
+      "href": "/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-3"
+    },
+    {
+      "id": "4.9.4",
+      "title": "全部自有战斗技能",
+      "type": "reference-section",
+      "parent": "4.9",
+      "line": 3333,
+      "href": "/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-4"
+    },
+    {
+      "id": "4.9.5",
+      "title": "全部自有支援技能与必杀",
+      "type": "reference-section",
+      "parent": "4.9",
+      "line": 3347,
+      "href": "/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-5"
+    },
+    {
+      "id": "第五篇",
+      "title": "同伴培养手册",
+      "type": "part",
+      "line": 3356,
+      "href": "/games/octopath-traveler-0/guide/characters/#section-第五篇-同伴培养手册"
+    },
+    {
+      "id": "5.0",
+      "title": "按人名查找（含后期同伴）",
+      "type": "companion-index",
+      "parent": "第五篇",
+      "line": 3360,
+      "href": "/games/octopath-traveler-0/guide/characters/#section-5-0"
+    },
+    {
+      "id": "5.1",
+      "title": "斯蒂娅",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3372,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1",
+      "identity": "c02",
+      "openingFormations": [
+        "1.1.1",
+        "1.1.2",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.4",
+        "1.5.5",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "1.5.9",
+        "1.6.1",
+        "1.6.2",
+        "1.6.3",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.7.3",
+        "1.8.1",
+        "1.8.3"
+      ]
+    },
+    {
+      "id": "5.1.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.1",
+      "line": 3374,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1-1"
+    },
+    {
+      "id": "5.1.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.1",
+      "line": 3385,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1-2"
+    },
+    {
+      "id": "5.1.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.1",
+      "line": 3391,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.1.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.1",
+      "line": 3403,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1-4"
+    },
+    {
+      "id": "5.1.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.1",
+      "line": 3411,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1-5"
+    },
+    {
+      "id": "5.1.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.1",
+      "line": 3419,
+      "href": "/games/octopath-traveler-0/guide/characters/c02/#section-5-1-6"
+    },
+    {
+      "id": "5.2",
+      "title": "弗恩",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3425,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2",
+      "identity": "c03",
+      "openingFormations": [
+        "1.1.1",
+        "1.1.2",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.4.2",
+        "1.4.4",
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.4",
+        "1.5.9",
+        "1.6.1",
+        "1.6.2",
+        "1.6.3"
+      ]
+    },
+    {
+      "id": "5.2.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.2",
+      "line": 3427,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-1"
+    },
+    {
+      "id": "5.2.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.2",
+      "line": 3438,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-2"
+    },
+    {
+      "id": "5.2.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.2",
+      "line": 3446,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.2.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.2",
+      "line": 3456,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-4"
+    },
+    {
+      "id": "5.2.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.2",
+      "line": 3464,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-5"
+    },
+    {
+      "id": "5.2.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.2",
+      "line": 3472,
+      "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-6"
+    },
+    {
+      "id": "5.3",
+      "title": "罗拉娜",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3480,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3",
+      "identity": "c04",
+      "openingFormations": []
+    },
+    {
+      "id": "5.3.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.3",
+      "line": 3482,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3-1"
+    },
+    {
+      "id": "5.3.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.3",
+      "line": 3493,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3-2"
+    },
+    {
+      "id": "5.3.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.3",
+      "line": 3499,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.3.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.3",
+      "line": 3515,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3-4"
+    },
+    {
+      "id": "5.3.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.3",
+      "line": 3524,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3-5"
+    },
+    {
+      "id": "5.3.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.3",
+      "line": 3538,
+      "href": "/games/octopath-traveler-0/guide/characters/c04/#section-5-3-6"
+    },
+    {
+      "id": "5.4",
+      "title": "凯路扎斯",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3544,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4",
+      "identity": "c05",
+      "openingFormations": [
+        "1.1.1",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "1.5.1",
+        "1.5.3",
+        "1.5.4",
+        "1.6.2"
+      ]
+    },
+    {
+      "id": "5.4.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.4",
+      "line": 3546,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4-1"
+    },
+    {
+      "id": "5.4.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.4",
+      "line": 3557,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4-2"
+    },
+    {
+      "id": "5.4.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.4",
+      "line": 3563,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.4.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.4",
+      "line": 3579,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4-4"
+    },
+    {
+      "id": "5.4.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.4",
+      "line": 3588,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4-5"
+    },
+    {
+      "id": "5.4.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.4",
+      "line": 3600,
+      "href": "/games/octopath-traveler-0/guide/characters/c05/#section-5-4-6"
+    },
+    {
+      "id": "5.5",
+      "title": "梅西",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3606,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5",
+      "identity": "c06",
+      "openingFormations": [
+        "1.1.2",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.4.2",
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.6",
+        "1.5.9",
+        "1.6.1",
+        "1.6.3",
+        "1.7.3"
+      ]
+    },
+    {
+      "id": "5.5.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.5",
+      "line": 3608,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5-1"
+    },
+    {
+      "id": "5.5.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.5",
+      "line": 3619,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5-2"
+    },
+    {
+      "id": "5.5.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.5",
+      "line": 3625,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.5.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.5",
+      "line": 3643,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5-4"
+    },
+    {
+      "id": "5.5.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.5",
+      "line": 3652,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5-5"
+    },
+    {
+      "id": "5.5.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.5",
+      "line": 3664,
+      "href": "/games/octopath-traveler-0/guide/characters/c06/#section-5-5-6"
+    },
+    {
+      "id": "5.6",
+      "title": "阿蕾可西雅",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3670,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6",
+      "identity": "c07",
+      "openingFormations": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.5.2",
+        "1.5.3",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "1.6.1",
+        "1.7.3",
+        "1.8.1",
+        "1.8.2"
+      ]
+    },
+    {
+      "id": "5.6.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.6",
+      "line": 3672,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6-1"
+    },
+    {
+      "id": "5.6.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.6",
+      "line": 3683,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6-2"
+    },
+    {
+      "id": "5.6.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.6",
+      "line": 3689,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.6.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.6",
+      "line": 3699,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6-4"
+    },
+    {
+      "id": "5.6.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.6",
+      "line": 3707,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6-5"
+    },
+    {
+      "id": "5.6.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.6",
+      "line": 3717,
+      "href": "/games/octopath-traveler-0/guide/characters/c07/#section-5-6-6"
+    },
+    {
+      "id": "5.7",
+      "title": "维阿特鲁",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3725,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7",
+      "identity": "c08",
+      "openingFormations": [
+        "1.2.3",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.5.6",
+        "1.5.9",
+        "1.7.3"
+      ]
+    },
+    {
+      "id": "5.7.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.7",
+      "line": 3727,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7-1"
+    },
+    {
+      "id": "5.7.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.7",
+      "line": 3738,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7-2"
+    },
+    {
+      "id": "5.7.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.7",
+      "line": 3744,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.7.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.7",
+      "line": 3760,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7-4"
+    },
+    {
+      "id": "5.7.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.7",
+      "line": 3769,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7-5"
+    },
+    {
+      "id": "5.7.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.7",
+      "line": 3781,
+      "href": "/games/octopath-traveler-0/guide/characters/c08/#section-5-7-6"
+    },
+    {
+      "id": "5.8",
+      "title": "路德",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3787,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8",
+      "identity": "c09",
+      "openingFormations": [
+        "1.4.3",
+        "1.5.9"
+      ]
+    },
+    {
+      "id": "5.8.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.8",
+      "line": 3789,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8-1"
+    },
+    {
+      "id": "5.8.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.8",
+      "line": 3800,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8-2"
+    },
+    {
+      "id": "5.8.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.8",
+      "line": 3806,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.8.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.8",
+      "line": 3822,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8-4"
+    },
+    {
+      "id": "5.8.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.8",
+      "line": 3831,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8-5"
+    },
+    {
+      "id": "5.8.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.8",
+      "line": 3843,
+      "href": "/games/octopath-traveler-0/guide/characters/c09/#section-5-8-6"
+    },
+    {
+      "id": "5.9",
+      "title": "皮乌斯",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3849,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9",
+      "identity": "c10",
+      "openingFormations": [
+        "1.2.2",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "1.5.9",
+        "1.6.1",
+        "1.6.2",
+        "1.6.3",
+        "1.7.3",
+        "1.8.1",
+        "1.8.3",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.9.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.9",
+      "line": 3851,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9-1"
+    },
+    {
+      "id": "5.9.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.9",
+      "line": 3862,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9-2"
+    },
+    {
+      "id": "5.9.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.9",
+      "line": 3870,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.9.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.9",
+      "line": 3880,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9-4"
+    },
+    {
+      "id": "5.9.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.9",
+      "line": 3888,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9-5"
+    },
+    {
+      "id": "5.9.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.9",
+      "line": 3896,
+      "href": "/games/octopath-traveler-0/guide/characters/c10/#section-5-9-6"
+    },
+    {
+      "id": "5.10",
+      "title": "西尔莎",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3904,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10",
+      "identity": "c11",
+      "openingFormations": [
+        "1.3.3",
+        "1.4.3",
+        "1.4.4",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "1.6.1",
+        "1.7.6",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.10.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.10",
+      "line": 3906,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10-1"
+    },
+    {
+      "id": "5.10.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.10",
+      "line": 3917,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10-2"
+    },
+    {
+      "id": "5.10.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.10",
+      "line": 3923,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.10.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.10",
+      "line": 3933,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10-4"
+    },
+    {
+      "id": "5.10.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.10",
+      "line": 3941,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10-5"
+    },
+    {
+      "id": "5.10.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.10",
+      "line": 3949,
+      "href": "/games/octopath-traveler-0/guide/characters/c11/#section-5-10-6"
+    },
+    {
+      "id": "5.11",
+      "title": "卡琳达",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 3957,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11",
+      "identity": "c12",
+      "openingFormations": [
+        "1.5.2",
+        "1.8.3"
+      ]
+    },
+    {
+      "id": "5.11.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.11",
+      "line": 3959,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11-1"
+    },
+    {
+      "id": "5.11.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.11",
+      "line": 3970,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11-2"
+    },
+    {
+      "id": "5.11.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.11",
+      "line": 3976,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.11.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.11",
+      "line": 3986,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11-4"
+    },
+    {
+      "id": "5.11.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.11",
+      "line": 3994,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11-5"
+    },
+    {
+      "id": "5.11.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.11",
+      "line": 4002,
+      "href": "/games/octopath-traveler-0/guide/characters/c12/#section-5-11-6"
+    },
+    {
+      "id": "5.12",
+      "title": "赛卢克",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4010,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12",
+      "identity": "c13",
+      "openingFormations": [
+        "1.5.2",
+        "1.8.1",
+        "1.8.2",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.12.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.12",
+      "line": 4012,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12-1"
+    },
+    {
+      "id": "5.12.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.12",
+      "line": 4023,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12-2"
+    },
+    {
+      "id": "5.12.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.12",
+      "line": 4029,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.12.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.12",
+      "line": 4039,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12-4"
+    },
+    {
+      "id": "5.12.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.12",
+      "line": 4047,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12-5"
+    },
+    {
+      "id": "5.12.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.12",
+      "line": 4055,
+      "href": "/games/octopath-traveler-0/guide/characters/c13/#section-5-12-6"
+    },
+    {
+      "id": "5.13",
+      "title": "雷梅",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4063,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13",
+      "identity": "c14",
+      "openingFormations": [
+        "1.5.7",
+        "1.5.8",
+        "1.6.2",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.7.4",
+        "1.8.2",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.13.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.13",
+      "line": 4065,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13-1"
+    },
+    {
+      "id": "5.13.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.13",
+      "line": 4076,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13-2"
+    },
+    {
+      "id": "5.13.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.13",
+      "line": 4082,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.13.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.13",
+      "line": 4092,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13-4"
+    },
+    {
+      "id": "5.13.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.13",
+      "line": 4098,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13-5"
+    },
+    {
+      "id": "5.13.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.13",
+      "line": 4106,
+      "href": "/games/octopath-traveler-0/guide/characters/c14/#section-5-13-6"
+    },
+    {
+      "id": "5.14",
+      "title": "古德温",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4112,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14",
+      "identity": "c15",
+      "openingFormations": [
+        "1.7.4"
+      ]
+    },
+    {
+      "id": "5.14.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.14",
+      "line": 4114,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14-1"
+    },
+    {
+      "id": "5.14.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.14",
+      "line": 4125,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14-2"
+    },
+    {
+      "id": "5.14.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.14",
+      "line": 4131,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.14.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.14",
+      "line": 4147,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14-4"
+    },
+    {
+      "id": "5.14.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.14",
+      "line": 4156,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14-5"
+    },
+    {
+      "id": "5.14.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.14",
+      "line": 4170,
+      "href": "/games/octopath-traveler-0/guide/characters/c15/#section-5-14-6"
+    },
+    {
+      "id": "5.15",
+      "title": "埃斯佩路",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4176,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15",
+      "identity": "c16",
+      "openingFormations": [
+        "1.5.4",
+        "1.6.4",
+        "1.7.4"
+      ]
+    },
+    {
+      "id": "5.15.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.15",
+      "line": 4178,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15-1"
+    },
+    {
+      "id": "5.15.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.15",
+      "line": 4189,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15-2"
+    },
+    {
+      "id": "5.15.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.15",
+      "line": 4195,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.15.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.15",
+      "line": 4205,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15-4"
+    },
+    {
+      "id": "5.15.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.15",
+      "line": 4211,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15-5"
+    },
+    {
+      "id": "5.15.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.15",
+      "line": 4219,
+      "href": "/games/octopath-traveler-0/guide/characters/c16/#section-5-15-6"
+    },
+    {
+      "id": "5.16",
+      "title": "戴莉蒂娅",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4225,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16",
+      "identity": "c17",
+      "openingFormations": [
+        "1.3.2",
+        "1.3.4",
+        "1.3.5",
+        "1.4.2",
+        "1.4.3",
+        "1.5.1",
+        "1.5.4",
+        "1.5.5",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "1.6.1",
+        "1.6.2",
+        "1.8.2"
+      ]
+    },
+    {
+      "id": "5.16.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.16",
+      "line": 4227,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16-1"
+    },
+    {
+      "id": "5.16.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.16",
+      "line": 4238,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16-2"
+    },
+    {
+      "id": "5.16.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.16",
+      "line": 4244,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.16.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.16",
+      "line": 4254,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16-4"
+    },
+    {
+      "id": "5.16.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.16",
+      "line": 4262,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16-5"
+    },
+    {
+      "id": "5.16.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.16",
+      "line": 4270,
+      "href": "/games/octopath-traveler-0/guide/characters/c17/#section-5-16-6"
+    },
+    {
+      "id": "5.17",
+      "title": "海德内",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4278,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17",
+      "identity": "c18",
+      "openingFormations": [
+        "1.5.5",
+        "1.5.7",
+        "1.5.8"
+      ]
+    },
+    {
+      "id": "5.17.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.17",
+      "line": 4280,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17-1"
+    },
+    {
+      "id": "5.17.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.17",
+      "line": 4291,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17-2"
+    },
+    {
+      "id": "5.17.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.17",
+      "line": 4297,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.17.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.17",
+      "line": 4313,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17-4"
+    },
+    {
+      "id": "5.17.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.17",
+      "line": 4322,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17-5"
+    },
+    {
+      "id": "5.17.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.17",
+      "line": 4336,
+      "href": "/games/octopath-traveler-0/guide/characters/c18/#section-5-17-6"
+    },
+    {
+      "id": "5.18",
+      "title": "欧菲莉亚",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4342,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18",
+      "identity": "c19",
+      "openingFormations": [
+        "1.5.4",
+        "1.5.5",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.7.4",
+        "1.7.6",
+        "1.8.2",
+        "1.8.3"
+      ]
+    },
+    {
+      "id": "5.18.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.18",
+      "line": 4344,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18-1"
+    },
+    {
+      "id": "5.18.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.18",
+      "line": 4355,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18-2"
+    },
+    {
+      "id": "5.18.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.18",
+      "line": 4361,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.18.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.18",
+      "line": 4375,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18-4"
+    },
+    {
+      "id": "5.18.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.18",
+      "line": 4383,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18-5"
+    },
+    {
+      "id": "5.18.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.18",
+      "line": 4391,
+      "href": "/games/octopath-traveler-0/guide/characters/c19/#section-5-18-6"
+    },
+    {
+      "id": "5.19",
+      "title": "特蕾莎",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4397,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19",
+      "identity": "c20",
+      "openingFormations": [
+        "1.2.3"
+      ]
+    },
+    {
+      "id": "5.19.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.19",
+      "line": 4399,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19-1"
+    },
+    {
+      "id": "5.19.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.19",
+      "line": 4410,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19-2"
+    },
+    {
+      "id": "5.19.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.19",
+      "line": 4416,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.19.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.19",
+      "line": 4432,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19-4"
+    },
+    {
+      "id": "5.19.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.19",
+      "line": 4441,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19-5"
+    },
+    {
+      "id": "5.19.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.19",
+      "line": 4451,
+      "href": "/games/octopath-traveler-0/guide/characters/c20/#section-5-19-6"
+    },
+    {
+      "id": "5.20",
+      "title": "赛拉斯",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4457,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20",
+      "identity": "c21",
+      "openingFormations": [
+        "1.5.1",
+        "1.5.4",
+        "1.5.5",
+        "1.5.9",
+        "1.6.3",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.7.3",
+        "1.7.4",
+        "1.7.6",
+        "1.8.3",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.20.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.20",
+      "line": 4459,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20-1"
+    },
+    {
+      "id": "5.20.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.20",
+      "line": 4470,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20-2"
+    },
+    {
+      "id": "5.20.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.20",
+      "line": 4476,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.20.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.20",
+      "line": 4490,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20-4"
+    },
+    {
+      "id": "5.20.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.20",
+      "line": 4498,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20-5"
+    },
+    {
+      "id": "5.20.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.20",
+      "line": 4506,
+      "href": "/games/octopath-traveler-0/guide/characters/c21/#section-5-20-6"
+    },
+    {
+      "id": "5.21",
+      "title": "欧尔贝克",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4512,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21",
+      "identity": "c22",
+      "openingFormations": [
+        "1.5.5",
+        "1.8.1",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.21.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.21",
+      "line": 4514,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21-1"
+    },
+    {
+      "id": "5.21.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.21",
+      "line": 4525,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21-2"
+    },
+    {
+      "id": "5.21.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.21",
+      "line": 4531,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.21.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.21",
+      "line": 4545,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21-4"
+    },
+    {
+      "id": "5.21.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.21",
+      "line": 4553,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21-5"
+    },
+    {
+      "id": "5.21.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.21",
+      "line": 4561,
+      "href": "/games/octopath-traveler-0/guide/characters/c22/#section-5-21-6"
+    },
+    {
+      "id": "5.22",
+      "title": "普里姆萝洁",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4567,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22",
+      "identity": "c23",
+      "openingFormations": []
+    },
+    {
+      "id": "5.22.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.22",
+      "line": 4569,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22-1"
+    },
+    {
+      "id": "5.22.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.22",
+      "line": 4580,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22-2"
+    },
+    {
+      "id": "5.22.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.22",
+      "line": 4586,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.22.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.22",
+      "line": 4602,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22-4"
+    },
+    {
+      "id": "5.22.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.22",
+      "line": 4608,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22-5"
+    },
+    {
+      "id": "5.22.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.22",
+      "line": 4622,
+      "href": "/games/octopath-traveler-0/guide/characters/c23/#section-5-22-6"
+    },
+    {
+      "id": "5.23",
+      "title": "亚芬",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4628,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23",
+      "identity": "c24",
+      "openingFormations": []
+    },
+    {
+      "id": "5.23.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.23",
+      "line": 4630,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23-1"
+    },
+    {
+      "id": "5.23.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.23",
+      "line": 4641,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23-2"
+    },
+    {
+      "id": "5.23.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.23",
+      "line": 4647,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.23.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.23",
+      "line": 4663,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23-4"
+    },
+    {
+      "id": "5.23.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.23",
+      "line": 4669,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23-5"
+    },
+    {
+      "id": "5.23.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.23",
+      "line": 4683,
+      "href": "/games/octopath-traveler-0/guide/characters/c24/#section-5-23-6"
+    },
+    {
+      "id": "5.24",
+      "title": "泰里翁",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4689,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24",
+      "identity": "c25",
+      "openingFormations": [
+        "1.4.2"
+      ]
+    },
+    {
+      "id": "5.24.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.24",
+      "line": 4691,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24-1"
+    },
+    {
+      "id": "5.24.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.24",
+      "line": 4702,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24-2"
+    },
+    {
+      "id": "5.24.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.24",
+      "line": 4708,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.24.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.24",
+      "line": 4724,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24-4"
+    },
+    {
+      "id": "5.24.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.24",
+      "line": 4733,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24-5"
+    },
+    {
+      "id": "5.24.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.24",
+      "line": 4745,
+      "href": "/games/octopath-traveler-0/guide/characters/c25/#section-5-24-6"
+    },
+    {
+      "id": "5.25",
+      "title": "海茵特",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4751,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25",
+      "identity": "c26",
+      "openingFormations": [
+        "1.5.3",
+        "1.5.5",
+        "1.8.1"
+      ]
+    },
+    {
+      "id": "5.25.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.25",
+      "line": 4753,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25-1"
+    },
+    {
+      "id": "5.25.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.25",
+      "line": 4764,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25-2"
+    },
+    {
+      "id": "5.25.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.25",
+      "line": 4772,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.25.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.25",
+      "line": 4788,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25-4"
+    },
+    {
+      "id": "5.25.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.25",
+      "line": 4794,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25-5"
+    },
+    {
+      "id": "5.25.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.25",
+      "line": 4810,
+      "href": "/games/octopath-traveler-0/guide/characters/c26/#section-5-25-6"
+    },
+    {
+      "id": "5.26",
+      "title": "巴鲁杰罗",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4816,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26",
+      "identity": "c27",
+      "openingFormations": [
+        "1.6.3",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.8.1",
+        "1.8.2",
+        "1.8.3"
+      ]
+    },
+    {
+      "id": "5.26.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.26",
+      "line": 4818,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26-1"
+    },
+    {
+      "id": "5.26.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.26",
+      "line": 4829,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26-2"
+    },
+    {
+      "id": "5.26.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.26",
+      "line": 4835,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.26.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.26",
+      "line": 4851,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26-4"
+    },
+    {
+      "id": "5.26.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.26",
+      "line": 4857,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26-5"
+    },
+    {
+      "id": "5.26.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.26",
+      "line": 4865,
+      "href": "/games/octopath-traveler-0/guide/characters/c27/#section-5-26-6"
+    },
+    {
+      "id": "5.27",
+      "title": "阿拉乌妮",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4873,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27",
+      "identity": "c28",
+      "openingFormations": [
+        "1.7.6"
+      ]
+    },
+    {
+      "id": "5.27.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.27",
+      "line": 4875,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27-1"
+    },
+    {
+      "id": "5.27.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.27",
+      "line": 4886,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27-2"
+    },
+    {
+      "id": "5.27.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.27",
+      "line": 4892,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.27.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.27",
+      "line": 4908,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27-4"
+    },
+    {
+      "id": "5.27.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.27",
+      "line": 4916,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27-5"
+    },
+    {
+      "id": "5.27.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.27",
+      "line": 4926,
+      "href": "/games/octopath-traveler-0/guide/characters/c28/#section-5-27-6"
+    },
+    {
+      "id": "5.28",
+      "title": "利夏尔",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4932,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28",
+      "identity": "c29",
+      "openingFormations": [
+        "1.6.2",
+        "1.6.3",
+        "1.6.4",
+        "1.7.1",
+        "1.7.2",
+        "1.7.4",
+        "1.8.2",
+        "1.8.4"
+      ]
+    },
+    {
+      "id": "5.28.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.28",
+      "line": 4934,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-1"
+    },
+    {
+      "id": "5.28.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.28",
+      "line": 4945,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-2"
+    },
+    {
+      "id": "5.28.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.28",
+      "line": 4951,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.28.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.28",
+      "line": 4967,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-4"
+    },
+    {
+      "id": "5.28.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.28",
+      "line": 4975,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-5"
+    },
+    {
+      "id": "5.28.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.28",
+      "line": 4985,
+      "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-6"
+    },
+    {
+      "id": "5.29",
+      "title": "索隆",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 4993,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29",
+      "identity": "c30",
+      "openingFormations": [
+        "1.7.3",
+        "1.7.6"
+      ]
+    },
+    {
+      "id": "5.29.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.29",
+      "line": 4995,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29-1"
+    },
+    {
+      "id": "5.29.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.29",
+      "line": 5006,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29-2"
+    },
+    {
+      "id": "5.29.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.29",
+      "line": 5012,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.29.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.29",
+      "line": 5028,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29-4"
+    },
+    {
+      "id": "5.29.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.29",
+      "line": 5036,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29-5"
+    },
+    {
+      "id": "5.29.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.29",
+      "line": 5046,
+      "href": "/games/octopath-traveler-0/guide/characters/c30/#section-5-29-6"
+    },
+    {
+      "id": "5.30",
+      "title": "艾特里克斯",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 5052,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30",
+      "identity": "c31",
+      "openingFormations": [
+        "1.7.1",
+        "1.7.2",
+        "1.7.4"
+      ]
+    },
+    {
+      "id": "5.30.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.30",
+      "line": 5054,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30-1"
+    },
+    {
+      "id": "5.30.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.30",
+      "line": 5065,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30-2"
+    },
+    {
+      "id": "5.30.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.30",
+      "line": 5071,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.30.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.30",
+      "line": 5087,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30-4"
+    },
+    {
+      "id": "5.30.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.30",
+      "line": 5095,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30-5"
+    },
+    {
+      "id": "5.30.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.30",
+      "line": 5105,
+      "href": "/games/octopath-traveler-0/guide/characters/c31/#section-5-30-6"
+    },
+    {
+      "id": "5.31",
+      "title": "隆德",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 5111,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31",
+      "identity": "c32",
+      "openingFormations": [
+        "1.7.6"
+      ]
+    },
+    {
+      "id": "5.31.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.31",
+      "line": 5113,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31-1"
+    },
+    {
+      "id": "5.31.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.31",
+      "line": 5124,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31-2"
+    },
+    {
+      "id": "5.31.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.31",
+      "line": 5130,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.31.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.31",
+      "line": 5146,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31-4"
+    },
+    {
+      "id": "5.31.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.31",
+      "line": 5154,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31-5"
+    },
+    {
+      "id": "5.31.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.31",
+      "line": 5164,
+      "href": "/games/octopath-traveler-0/guide/characters/c32/#section-5-31-6"
+    },
+    {
+      "id": "5.32",
+      "title": "艾拉",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 5170,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32",
+      "identity": "c33",
+      "openingFormations": [
+        "1.7.6"
+      ]
+    },
+    {
+      "id": "5.32.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.32",
+      "line": 5172,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32-1"
+    },
+    {
+      "id": "5.32.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.32",
+      "line": 5183,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32-2"
+    },
+    {
+      "id": "5.32.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.32",
+      "line": 5191,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.32.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.32",
+      "line": 5201,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32-4"
+    },
+    {
+      "id": "5.32.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.32",
+      "line": 5207,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32-5"
+    },
+    {
+      "id": "5.32.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.32",
+      "line": 5215,
+      "href": "/games/octopath-traveler-0/guide/characters/c33/#section-5-32-6"
+    },
+    {
+      "id": "5.33",
+      "title": "萨赞特斯",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 5221,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33",
+      "identity": "c34",
+      "openingFormations": [
+        "1.8.3"
+      ]
+    },
+    {
+      "id": "5.33.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.33",
+      "line": 5223,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-1"
+    },
+    {
+      "id": "5.33.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.33",
+      "line": 5234,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-2"
+    },
+    {
+      "id": "5.33.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.33",
+      "line": 5242,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.33.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.33",
+      "line": 5258,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-4"
+    },
+    {
+      "id": "5.33.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.33",
+      "line": 5264,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-5"
+    },
+    {
+      "id": "5.33.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.33",
+      "line": 5280,
+      "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-6"
+    },
+    {
+      "id": "5.34",
+      "title": "艾尔",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 5286,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34",
+      "identity": "c35",
+      "openingFormations": []
+    },
+    {
+      "id": "5.34.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.34",
+      "line": 5288,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34-1"
+    },
+    {
+      "id": "5.34.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.34",
+      "line": 5299,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34-2"
+    },
+    {
+      "id": "5.34.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.34",
+      "line": 5305,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34-3",
+      "skillFormat": "table"
+    },
+    {
+      "id": "5.34.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.34",
+      "line": 5321,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34-4"
+    },
+    {
+      "id": "5.34.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.34",
+      "line": 5327,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34-5"
+    },
+    {
+      "id": "5.34.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.34",
+      "line": 5341,
+      "href": "/games/octopath-traveler-0/guide/characters/c35/#section-5-34-6"
+    },
+    {
+      "id": "5.35",
+      "title": "塔图洛克",
+      "type": "companion",
+      "parent": "第五篇",
+      "line": 5347,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35",
+      "identity": "c36",
+      "openingFormations": []
+    },
+    {
+      "id": "5.35.1",
+      "title": "入队先做什么",
+      "type": "training-section",
+      "parent": "5.35",
+      "line": 5349,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35-1"
+    },
+    {
+      "id": "5.35.2",
+      "title": "装备、搭档与替补",
+      "type": "training-section",
+      "parent": "5.35",
+      "line": 5360,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35-2"
+    },
+    {
+      "id": "5.35.3",
+      "title": "自有战斗技能",
+      "type": "training-section",
+      "parent": "5.35",
+      "line": 5366,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35-3",
+      "skillFormat": "list"
+    },
+    {
+      "id": "5.35.4",
+      "title": "自有支援与必杀",
+      "type": "training-section",
+      "parent": "5.35",
+      "line": 5376,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35-4"
+    },
+    {
+      "id": "5.35.5",
+      "title": "成型配装与换槽",
+      "type": "training-section",
+      "parent": "5.35",
+      "line": 5382,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35-5"
+    },
+    {
+      "id": "5.35.6",
+      "title": "实战与触发条件",
+      "type": "training-section",
+      "parent": "5.35",
+      "line": 5390,
+      "href": "/games/octopath-traveler-0/guide/characters/c36/#section-5-35-6"
+    },
+    {
+      "id": "第六篇",
+      "title": "装备与精粹",
+      "type": "part",
+      "line": 5396,
+      "href": "/games/octopath-traveler-0/guide/appendix/#section-第六篇-装备与精粹"
+    },
+    {
+      "id": "6.1",
+      "title": "精粹按用途与名称查找",
+      "type": "chapter",
+      "parent": "第六篇",
+      "line": 5398,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1"
+    },
+    {
+      "id": "6.1.1",
+      "title": "即时救援与持续治疗",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5432,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-1"
+    },
+    {
+      "id": "休息之舞",
+      "title": "休息之舞",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5434,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-休息之舞"
+    },
+    {
+      "id": "恢复魔法",
+      "title": "恢复魔法",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5440,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-恢复魔法"
+    },
+    {
+      "id": "大恢复魔法",
+      "title": "大恢复魔法",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5446,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-大恢复魔法"
+    },
+    {
+      "id": "应急处理",
+      "title": "应急处理",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5452,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-应急处理"
+    },
+    {
+      "id": "健全化",
+      "title": "健全化",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5458,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-健全化"
+    },
+    {
+      "id": "复活处理",
+      "title": "复活处理",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5464,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-复活处理"
+    },
+    {
+      "id": "顺便恢复",
+      "title": "顺便恢复",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5470,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-顺便恢复"
+    },
+    {
+      "id": "后方恢复支援",
+      "title": "后方恢复支援",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5476,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-后方恢复支援"
+    },
+    {
+      "id": "HP恢复量上升",
+      "title": "HP恢复量上升",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5482,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-hp恢复量上升"
+    },
+    {
+      "id": "治疗",
+      "title": "治疗",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5488,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-治疗"
+    },
+    {
+      "id": "安息之舞",
+      "title": "安息之舞",
+      "type": "reference-section",
+      "parent": "6.1.1",
+      "line": 5494,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-安息之舞"
+    },
+    {
+      "id": "6.1.2",
+      "title": "BP、SP 与必杀资源",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5500,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-2"
+    },
+    {
+      "id": "稍作休息",
+      "title": "稍作休息",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5502,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-稍作休息"
+    },
+    {
+      "id": "BP传递",
+      "title": "BP传递",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5508,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-bp传递"
+    },
+    {
+      "id": "战斗后恢复",
+      "title": "战斗后恢复",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5514,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-战斗后恢复"
+    },
+    {
+      "id": "神清气爽",
+      "title": "神清气爽",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5520,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-神清气爽"
+    },
+    {
+      "id": "消耗SP下降",
+      "title": "消耗SP下降",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5526,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-消耗sp下降"
+    },
+    {
+      "id": "BP交易",
+      "title": "BP交易",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5532,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-bp交易"
+    },
+    {
+      "id": "充能传递",
+      "title": "充能传递",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5538,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-充能传递"
+    },
+    {
+      "id": "突然必杀充能",
+      "title": "突然必杀充能",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5544,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-突然必杀充能"
+    },
+    {
+      "id": "神秘之箭",
+      "title": "神秘之箭",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5550,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-神秘之箭"
+    },
+    {
+      "id": "吸魔匕首",
+      "title": "吸魔匕首",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5556,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-吸魔匕首"
+    },
+    {
+      "id": "吸血匕首",
+      "title": "吸血匕首",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5562,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-吸血匕首"
+    },
+    {
+      "id": "连偷带抢",
+      "title": "连偷带抢",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5568,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-连偷带抢"
+    },
+    {
+      "id": "暖场高手",
+      "title": "暖场高手",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5574,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-暖场高手"
+    },
+    {
+      "id": "勇猛果敢",
+      "title": "勇猛果敢",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5580,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-勇猛果敢"
+    },
+    {
+      "id": "SP传递",
+      "title": "SP传递",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5586,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-sp传递"
+    },
+    {
+      "id": "魔力充能",
+      "title": "魔力充能",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5592,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-魔力充能"
+    },
+    {
+      "id": "偶尔不消耗SP",
+      "title": "偶尔不消耗SP",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5598,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-偶尔不消耗sp"
+    },
+    {
+      "id": "SP自动恢复",
+      "title": "SP自动恢复",
+      "type": "reference-section",
+      "parent": "6.1.2",
+      "line": 5604,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-sp自动恢复"
+    },
+    {
+      "id": "6.1.3",
+      "title": "防护与超量治疗",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5610,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-3"
+    },
+    {
+      "id": "紧急回避",
+      "title": "紧急回避",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5612,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-紧急回避"
+    },
+    {
+      "id": "突破恢复界限",
+      "title": "突破恢复界限",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5618,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-突破恢复界限"
+    },
+    {
+      "id": "格挡",
+      "title": "格挡",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5624,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-格挡"
+    },
+    {
+      "id": "HP自动恢复",
+      "title": "HP自动恢复",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5630,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-hp自动恢复"
+    },
+    {
+      "id": "反击之狼烟",
+      "title": "反击之狼烟",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5636,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-反击之狼烟"
+    },
+    {
+      "id": "天使的保佑",
+      "title": "天使的保佑",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5642,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-天使的保佑"
+    },
+    {
+      "id": "圣火的祈祷",
+      "title": "圣火的祈祷",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5648,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-圣火的祈祷"
+    },
+    {
+      "id": "防壁之阵",
+      "title": "防壁之阵",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5654,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-防壁之阵"
+    },
+    {
+      "id": "净化",
+      "title": "净化",
+      "type": "reference-section",
+      "parent": "6.1.3",
+      "line": 5660,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-净化"
+    },
+    {
+      "id": "6.1.4",
+      "title": "抢先手与降低敌方能力",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5666,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-4"
+    },
+    {
+      "id": "拔除支柱",
+      "title": "拔除支柱",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5668,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-拔除支柱"
+    },
+    {
+      "id": "士气下降",
+      "title": "士气下降",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5674,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-士气下降"
+    },
+    {
+      "id": "漏洞百出",
+      "title": "漏洞百出",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5680,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-漏洞百出"
+    },
+    {
+      "id": "蝙蝠",
+      "title": "蝙蝠",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5686,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-蝙蝠"
+    },
+    {
+      "id": "猫头鹰",
+      "title": "猫头鹰",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5692,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-猫头鹰"
+    },
+    {
+      "id": "精神下降",
+      "title": "精神下降",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5698,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-精神下降"
+    },
+    {
+      "id": "妖雾之舞",
+      "title": "妖雾之舞",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5704,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-妖雾之舞"
+    },
+    {
+      "id": "弱化效果回合增加",
+      "title": "弱化效果回合增加",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5710,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-弱化效果回合增加"
+    },
+    {
+      "id": "黏着捕网",
+      "title": "黏着捕网",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5716,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-黏着捕网"
+    },
+    {
+      "id": "破护之福音",
+      "title": "破护之福音",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5722,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-破护之福音"
+    },
+    {
+      "id": "溶融之舞",
+      "title": "溶融之舞",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5728,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-溶融之舞"
+    },
+    {
+      "id": "异常状态延长",
+      "title": "异常状态延长",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5734,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-异常状态延长"
+    },
+    {
+      "id": "属性防御破坏敲击",
+      "title": "属性防御破坏敲击",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5740,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-属性防御破坏敲击"
+    },
+    {
+      "id": "泥沼之舞",
+      "title": "泥沼之舞",
+      "type": "reference-section",
+      "parent": "6.1.4",
+      "line": 5746,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-泥沼之舞"
+    },
+    {
+      "id": "6.1.5",
+      "title": "强化与破防爆发",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5752,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-5"
+    },
+    {
+      "id": "突破伤害界限",
+      "title": "突破伤害界限",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5754,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-突破伤害界限"
+    },
+    {
+      "id": "接二连三",
+      "title": "接二连三",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5760,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-接二连三"
+    },
+    {
+      "id": "狮子之舞",
+      "title": "狮子之舞",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5768,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-狮子之舞"
+    },
+    {
+      "id": "孔雀之舞",
+      "title": "孔雀之舞",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5774,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-孔雀之舞"
+    },
+    {
+      "id": "蓄力",
+      "title": "蓄力",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5780,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-蓄力"
+    },
+    {
+      "id": "集中精力",
+      "title": "集中精力",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5786,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-集中精力"
+    },
+    {
+      "id": "浑身解数",
+      "title": "浑身解数",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5792,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-浑身解数"
+    },
+    {
+      "id": "属性熟练化",
+      "title": "属性熟练化",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5798,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-属性熟练化"
+    },
+    {
+      "id": "舞台的妖精",
+      "title": "舞台的妖精",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5804,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-舞台的妖精"
+    },
+    {
+      "id": "强化破防",
+      "title": "强化破防",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5810,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-强化破防"
+    },
+    {
+      "id": "物属复制",
+      "title": "物属复制",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5816,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-物属复制"
+    },
+    {
+      "id": "强化回合数增加（予）",
+      "title": "强化回合数增加（予）",
+      "type": "reference-section",
+      "parent": "6.1.5",
+      "line": 5822,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-强化回合数增加-予"
+    },
+    {
+      "id": "6.1.6",
+      "title": "武器段数与后排追击",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5828,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-6"
+    },
+    {
+      "id": "后方射击",
+      "title": "后方射击",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5830,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-后方射击"
+    },
+    {
+      "id": "千枝枪",
+      "title": "千枝枪",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5838,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-千枝枪"
+    },
+    {
+      "id": "双手突刺",
+      "title": "双手突刺",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5844,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-双手突刺"
+    },
+    {
+      "id": "雾中之箭",
+      "title": "雾中之箭",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5850,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-雾中之箭"
+    },
+    {
+      "id": "三刃",
+      "title": "三刃",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5856,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-三刃"
+    },
+    {
+      "id": "偷袭",
+      "title": "偷袭",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5862,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-偷袭"
+    },
+    {
+      "id": "杀手步伐",
+      "title": "杀手步伐",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5868,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-杀手步伐"
+    },
+    {
+      "id": "天地斩",
+      "title": "天地斩",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5874,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-天地斩"
+    },
+    {
+      "id": "五月雨斩",
+      "title": "五月雨斩",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5880,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-五月雨斩"
+    },
+    {
+      "id": "反击长刀",
+      "title": "反击长刀",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5886,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-反击长刀"
+    },
+    {
+      "id": "破防追击",
+      "title": "破防追击",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5892,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-破防追击"
+    },
+    {
+      "id": "箭雨",
+      "title": "箭雨",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5898,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-箭雨"
+    },
+    {
+      "id": "五月雨之箭",
+      "title": "五月雨之箭",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5906,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-五月雨之箭"
+    },
+    {
+      "id": "最后行动",
+      "title": "最后行动",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5912,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-最后行动"
+    },
+    {
+      "id": "援助攻击",
+      "title": "援助攻击",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5918,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-援助攻击"
+    },
+    {
+      "id": "来回掌嘴",
+      "title": "来回掌嘴",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5924,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-来回掌嘴"
+    },
+    {
+      "id": "全力一击斩",
+      "title": "全力一击斩",
+      "type": "reference-section",
+      "parent": "6.1.6",
+      "line": 5930,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-全力一击斩"
+    },
+    {
+      "id": "6.1.7",
+      "title": "补属性弱点",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5936,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-7"
+    },
+    {
+      "id": "火焰魔法",
+      "title": "火焰魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5938,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-火焰魔法"
+    },
+    {
+      "id": "冰冻魔法",
+      "title": "冰冻魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5944,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-冰冻魔法"
+    },
+    {
+      "id": "大火焰魔法",
+      "title": "大火焰魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5950,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-大火焰魔法"
+    },
+    {
+      "id": "大冰冻魔法",
+      "title": "大冰冻魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5956,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-大冰冻魔法"
+    },
+    {
+      "id": "大雷击魔法",
+      "title": "大雷击魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5962,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-大雷击魔法"
+    },
+    {
+      "id": "大黑暗魔法",
+      "title": "大黑暗魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5968,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-大黑暗魔法"
+    },
+    {
+      "id": "大光明魔法",
+      "title": "大光明魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5974,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-大光明魔法"
+    },
+    {
+      "id": "雷击魔法",
+      "title": "雷击魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5980,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-雷击魔法"
+    },
+    {
+      "id": "黑暗魔法",
+      "title": "黑暗魔法",
+      "type": "reference-section",
+      "parent": "6.1.7",
+      "line": 5986,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-黑暗魔法"
+    },
+    {
+      "id": "6.1.8",
+      "title": "只有一份该给谁",
+      "type": "reference-section",
+      "parent": "6.1",
+      "line": 5992,
+      "href": "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-8"
+    },
+    {
+      "id": "6.2",
+      "title": "装备路线与单件获取",
+      "type": "chapter",
+      "parent": "第六篇",
+      "line": 6002,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2"
+    },
+    {
+      "id": "6.2.1",
+      "title": "刚入队先换哪一件",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6006,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-1"
+    },
+    {
+      "id": "6.2.2",
+      "title": "八种武器的升级节点",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6012,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-2"
+    },
+    {
+      "id": "6.2.3",
+      "title": "剑的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6031,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-3"
+    },
+    {
+      "id": "巨剑",
+      "title": "巨剑",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6033,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-巨剑"
+    },
+    {
+      "id": "驱魔之剑",
+      "title": "驱魔之剑",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6037,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-驱魔之剑"
+    },
+    {
+      "id": "月之刃",
+      "title": "月之刃",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6041,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-月之刃"
+    },
+    {
+      "id": "守护者之剑",
+      "title": "守护者之剑",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6045,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之剑"
+    },
+    {
+      "id": "龙之军刀",
+      "title": "龙之军刀",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6049,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-龙之军刀"
+    },
+    {
+      "id": "历战之剑",
+      "title": "历战之剑",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6053,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之剑"
+    },
+    {
+      "id": "圣剑菲斯特拉尔达",
+      "title": "圣剑菲斯特拉尔达",
+      "type": "reference-section",
+      "parent": "6.2.3",
+      "line": 6059,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-圣剑菲斯特拉尔达"
+    },
+    {
+      "id": "6.2.4",
+      "title": "枪的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6063,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-4"
+    },
+    {
+      "id": "铁制长枪",
+      "title": "铁制长枪",
+      "type": "reference-section",
+      "parent": "6.2.4",
+      "line": 6065,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-铁制长枪"
+    },
+    {
+      "id": "士兵长枪",
+      "title": "士兵长枪",
+      "type": "reference-section",
+      "parent": "6.2.4",
+      "line": 6069,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-士兵长枪"
+    },
+    {
+      "id": "禁忌之枪",
+      "title": "禁忌之枪",
+      "type": "reference-section",
+      "parent": "6.2.4",
+      "line": 6073,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌之枪"
+    },
+    {
+      "id": "守护者之长枪",
+      "title": "守护者之长枪",
+      "type": "reference-section",
+      "parent": "6.2.4",
+      "line": 6077,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之长枪"
+    },
+    {
+      "id": "历战之枪",
+      "title": "历战之枪",
+      "type": "reference-section",
+      "parent": "6.2.4",
+      "line": 6081,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之枪"
+    },
+    {
+      "id": "6.2.5",
+      "title": "短剑的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6085,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-5"
+    },
+    {
+      "id": "魔咒匕首",
+      "title": "魔咒匕首",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6087,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-魔咒匕首"
+    },
+    {
+      "id": "迷惑短剑",
+      "title": "迷惑短剑",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6091,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-迷惑短剑"
+    },
+    {
+      "id": "隐形匕首",
+      "title": "隐形匕首",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6095,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-隐形匕首"
+    },
+    {
+      "id": "正义破坏者",
+      "title": "正义破坏者",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6099,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-正义破坏者"
+    },
+    {
+      "id": "毁灭破坏者",
+      "title": "毁灭破坏者",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6103,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-毁灭破坏者"
+    },
+    {
+      "id": "大蛇短剑",
+      "title": "大蛇短剑",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6107,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-大蛇短剑"
+    },
+    {
+      "id": "禁忌短剑",
+      "title": "禁忌短剑",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6111,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌短剑"
+    },
+    {
+      "id": "守护者之短剑",
+      "title": "守护者之短剑",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6115,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之短剑"
+    },
+    {
+      "id": "历战短剑",
+      "title": "历战短剑",
+      "type": "reference-section",
+      "parent": "6.2.5",
+      "line": 6119,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战短剑"
+    },
+    {
+      "id": "6.2.6",
+      "title": "斧的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6123,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-6"
+    },
+    {
+      "id": "银制斧",
+      "title": "银制斧",
+      "type": "reference-section",
+      "parent": "6.2.6",
+      "line": 6125,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-银制斧"
+    },
+    {
+      "id": "银斧",
+      "title": "银斧",
+      "type": "reference-section",
+      "parent": "6.2.6",
+      "line": 6129,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-银斧"
+    },
+    {
+      "id": "守护者之大斧",
+      "title": "守护者之大斧",
+      "type": "reference-section",
+      "parent": "6.2.6",
+      "line": 6133,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之大斧"
+    },
+    {
+      "id": "历战之斧",
+      "title": "历战之斧",
+      "type": "reference-section",
+      "parent": "6.2.6",
+      "line": 6137,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之斧"
+    },
+    {
+      "id": "6.2.7",
+      "title": "弓的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6141,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-7"
+    },
+    {
+      "id": "狼弓",
+      "title": "狼弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6143,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-狼弓"
+    },
+    {
+      "id": "重弓",
+      "title": "重弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6147,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-重弓"
+    },
+    {
+      "id": "杀手弓",
+      "title": "杀手弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6151,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-杀手弓"
+    },
+    {
+      "id": "灵魂弓",
+      "title": "灵魂弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6155,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-灵魂弓"
+    },
+    {
+      "id": "猛者之弓",
+      "title": "猛者之弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6159,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-猛者之弓"
+    },
+    {
+      "id": "海盗的大弓",
+      "title": "海盗的大弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6163,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-海盗的大弓"
+    },
+    {
+      "id": "禁忌大弓",
+      "title": "禁忌大弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6167,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌大弓"
+    },
+    {
+      "id": "守护者之弓",
+      "title": "守护者之弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6171,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之弓"
+    },
+    {
+      "id": "历战之弓",
+      "title": "历战之弓",
+      "type": "reference-section",
+      "parent": "6.2.7",
+      "line": 6175,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之弓"
+    },
+    {
+      "id": "6.2.8",
+      "title": "杖的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6179,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-8"
+    },
+    {
+      "id": "月桂手杖",
+      "title": "月桂手杖",
+      "type": "reference-section",
+      "parent": "6.2.8",
+      "line": 6181,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-月桂手杖"
+    },
+    {
+      "id": "黑檀手杖",
+      "title": "黑檀手杖",
+      "type": "reference-section",
+      "parent": "6.2.8",
+      "line": 6185,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-黑檀手杖"
+    },
+    {
+      "id": "守护者之杖",
+      "title": "守护者之杖",
+      "type": "reference-section",
+      "parent": "6.2.8",
+      "line": 6189,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之杖"
+    },
+    {
+      "id": "历战之杖",
+      "title": "历战之杖",
+      "type": "reference-section",
+      "parent": "6.2.8",
+      "line": 6193,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之杖"
+    },
+    {
+      "id": "6.2.9",
+      "title": "书的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6197,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-9"
+    },
+    {
+      "id": "奥鲁斯特拉的历史",
+      "title": "奥鲁斯特拉的历史",
+      "type": "reference-section",
+      "parent": "6.2.9",
+      "line": 6199,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-奥鲁斯特拉的历史"
+    },
+    {
+      "id": "高级魔术研究书",
+      "title": "高级魔术研究书",
+      "type": "reference-section",
+      "parent": "6.2.9",
+      "line": 6205,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-高级魔术研究书"
+    },
+    {
+      "id": "符文魔法书",
+      "title": "符文魔法书",
+      "type": "reference-section",
+      "parent": "6.2.9",
+      "line": 6209,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-符文魔法书"
+    },
+    {
+      "id": "守护者之书",
+      "title": "守护者之书",
+      "type": "reference-section",
+      "parent": "6.2.9",
+      "line": 6213,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之书"
+    },
+    {
+      "id": "禁忌之书",
+      "title": "禁忌之书",
+      "type": "reference-section",
+      "parent": "6.2.9",
+      "line": 6217,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌之书"
+    },
+    {
+      "id": "历战之书",
+      "title": "历战之书",
+      "type": "reference-section",
+      "parent": "6.2.9",
+      "line": 6221,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之书"
+    },
+    {
+      "id": "6.2.10",
+      "title": "扇的取得与取舍",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6225,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-10"
+    },
+    {
+      "id": "清风扇",
+      "title": "清风扇",
+      "type": "reference-section",
+      "parent": "6.2.10",
+      "line": 6227,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-清风扇"
+    },
+    {
+      "id": "神职人员之扇",
+      "title": "神职人员之扇",
+      "type": "reference-section",
+      "parent": "6.2.10",
+      "line": 6231,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-神职人员之扇"
+    },
+    {
+      "id": "暴风之扇",
+      "title": "暴风之扇",
+      "type": "reference-section",
+      "parent": "6.2.10",
+      "line": 6235,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-暴风之扇"
+    },
+    {
+      "id": "守护者之扇",
+      "title": "守护者之扇",
+      "type": "reference-section",
+      "parent": "6.2.10",
+      "line": 6239,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之扇"
+    },
+    {
+      "id": "历战之扇",
+      "title": "历战之扇",
+      "type": "reference-section",
+      "parent": "6.2.10",
+      "line": 6243,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之扇"
+    },
+    {
+      "id": "6.2.11",
+      "title": "按需要选择防具与饰品",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6247,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-11"
+    },
+    {
+      "id": "气势额带",
+      "title": "气势额带",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6253,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-气势额带"
+    },
+    {
+      "id": "银发饰",
+      "title": "银发饰",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6257,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-银发饰"
+    },
+    {
+      "id": "神圣头冠",
+      "title": "神圣头冠",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6261,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-神圣头冠"
+    },
+    {
+      "id": "毛皮长袍",
+      "title": "毛皮长袍",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6265,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-毛皮长袍"
+    },
+    {
+      "id": "元素长袍",
+      "title": "元素长袍",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6269,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-元素长袍"
+    },
+    {
+      "id": "元素轻甲",
+      "title": "元素轻甲",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6273,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-元素轻甲"
+    },
+    {
+      "id": "高速头盔",
+      "title": "高速头盔",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6277,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-高速头盔"
+    },
+    {
+      "id": "祭司之帽",
+      "title": "祭司之帽",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6281,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-祭司之帽"
+    },
+    {
+      "id": "银制背心",
+      "title": "银制背心",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6285,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-银制背心"
+    },
+    {
+      "id": "静寂头巾",
+      "title": "静寂头巾",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6289,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-静寂头巾"
+    },
+    {
+      "id": "精致舞娘衣服",
+      "title": "精致舞娘衣服",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6293,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-精致舞娘衣服"
+    },
+    {
+      "id": "龙之背心",
+      "title": "龙之背心",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6297,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-龙之背心"
+    },
+    {
+      "id": "龙之帽",
+      "title": "龙之帽",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6301,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-龙之帽"
+    },
+    {
+      "id": "金钢合金帽",
+      "title": "金钢合金帽",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6305,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-金钢合金帽"
+    },
+    {
+      "id": "精神别扣",
+      "title": "精神别扣",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6309,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-精神别扣"
+    },
+    {
+      "id": "精灵领巾",
+      "title": "精灵领巾",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6313,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-精灵领巾"
+    },
+    {
+      "id": "梦幻斗篷",
+      "title": "梦幻斗篷",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6317,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-梦幻斗篷"
+    },
+    {
+      "id": "元素增幅器",
+      "title": "元素增幅器",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6321,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-元素增幅器"
+    },
+    {
+      "id": "沉默耐性石",
+      "title": "沉默耐性石",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6325,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-沉默耐性石"
+    },
+    {
+      "id": "返咒项圈",
+      "title": "返咒项圈",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6329,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-返咒项圈"
+    },
+    {
+      "id": "禁忌之盾",
+      "title": "禁忌之盾",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6333,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌之盾"
+    },
+    {
+      "id": "历战之盾",
+      "title": "历战之盾",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6337,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之盾"
+    },
+    {
+      "id": "暗之避邪符",
+      "title": "暗之避邪符",
+      "type": "reference-section",
+      "parent": "6.2.11",
+      "line": 6341,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-暗之避邪符"
+    },
+    {
+      "id": "6.2.12",
+      "title": "同队争用第一件装备",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6345,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-12"
+    },
+    {
+      "id": "6.2.13",
+      "title": "通关后任务装备",
+      "type": "reference-section",
+      "parent": "6.2",
+      "line": 6351,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-13"
+    },
+    {
+      "id": "被诅咒的护盾",
+      "title": "被诅咒的护盾",
+      "type": "reference-section",
+      "parent": "6.2.13",
+      "line": 6355,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-被诅咒的护盾"
+    },
+    {
+      "id": "被诅咒的头盔",
+      "title": "被诅咒的头盔",
+      "type": "reference-section",
+      "parent": "6.2.13",
+      "line": 6359,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-被诅咒的头盔"
+    },
+    {
+      "id": "被诅咒的盔甲",
+      "title": "被诅咒的盔甲",
+      "type": "reference-section",
+      "parent": "6.2.13",
+      "line": 6363,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-被诅咒的盔甲"
+    },
+    {
+      "id": "霸者的护盾",
+      "title": "霸者的护盾",
+      "type": "reference-section",
+      "parent": "6.2.13",
+      "line": 6367,
+      "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-霸者的护盾"
+    },
+    {
+      "id": "6.3",
+      "title": "按技能名反查人物与职业",
+      "type": "chapter",
+      "parent": "第六篇",
+      "line": 6371,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3"
+    },
+    {
+      "id": "6.3.1",
+      "title": "自有战技（213 项，按名称查持有人）",
+      "type": "reference-section",
+      "parent": "6.3",
+      "line": 6377,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3-1"
+    },
+    {
+      "id": "6.3.2",
+      "title": "自有支援（94 项，按名称查持有人）",
+      "type": "reference-section",
+      "parent": "6.3",
+      "line": 6595,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3-2"
+    },
+    {
+      "id": "6.3.3",
+      "title": "必杀（35 项，按名称查持有人）",
+      "type": "reference-section",
+      "parent": "6.3",
+      "line": 6694,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3-3"
+    },
+    {
+      "id": "6.3.4",
+      "title": "按主角职业跳转",
+      "type": "reference-section",
+      "parent": "6.3",
+      "line": 6734,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3-4"
+    },
+    {
+      "id": "6.3.5",
+      "title": "按同伴名字跳转",
+      "type": "reference-section",
+      "parent": "6.3",
+      "line": 6752,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3-5"
+    },
+    {
+      "id": "6.3.6",
+      "title": "精粹与近似名称",
+      "type": "reference-section",
+      "parent": "6.3",
+      "line": 6824,
+      "href": "/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3-6"
+    },
+    {
+      "id": "6.4",
+      "title": "角色 配对 队伍与解锁交叉索引",
+      "type": "chapter",
+      "parent": "第六篇",
+      "line": 6830,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4"
+    },
+    {
+      "id": "6.4.1",
+      "title": "从角色找到配对",
+      "type": "reference-section",
+      "parent": "6.4",
+      "line": 6832,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4-1"
+    },
+    {
+      "id": "6.4.2",
+      "title": "从配对找到阶段队伍",
+      "type": "reference-section",
+      "parent": "6.4",
+      "line": 6875,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4-2"
+    },
+    {
+      "id": "6.4.3",
+      "title": "从整队找到缺人替代",
+      "type": "reference-section",
+      "parent": "6.4",
+      "line": 6901,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4-3"
+    },
+    {
+      "id": "6.4.4",
+      "title": "招募与可用时段检查",
+      "type": "reference-section",
+      "parent": "6.4",
+      "line": 6912,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4-4"
+    },
+    {
+      "id": "6.4.5",
+      "title": "设施 技能与必杀解锁",
+      "type": "reference-section",
+      "parent": "6.4",
+      "line": 6918,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4-5"
+    },
+    {
+      "id": "6.4.6",
+      "title": "装备与任务条件",
+      "type": "reference-section",
+      "parent": "6.4",
+      "line": 6924,
+      "href": "/games/octopath-traveler-0/guide/appendix/cross-reference/#section-6-4-6"
+    },
+    {
+      "id": "卷末",
+      "title": "术语、来源与版本",
+      "type": "part",
+      "line": 6930,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-卷末-术语-来源与版本"
+    },
+    {
+      "id": "A.1",
+      "title": "常用术语",
+      "type": "chapter",
+      "parent": "卷末",
+      "line": 6932,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-1"
+    },
+    {
+      "id": "A.2",
+      "title": "名称与资料的使用边界",
+      "type": "chapter",
+      "parent": "卷末",
+      "line": 6945,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-2"
+    },
+    {
+      "id": "A.3",
+      "title": "主要来源入口",
+      "type": "chapter",
+      "parent": "卷末",
+      "line": 6955,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-3"
+    },
+    {
+      "id": "A.3.1",
+      "title": "官方系统说明",
+      "type": "reference-section",
+      "parent": "A.3",
+      "line": 6957,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-3-1"
+    },
+    {
+      "id": "A.3.2",
+      "title": "技能与名称核对",
+      "type": "reference-section",
+      "parent": "A.3",
+      "line": 6963,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-3-2"
+    },
+    {
+      "id": "A.3.3",
+      "title": "机制与获取条件",
+      "type": "reference-section",
+      "parent": "A.3",
+      "line": 6973,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-3-3"
+    },
+    {
+      "id": "A.4",
+      "title": "建议、规则推演与实测",
+      "type": "chapter",
+      "parent": "卷末",
+      "line": 6987,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-4"
+    },
+    {
+      "id": "A.5",
+      "title": "版本与修订说明",
+      "type": "chapter",
+      "parent": "卷末",
+      "line": 6995,
+      "href": "/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-5"
+    }
+  ],
+  "referenceLinks": {
+    "mechanics": [
+      "/games/octopath-traveler-0/guide/basics/",
+      "/games/octopath-traveler-0/guide/basics/#section-第二篇-战斗与培养规则",
+      "/games/octopath-traveler-0/guide/basics/boost-and-break/",
+      "/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3",
+      "/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3-2",
+      "/games/octopath-traveler-0/guide/basics/front-and-back-rows/",
+      "/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2",
+      "/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2-1",
+      "/games/octopath-traveler-0/guide/basics/reading-guide/",
+      "/games/octopath-traveler-0/guide/basics/skills-and-training/",
+      "/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4",
+      "/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2",
+      "/games/octopath-traveler-0/guide/basics/stats-and-equipment/",
+      "/games/octopath-traveler-0/guide/basics/stats-and-equipment/#section-2-5"
+    ],
+    "equipment": [
+      "/games/octopath-traveler-0/guide/appendix/equipment/",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-1",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-12",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-元素轻甲",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-元素长袍",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之书",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之斧",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之枪",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战短剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-士兵长枪",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-奥鲁斯特拉的历史",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之书",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之扇",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-守护者之杖",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-巨剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-暗之避邪符",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-暴风之扇",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-月之刃",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-月桂手杖",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-杀手弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-正义破坏者",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-毁灭破坏者",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-毛皮长袍",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-气势额带",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-沉默耐性石",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-海盗的大弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-灵魂弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-狼弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-猛者之弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-神圣头冠",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-神职人员之扇",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-祭司之帽",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌之枪",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌大弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-禁忌短剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-符文魔法书",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-精神别扣",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-迷惑短剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-重弓",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-铁制长枪",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-银制斧",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-银发饰",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-银斧",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-隐形匕首",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-静寂头巾",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-驱魔之剑",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-高级魔术研究书",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-高速头盔",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-魔咒匕首",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-黑檀手杖",
+      "/games/octopath-traveler-0/guide/appendix/equipment/#section-龙之帽"
+    ],
+    "masteries": [
+      "/games/octopath-traveler-0/guide/appendix/masteries/",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-8",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-bp交易",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-bp传递",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-hp恢复量上升",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-hp自动恢复",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-sp传递",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-sp自动恢复",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-三刃",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-五月雨之箭",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-五月雨斩",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-休息之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-健全化",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-偶尔不消耗sp",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-偷袭",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-充能传递",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-全力一击斩",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-冰冻魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-净化",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-勇猛果敢",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-千枝枪",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-双手突刺",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-反击之狼烟",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-反击长刀",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-后方射击",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-后方恢复支援",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-吸血匕首",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-吸魔匕首",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-圣火的祈祷",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-士气下降",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-复活处理",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-大光明魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-大冰冻魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-大恢复魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-大火焰魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-大雷击魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-大黑暗魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-天地斩",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-妖雾之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-孔雀之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-安息之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-属性熟练化",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-属性防御破坏敲击",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-应急处理",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-异常状态延长",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-弱化效果回合增加",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-强化回合数增加-予",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-强化破防",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-恢复魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-战斗后恢复",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-拔除支柱",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-接二连三",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-暖场高手",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-最后行动",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-来回掌嘴",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-格挡",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-治疗",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-泥沼之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-浑身解数",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-消耗sp下降",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-溶融之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-漏洞百出",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-火焰魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-物属复制",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-狮子之舞",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-猫头鹰",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-破护之福音",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-破防追击",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-神清气爽",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-神秘之箭",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-稍作休息",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-突然必杀充能",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-突破伤害界限",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-突破恢复界限",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-箭雨",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-精神下降",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-紧急回避",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-蓄力",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-蝙蝠",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-连偷带抢",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-防壁之阵",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-集中精力",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-雷击魔法",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-顺便恢复",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-魔力充能",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-黏着捕网",
+      "/games/octopath-traveler-0/guide/appendix/masteries/#section-黑暗魔法"
+    ]
+  },
+  "differences": {
+    "missing": [],
+    "duplicate": [],
+    "added": [],
+    "changed": []
+  }
+}

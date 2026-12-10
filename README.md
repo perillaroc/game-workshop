@@ -25,6 +25,8 @@
 
 原稿可用时，运行 `pnpm test:handbook` 会在临时副本里交换六人阵容的两名队员，分别构建改动前后的网页，并核对配队页与斯蒂娅页显示的搭档。
 
+核对全稿覆盖与迁移书签时，先运行 `pnpm build`，再运行 `pnpm handbook:inventory`。命令按阶段核对开战表，并从构建出的 HTML 提取公开地址、锚点和旧页跳转，将本次结果写入 `.workshop-demo/octopath-inventory/`。第三版迁移前的两份归档供后续导入与比对使用。[原稿覆盖清单](docs/migrations/octopath-traveler-0-v3/content-inventory.json) · [地址与书签基线](docs/migrations/octopath-traveler-0-v3/url-baseline.json)
+
 ## 打开测试站
 
 在本仓库目录运行以下命令。使用 pnpm 10.33.2，安装时会同时获取项目锁定的 Node.js 24.22.2。

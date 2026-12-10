@@ -20,7 +20,8 @@
     "demo:build": "node scripts/demo.mjs build",
     "demo": "node scripts/demo.mjs preview",
     "test": "node scripts/demo.mjs test",
-    "test:handbook": "node tests/octopath-handbook.mjs"
+    "test:handbook": "node tests/octopath-handbook.mjs",
+    "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.9",
