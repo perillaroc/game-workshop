@@ -52,7 +52,7 @@ export function indexBook(source, filename, inventory, baseline, directory) {
   const intro = { id: '卷首', line: 0, href: guide + 'introduction/#party-progress', lines: [] };
   const parents = [];
   const liveAnchors = new Map();
-  const generated = new Set(inventory.sections.filter(s => ['1.2', '5.1'].includes(s.id)).map(s => s.href.split('#')[0]));
+  const generated = new Set(inventory.sections.filter(s => s.type === 'stage' || s.id === '5.1').map(s => s.href.split('#')[0]));
   const blocks = new Map();
   const publishedBlocks = new Map();
   for (const [page, data] of Object.entries(baseline.pages)) {

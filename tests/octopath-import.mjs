@@ -19,9 +19,11 @@ export async function verifyImport(project, copy, manuscript) {
     assert.equal(run.status, expectFailure ? 1 : 0, run.stderr);
     return run.stderr;
   }
-  const files = [path.join(project, 'src/data/octopath-handbook.json'), path.join(directory, 'teams/six-to-eight.mdx'), path.join(directory, 'characters/c02.mdx')];
-  const bytes = () => Promise.all(files.map(f => readFile(f)));
   importCopy();
+  const snapshot = path.join(project, 'src/data/octopath-handbook.json');
+  const { managedPages } = await json(snapshot);
+  const files = [snapshot, ...managedPages.map(route => path.join(project, 'src/content/docs', route.slice(1, -1) + '.mdx'))];
+  const bytes = () => Promise.all(files.map(f => readFile(f)));
   const good = await bytes();
   importCopy();
   assert.deepEqual(await bytes(), good, '同一输入的全部生成文件必须逐字节相同');

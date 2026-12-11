@@ -42,12 +42,23 @@ html:has(.handbook-heading) {
   .sl-markdown-content tr:nth-child(even) td { background: var(--manual-tint); }
   .pagination-links .link-title { font-size: 1rem; }
 }
-.manual-jumps { display: flex; flex-wrap: wrap; gap: .45rem; }
-.manual-jumps a, .manual-decisions dd > a {
+.manual-decisions dd > a {
   color: var(--manual-copper); font-weight: 650; font-size: .86rem; text-underline-offset: .22em;
 }
-.manual-jumps a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .85rem; background: var(--manual-surface); border: 1px solid var(--manual-line); border-radius: .3rem; text-decoration: none; }
-.manual-jumps a:is(:hover, :focus-visible) { border-color: var(--manual-copper); background: var(--manual-tint); }
+stage-guide [data-stage-panel][hidden] { display: none; }
+stage-guide :is(.stage-condition, .stage-tactics) > strong:first-child {
+  display: block; color: var(--sl-color-white); font-size: 1.02rem; font-weight: 700;
+}
+stage-guide .stage-condition { padding: .7rem 1rem; background: var(--manual-tint); border-inline-start: 3px solid var(--manual-copper); }
+stage-guide :is(.stage-condition, .stage-tactics) > p:first-of-type { margin-top: .2rem; }
+stage-guide .stage-tactics { margin-block: 1.2rem; }
+stage-guide .stage-fold {
+  margin-block: .45rem; padding: 0; border: 1px solid var(--manual-line); border-radius: .25rem; background: var(--manual-surface);
+}
+stage-guide .stage-fold > summary { margin: 0; padding: .55rem .85rem; color: var(--sl-color-white); cursor: pointer; font-weight: 650; }
+stage-guide .stage-fold[open] { padding: 0 .85rem .85rem; }
+stage-guide .stage-fold[open] > summary { margin-inline: -.85rem; margin-bottom: .6rem; border-bottom: 1px solid var(--manual-line); }
+stage-guide [data-stage-panel] :is([id], .sl-heading-wrapper) { scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1rem); }
 .manual-decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.8rem), 1fr)); gap: .65rem; }
 .manual-decisions > div { display: flex; flex-direction: column; margin: 0; padding: .85rem 1rem; background: var(--manual-surface); border: 1px solid var(--manual-line); border-top: 3px solid var(--manual-copper); border-radius: .25rem; }
 .manual-decisions dt { color: var(--manual-copper); font-size: .8rem; font-weight: 650; }
@@ -72,8 +83,6 @@ html:has(.handbook-heading) {
   html:has(.handbook-heading) .sl-markdown-content table :is(td, th):not(:first-child) { min-width: 10rem; }
 }
 @media (max-width: 35rem) {
-  .manual-jumps { gap: .35rem; }
-  .manual-jumps a { padding-inline: .45rem; }
   html:has(.handbook-heading) {
     --sl-nav-gap: .5rem;
     --sl-mobile-toc-height: 2.75rem;

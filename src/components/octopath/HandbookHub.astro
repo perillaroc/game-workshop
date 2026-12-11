@@ -45,6 +45,7 @@ const companions = handbook.companions;
         </li>)}</ul>
         <p class="matches" role="status"></p>
       </companion-lookup>
+      <a class="job-index" href={guide + 'protagonist/'}>主角八职业与转职 <Icon name="arrow" size={15} /></a>
     </section>
     <section id="equipment" class="lookup">
       <div class="hub-heading"><h2>装备与精粹</h2></div>
@@ -125,6 +126,7 @@ const companions = handbook.companions;
   companion-lookup li a, .equipment-links a { color: var(--ink); min-height: 2.75rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
   companion-lookup .matches { color: var(--muted); font-size: .85rem; }
   companion-lookup .matches:not(:empty) { margin-top: .65rem; }
+  .job-index { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; margin-top: .3rem; }
   .equipment-links a:last-child { border: 0; }
   .full-index { margin-top: clamp(2rem,4vw,4rem); }
   .index-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1rem; align-items: start; }

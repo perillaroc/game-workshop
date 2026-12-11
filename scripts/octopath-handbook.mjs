@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { guide, indexBook } from './octopath-source.mjs';
 import { importParties } from './octopath-parties.mjs';
 import { importTraining } from './octopath-training.mjs';
-import { samplePages } from './octopath-samples.mjs';
+import { handbookPages } from './octopath-pages.mjs';
 import { guideRedirects } from './guide-redirects.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -80,7 +80,7 @@ export function compileHandbook(source, filename, directory, inventory, baseline
     stages, formations, companions, jobs, variants, sections };
 }
 
-// Prepare every replacement before publishing. The JSON is published last and can regenerate both sample files.
+// Prepare every replacement before publishing. The JSON is published last and can regenerate the managed pages.
 function writeBatch(changes) {
   const prepared = [], applied = [];
   try {
@@ -128,13 +128,13 @@ function publish(directory, snapshot, compiled) {
       }
     }
   }
-  const samples = samplePages(data);
+  const pages = handbookPages(data);
   const changes = new Map();
   function filename(route) {
-    if (!/^\/games\/octopath-traveler-0\/guide\/(?:teams|characters)\/[a-z0-9-]+\/$/.test(route)) throw new Error('无效的样板页地址 ' + route);
+    if (!/^\/games\/octopath-traveler-0\/guide\/(?:teams|characters)\/[a-z0-9-]+\/$/.test(route)) throw new Error('无效的手册页地址 ' + route);
     return path.join(directory, route.slice(guide.length, -1) + '.mdx');
   }
-  for (const [route, content] of samples) {
+  for (const [route, content] of pages) {
     const file = filename(route);
     if (existsSync(file.replace(/\.mdx$/, '.md')) || (existsSync(file) && !read(file).includes('# 本文由攻略原稿生成。'))) {
       throw new Error('生成目标已由其他页面占用 ' + route);
@@ -142,7 +142,7 @@ function publish(directory, snapshot, compiled) {
     changes.set(file, content);
   }
   for (const old of previous?.managedPages ?? []) {
-    if (samples.has(old)) continue;
+    if (pages.has(old)) continue;
     const redirect = redirects[old];
     if (!redirect || !Object.values(data.sections).some(s => s.href === redirect || s.href.split('#')[0] === redirect)) {
       throw new Error('退役的生成页需要登记旧地址与有效的新目标 ' + old);
@@ -152,7 +152,7 @@ function publish(directory, snapshot, compiled) {
     changes.set(file, null);
   }
   if (compiled) {
-    data.managedPages = [...samples.keys()];
+    data.managedPages = [...pages.keys()];
     changes.set(snapshot, JSON.stringify(data, null, 2) + '\n');
   }
   writeBatch(changes);

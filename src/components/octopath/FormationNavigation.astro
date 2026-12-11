@@ -1,8 +1,140 @@
 ---
 import handbook from '../../data/octopath-handbook.json';
 interface Props { stage: string }
-const choices = handbook.formations.filter(f => f.stage === Astro.props.stage);
+const stage = handbook.stages.find(s => s.number === Astro.props.stage)!;
+const formations = handbook.formations.filter(f => f.stage === stage.number);
+const seen = new Set<string>();
+const groups = stage.groups.map(group => ({
+  label: group.label,
+  entries: group.entries.flatMap(entry => {
+    if (seen.has(entry.number)) return [];
+    seen.add(entry.number);
+    const formation = formations.find(f => f.number === entry.number);
+    return [{ key: entry.number, hash: '#' + entry.href.split('#')[1],
+      label: formation?.label || entry.label, note: !formation }];
+  }),
+})).filter(group => group.entries.length);
 ---
-<nav class="manual-jumps not-content" aria-label="按队伍人数选阵容">
-  {choices.map(team => <a href={'#' + team.id}>{team.label}</a>)}
-</nav>
+<stage-guide data-compact={seen.size > 3 || undefined}>
+  <nav class="picker not-content" aria-label="选择本阶段阵容">
+    <div class="picker-heading">
+      <strong>选择阵容</strong><span>{formations.length} 套开战阵容</span>
+      <button type="button" data-copy hidden>复制所选链接</button>
+    </div>
+    <div class="choices">
+      {groups.map(group => <div class="group">
+        {groups.length > 1 && <span class="group-label">{group.label}</span>}
+        <div class="options">{group.entries.map(entry =>
+          <a href={entry.hash} data-choice={entry.key}>{entry.label}{entry.note && !entry.label.includes('剧透') && '（含剧透）'}</a>
+        )}</div>
+      </div>)}
+    </div>
+    <select aria-label="选择阵容或剧情说明" class="compact-picker">
+      {groups.map(group => <optgroup label={group.label}>
+        {group.entries.map(entry => <option value={entry.key}>{entry.label}{entry.note && !entry.label.includes('剧透') && '（含剧透）'}</option>)}
+      </optgroup>)}
+    </select>
+    <span class="copy-status" role="status"></span>
+    <input class="share-url" aria-label="所选内容的分享地址" readonly hidden />
+  </nav>
+  <slot />
+</stage-guide>
+
+<script>
+  class StageGuide extends HTMLElement {
+    private events?: AbortController;
+
+    connectedCallback() {
+      this.events?.abort();
+      this.events = new AbortController();
+      const events = { signal: this.events.signal };
+      const panels = [...this.querySelectorAll<HTMLElement>('[data-stage-panel]')];
+      const links = [...this.querySelectorAll<HTMLAnchorElement>('a[data-choice]')];
+      const select = this.querySelector('select')!;
+      const copy = this.querySelector<HTMLButtonElement>('[data-copy]')!;
+      const urlField = this.querySelector<HTMLInputElement>('.share-url')!;
+      const status = this.querySelector<HTMLElement>('[role="status"]')!;
+
+      function update(scroll: boolean) {
+        let target: HTMLElement | null = null;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Malformed incoming fragment. */ }
+        const selected = target?.closest<HTMLElement>('[data-stage-panel]') ?? panels[0];
+        for (const panel of panels) panel.hidden = panel !== selected;
+        select.value = selected.dataset.stagePanel!;
+        for (const link of links) {
+          if (link.dataset.choice === select.value) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+        urlField.hidden = true;
+        status.textContent = '';
+        if (target && selected.contains(target)) {
+          for (let node = target.parentElement; node && node !== selected; node = node.parentElement) {
+            if (node instanceof HTMLDetailsElement) node.open = true;
+          }
+          if (scroll) target.scrollIntoView({ block: 'start' });
+        }
+      }
+
+      function choose(link: HTMLAnchorElement) {
+        if (location.hash !== link.hash) history.pushState(null, '', link.href);
+        update(false);
+      }
+      for (const link of links) link.addEventListener('click', event => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        choose(link);
+      }, events);
+      select.addEventListener('change', () => choose(links.find(a => a.dataset.choice === select.value)!), events);
+      window.addEventListener('hashchange', () => update(true), events);
+      copy.addEventListener('click', async () => {
+        const url = links.find(a => a.dataset.choice === select.value)!.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = '链接已复制';
+        } catch {
+          urlField.value = url;
+          urlField.hidden = false;
+          urlField.focus();
+          urlField.select();
+          status.textContent = '请复制下方地址';
+        }
+      }, events);
+      this.dataset.ready = '';
+      copy.hidden = false;
+      update(true);
+    }
+
+    disconnectedCallback() { this.events?.abort(); }
+  }
+  if (!customElements.get('stage-guide')) customElements.define('stage-guide', StageGuide);
+</script>
+
+<style>
+  stage-guide { display: block; container-type: inline-size; }
+  .picker { padding: .9rem 1rem 1rem; border: 1px solid var(--manual-line); border-top: 3px solid var(--manual-forest); border-radius: .35rem; background: var(--manual-surface); }
+  .picker-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .65rem; }
+  .picker-heading strong { color: var(--sl-color-white); font-size: 1.05rem; }
+  .picker-heading span, .group-label, .copy-status { color: var(--manual-muted); font-size: .82rem; }
+  .picker-heading button { margin-inline-start: auto; padding: .3rem 0; color: var(--manual-copper); font: inherit; font-size: .82rem; background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: .22em; }
+  .choices { margin-top: .65rem; }
+  .group { display: flex; align-items: baseline; gap: .7rem; }
+  .group + .group { margin-top: .45rem; padding-top: .45rem; border-top: 1px solid var(--manual-line); }
+  .group-label { flex: 0 0 6em; font-weight: 650; }
+  .options { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .options a, .compact-picker { border: 1px solid var(--manual-line); border-radius: .3rem; background: var(--sl-color-bg); color: var(--sl-color-white); font-size: .9rem; }
+  .options a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .25rem .7rem; text-decoration: none; }
+  .options a:is(:hover, :focus-visible) { border-color: var(--manual-copper); }
+  .options a[aria-current] { background: var(--manual-forest); border-color: var(--manual-forest); color: #fff9e9; font-weight: 650; }
+  .compact-picker { display: none; width: 100%; min-height: 2.75rem; margin-top: .5rem; padding: .35rem .5rem; font-family: inherit; }
+  .share-url { width: 100%; padding: .4rem; font: inherit; }
+  .copy-status:not(:empty) { display: block; margin-top: .4rem; }
+  @container (max-width: 35rem) {
+    .picker { padding: .6rem .75rem .75rem; }
+    .group { display: block; }
+    .group-label { display: block; margin-bottom: .25rem; }
+    stage-guide[data-ready][data-compact] .compact-picker { display: block; }
+    stage-guide[data-ready][data-compact] .choices { display: none; }
+    .options a { min-height: 2.75rem; padding-inline: .5rem; }
+    .picker-heading button { min-height: 2.75rem; }
+  }
+</style>
