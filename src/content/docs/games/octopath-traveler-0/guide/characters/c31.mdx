@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C31"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-30-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-30-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">二连斩</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-二连斩" data-pagefind-title={"二连斩"}><strong class="skill-name" data-pagefind-weight="6">二连斩</strong><span class="skill-cost">8 SP</span></summary>
 
 单体两段剑攻击。低耗削盾主力，日常不必总用昂贵三段技
 
@@ -105,7 +107,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">铁壁</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-铁壁" data-pagefind-title={"铁壁"}><strong class="skill-name" data-pagefind-weight="6">铁壁</strong><span class="skill-cost">6 SP</span></summary>
 
 自身物防提升三回合。准备承伤前施放，而非重伤后才开始准备
 
@@ -118,7 +120,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">挑衅</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-挑衅" data-pagefind-title={"挑衅"}><strong class="skill-name" data-pagefind-weight="6">挑衅</strong><span class="skill-cost">6 SP</span></summary>
 
 三回合内使敌人更容易锁定自己。用于适合吸引的攻击，不能消除群体伤害
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">统率命令·攻击</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-统率命令攻击" data-pagefind-title={"统率命令·攻击"}><strong class="skill-name" data-pagefind-weight="6">统率命令·攻击</strong><span class="skill-cost">12 SP</span></summary>
 
 前排或后排整排物攻提升两回合。给即将出手的一排准备
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">二连击</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-二连击" data-pagefind-title={"二连击"}><strong class="skill-name" data-pagefind-weight="6">二连击</strong><span class="skill-cost">18 SP</span></summary>
 
 单体两段弓攻击。剑弱点不适用时补弓削盾
 
@@ -157,7 +159,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">统率命令·防壁</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-统率命令防壁" data-pagefind-title={"统率命令·防壁"}><strong class="skill-name" data-pagefind-weight="6">统率命令·防壁</strong><span class="skill-cost">12 SP</span></summary>
 
 前排或后排整排物防提升两回合。群体物理威胁前保护整排
 
@@ -170,7 +172,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">高洁的斩击</strong><span class="skill-cost">45 SP</span></summary>
+<summary id="skill-高洁的斩击" data-pagefind-title={"高洁的斩击"}><strong class="skill-name" data-pagefind-weight="6">高洁的斩击</strong><span class="skill-cost">45 SP</span></summary>
 
 单体三段大量剑伤害。既可补三盾，也可用于破防后的输出
 
@@ -197,7 +199,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 必杀适合在敌人危险阶段之前准备。若等到她已被限制行动或倒下，保留的必杀槽就无法救场。使用后还应由另一列提供治疗，让一次保命真正转化为重新组织队伍的机会。
 
 <details class="stage-fold">
-<summary>阵容中的支援用法</summary>
+<summary id="section-5-30-4-阵容中的支援用法" data-pagefind-title="5.30.4　阵容中的支援用法">阵容中的支援用法</summary>
 
 **② 艾特里克斯／斯蒂娅**　艾特里克斯用「挑衅」接可吸引的单体攻击，或用「统率命令·防壁」护一排。斯蒂娅留后且已开「黄金绿叶」才保护她。护卫与后卫交换时另有「追随反击」的掩护条件，见下方详解。 [搭档详解 1.7.1.1](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-1) [开战站位](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1)
 

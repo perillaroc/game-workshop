@@ -11,8 +11,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const { games, docs } = await getCatalog();
   const game = games.find(entry => entry.id === gameId);
   const path = docUrl(route.entry.id);
-  function link(label: string, href: string) {
-    return { type: 'link' as const, label, href, isCurrent: path === href, attrs: {}, badge: undefined };
+  function link(label: string, href: string, attrs: Record<string, string> = {}) {
+    return { type: 'link' as const, label, href, isCurrent: path === href, attrs, badge: undefined };
   }
   function sidebar(node: GuideNode): StarlightRouteData['sidebar'][number] {
     if (node.type === 'link') return link(node.label, node.href);
@@ -32,10 +32,10 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     const stage = handbook.stages.find(s => s.href === path);
     const actor = handbook.companions.find(c => c.href.split('#')[0] === path);
     const formations = stage ? handbook.formations.filter(f => f.stage === stage.number) : [];
-    const members = new Map<string, string>();
+    const members = new Map<string, { name: string; href: string; identity: string }>();
     for (const formation of formations) {
       for (const member of formation.columns.flat()) {
-        if (member) members.set(member.href.split('#')[0], member.name);
+        if (member) members.set(member.identity, member);
       }
     }
     route.sidebar = [
@@ -43,9 +43,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       ...(actor ? [link(actor.name + '培养', path)] : []),
       ...(stage ? [link(stage.name + '配队', stage.href),
         { type: 'group' as const, label: '本阶段阵容', collapsed: false, badge: undefined,
-          entries: formations.map(f => link(f.label, f.href)) },
+          entries: formations.map(f => link(f.label, f.href, { 'data-stage-formation': f.id })) },
         { type: 'group' as const, label: '本阶段队员', collapsed: true, badge: undefined,
-          entries: [...members].map(([href, name]) => link(name, href)) }] : []),
+          entries: [...members.values()].map(member => link(member.name, member.href, { 'data-stage-member': member.identity })) }] : []),
       ...(actor?.openingPositions.length ? [{ type: 'group' as const, label: '参战阵容', collapsed: true, badge: undefined,
         entries: formationsFor(actor.identity).map(f => link(f.label, f.href)) }] : []),
       link('其他存档进度', hub + '#party-stages'),
@@ -59,6 +59,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   route.pagination = { prev: pageAt(-1), next: pageAt(1) };
   route.head = [
     ...route.head,
+    ...(!context.site && route.entry.data.handbook ? [{ tag: 'link' as const, attrs: { rel: 'canonical', href: path } }] : []),
     { tag: 'meta', attrs: { 'data-pagefind-filter': 'game[content]', content: gameId } },
     { tag: 'meta', attrs: { 'data-pagefind-meta': 'kind[content]', content: 'guide' } },
   ];

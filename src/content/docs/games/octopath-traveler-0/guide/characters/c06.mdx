@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C06"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-5-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-5-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -94,7 +96,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">应急处理</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-应急处理" data-pagefind-title={"应急处理"}><strong class="skill-name" data-pagefind-weight="6">应急处理</strong><span class="skill-cost">6 SP</span></summary>
 
 恢复单个队友HP
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">中毒劈</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-中毒劈" data-pagefind-title={"中毒劈"}><strong class="skill-name" data-pagefind-weight="6">中毒劈</strong><span class="skill-cost">18 SP</span></summary>
 
 单体斧攻击，概率中毒2回合
 
@@ -124,7 +126,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">麻痹处方</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-麻痹处方" data-pagefind-title={"麻痹处方"}><strong class="skill-name" data-pagefind-weight="6">麻痹处方</strong><span class="skill-cost">9 SP</span></summary>
 
 概率使单敌麻痹2回合
 
@@ -139,7 +141,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">救护处理</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-救护处理" data-pagefind-title={"救护处理"}><strong class="skill-name" data-pagefind-weight="6">救护处理</strong><span class="skill-cost">6 SP</span></summary>
 
 恢复单友HP，随后自己退到后排
 
@@ -154,7 +156,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">稍作休息</strong><span class="skill-cost">0 SP</span></summary>
+<summary id="skill-稍作休息" data-pagefind-title={"稍作休息"}><strong class="skill-name" data-pagefind-weight="6">稍作休息</strong><span class="skill-cost">0 SP</span></summary>
 
 恢复自己HP、SP并解除异常
 
@@ -169,7 +171,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">二连断</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-二连断" data-pagefind-title={"二连断"}><strong class="skill-name" data-pagefind-weight="6">二连断</strong><span class="skill-cost">18 SP</span></summary>
 
 指定单敌斧2击
 
@@ -184,7 +186,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">SP传递</strong><span class="skill-cost">按当前SP结算</span></summary>
+<summary id="skill-sp传递" data-pagefind-title={"SP传递"}><strong class="skill-name" data-pagefind-weight="6">SP传递</strong><span class="skill-cost">按当前SP结算</span></summary>
 
 按当前SP结算。未增幅给予单友当前值的50%
 

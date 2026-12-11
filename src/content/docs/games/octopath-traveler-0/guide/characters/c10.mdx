@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C10"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-9-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-9-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -91,7 +93,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">净火</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-净火" data-pagefind-title={"净火"}><strong class="skill-name" data-pagefind-weight="6">净火</strong><span class="skill-cost">11 SP</span></summary>
 
 单体一次火伤害，定点补火弱点或收尾。增幅提高伤害，不增加段数。想稳定打指定目标时比随机火攻击更直接。低至中优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753311)
 
@@ -102,7 +104,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">防壁轻纱</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-防壁轻纱" data-pagefind-title={"防壁轻纱"}><strong class="skill-name" data-pagefind-weight="6">防壁轻纱</strong><span class="skill-cost">9 SP</span></summary>
 
 给一名队员提高物防，持续按增幅档位为2、4、6、8回合。适合保护明确的承伤者。对纯法术威胁不要误当属防强化。中等优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753198)
 
@@ -113,7 +115,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">恢复魔法</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-恢复魔法" data-pagefind-title={"恢复魔法"}><strong class="skill-name" data-pagefind-weight="6">恢复魔法</strong><span class="skill-cost">12 SP</span></summary>
 
 恢复整排前卫或整排后卫的HP。它不是一次治疗八人。操作时要选对受伤的一排。增幅用来扩大恢复量，优先保证下一击前不倒人。核心优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753219)
 
@@ -126,7 +128,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">乱扇伏击</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-乱扇伏击" data-pagefind-title={"乱扇伏击"}><strong class="skill-name" data-pagefind-weight="6">乱扇伏击</strong><span class="skill-cost">14 SP</span></summary>
 
 对随机目标进行两次扇攻击。单个敌人时两击集中，多敌时可能分散。不要用它保证打中指定残盾敌人两次。增幅不增加两段。需要扇破防时学习。可生成精粹。[随机两段机制与资格](https://appmedia.jp/octopathtraveler0/79552196)
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">横扫</strong><span class="skill-cost">34 SP</span></summary>
+<summary id="skill-横扫" data-pagefind-title={"横扫"}><strong class="skill-name" data-pagefind-weight="6">横扫</strong><span class="skill-cost">34 SP</span></summary>
 
 选择可用武器进行全体攻击，皮乌斯主要利用杖或扇覆盖。适合多目标同时弱相应武器的场合，单体战耗费偏高。增幅不等于多段攻击，学习靠后。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753326)
 
@@ -148,7 +150,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">审判之炎</strong><span class="skill-cost">13 SP</span></summary>
+<summary id="skill-审判之炎" data-pagefind-title={"审判之炎"}><strong class="skill-name" data-pagefind-weight="6">审判之炎</strong><span class="skill-cost">13 SP</span></summary>
 
 随机两次火伤害，面对单个火弱点首领很划算。多敌场景则不保证两击落点。优先于为伤害而频繁使用横扫，增幅提高威力。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753300)
 
@@ -159,7 +161,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">守护之圣盾</strong><span class="skill-cost">20 SP</span></summary>
+<summary id="skill-守护之圣盾" data-pagefind-title={"守护之圣盾"}><strong class="skill-name" data-pagefind-weight="6">守护之圣盾</strong><span class="skill-cost">20 SP</span></summary>
 
 给一名队员保护，使下一次承受的伤害降低50%。这是下一击型防护，不能当持续两回合全伤害减半。多段技能也不应按整套攻击全挡计算。危险单击前有价值，增幅具体强化以菜单预览为准。按首领需求学习。不能从他生成精粹。[技能](https://game8.jp/octopathtraveler0/753135)
 
@@ -181,7 +183,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 **正义的天秤**同时降低敌方全体物防、属防，并提高我方全体物攻、属攻。基础敌方削弱2回合、我方强化4回合，升级延长持续。训练所二级并学全自有战斗技能后，它能让一次行动服务物理与法术两路输出。它不降低敌方攻击，不能替代防御减伤准备。[必杀](https://game8.jp/octopathtraveler0/748131)
 
 <details class="stage-fold">
-<summary>阵容中的支援用法</summary>
+<summary id="section-5-9-4-阵容中的支援用法" data-pagefind-title="5.9.4　阵容中的支援用法">阵容中的支援用法</summary>
 
 **④ 皮乌斯／斯蒂娅**　皮乌斯花 12 SP 立即恢复选定的一排。斯蒂娅留后且已开「黄金绿叶」，皮乌斯免异常。换斯蒂娅到前面供点，若皮乌斯已开「[后方恢复支援](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%90%8E%E6%96%B9%E6%81%A2%E5%A4%8D%E6%94%AF%E6%8F%B4)」，这时由他给她持续回血。 [搭档详解 1.2.2.1](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2-1) [开战站位](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2)
 

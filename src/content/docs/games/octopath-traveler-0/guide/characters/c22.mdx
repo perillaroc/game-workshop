@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C22"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-21-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-21-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -90,7 +92,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">横一字斩</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-横一字斩" data-pagefind-title={"横一字斩"}><strong class="skill-name" data-pagefind-weight="6">横一字斩</strong><span class="skill-cost">14 SP</span></summary>
 
 初始已学。以剑攻击敌方全体，多个敌人弱剑时可同时削盾。只剩一名敌人时可用普通攻击，或用已学的十字斩集中输出。
 
@@ -103,7 +105,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">蓄力</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-蓄力" data-pagefind-title={"蓄力"}><strong class="skill-name" data-pagefind-weight="6">蓄力</strong><span class="skill-cost">6 SP</span></summary>
 
 初始已学。自身物攻提高，基础持续三回合。破防前一轮有空档、其他列又没空增攻时使用。短战可直接攻击。
 
@@ -116,7 +118,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">一番枪</strong><span class="skill-cost">9SP</span></summary>
+<summary id="skill-一番枪" data-pagefind-title={"一番枪"}><strong class="skill-name" data-pagefind-weight="6">一番枪</strong><span class="skill-cost">9SP</span></summary>
 
 单体枪伤，并使下一回合更早行动。收益在下一轮，不能把它解释为本轮已经来不及的破防补救。学习优先级：需要调整行动时。
 
@@ -129,7 +131,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">挑衅</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-挑衅" data-pagefind-title={"挑衅"}><strong class="skill-name" data-pagefind-weight="6">挑衅</strong><span class="skill-cost">6 SP</span></summary>
 
 护队路线优先学习。让敌方全体更容易瞄准自己，基础持续三回合。面对全体攻击，另列仍要准备群疗或防护。
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">十字斩</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-十字斩" data-pagefind-title={"十字斩"}><strong class="skill-name" data-pagefind-weight="6">十字斩</strong><span class="skill-cost">12 SP</span></summary>
 
 单体剑输出路线优先学习。对指定敌人造成一段剑伤，适合收尾或破防期输出。需要连削多盾时交给剑连击手。
 
@@ -155,7 +157,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">铁壁</strong><span class="skill-cost">6SP</span></summary>
+<summary id="skill-铁壁" data-pagefind-title={"铁壁"}><strong class="skill-name" data-pagefind-weight="6">铁壁</strong><span class="skill-cost">6SP</span></summary>
 
 自身物防上升，基础三回合。先于物理重压准备，面对属性主攻则不能独自解决生存问题。学习优先级：承伤路线高。
 
@@ -168,7 +170,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">乱刺</strong><span class="skill-cost">29SP</span></summary>
+<summary id="skill-乱刺" data-pagefind-title={"乱刺"}><strong class="skill-name" data-pagefind-weight="6">乱刺</strong><span class="skill-cost">29SP</span></summary>
 
 随机目标枪攻击三至五次。单首领且枪弱点可用时较好集中，多敌时不能保证指定对象吃满。按三段保底安排补刀。此技能不能从欧尔贝克制作精粹。学习优先级：缺枪多段时高。
 

@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C13"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-12-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-12-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -87,7 +89,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">冰冻魔法</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-冰冻魔法" data-pagefind-title={"冰冻魔法"}><strong class="skill-name" data-pagefind-weight="6">冰冻魔法</strong><span class="skill-cost">12 SP</span></summary>
 
 全体一次冰伤害。敌人剩一盾或低阶足够击杀时很省资源。增幅提高伤害，不增加次数。常用基础项。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753291)
 
@@ -98,7 +100,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">风尘魔法</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-风尘魔法" data-pagefind-title={"风尘魔法"}><strong class="skill-name" data-pagefind-weight="6">风尘魔法</strong><span class="skill-cost">12 SP</span></summary>
 
 全体一次风伤害，与冰冻魔法形成第二种覆盖。面对混合弱点先看哪个目标更危险，不要机械交替使用。增幅不增加段数。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753264)
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">横扫</strong><span class="skill-cost">34 SP</span></summary>
+<summary id="skill-横扫" data-pagefind-title={"横扫"}><strong class="skill-name" data-pagefind-weight="6">横扫</strong><span class="skill-cost">34 SP</span></summary>
 
 选择可用武器进行全体攻击，赛卢克可利用书、杖弱点。它是物理攻击工具，不应套用法术属攻评价。消耗较高，通常在多名敌人同时弱对应武器时才考虑。后学。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753326)
 
@@ -120,7 +122,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">调查</strong><span class="skill-cost">1 SP</span></summary>
+<summary id="skill-调查" data-pagefind-title={"调查"}><strong class="skill-name" data-pagefind-weight="6">调查</strong><span class="skill-cost">1 SP</span></summary>
 
 揭示指定敌人一个弱点并显示HP。新首领战能帮助决定是否已经进入收尾阶段。信息已经足够时让出行动。增幅详细档位不作为必需策略前提。按需求使用。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753141)
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">灵光一闪</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-灵光一闪" data-pagefind-title={"灵光一闪"}><strong class="skill-name" data-pagefind-weight="6">灵光一闪</strong><span class="skill-cost">6 SP</span></summary>
 
 自己获得两种随机能力强化，持续2、4、6、8回合。抽到合适强化才有价值，增幅只延长持续，不保证属攻效果。无事可做时尝试，不能让预定爆发依赖它。低优先。不能从赛卢克生成精粹，虽同名技能可由斯蒂娅转移。[机制与角色资格](https://game8.jp/octopathtraveler0/753176)
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大冰冻魔法</strong><span class="skill-cost">33 SP</span></summary>
+<summary id="skill-大冰冻魔法" data-pagefind-title={"大冰冻魔法"}><strong class="skill-name" data-pagefind-weight="6">大冰冻魔法</strong><span class="skill-cost">33 SP</span></summary>
 
 全体两次冰伤害。与低阶相比主要多一次攻击，适合同时推进多只冰弱点敌人的护盾。增幅不增加两段。按当前路线优先学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753289)
 
@@ -153,7 +155,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大风尘魔法</strong><span class="skill-cost">33 SP</span></summary>
+<summary id="skill-大风尘魔法" data-pagefind-title={"大风尘魔法"}><strong class="skill-name" data-pagefind-weight="6">大风尘魔法</strong><span class="skill-cost">33 SP</span></summary>
 
 全体两次风伤害，定位同上。队伍已有冰系破防者时可先学风，避免重复投入却缺另一属性。输出增幅应留给敌人破防之后。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753262)
 

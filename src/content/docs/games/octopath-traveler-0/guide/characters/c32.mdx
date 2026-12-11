@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C32"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-31-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-31-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">十字斩</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-十字斩" data-pagefind-title={"十字斩"}><strong class="skill-name" data-pagefind-weight="6">十字斩</strong><span class="skill-cost">12 SP</span></summary>
 
 单体剑攻击。低耗补刀，名称不代表两段
 
@@ -105,7 +107,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">神圣之光</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-神圣之光" data-pagefind-title={"神圣之光"}><strong class="skill-name" data-pagefind-weight="6">神圣之光</strong><span class="skill-cost">30 SP</span></summary>
 
 单体光攻击，增幅越高攻击次数越多。适合把增幅投入确定目标的光削盾
 
@@ -118,7 +120,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">专心</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-专心" data-pagefind-title={"专心"}><strong class="skill-name" data-pagefind-weight="6">专心</strong><span class="skill-cost">6 SP</span></summary>
 
 自身物攻与属攻提升三回合。队友尚未覆盖强化时使用
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">破坏槌</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-破坏槌" data-pagefind-title={"破坏槌"}><strong class="skill-name" data-pagefind-weight="6">破坏槌</strong><span class="skill-cost">30 SP</span></summary>
 
 单体大量杖伤害。针对杖弱点的物理选项，不当作恢复法术
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">圣火的保佑</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-圣火的保佑" data-pagefind-title={"圣火的保佑"}><strong class="skill-name" data-pagefind-weight="6">圣火的保佑</strong><span class="skill-cost">8 SP</span></summary>
 
 自身两回合生命值与SP恢复效果。用于持续战准备，不等同于瞬间全回复
 
@@ -157,7 +159,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">圣宿火</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-圣宿火" data-pagefind-title={"圣宿火"}><strong class="skill-name" data-pagefind-weight="6">圣宿火</strong><span class="skill-cost">8 SP</span></summary>
 
 自身三回合内物理攻击可利用光弱点。在相应削盾或输出前准备
 
@@ -170,7 +172,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">真空斩</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-真空斩" data-pagefind-title={"真空斩"}><strong class="skill-name" data-pagefind-weight="6">真空斩</strong><span class="skill-cost">30 SP</span></summary>
 
 单体大量剑伤害。破防后物理输出主力之一
 

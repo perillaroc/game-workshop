@@ -1,0 +1,36 @@
+---
+interface Props { skills: string }
+---
+<training-navigation>
+  <nav class="training-shortcuts not-content" aria-label="培养速查" data-pagefind-ignore>
+    <a href={Astro.props.skills}>战斗技能</a>
+    <a href="#party-index-title" data-return>阵容与搭档</a>
+  </nav>
+</training-navigation>
+
+<script>
+  import { watchHandbookFragment } from '../../lib/handbook-fragment';
+
+  class TrainingNavigation extends HTMLElement {
+    private events?: AbortController;
+
+    connectedCallback() {
+      this.events?.abort();
+      this.events = new AbortController();
+      const origins = new URLSearchParams(location.search).getAll('formation');
+      const rows = document.querySelectorAll<HTMLElement>('.party-index li[data-formation]');
+      const source = origins.length === 1 && Array.from(rows).find(row => row.dataset.formation === origins[0]);
+      const destination = source && source.querySelector<HTMLAnchorElement>('.party-name');
+      if (destination) {
+        const link = this.querySelector<HTMLAnchorElement>('[data-return]')!;
+        link.href = destination.href;
+        link.textContent = '返回' + destination.textContent.trim();
+        this.dataset.hasSource = '';
+      }
+      watchHandbookFragment(this.events.signal);
+    }
+
+    disconnectedCallback() { this.events?.abort(); }
+  }
+  if (!customElements.get('training-navigation')) customElements.define('training-navigation', TrainingNavigation);
+</script>

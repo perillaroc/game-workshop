@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C05"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-4-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-4-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">煽动</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-煽动" data-pagefind-title={"煽动"}><strong class="skill-name" data-pagefind-weight="6">煽动</strong><span class="skill-cost">18 SP</span></summary>
 
 敌全体更容易攻击自己、命中下降，均3回合
 
@@ -107,7 +109,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">双暴刺</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-双暴刺" data-pagefind-title={"双暴刺"}><strong class="skill-name" data-pagefind-weight="6">双暴刺</strong><span class="skill-cost">8 SP</span></summary>
 
 随机短剑2击，容易暴击
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">神速</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-神速" data-pagefind-title={"神速"}><strong class="skill-name" data-pagefind-weight="6">神速</strong><span class="skill-cost">6 SP</span></summary>
 
 自身速度、回避提高3回合
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">乱斩</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-乱斩" data-pagefind-title={"乱斩"}><strong class="skill-name" data-pagefind-weight="6">乱斩</strong><span class="skill-cost">14 SP</span></summary>
 
 随机剑2击
 
@@ -152,7 +154,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">紧急回避</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-紧急回避" data-pagefind-title={"紧急回避"}><strong class="skill-name" data-pagefind-weight="6">紧急回避</strong><span class="skill-cost">15 SP</span></summary>
 
 自身必定回避物理攻击1次
 
@@ -167,7 +169,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">宽刃暴刺</strong><span class="skill-cost">34 SP</span></summary>
+<summary id="skill-宽刃暴刺" data-pagefind-title={"宽刃暴刺"}><strong class="skill-name" data-pagefind-weight="6">宽刃暴刺</strong><span class="skill-cost">34 SP</span></summary>
 
 全体短剑1击，容易暴击
 
@@ -182,7 +184,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">三暴刺</strong><span class="skill-cost">26 SP</span></summary>
+<summary id="skill-三暴刺" data-pagefind-title={"三暴刺"}><strong class="skill-name" data-pagefind-weight="6">三暴刺</strong><span class="skill-cost">26 SP</span></summary>
 
 随机短剑3击，容易暴击
 

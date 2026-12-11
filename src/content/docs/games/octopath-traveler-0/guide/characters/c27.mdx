@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C27"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-26-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-26-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -94,7 +96,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">双刃</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-双刃" data-pagefind-title={"双刃"}><strong class="skill-name" data-pagefind-weight="6">双刃</strong><span class="skill-cost">8 SP</span></summary>
 
 单体短剑两次
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">漏洞百出</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-漏洞百出" data-pagefind-title={"漏洞百出"}><strong class="skill-name" data-pagefind-weight="6">漏洞百出</strong><span class="skill-cost">6 SP</span></summary>
 
 单体物防与属防下降两回合
 
@@ -124,7 +126,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">闪避</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-闪避" data-pagefind-title={"闪避"}><strong class="skill-name" data-pagefind-weight="6">闪避</strong><span class="skill-cost">6 SP</span></summary>
 
 自身回避提升三回合
 
@@ -139,7 +141,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">三刃</strong><span class="skill-cost">27 SP</span></summary>
+<summary id="skill-三刃" data-pagefind-title={"三刃"}><strong class="skill-name" data-pagefind-weight="6">三刃</strong><span class="skill-cost">27 SP</span></summary>
 
 单体短剑三次
 
@@ -154,7 +156,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">宽刃暴刺</strong><span class="skill-cost">34 SP</span></summary>
+<summary id="skill-宽刃暴刺" data-pagefind-title={"宽刃暴刺"}><strong class="skill-name" data-pagefind-weight="6">宽刃暴刺</strong><span class="skill-cost">34 SP</span></summary>
 
 全体短剑攻击，较易暴击
 
@@ -169,7 +171,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">暴星短剑</strong><span class="skill-cost">35 SP</span></summary>
+<summary id="skill-暴星短剑" data-pagefind-title={"暴星短剑"}><strong class="skill-name" data-pagefind-weight="6">暴星短剑</strong><span class="skill-cost">35 SP</span></summary>
 
 单体短剑大伤害，满足回合内首次行动条件时强化
 
@@ -184,7 +186,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">暴怒之剑</strong><span class="skill-cost">29 SP</span></summary>
+<summary id="skill-暴怒之剑" data-pagefind-title={"暴怒之剑"}><strong class="skill-name" data-pagefind-weight="6">暴怒之剑</strong><span class="skill-cost">29 SP</span></summary>
 
 单体短剑四次，自身承受最大生命值10%的反作用伤害
 

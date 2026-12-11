@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C20"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-19-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-19-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">收钱</strong><span class="skill-cost">3 SP</span></summary>
+<summary id="skill-收钱" data-pagefind-title={"收钱"}><strong class="skill-name" data-pagefind-weight="6">收钱</strong><span class="skill-cost">3 SP</span></summary>
 
 从单敌取得金钱
 
@@ -107,7 +109,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">呼风</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-呼风" data-pagefind-title={"呼风"}><strong class="skill-name" data-pagefind-weight="6">呼风</strong><span class="skill-cost">11 SP</span></summary>
 
 单敌风伤害
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">稍作休息</strong><span class="skill-cost">0 SP</span></summary>
+<summary id="skill-稍作休息" data-pagefind-title={"稍作休息"}><strong class="skill-name" data-pagefind-weight="6">稍作休息</strong><span class="skill-cost">0 SP</span></summary>
 
 恢复自身HP、SP并解除异常
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大呼风</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-大呼风" data-pagefind-title={"大呼风"}><strong class="skill-name" data-pagefind-weight="6">大呼风</strong><span class="skill-cost">15 SP</span></summary>
 
 全敌风伤害
 
@@ -152,7 +154,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">BP传递</strong><span class="skill-cost">5 SP</span></summary>
+<summary id="skill-bp传递" data-pagefind-title={"BP传递"}><strong class="skill-name" data-pagefind-weight="6">BP传递</strong><span class="skill-cost">5 SP</span></summary>
 
 单友恢复1BP
 
@@ -167,7 +169,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">紧急回避</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-紧急回避" data-pagefind-title={"紧急回避"}><strong class="skill-name" data-pagefind-weight="6">紧急回避</strong><span class="skill-cost">15 SP</span></summary>
 
 自身物理必闪1次
 
@@ -182,7 +184,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">无双突刺</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-无双突刺" data-pagefind-title={"无双突刺"}><strong class="skill-name" data-pagefind-weight="6">无双突刺</strong><span class="skill-cost">30 SP</span></summary>
 
 单敌枪大伤害
 

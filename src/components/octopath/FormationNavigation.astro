@@ -41,6 +41,8 @@ const groups = stage.groups.map(group => ({
 </stage-guide>
 
 <script>
+  import { watchHandbookFragment } from '../../lib/handbook-fragment';
+
   class StageGuide extends HTMLElement {
     private events?: AbortController;
 
@@ -54,10 +56,12 @@ const groups = stage.groups.map(group => ({
       const copy = this.querySelector<HTMLButtonElement>('[data-copy]')!;
       const urlField = this.querySelector<HTMLInputElement>('.share-url')!;
       const status = this.querySelector<HTMLElement>('[role="status"]')!;
-
-      function update(scroll: boolean) {
-        let target: HTMLElement | null = null;
-        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Malformed incoming fragment. */ }
+      const sidebarChoices = document.querySelectorAll<HTMLAnchorElement>('#starlight__sidebar [data-stage-formation]');
+      const sidebarMembers = Array.from(document.querySelectorAll<HTMLAnchorElement>('#starlight__sidebar [data-stage-member]'),
+        link => ({ link, canonical: link.pathname + link.hash }));
+      this.dataset.ready = '';
+      copy.hidden = false;
+      const update = watchHandbookFragment(events.signal, target => {
         const selected = target?.closest<HTMLElement>('[data-stage-panel]') ?? panels[0];
         for (const panel of panels) panel.hidden = panel !== selected;
         select.value = selected.dataset.stagePanel!;
@@ -65,15 +69,17 @@ const groups = stage.groups.map(group => ({
           if (link.dataset.choice === select.value) link.setAttribute('aria-current', 'true');
           else link.removeAttribute('aria-current');
         }
+        const board = selected.querySelector<HTMLElement>('.formation');
+        for (const link of sidebarChoices) {
+          if (board && link.dataset.stageFormation === board.dataset.formation) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+        const seats = new Map(Array.from(selected.querySelectorAll<HTMLAnchorElement>('.formation a[data-member]'),
+          link => [link.dataset.member, link.getAttribute('href')!]));
+        for (const { link, canonical } of sidebarMembers) link.setAttribute('href', seats.get(link.dataset.stageMember) ?? canonical);
         urlField.hidden = true;
         status.textContent = '';
-        if (target && selected.contains(target)) {
-          for (let node = target.parentElement; node && node !== selected; node = node.parentElement) {
-            if (node instanceof HTMLDetailsElement) node.open = true;
-          }
-          if (scroll) target.scrollIntoView({ block: 'start' });
-        }
-      }
+      });
 
       function choose(link: HTMLAnchorElement) {
         if (location.hash !== link.hash) history.pushState(null, '', link.href);
@@ -85,7 +91,6 @@ const groups = stage.groups.map(group => ({
         choose(link);
       }, events);
       select.addEventListener('change', () => choose(links.find(a => a.dataset.choice === select.value)!), events);
-      window.addEventListener('hashchange', () => update(true), events);
       copy.addEventListener('click', async () => {
         const url = links.find(a => a.dataset.choice === select.value)!.href;
         try {
@@ -99,9 +104,6 @@ const groups = stage.groups.map(group => ({
           status.textContent = '请复制下方地址';
         }
       }, events);
-      this.dataset.ready = '';
-      copy.hidden = false;
-      update(true);
     }
 
     disconnectedCallback() { this.events?.abort(); }

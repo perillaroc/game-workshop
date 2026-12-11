@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C21"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-20-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-20-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -90,7 +92,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">火焰魔法</strong><span class="skill-cost">12SP</span></summary>
+<summary id="skill-火焰魔法" data-pagefind-title={"火焰魔法"}><strong class="skill-name" data-pagefind-weight="6">火焰魔法</strong><span class="skill-cost">12SP</span></summary>
 
 全体单段火伤。对付残余火弱点杂兵、补最后护盾很省资源。并非学了大法术就失去用途。学习优先级：基础常用。
 
@@ -103,7 +105,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">冰冻魔法</strong><span class="skill-cost">12SP</span></summary>
+<summary id="skill-冰冻魔法" data-pagefind-title={"冰冻魔法"}><strong class="skill-name" data-pagefind-weight="6">冰冻魔法</strong><span class="skill-cost">12SP</span></summary>
 
 全体单段冰伤。适合低耗冰打点，先看敌人弱点，不因范围技能就对所有目标强打。学习优先级：基础常用。
 
@@ -116,7 +118,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">雷击魔法</strong><span class="skill-cost">12SP</span></summary>
+<summary id="skill-雷击魔法" data-pagefind-title={"雷击魔法"}><strong class="skill-name" data-pagefind-weight="6">雷击魔法</strong><span class="skill-cost">12SP</span></summary>
 
 全体单段雷伤。与前两种组成清杂覆盖。只需要打一盾时用它，避免每次都花33SP。学习优先级：按区域。
 
@@ -129,7 +131,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">调查</strong><span class="skill-cost">1SP</span></summary>
+<summary id="skill-调查" data-pagefind-title={"调查"}><strong class="skill-name" data-pagefind-weight="6">调查</strong><span class="skill-cost">1SP</span></summary>
 
 显示单体HP并揭示一个弱点。与预习互补，用于补未发现的信息。已知全部弱点时不重复浪费行动。此技能不能由赛拉斯制作精粹。学习优先级：探索方便。
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大火焰魔法</strong><span class="skill-cost">33SP</span></summary>
+<summary id="skill-大火焰魔法" data-pagefind-title={"大火焰魔法"}><strong class="skill-name" data-pagefind-weight="6">大火焰魔法</strong><span class="skill-cost">33SP</span></summary>
 
 全体两段火伤。多目标火弱点时可同时削盾，破防窗口也可用于输出。把连续施放的总消耗算进补给计划。学习优先级：主要火需求时高。
 
@@ -155,7 +157,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大冰冻魔法</strong><span class="skill-cost">33SP</span></summary>
+<summary id="skill-大冰冻魔法" data-pagefind-title={"大冰冻魔法"}><strong class="skill-name" data-pagefind-weight="6">大冰冻魔法</strong><span class="skill-cost">33SP</span></summary>
 
 全体两段冰伤。与其他大法术功能相近，但覆盖不同弱点。可以按当前敌人把它放在大火之前学习。学习优先级：按路线提高。
 
@@ -168,7 +170,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大雷击魔法</strong><span class="skill-cost">33SP</span></summary>
+<summary id="skill-大雷击魔法" data-pagefind-title={"大雷击魔法"}><strong class="skill-name" data-pagefind-weight="6">大雷击魔法</strong><span class="skill-cost">33SP</span></summary>
 
 全体两段雷伤。队伍已经有稳定雷系多段时，可先补火冰缺口。没有对应覆盖时则优先。不能因为拥有三种大法术就保证SP足够轮流使用。
 

@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C26"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-25-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-25-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -94,7 +96,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">五月雨之箭</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-五月雨之箭" data-pagefind-title={"五月雨之箭"}><strong class="skill-name" data-pagefind-weight="6">五月雨之箭</strong><span class="skill-cost">12 SP</span></summary>
 
 随机目标弓攻击5至8次
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">召唤林德</strong><span class="skill-cost">16 SP</span></summary>
+<summary id="skill-召唤林德" data-pagefind-title={"召唤林德"}><strong class="skill-name" data-pagefind-weight="6">召唤林德</strong><span class="skill-cost">16 SP</span></summary>
 
 林德用全体剑或单体枪攻击
 
@@ -124,7 +126,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">雷鸟</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-雷鸟" data-pagefind-title={"雷鸟"}><strong class="skill-name" data-pagefind-weight="6">雷鸟</strong><span class="skill-cost">11 SP</span></summary>
 
 单体雷伤害
 
@@ -139,7 +141,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">会心之箭</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-会心之箭" data-pagefind-title={"会心之箭"}><strong class="skill-name" data-pagefind-weight="6">会心之箭</strong><span class="skill-cost">15 SP</span></summary>
 
 单体弓暴击伤害
 
@@ -154,7 +156,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">黏着捕网</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-黏着捕网" data-pagefind-title={"黏着捕网"}><strong class="skill-name" data-pagefind-weight="6">黏着捕网</strong><span class="skill-cost">9 SP</span></summary>
 
 使敌单体2回合最后行动
 
@@ -169,7 +171,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">箭雨</strong><span class="skill-cost">36 SP</span></summary>
+<summary id="skill-箭雨" data-pagefind-title={"箭雨"}><strong class="skill-name" data-pagefind-weight="6">箭雨</strong><span class="skill-cost">36 SP</span></summary>
 
 敌全体弓攻击5至8次
 
@@ -184,7 +186,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">瞄准目标</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-瞄准目标" data-pagefind-title={"瞄准目标"}><strong class="skill-name" data-pagefind-weight="6">瞄准目标</strong><span class="skill-cost">12 SP</span></summary>
 
 选定前排或后排命中、会心提高2回合
 

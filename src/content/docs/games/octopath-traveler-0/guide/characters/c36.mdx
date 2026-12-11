@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C36"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-35-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-35-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -87,7 +89,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">乱扇伏击</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-乱扇伏击" data-pagefind-title={"乱扇伏击"}><strong class="skill-name" data-pagefind-weight="6">乱扇伏击</strong><span class="skill-cost">14 SP</span></summary>
 
 对随机目标进行两次扇攻击，是低耗削盾选项。只有一个目标时才能稳定集中。多个敌人时不能保证都落在指定首领。增幅增强伤害，不增加两段。可生成精粹。[角色效果表](https://game8.jp/octopathtraveler0/750045)
 
@@ -98,7 +100,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">呼旋风</strong><span class="skill-cost">13 SP</span></summary>
+<summary id="skill-呼旋风" data-pagefind-title={"呼旋风"}><strong class="skill-name" data-pagefind-weight="6">呼旋风</strong><span class="skill-cost">13 SP</span></summary>
 
 随机目标两次风伤害。用于风弱点，不按扇武器物攻评估伤害。同样有分散目标问题。增幅不增加次数，按下一战需要学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753259)
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">溶融之舞</strong><span class="skill-cost">24 SP</span></summary>
+<summary id="skill-溶融之舞" data-pagefind-title={"溶融之舞"}><strong class="skill-name" data-pagefind-weight="6">溶融之舞</strong><span class="skill-cost">24 SP</span></summary>
 
 全体敌人物防、属防下降，持续2、4、6、8回合。物理与法术混合队都能受益，多目标战尤其省动作。增幅延长持续而非提高降防幅度。优先学习，可生成精粹。[技能](https://game8.jp/octopathtraveler0/753155)
 
@@ -120,7 +122,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">冥豹之舞</strong><span class="skill-cost">24 SP</span></summary>
+<summary id="skill-冥豹之舞" data-pagefind-title={"冥豹之舞"}><strong class="skill-name" data-pagefind-weight="6">冥豹之舞</strong><span class="skill-cost">24 SP</span></summary>
 
 选择前排或后排全体，提高物攻与速度，持续2、4、6、8回合。不是只强化一组前后搭档，也不是全八人一起获得。物理队优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753189)
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">乱舞</strong><span class="skill-cost">22 SP</span></summary>
+<summary id="skill-乱舞" data-pagefind-title={"乱舞"}><strong class="skill-name" data-pagefind-weight="6">乱舞</strong><span class="skill-cost">22 SP</span></summary>
 
 随机目标三次扇攻击。比两段技多一段，比四段技省SP。根据剩盾与资源选用。增幅提高伤害，不应改写成三至六段。中期补齐。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753333)
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">蛊惑之舞</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-蛊惑之舞" data-pagefind-title={"蛊惑之舞"}><strong class="skill-name" data-pagefind-weight="6">蛊惑之舞</strong><span class="skill-cost">15 SP</span></summary>
 
 概率给予全体敌人魅惑2回合。只有状态实际成功，后续针对魅惑的联动才成立。不能将首领必吃控制当作前提。按敌人抗性使用，增幅后的细节以菜单为准。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753124)
 
@@ -153,7 +155,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">俘虏乱舞</strong><span class="skill-cost">34 SP</span></summary>
+<summary id="skill-俘虏乱舞" data-pagefind-title={"俘虏乱舞"}><strong class="skill-name" data-pagefind-weight="6">俘虏乱舞</strong><span class="skill-cost">34 SP</span></summary>
 
 随机目标四次扇攻击，并概率附加魅惑2回合。四段攻击和控制成功要分别判断，控制失败不等于四段攻击消失。适合单目标扇弱点或破防期。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753332)
 

@@ -44,6 +44,7 @@ const { gameId } = Astro.props;
     url: string;
     meta: { title?: string };
     excerpt: string;
+    sub_results: { title: string; url: string; anchor?: { element: string }; locations: number[] }[];
   }
   interface Hit {
     data(): Promise<SearchResult>;
@@ -54,6 +55,29 @@ const { gameId } = Astro.props;
 
   const bundle = '/pagefind/pagefind.js';
   const pageSize = 10;
+
+  function matchingSections(result: SearchResult, term: string) {
+    const sections = result.sub_results.filter(section => section.anchor && section.anchor.element !== 'h1');
+    if (!sections.length) return;
+    const titleMatch = (title: string) => title === term ? 2 : Number(title.includes(term));
+    sections.sort((a, b) => titleMatch(b.title) - titleMatch(a.title) || b.locations.length - a.locations.length);
+    const group = document.createElement('div');
+    group.className = 'result-sections';
+    const other = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '更多匹配小节（' + (sections.length - 1) + '）';
+    other.append(summary);
+    sections.forEach((section, i) => {
+      const link = document.createElement('a');
+      const target = new URL(section.url, document.baseURI);
+      // Keep the reader's current formation when a hit is another section of the same page.
+      link.href = target.origin === location.origin && target.pathname === location.pathname ? target.hash : section.url;
+      link.textContent = section.title;
+      (i === 0 ? group : other).append(link);
+    });
+    if (sections.length > 1) group.append(other);
+    return group;
+  }
 
   class WorkshopSearch extends HTMLElement {
     connectedCallback() {
@@ -85,6 +109,7 @@ const { gameId } = Astro.props;
           for (const result of page) {
             const item = document.createElement('li');
             const link = document.createElement('a');
+            link.className = 'page-result';
             link.href = result.url;
             link.textContent = result.meta.title || result.url;
             const excerpt = document.createElement('p');
@@ -98,6 +123,8 @@ const { gameId } = Astro.props;
               }
             }
             item.append(link, excerpt);
+            const sections = matchingSections(result, input.value.trim());
+            if (sections) item.append(sections);
             list.append(item);
           }
           shown += page.length;
@@ -145,7 +172,7 @@ const { gameId } = Astro.props;
       dialog.addEventListener('close', () => {
         window.clearTimeout(timer);
         revision++;
-        open.focus();
+        open.focus({ preventScroll: true });
       });
       dialog.addEventListener('click', event => {
         if (event.target === dialog) dialog.close();
@@ -158,6 +185,10 @@ const { gameId } = Astro.props;
         }
       });
       this.querySelector('.close')!.addEventListener('click', () => dialog.close());
+      list.addEventListener('click', event => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (event.target instanceof Element && event.target.closest('a[href]')) dialog.close();
+      });
       input.addEventListener('input', schedule);
       form.addEventListener('change', event => {
         if ((event.target as HTMLInputElement).name === 'scope') schedule();
@@ -215,6 +246,10 @@ const { gameId } = Astro.props;
   .results :global(a) { color: var(--accent); text-underline-offset: .2em; font-weight: 650; }
   .results :global(p) { margin: .25rem 0 0; color: var(--muted); overflow-wrap: anywhere; font-size: .9rem; }
   .results :global(mark) { background: #daeac2; color: #1c3624; }
+  .results :global(.result-sections) { margin-top: .4rem; padding-inline-start: .75rem; border-inline-start: 2px solid var(--rule); }
+  .results :global(.result-sections a) { display: block; padding-block: .3rem; font-size: .92rem; font-weight: 500; overflow-wrap: anywhere; }
+  .results :global(.result-sections details) { margin: 0; padding: 0; border: 0; background: transparent; }
+  .results :global(.result-sections summary) { padding-block: .3rem; color: var(--muted); cursor: pointer; font-size: .85rem; }
   .more { margin-top: 1rem; padding: .4rem .8rem; border: 1px solid var(--rule); }
   .more[hidden] { display: none; }
 </style>

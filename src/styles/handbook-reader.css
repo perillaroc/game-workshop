@@ -28,6 +28,7 @@ html:has(.handbook-heading) {
   .site-title::before { content: ''; width: 1.85rem; height: 1.85rem; flex: none; background: url('/favicon.svg') center / contain no-repeat; }
   .content-panel + .content-panel { padding-top: .3rem; border-top: 0; }
   .sidebar-content a, .sidebar-content summary { padding-block: .46rem; }
+  .sidebar-content [aria-current='location'] { color: var(--sl-color-white); background: var(--manual-tint); box-shadow: inset .2rem 0 var(--manual-copper); font-weight: 650; }
   .right-sidebar-panel { padding-top: 1.6rem; }
   .sl-markdown-content { min-width: 0; }
   .sl-markdown-content .level-h2 { margin-top: 1.7rem; padding-inline-start: .7rem; border-inline-start: .25rem solid var(--manual-copper); }
@@ -36,7 +37,7 @@ html:has(.handbook-heading) {
   .sl-markdown-content a[id]:empty { display: block; height: 0; }
   .sl-markdown-content p:has(> a[id]:empty:only-of-type),
   .sl-markdown-content p:has(> a[id]:empty + a[id]:empty) { margin-block: 0; }
-  .sl-markdown-content table { width: fit-content; max-width: 100%; border: 1px solid var(--manual-line); border-radius: .35rem; }
+  .sl-markdown-content table { width: fit-content; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--manual-line); border-radius: .35rem; }
   .sl-markdown-content :is(td, th) { padding: .55rem .75rem; vertical-align: top; }
   .sl-markdown-content th { background: var(--manual-forest); color: #fff9e9; }
   .sl-markdown-content tr:nth-child(even) td { background: var(--manual-tint); }
@@ -55,8 +56,18 @@ stage-guide .stage-tactics { margin-block: 1.2rem; }
 .sl-markdown-content .stage-fold > summary { margin: 0; padding: .55rem .85rem; color: var(--sl-color-white); cursor: pointer; font-weight: 650; }
 .sl-markdown-content .stage-fold[open] { padding: 0 .85rem .85rem; }
 .sl-markdown-content .stage-fold[open] > summary { margin-inline: -.85rem; margin-bottom: .6rem; border-bottom: 1px solid var(--manual-line); }
-stage-guide [data-stage-panel] :is([id], .sl-heading-wrapper) { scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1rem); }
+stage-guide [data-stage-panel] :is([id], .sl-heading-wrapper) { scroll-margin-block-start: .25rem; }
 .training-shortcuts { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 0 .8rem; }
+/* Keep the sticky controls out of Starlight's observed top-level reading blocks. */
+training-navigation { display: contents; }
+training-navigation[data-has-source] .training-shortcuts {
+  position: sticky; inset-block-start: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  z-index: 2; background: var(--sl-color-bg);
+  display: grid; grid-template-columns: max-content minmax(0, max-content); align-items: stretch;
+  padding-block: .28rem; border-block-end: 1px solid var(--manual-line);
+}
+training-navigation[data-has-source] [data-return] { color: var(--manual-copper); padding-block: .15rem; line-height: 1.25; overflow-wrap: anywhere; }
+training-navigation[data-has-source] [data-return]::before { content: '←'; margin-inline-end: .35em; }
 .training-shortcuts a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .9rem; border: 1px solid var(--manual-line); border-radius: .3rem; background: var(--manual-surface); color: var(--sl-color-white); font-size: .92rem; font-weight: 650; text-decoration: none; }
 .training-shortcuts a:first-child { color: #fff9e9; background: var(--manual-forest); border-color: var(--manual-forest); }
 .training-shortcuts a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
@@ -72,6 +83,7 @@ stage-guide [data-stage-panel] :is([id], .sl-heading-wrapper) { scroll-margin-to
 .training-skill > summary {
   display: grid; grid-template-columns: minmax(0,1fr) fit-content(52%) .5rem; gap: .7rem; align-items: center;
   min-height: 2.9rem; padding: .45rem .85rem; margin: 0 -.85rem; cursor: pointer; color: var(--sl-color-white);
+  -webkit-tap-highlight-color: rgb(155 112 68 / 15%);
 }
 .training-skill > summary::-webkit-details-marker { display: none; }
 .training-skill > summary::before { content: none; display: none; }
@@ -82,7 +94,13 @@ stage-guide [data-stage-panel] :is([id], .sl-heading-wrapper) { scroll-margin-to
 .training-skill .skill-mastery { display: inline-block; color: var(--manual-forest); font-weight: 650; font-size: .85rem; }
 :root[data-theme='dark'] .training-skill .skill-mastery { color: var(--manual-muted); }
 .manual-skills .training-skill > p { margin: .45rem 0 .7rem; }
-.sl-markdown-content:has(.training-shortcuts) :is(a[id], #party-index-title) { scroll-margin-top: .5rem; }
+.sl-markdown-content:has(.training-shortcuts) :where(a[id], #party-index-title) { scroll-margin-top: calc(.5rem - 1px); }
+.sl-markdown-content:has(training-navigation[data-has-source]) :is(summary[id], #party-index-title) { scroll-margin-top: 4.5rem; }
+/* The bookmark and its heading should land in the current section of Starlight's scroll observer. */
+.sl-markdown-content:has(training-navigation[data-has-source]) .sl-heading-wrapper > :is(h2, h3)[id] { scroll-margin-top: calc(2rem - 1px); }
+.sl-markdown-content :is(.training-shortcuts a, summary, a[data-choice]):focus-visible {
+  outline: 2px solid var(--manual-copper); outline-offset: -2px;
+}
 @media (max-width: 48rem) {
   html:has(.handbook-heading) .sl-markdown-content table :is(td, th):first-child { position: sticky; left: 0; min-width: 6rem; background: var(--manual-surface); }
   html:has(.handbook-heading) .sl-markdown-content table th:first-child { background: var(--manual-forest); }

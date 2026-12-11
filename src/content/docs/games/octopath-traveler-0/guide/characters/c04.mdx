@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C04"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-3-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-3-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">治愈之光</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-治愈之光" data-pagefind-title={"治愈之光"}><strong class="skill-name" data-pagefind-weight="6">治愈之光</strong><span class="skill-cost">8 SP</span></summary>
 
 恢复单名队友HP
 
@@ -107,7 +109,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">天灵击</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-天灵击" data-pagefind-title={"天灵击"}><strong class="skill-name" data-pagefind-weight="6">天灵击</strong><span class="skill-cost">18 SP</span></summary>
 
 选择武器攻击单敌
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">持续恢复魔法</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-持续恢复魔法" data-pagefind-title={"持续恢复魔法"}><strong class="skill-name" data-pagefind-weight="6">持续恢复魔法</strong><span class="skill-cost">30 SP</span></summary>
 
 前排或后排整排持续恢复HP。增幅持续2/4/6/8回合
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">昏睡冰雾</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-昏睡冰雾" data-pagefind-title={"昏睡冰雾"}><strong class="skill-name" data-pagefind-weight="6">昏睡冰雾</strong><span class="skill-cost">8 SP</span></summary>
 
 单敌冰伤并概率睡眠2回合
 
@@ -152,7 +154,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">吸魔杖击</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-吸魔杖击" data-pagefind-title={"吸魔杖击"}><strong class="skill-name" data-pagefind-weight="6">吸魔杖击</strong><span class="skill-cost">9 SP</span></summary>
 
 单敌杖2击，按伤害10%恢复自身SP
 
@@ -167,7 +169,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">月之安宁</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-月之安宁" data-pagefind-title={"月之安宁"}><strong class="skill-name" data-pagefind-weight="6">月之安宁</strong><span class="skill-cost">8 SP</span></summary>
 
 单名队友获得1回合SP持续恢复
 
@@ -182,7 +184,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">奇迹轻纱</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-奇迹轻纱" data-pagefind-title={"奇迹轻纱"}><strong class="skill-name" data-pagefind-weight="6">奇迹轻纱</strong><span class="skill-cost">30 SP</span></summary>
 
 预先赋予单名队友一次以最大HP的25%复活的效果
 

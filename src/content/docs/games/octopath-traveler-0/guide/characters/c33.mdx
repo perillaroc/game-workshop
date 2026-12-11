@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C33"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-32-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-32-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -89,7 +91,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">来回掌嘴</strong><span class="skill-cost">21 SP</span></summary>
+<summary id="skill-来回掌嘴" data-pagefind-title={"来回掌嘴"}><strong class="skill-name" data-pagefind-weight="6">来回掌嘴</strong><span class="skill-cost">21 SP</span></summary>
 
 全体两次书攻击。书弱点敌人较多时是稳定削盾工具，增幅增强伤害，不增加两次。可先学，但不能从艾拉生成精粹。外部确有同名精粹，不代表本人可制作。[技能与外部取得](https://game8.jp/octopathtraveler0/753347)
 
@@ -100,7 +102,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">流星魔法</strong><span class="skill-cost">24 SP</span></summary>
+<summary id="skill-流星魔法" data-pagefind-title={"流星魔法"}><strong class="skill-name" data-pagefind-weight="6">流星魔法</strong><span class="skill-cost">24 SP</span></summary>
 
 基础效果为全体无属性大伤害。用于伤害而非按火冰雷风光暗弱点削盾。增幅服务输出。比彗星便宜，不满足换上条件时可作省耗选择。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753225)
 
@@ -111,7 +113,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">猫之闪避</strong><span class="skill-cost">10 SP</span></summary>
+<summary id="skill-猫之闪避" data-pagefind-title={"猫之闪避"}><strong class="skill-name" data-pagefind-weight="6">猫之闪避</strong><span class="skill-cost">10 SP</span></summary>
 
 自身速度提高2回合，并获得一次必定闪避物理攻击的效果。一次防护不是整回合免疫，更不能防住所有法术。增幅细节按菜单判断，不假定每层增幅都多一次闪避。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753128)
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">猫之应援</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-猫之应援" data-pagefind-title={"猫之应援"}><strong class="skill-name" data-pagefind-weight="6">猫之应援</strong><span class="skill-cost">12 SP</span></summary>
 
 选择前排或后排全体，给予属攻、回避提高2回合。法术队的低耗强化工具，范围是一排而非只同列。按需要延长效果，别给本轮不会使用法术的一排浪费动作。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753127)
 
@@ -133,7 +135,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">满满恢复</strong><span class="skill-cost">0 SP</span></summary>
+<summary id="skill-满满恢复" data-pagefind-title={"满满恢复"}><strong class="skill-name" data-pagefind-weight="6">满满恢复</strong><span class="skill-cost">0 SP</span></summary>
 
 大量恢复自身HP与SP，是必杀清空SP后的原生恢复手段。它需要一个实际行动，不能在输出后自动发生。按战斗安全程度安排。优先掌握，不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753126)
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">来回大掌嘴</strong><span class="skill-cost">43 SP</span></summary>
+<summary id="skill-来回大掌嘴" data-pagefind-title={"来回大掌嘴"}><strong class="skill-name" data-pagefind-weight="6">来回大掌嘴</strong><span class="skill-cost">43 SP</span></summary>
 
 全体三次书攻击。比前一招多一段却明显更贵，只有额外一段能推动破防或清场时才值得。增幅不增加固定段数。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753342)
 
@@ -155,7 +157,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">彗星魔法</strong><span class="skill-cost">36 SP</span></summary>
+<summary id="skill-彗星魔法" data-pagefind-title={"彗星魔法"}><strong class="skill-name" data-pagefind-weight="6">彗星魔法</strong><span class="skill-cost">36 SP</span></summary>
 
 基础效果为全体无属性大伤害，从后排换上并攻击时增强。留在前排连续使用不符合这项换上条件。增幅用于破防期伤害。成型主力技，不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753224)
 

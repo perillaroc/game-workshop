@@ -28,6 +28,12 @@ for (const stage of data.stages) {
     assert.equal($('main [id="' + id + '"]').length, 1, stage.number + ' 书签 ' + id);
   }
   const choices = [...new Set(stage.groups.flatMap(group => group.entries.map(e => e.number)))];
+  const stageFormations = data.formations.filter(formation => formation.stage === stage.number);
+  const sidebar = $('#starlight__sidebar');
+  assert.deepEqual(items(sidebar.find('[data-stage-formation]'), 'href'), stageFormations.map(f => f.href));
+  const members = stageFormations.flatMap(f => f.columns.flat()).filter(Boolean);
+  assert.deepEqual(items(sidebar.find('[data-stage-member]'), 'href'), [...new Set(members.map(member => member.href))]);
+  assert.equal(sidebar.find('a[href="' + hub + '#guide-index"]').length, 1);
   assert.deepEqual(items($('a[data-choice]'), 'data-choice'), choices);
   assert.deepEqual(items($('.compact-picker option'), 'value'), choices);
   assert.deepEqual(items($('[data-stage-panel]'), 'data-stage-panel').sort(), [...choices].sort());
@@ -51,7 +57,12 @@ for (const stage of data.stages) {
       assert.equal(seats.length, 2);
       for (const [j, member] of pair.entries()) {
         assert.equal(seats.eq(j).text(), member?.name ?? '空位', number);
-        assert.equal(seats.eq(j).find('a').attr('href'), member?.href, number);
+        const href = seats.eq(j).find('a').attr('href');
+        if (member && data.companions.some(actor => actor.identity === member.identity)) {
+          const target = new URL(href, 'https://guide.invalid');
+          assert.equal(target.search, '?formation=' + f.id, number);
+          assert.equal(target.pathname + target.hash, member.href, number);
+        } else assert.equal(href, member?.href, number);
       }
     }
     for (const href of [...f.details, ...f.loadouts]) {
@@ -88,7 +99,7 @@ try {
     await page.locator('stage-guide[data-ready]').waitFor({ state: 'attached' });
   }
   async function selected(number) {
-    await page.locator('[data-stage-panel="' + number + '"]:visible').waitFor();
+    await page.locator('stage-guide[data-ready] [data-stage-panel="' + number + '"]:visible').waitFor();
     assert.equal(await active.count(), 1);
     assert.equal(await choice(number).getAttribute('aria-current'), 'true');
     assert.equal(await page.locator('.compact-picker').inputValue(), number);

@@ -42,10 +42,12 @@ for (const actor of data.companions) {
   }
   const cards = $('.training-skill');
   assert.equal(cards.length, actor.skills.length);
+  assert.equal(new Set(attr(cards.find('summary[id^="skill-"]'), 'id')).size, actor.skills.length);
   for (const [i, skill] of actor.skills.entries()) {
     const card = cards.eq(i);
     const text = compact(card.text());
     assert.equal(card.find('.skill-name').text(), skill.name);
+    assert.equal(card.find('summary').attr('data-pagefind-title'), skill.name);
     assert.equal(card.find('.skill-cost').text(), skill.cost.split('，')[0]);
     assert.ok(text.includes(plain(skill.cost)) && text.includes(plain(skill.effect)), actor.name + ' ' + skill.name);
     for (const advice of skill.advice.split('。').filter(Boolean)) assert.ok(text.includes(plain(advice)), actor.name + ' 学习建议 ' + skill.name);
@@ -69,7 +71,12 @@ for (const actor of data.companions) {
     assert.equal(row.find('.position').text(), ['第一列', '第二列', '第三列', '第四列'][seat.column - 1] + ' · ' + seat.rank);
     const partner = f.columns[seat.column - 1][seat.rank === '前排' ? 1 : 0];
     assert.equal(row.find('.partner').text(), '同列' + (partner?.name ?? '空位'));
-    assert.equal(row.find('.partner a').attr('href'), partner?.href);
+    const partnerHref = row.find('.partner a').attr('href');
+    if (partner && data.companions.some(actor => actor.identity === partner.identity)) {
+      const target = new URL(partnerHref, 'https://guide.invalid');
+      assert.equal(target.pathname + target.hash, partner.href);
+      assert.equal(target.search, '?formation=' + f.id);
+    } else assert.equal(partnerHref, partner?.href);
     assert.equal(row.find('.tactics').attr('href'), f.pairGuides[seat.column - 1] ?? undefined);
     seats++;
   }
@@ -120,12 +127,12 @@ try {
   await page.getByRole('navigation', { name: '培养速查' }).getByRole('link', { name: '阵容与搭档' }).click();
   const seven = page.locator('.party-index li[data-formation="section-1-2-2"]');
   await seven.locator('.tactics').click();
-  await page.locator('[data-stage-panel="1.2.2"]:visible').waitFor();
+  await page.locator('stage-guide[data-ready] [data-stage-panel="1.2.2"]:visible').waitFor();
   assert.ok(await page.locator('#section-1-2-2-1').evaluate(el => el.closest('details').open));
   await page.goto(directory + 'c24/#party-index-title');
   assert.match(await page.locator('.party-empty').innerText(), /未安排/);
   await page.locator('.party-advice').getByRole('link', { name: /缺埃斯佩路时替补/ }).click();
-  await page.locator('[data-stage-panel="1.5.4"]:visible').waitFor();
+  await page.locator('stage-guide[data-ready] [data-stage-panel="1.5.4"]:visible').waitFor();
 
   for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [820, 1180], [1024, 768], [1440, 900]]) {
     await page.setViewportSize({ width, height });

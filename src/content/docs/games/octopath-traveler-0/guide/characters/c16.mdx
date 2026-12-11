@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C16"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-15-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-15-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -87,7 +89,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">恢复劈</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-恢复劈" data-pagefind-title={"恢复劈"}><strong class="skill-name" data-pagefind-weight="6">恢复劈</strong><span class="skill-cost">8 SP</span></summary>
 
 单体斧攻击。从后排换上进行攻击时恢复自身HP。不是给受伤队友治疗，也不是留前排每次使用都自回。增幅用于攻击效果，回量以实际显示为准。常用工具，可生成精粹。[技能](https://game8.jp/octopathtraveler0/753391)
 
@@ -98,7 +100,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">治疗</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-治疗" data-pagefind-title={"治疗"}><strong class="skill-name" data-pagefind-weight="6">治疗</strong><span class="skill-cost">12 SP</span></summary>
 
 恢复单名同伴HP并解除异常状态。适合救起仍存活但被异常限制的关键角色，不能复活战斗不能者。恢复不足时再投入增幅。优先学习，可生成精粹。[技能](https://game8.jp/octopathtraveler0/753220)
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">雷鸣</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-雷鸣" data-pagefind-title={"雷鸣"}><strong class="skill-name" data-pagefind-weight="6">雷鸣</strong><span class="skill-cost">12 SP</span></summary>
 
 全体一次雷属性攻击。用于雷弱点群体补盾，增幅提高伤害，不增加次数。物理与法术资源有限时不用把它培养成主输出。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753276)
 
@@ -120,7 +122,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">猛毒处方</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-猛毒处方" data-pagefind-title={"猛毒处方"}><strong class="skill-name" data-pagefind-weight="6">猛毒处方</strong><span class="skill-cost">15 SP</span></summary>
 
 概率给予单体猛毒，基础持续随增幅为3、5、7、9回合。延长持续不等于保证成功，先确认目标能否中毒再投入。面对适用敌人再优先学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753172)
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">魔力之书</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-魔力之书" data-pagefind-title={"魔力之书"}><strong class="skill-name" data-pagefind-weight="6">魔力之书</strong><span class="skill-cost">18 SP</span></summary>
 
 单体书攻击。从后排换上攻击时恢复自身SP。它仍有施放费用，见底后不能凭空支付。没有换上条件时不要虚算回复。适合补书弱点并自给，可生成精粹。[技能](https://game8.jp/octopathtraveler0/753350)
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">复活处理</strong><span class="skill-cost">24 SP</span></summary>
+<summary id="skill-复活处理" data-pagefind-title={"复活处理"}><strong class="skill-name" data-pagefind-weight="6">复活处理</strong><span class="skill-cost">24 SP</span></summary>
 
 复活单名同伴。增幅按实际复活后的HP需求使用，随后仍可能需要另一名治疗者补足。它不等于群体复活或无敌。救援路线优先，可生成精粹。[技能](https://game8.jp/octopathtraveler0/753210)
 
@@ -153,7 +155,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">施加中毒弱点</strong><span class="skill-cost">4 SP</span></summary>
+<summary id="skill-施加中毒弱点" data-pagefind-title={"施加中毒弱点"}><strong class="skill-name" data-pagefind-weight="6">施加中毒弱点</strong><span class="skill-cost">4 SP</span></summary>
 
 给单体附加“毒”弱点2回合。附加弱点与让目标中毒是两件事。前者成功也不能说明毒抗性已被移除。适用于能实际受到毒伤害的目标，不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753131)
 

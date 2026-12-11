@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C19"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-18-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-18-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">恢复魔法</strong><span class="skill-cost">12SP</span></summary>
+<summary id="skill-恢复魔法" data-pagefind-title={"恢复魔法"}><strong class="skill-name" data-pagefind-weight="6">恢复魔法</strong><span class="skill-cost">12SP</span></summary>
 
 即时恢复所选前排或后排全员HP。轻中度受伤时优先考虑，避免每次都使用高消耗版本。目标是一整排，不是无条件同时覆盖全部八人。学习优先级：核心。
 
@@ -105,7 +107,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">圣光</strong><span class="skill-cost">11SP</span></summary>
+<summary id="skill-圣光" data-pagefind-title={"圣光"}><strong class="skill-name" data-pagefind-weight="6">圣光</strong><span class="skill-cost">11SP</span></summary>
 
 单体光伤。用于补最后护盾或结束残局。队伍受压时不要为打点放弃必须治疗的动作。学习优先级：基础。
 
@@ -118,7 +120,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">守护轻纱</strong><span class="skill-cost">9SP</span></summary>
+<summary id="skill-守护轻纱" data-pagefind-title={"守护轻纱"}><strong class="skill-name" data-pagefind-weight="6">守护轻纱</strong><span class="skill-cost">9SP</span></summary>
 
 给单体两回合属防提升。用于提前保护关键成员免受属性重击，但不能靠单人防护覆盖全排。需要多轮保护时再考虑增幅持续。学习优先级：针对属性战。
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">光明魔法</strong><span class="skill-cost">14SP</span></summary>
+<summary id="skill-光明魔法" data-pagefind-title={"光明魔法"}><strong class="skill-name" data-pagefind-weight="6">光明魔法</strong><span class="skill-cost">14SP</span></summary>
 
 全体单段光伤。处理光弱点杂兵或多人削盾，与圣光区别是目标范围，不是自动多段。学习优先级：区域需要时。
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">大恢复魔法</strong><span class="skill-cost">38SP</span></summary>
+<summary id="skill-大恢复魔法" data-pagefind-title={"大恢复魔法"}><strong class="skill-name" data-pagefind-weight="6">大恢复魔法</strong><span class="skill-cost">38SP</span></summary>
 
 对所选前排或后排进行较大量即时恢复。应对多人重伤，先确认普通恢复是否已经足够，以减少长期SP压力。学习优先级：高。
 
@@ -157,7 +159,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">防壁轻纱</strong><span class="skill-cost">9SP</span></summary>
+<summary id="skill-防壁轻纱" data-pagefind-title={"防壁轻纱"}><strong class="skill-name" data-pagefind-weight="6">防壁轻纱</strong><span class="skill-cost">9SP</span></summary>
 
 给单体两回合物防提升。与守护轻纱按敌人伤害类型选择，不能把两者当作同一效果。学习优先级：针对物理战。
 
@@ -170,7 +172,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">复活魔法</strong><span class="skill-cost">75SP</span></summary>
+<summary id="skill-复活魔法" data-pagefind-title={"复活魔法"}><strong class="skill-name" data-pagefind-weight="6">复活魔法</strong><span class="skill-cost">75SP</span></summary>
 
 复活我方全体，承担多人倒地后的重建。只有自己仍能行动且SP充足时才有意义。不能从欧菲莉亚制作精粹。学习优先级：多人救援需求高时优先。
 

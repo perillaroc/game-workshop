@@ -23,6 +23,7 @@
     "test:handbook": "node tests/octopath-handbook.mjs",
     "test:stages": "node tests/octopath-stages.mjs",
     "test:companions": "node tests/octopath-companions.mjs",
+    "test:navigation": "node tests/octopath-navigation.mjs",
     "handbook:import": "node scripts/octopath-handbook.mjs",
     "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },

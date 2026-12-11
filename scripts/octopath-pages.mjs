@@ -1,4 +1,5 @@
 import { sectionId } from './octopath-source.mjs';
+import { slug } from 'github-slugger';
 
 const components = '../../../../../../components/octopath/';
 
@@ -26,8 +27,9 @@ const localText = (part, page) => part.markdown.replaceAll('](' + page + '#', ']
 const rendered = (part, text, older) => heading(part, older) + '\n\n' + text;
 const bookmarks = ids => [...new Set(ids)].map(id => '<a id="' + id + '"></a>');
 
-function fold(label, content) {
-  return content ? '<details class="stage-fold">\n<summary>' + label + '</summary>\n\n' + content + '\n\n</details>' : '';
+function fold(number, label, content) {
+  const id = sectionId(number) + '-' + slug(label);
+  return content ? '<details class="stage-fold">\n<summary id="' + id + '" data-pagefind-title="' + number + '　' + label + '">' + label + '</summary>\n\n' + content + '\n\n</details>' : '';
 }
 
 function stagePage(data, stage, order, byHref) {
@@ -45,7 +47,7 @@ function stagePage(data, stage, order, byHref) {
   const panels = parts.filter(p => p.parent === stage.number).map(part => {
     const content = [heading(part)];
     if (part.type === 'note') {
-      content.push(fold('展开剧情说明（含剧透）', localText(part, stage.href)));
+      content.push(fold(part.number, '展开剧情说明（含剧透）', localText(part, stage.href)));
     } else {
       const f = data.formations.find(f => f.number === part.number);
       // The first source block can include recruitment advice in addition to the condition and board.
@@ -55,10 +57,10 @@ function stagePage(data, stage, order, byHref) {
       content.push('<div class="stage-condition">\n<strong>适用情况</strong>\n\n' + local(f.condition) + '\n\n</div>',
         '<Formation id="' + f.id + '" />',
         '<div class="stage-tactics">\n<strong>回合安排与破防</strong>\n\n' + local(f.inBattle) + '\n\n</div>',
-        fold('招募与开战准备', local(preparation)), fold('技能、装备与精粹', local(f.equipment)),
-        fold('替补与拆列', local(f.adjustments)),
-        fold('搭档详解', references(part, 'pair-guide', f.details)),
-        fold('逐人配装', references(part, 'loadout', f.loadouts)));
+        fold(part.number, '招募与开战准备', local(preparation)), fold(part.number, '技能、装备与精粹', local(f.equipment)),
+        fold(part.number, '替补与拆列', local(f.adjustments)),
+        fold(part.number, '搭档详解', references(part, 'pair-guide', f.details)),
+        fold(part.number, '逐人配装', references(part, 'loadout', f.loadouts)));
     }
     return '<section data-stage-panel="' + part.number + '">\n\n' + content.filter(Boolean).join('\n\n') + '\n\n</section>';
   });
@@ -67,7 +69,7 @@ function stagePage(data, stage, order, byHref) {
     "import Formation from '" + components + "Formation.astro';",
     "import FormationNavigation from '" + components + "FormationNavigation.astro';",
     ...bookmarks(intro.aliases ?? []), '<FormationNavigation stage="' + stage.number + '">',
-    fold(contextLabel, localText(intro, stage.href)), ...panels, '</FormationNavigation>'].join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
+    fold(stage.number, contextLabel, localText(intro, stage.href)), ...panels, '</FormationNavigation>'].join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
 }
 
 function skillCard(skill, raw, format, open) {
@@ -80,7 +82,7 @@ function skillCard(skill, raw, format, open) {
   for (const [, label, href] of raw.matchAll(/\[([^\]\n]+)\]\(([^\s)]+)\)/g)) links.set(href, label);
   const extra = [...links].filter(([href]) => !body.includes('](' + href + ')')).map(([href, label]) => '[' + label + '](' + href + ')');
   const cost = skill.cost.split('，')[0];
-  const summary = '<summary><strong class="skill-name">' + skill.name + '</strong><span class="skill-cost">' + cost + '</span></summary>';
+  const summary = '<summary id="skill-' + slug(skill.name) + '" data-pagefind-title={' + JSON.stringify(skill.name) + '}><strong class="skill-name" data-pagefind-weight="6">' + skill.name + '</strong><span class="skill-cost">' + cost + '</span></summary>';
   const mastery = skill.mastery.canCreate ? '可从本人制作精粹' : '本人不可制作精粹';
   return ['<details class="training-skill"' + (open ? ' open' : '') + '>', summary,
     body, '<span class="skill-mastery">' + mastery + '</span>',
@@ -116,8 +118,7 @@ function companionPage(data, actor, order) {
   const page = actor.href.split('#')[0];
   const oldId = actor.identity.toUpperCase();
   const root = data.sections[actor.number];
-  const shortcuts = '<nav class="training-shortcuts not-content" aria-label="培养速查">' +
-    '<a href="#' + sectionId(actor.training.battleSkills) + '">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>';
+  const shortcuts = '<TrainingNavigation skills="#' + sectionId(actor.training.battleSkills) + '" />';
   const decision = (label, value) => ['<div>', '<dt>' + label + '</dt>', '<dd>', value, '</dd>', '</div>'].join('\n\n');
   const summary = ['<dl class="manual-decisions not-content">', decision('上场时机', actor.when), decision('第一笔 JP', actor.firstJP), '</dl>'].join('\n\n');
   const body = Object.entries(actor.training).map(([key, number]) => {
@@ -130,13 +131,14 @@ function companionPage(data, actor, order) {
     if (key === 'battleSkills') text = skillSection(actor, text);
     if (key === 'supportUltimate' && actor.supportConditions.length) {
       const examples = actor.supportConditions.map(item => item.text + ' [开战站位](' + item.href + ')');
-      text += '\n\n' + fold('阵容中的支援用法', examples.join('\n\n'));
+      text += '\n\n' + fold(number, '阵容中的支援用法', examples.join('\n\n'));
     }
     return rendered(part, text, legacyTraining[key].map(suffix => 'section_' + oldId + '_' + suffix));
   });
   const description = actor.when.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   return [frontmatter(actor.name, actor.name, description, '同伴培养手册', actor.number, order, { label: actor.name, descriptionInBody: true }),
-    "import CharacterParties from '" + components + "CharacterParties.astro';", ...bookmarks(['chapter_' + oldId, ...(root.aliases ?? [])]),
+    "import CharacterParties from '" + components + "CharacterParties.astro';",
+    "import TrainingNavigation from '" + components + "TrainingNavigation.astro';", ...bookmarks(['chapter_' + oldId, ...(root.aliases ?? [])]),
     shortcuts, summary, localText(root, page), ...body].filter(Boolean).join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
 }
 

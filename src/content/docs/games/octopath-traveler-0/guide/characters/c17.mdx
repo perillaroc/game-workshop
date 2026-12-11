@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C17"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-16-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-16-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -87,7 +89,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">影矢</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-影矢" data-pagefind-title={"影矢"}><strong class="skill-name" data-pagefind-weight="6">影矢</strong><span class="skill-cost">8 SP</span></summary>
 
 单体弓攻击并降低目标速度，基础持续2回合。适合在首领行动顺序不利时提前使用。增幅不是增加攻击段数，降低速度也不等于必定取消敌人行动。优先学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753374)
 
@@ -98,7 +100,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">流矢</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-流矢" data-pagefind-title={"流矢"}><strong class="skill-name" data-pagefind-weight="6">流矢</strong><span class="skill-cost">14 SP</span></summary>
 
 随机目标两次弓攻击。单敌时稳定削两次弓弱点，多敌时落点可能分散。增幅提高威力，不增加固定次数。常用破防技能。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753361)
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">昏睡冰雾</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-昏睡冰雾" data-pagefind-title={"昏睡冰雾"}><strong class="skill-name" data-pagefind-weight="6">昏睡冰雾</strong><span class="skill-cost">8 SP</span></summary>
 
 单体冰伤害，并有概率造成2回合睡眠。可以尝试控制可睡的敌人，但不能把必需破防计划建立在睡眠必定成功上。增幅表现以菜单为准，不据此宣称绕过免疫。中等优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753297)
 
@@ -120,7 +122,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">后步箭</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-后步箭" data-pagefind-title={"后步箭"}><strong class="skill-name" data-pagefind-weight="6">后步箭</strong><span class="skill-cost">9 SP</span></summary>
 
 单体弓攻击后与后排交换。适合完成一次削盾后把更耐打的搭档留在前方。交换不会凭空多出一次同列行动。增幅增加输出，不增加换位次数。优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753376)
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">精神下降</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-精神下降" data-pagefind-title={"精神下降"}><strong class="skill-name" data-pagefind-weight="6">精神下降</strong><span class="skill-cost">6 SP</span></summary>
 
 降低单体属防，基础持续2回合，逐档增幅为4、6、8回合。法术队准备技能，自己无须承担法术主攻也能创造收益。按队伍需要优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753158)
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">冰块</strong><span class="skill-cost">16 SP</span></summary>
+<summary id="skill-冰块" data-pagefind-title={"冰块"}><strong class="skill-name" data-pagefind-weight="6">冰块</strong><span class="skill-cost">16 SP</span></summary>
 
 单体两次冰伤害，目标固定，适合精确处理冰弱点护盾。增幅不增加两段。需要冰覆盖时优先于高消耗单次弓伤。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753294)
 
@@ -153,7 +155,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">绝命之箭</strong><span class="skill-cost">28 SP</span></summary>
+<summary id="skill-绝命之箭" data-pagefind-title={"绝命之箭"}><strong class="skill-name" data-pagefind-weight="6">绝命之箭</strong><span class="skill-cost">28 SP</span></summary>
 
 单体弓大伤害，附带低概率即死。通常把它当输出招，而非跳过首领机制的工具。即死能否生效受目标条件限制。增幅用于伤害收益，低优先于辅助与破防。不能从她生成精粹。[技能](https://game8.jp/octopathtraveler0/753358)
 
@@ -175,7 +177,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 **阿基客的秘术**降低敌方全体物攻、物防，基础2回合，同时提高我方全体物攻、物防，基础4回合。升级延长持续。需训练所二级并学全自有战技后解锁。它适合物理攻坚。面对以属性攻击为主的敌人，物防强化并不能解决全部危险。[必杀](https://game8.jp/octopathtraveler0/747790)
 
 <details class="stage-fold">
-<summary>阵容中的支援用法</summary>
+<summary id="section-5-16-4-阵容中的支援用法" data-pagefind-title="5.16.4　阵容中的支援用法">阵容中的支援用法</summary>
 
 **③ 弗恩／戴莉蒂娅**　定点两击用弗恩。敌人已有弱化，戴莉蒂娅在后且已开「状态恶化」，就换她用「后步箭」续时，射完弗恩回前。 [搭档详解 1.3.2.1](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2-1) [开战站位](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-1)
 

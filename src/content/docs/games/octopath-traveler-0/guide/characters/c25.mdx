@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C25"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-24-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-24-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">偷取</strong><span class="skill-cost">3 SP</span></summary>
+<summary id="skill-偷取" data-pagefind-title={"偷取"}><strong class="skill-name" data-pagefind-weight="6">偷取</strong><span class="skill-cost">3 SP</span></summary>
 
 从单敌偷取道具
 
@@ -107,7 +109,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">鬼火</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-鬼火" data-pagefind-title={"鬼火"}><strong class="skill-name" data-pagefind-weight="6">鬼火</strong><span class="skill-cost">11 SP</span></summary>
 
 单敌火伤害
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">吸血匕首</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-吸血匕首" data-pagefind-title={"吸血匕首"}><strong class="skill-name" data-pagefind-weight="6">吸血匕首</strong><span class="skill-cost">9 SP</span></summary>
 
 单敌短剑2击，按伤害50%恢复自身HP
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">蝙蝠</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-蝙蝠" data-pagefind-title={"蝙蝠"}><strong class="skill-name" data-pagefind-weight="6">蝙蝠</strong><span class="skill-cost">6 SP</span></summary>
 
 单敌物攻降低2回合
 
@@ -152,7 +154,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">猫头鹰</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-猫头鹰" data-pagefind-title={"猫头鹰"}><strong class="skill-name" data-pagefind-weight="6">猫头鹰</strong><span class="skill-cost">6 SP</span></summary>
 
 单敌物防降低2回合
 
@@ -167,7 +169,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">吸魔匕首</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-吸魔匕首" data-pagefind-title={"吸魔匕首"}><strong class="skill-name" data-pagefind-weight="6">吸魔匕首</strong><span class="skill-cost">9 SP</span></summary>
 
 单敌短剑2击，按伤害5%恢复自身SP
 
@@ -182,7 +184,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">暗杀</strong><span class="skill-cost">35 SP</span></summary>
+<summary id="skill-暗杀" data-pagefind-title={"暗杀"}><strong class="skill-name" data-pagefind-weight="6">暗杀</strong><span class="skill-cost">35 SP</span></summary>
 
 单敌短剑大伤害。从后排上前攻击时更强
 

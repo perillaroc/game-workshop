@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C03"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-2-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-2-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -91,7 +93,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">连射</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-连射" data-pagefind-title={"连射"}><strong class="skill-name" data-pagefind-weight="6">连射</strong><span class="skill-cost">8 SP</span></summary>
 
 对单个敌人进行两次弓攻击，低成本稳定削弓弱点。增幅用于提高威力，固定两次不会因此变成五次。优先掌握。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753373)
 
@@ -102,7 +104,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">铁壁</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-铁壁" data-pagefind-title={"铁壁"}><strong class="skill-name" data-pagefind-weight="6">铁壁</strong><span class="skill-cost">6 SP</span></summary>
 
 提高自身物防，持续时间按未增幅至最高增幅为3、5、7、9回合。计划承受物理攻击时提前开。敌人主要用法术时不要机械续用。按坦克需求学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753179)
 
@@ -113,7 +115,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">挑衅</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-挑衅" data-pagefind-title={"挑衅"}><strong class="skill-name" data-pagefind-weight="6">挑衅</strong><span class="skill-cost">6 SP</span></summary>
 
 使敌方全体更容易攻击自己，持续3、5、7、9回合。保护脆弱队员并服务受击机制，但不能把本来作用于全排或全队的技能变成单体。装备够硬再常用。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753143)
 
@@ -124,7 +126,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">旋风</strong><span class="skill-cost">16 SP</span></summary>
+<summary id="skill-旋风" data-pagefind-title={"旋风"}><strong class="skill-name" data-pagefind-weight="6">旋风</strong><span class="skill-cost">16 SP</span></summary>
 
 单体两次风属性攻击，遇风弱点时很好用。无风弱点时一般让物理招式承担伤害。增幅不会增加固定次数。前期按路线优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753267)
 
@@ -135,7 +137,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">集中精力</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-集中精力" data-pagefind-title={"集中精力"}><strong class="skill-name" data-pagefind-weight="6">集中精力</strong><span class="skill-cost">6 SP</span></summary>
 
 同时提高自身物攻与命中，持续3、5、7、9回合。适合即将连续输出或命中吃紧的战斗。只有一个短暂破防窗口时，别先强化到错过窗口。中等优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753181)
 
@@ -146,7 +148,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">二连断</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-二连断" data-pagefind-title={"二连断"}><strong class="skill-name" data-pagefind-weight="6">二连断</strong><span class="skill-cost">18 SP</span></summary>
 
 单体两次斧攻击，补齐第二种物理弱点。消耗高于连射，按弱点而非技能排列顺序选择。增幅提高威力，不改变两段。优先于纯粹为受击流准备的高消耗招。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753388)
 
@@ -157,7 +159,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">雪辱三箭</strong><span class="skill-cost">32 SP</span></summary>
+<summary id="skill-雪辱三箭" data-pagefind-title={"雪辱三箭"}><strong class="skill-name" data-pagefind-weight="6">雪辱三箭</strong><span class="skill-cost">32 SP</span></summary>
 
 在回合末进行三次单体弓攻击，本回合承受攻击越多，威力越高。适合敌方仍会出手且自己能活下来的回合。敌人已破防不能行动时，受击加成条件反而较少。增幅不增加三段次数，具体威力依受击情况变化。后学。不能从弗恩生成精粹。[技能](https://game8.jp/octopathtraveler0/753359)
 

@@ -1,6 +1,6 @@
 ---
 import handbook from '../../data/octopath-handbook.json';
-import { columnLabels } from '../../lib/octopath-formation';
+import { columnLabels, memberHref } from '../../lib/octopath-formation';
 interface Props { id: string }
 const formation = handbook.formations.find(item => item.id === Astro.props.id);
 if (!formation) throw new Error('找不到开战站位 ' + Astro.props.id);
@@ -12,7 +12,7 @@ if (!formation) throw new Error('找不到开战站位 ' + Astro.props.id);
       <b class="pair-heading">{columnLabels[index]}</b>
       <dl>{pair.map((member, row) => <div class:list={['rank', { reserve: row === 1 }]}>
         <dt>{row === 0 ? '前排' : '后排'}</dt>
-        <dd>{member ? <a href={member.href}>{member.name}</a> : <span>空位</span>}</dd>
+        <dd>{member ? <a href={memberHref(member, formation.id)} data-member={member.identity}>{member.name}</a> : <span>空位</span>}</dd>
       </div>)}</dl>
     </li>)}
   </ol>

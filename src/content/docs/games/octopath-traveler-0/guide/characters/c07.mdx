@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C07"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-6-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-6-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -87,7 +89,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">雷击魔法</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-雷击魔法" data-pagefind-title={"雷击魔法"}><strong class="skill-name" data-pagefind-weight="6">雷击魔法</strong><span class="skill-cost">12 SP</span></summary>
 
 敌方全体一次雷属性伤害，适合雷弱点清杂与只差一盾的目标。增幅提高伤害，不增加固定攻击次数。早期优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753277)
 
@@ -98,7 +100,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">黑暗魔法</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-黑暗魔法" data-pagefind-title={"黑暗魔法"}><strong class="skill-name" data-pagefind-weight="6">黑暗魔法</strong><span class="skill-cost">12 SP</span></summary>
 
 敌方全体一次暗属性伤害，补初期队伍较少见的暗覆盖。与雷击魔法按弱点选择，不要因为动画或面板偏好固定只用一种。增幅不增加段数。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753238)
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">属性防御破坏敲击</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-属性防御破坏敲击" data-pagefind-title={"属性防御破坏敲击"}><strong class="skill-name" data-pagefind-weight="6">属性防御破坏敲击</strong><span class="skill-cost">8 SP</span></summary>
 
 单体书攻击，同时降低目标属防，基础持续2回合。适合给自己及其他法师准备爆发。目标不弱书也能考虑其削弱价值。增幅会影响效果表现，逐档数值以菜单为准。不要假定它增加攻击次数。中期优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753351)
 
@@ -120,7 +122,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">调查</strong><span class="skill-cost">1 SP</span></summary>
+<summary id="skill-调查" data-pagefind-title={"调查"}><strong class="skill-name" data-pagefind-weight="6">调查</strong><span class="skill-cost">1 SP</span></summary>
 
 揭示单个敌人的一个弱点并显示HP。对陌生首领可帮助确定输出预算。弱点已经齐全时便不必为它占一个完整行动。增幅档位不作为推荐操作的前提。按探索需要使用。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753141)
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">祈念</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-祈念" data-pagefind-title={"祈念"}><strong class="skill-name" data-pagefind-weight="6">祈念</strong><span class="skill-cost">6 SP</span></summary>
 
 提高自身属攻，基础持续3回合。适合在破防前准备，已有队友提供足够强化时可省下这次行动。增幅延长持续时应考虑接下来究竟能输出几轮，避免过度投入。不能从她生成精粹。[技能](https://game8.jp/octopathtraveler0/753138)
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">大雷击魔法</strong><span class="skill-cost">33 SP</span></summary>
+<summary id="skill-大雷击魔法" data-pagefind-title={"大雷击魔法"}><strong class="skill-name" data-pagefind-weight="6">大雷击魔法</strong><span class="skill-cost">33 SP</span></summary>
 
 全体两次雷伤害。比低阶多一次削盾，遇到多名雷弱点敌人时能同时推进破防。增幅不会再增加这两段。需要雷破防时优先学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753275)
 
@@ -153,7 +155,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大黑暗魔法</strong><span class="skill-cost">33 SP</span></summary>
+<summary id="skill-大黑暗魔法" data-pagefind-title={"大黑暗魔法"}><strong class="skill-name" data-pagefind-weight="6">大黑暗魔法</strong><span class="skill-cost">33 SP</span></summary>
 
 全体两次暗伤害，定位同上。两种高阶法术按当前路线先学常用的一种，不必为整齐而同时耗光JP。只剩一盾或低阶足以收尾时，优先省SP。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753235)
 

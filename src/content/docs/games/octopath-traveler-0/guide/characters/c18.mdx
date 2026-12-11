@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C18"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-17-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-17-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -94,7 +96,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">偷取</strong><span class="skill-cost">3 SP</span></summary>
+<summary id="skill-偷取" data-pagefind-title={"偷取"}><strong class="skill-name" data-pagefind-weight="6">偷取</strong><span class="skill-cost">3 SP</span></summary>
 
 偷取单敌道具
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">撕裂者</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-撕裂者" data-pagefind-title={"撕裂者"}><strong class="skill-name" data-pagefind-weight="6">撕裂者</strong><span class="skill-cost">12 SP</span></summary>
 
 单敌短剑伤害
 
@@ -124,7 +126,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">士气下降</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-士气下降" data-pagefind-title={"士气下降"}><strong class="skill-name" data-pagefind-weight="6">士气下降</strong><span class="skill-cost">6 SP</span></summary>
 
 单敌物攻、属攻下降。增幅持续2/4/6/8回合
 
@@ -139,7 +141,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">暗夜</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-暗夜" data-pagefind-title={"暗夜"}><strong class="skill-name" data-pagefind-weight="6">暗夜</strong><span class="skill-cost">11 SP</span></summary>
 
 单敌暗伤害
 
@@ -154,7 +156,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">漏洞百出</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-漏洞百出" data-pagefind-title={"漏洞百出"}><strong class="skill-name" data-pagefind-weight="6">漏洞百出</strong><span class="skill-cost">6 SP</span></summary>
 
 单敌物防、属防下降2回合
 
@@ -169,7 +171,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">破盾</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-破盾" data-pagefind-title={"破盾"}><strong class="skill-name" data-pagefind-weight="6">破盾</strong><span class="skill-cost">18 SP</span></summary>
 
 选择武器攻击单敌，无视弱点削减1盾
 
@@ -184,7 +186,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">三暴刺</strong><span class="skill-cost">26 SP</span></summary>
+<summary id="skill-三暴刺" data-pagefind-title={"三暴刺"}><strong class="skill-name" data-pagefind-weight="6">三暴刺</strong><span class="skill-cost">26 SP</span></summary>
 
 随机目标短剑3击，较易暴击
 

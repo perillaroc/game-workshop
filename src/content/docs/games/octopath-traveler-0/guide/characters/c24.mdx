@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C24"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-23-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-23-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -94,7 +96,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">应急处理</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-应急处理" data-pagefind-title={"应急处理"}><strong class="skill-name" data-pagefind-weight="6">应急处理</strong><span class="skill-cost">6 SP</span></summary>
 
 恢复我方单人生命值
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">冰柱</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-冰柱" data-pagefind-title={"冰柱"}><strong class="skill-name" data-pagefind-weight="6">冰柱</strong><span class="skill-cost">11 SP</span></summary>
 
 敌单体冰伤害
 
@@ -124,7 +126,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">健全化</strong><span class="skill-cost">15 SP</span></summary>
+<summary id="skill-健全化" data-pagefind-title={"健全化"}><strong class="skill-name" data-pagefind-weight="6">健全化</strong><span class="skill-cost">15 SP</span></summary>
 
 我方单人异常无效2回合
 
@@ -139,7 +141,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大力切断</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-大力切断" data-pagefind-title={"大力切断"}><strong class="skill-name" data-pagefind-weight="6">大力切断</strong><span class="skill-cost">12 SP</span></summary>
 
 单体斧攻击
 
@@ -154,7 +156,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">毒处方</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-毒处方" data-pagefind-title={"毒处方"}><strong class="skill-name" data-pagefind-weight="6">毒处方</strong><span class="skill-cost">9 SP</span></summary>
 
 概率使敌单体中毒3回合
 
@@ -169,7 +171,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">复活处理</strong><span class="skill-cost">24 SP</span></summary>
+<summary id="skill-复活处理" data-pagefind-title={"复活处理"}><strong class="skill-name" data-pagefind-weight="6">复活处理</strong><span class="skill-cost">24 SP</span></summary>
 
 复活我方单人
 
@@ -184,7 +186,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">全力一击斩</strong><span class="skill-cost">35 SP</span></summary>
+<summary id="skill-全力一击斩" data-pagefind-title={"全力一击斩"}><strong class="skill-name" data-pagefind-weight="6">全力一击斩</strong><span class="skill-cost">35 SP</span></summary>
 
 单体斧大伤害，剩余生命值越多越强
 

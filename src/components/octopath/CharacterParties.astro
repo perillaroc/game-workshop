@@ -1,5 +1,5 @@
 ---
-import { formationsFor } from '../../lib/octopath-formation';
+import { formationsFor, memberHref } from '../../lib/octopath-formation';
 import handbook from '../../data/octopath-handbook.json';
 interface Props { memberId: string }
 const rows = formationsFor(Astro.props.memberId);
@@ -18,7 +18,7 @@ const teams = '/games/octopath-traveler-0/#party-stages';
     <ul role="list">{rows.map(row => <li data-formation={row.id}>
         <a class="party-name" href={row.href}>{row.label}</a>
         <span class="position">{row.position}</span>
-        <span class="partner">同列{row.partner ? <a href={row.partner.href}>{row.partner.name}</a> : '空位'}</span>
+        <span class="partner">同列{row.partner ? <a href={memberHref(row.partner, row.id)}>{row.partner.name}</a> : '空位'}</span>
         {row.detail && <a class="tactics" href={row.detail}>搭档详解</a>}
     </li>)}</ul>
   </details>)}

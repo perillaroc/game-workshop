@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C28"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-27-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-27-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">恢复魔法</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-恢复魔法" data-pagefind-title={"恢复魔法"}><strong class="skill-name" data-pagefind-weight="6">恢复魔法</strong><span class="skill-cost">12 SP</span></summary>
 
 恢复前排或后排一整排。小伤用它节约资源，不必每次都开大恢复
 
@@ -105,7 +107,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">圣光</strong><span class="skill-cost">11 SP</span></summary>
+<summary id="skill-圣光" data-pagefind-title={"圣光"}><strong class="skill-name" data-pagefind-weight="6">圣光</strong><span class="skill-cost">11 SP</span></summary>
 
 单体光攻击。只剩一盾时用低耗技能收尾
 
@@ -118,7 +120,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">圣火的祈祷</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-圣火的祈祷" data-pagefind-title={"圣火的祈祷"}><strong class="skill-name" data-pagefind-weight="6">圣火的祈祷</strong><span class="skill-cost">6 SP</span></summary>
 
 给单体两回合物防与属防提升。优先保护即将承伤的前排
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">破护之福音</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-破护之福音" data-pagefind-title={"破护之福音"}><strong class="skill-name" data-pagefind-weight="6">破护之福音</strong><span class="skill-cost">12 SP</span></summary>
 
 全体敌人属防下降两回合。多目标法术爆发前施放
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">大恢复魔法</strong><span class="skill-cost">38 SP</span></summary>
+<summary id="skill-大恢复魔法" data-pagefind-title={"大恢复魔法"}><strong class="skill-name" data-pagefind-weight="6">大恢复魔法</strong><span class="skill-cost">38 SP</span></summary>
 
 大量恢复一整排。用来处理群体重伤，先确认另一排是否也需要照顾
 
@@ -157,7 +159,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">闪烁之光</strong><span class="skill-cost">19 SP</span></summary>
+<summary id="skill-闪烁之光" data-pagefind-title={"闪烁之光"}><strong class="skill-name" data-pagefind-weight="6">闪烁之光</strong><span class="skill-cost">19 SP</span></summary>
 
 随机目标三次光攻击。单体光弱点战优先削盾
 
@@ -170,7 +172,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">审判之光</strong><span class="skill-cost">22 SP</span></summary>
+<summary id="skill-审判之光" data-pagefind-title={"审判之光"}><strong class="skill-name" data-pagefind-weight="6">审判之光</strong><span class="skill-cost">22 SP</span></summary>
 
 单体大量光伤害。留给已破防目标，不与三段削盾混为一谈
 

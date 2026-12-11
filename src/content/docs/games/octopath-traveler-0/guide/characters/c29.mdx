@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C29"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-28-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-28-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">先阵之剑</strong><span class="skill-cost">16 SP</span></summary>
+<summary id="skill-先阵之剑" data-pagefind-title={"先阵之剑"}><strong class="skill-name" data-pagefind-weight="6">先阵之剑</strong><span class="skill-cost">16 SP</span></summary>
 
 随机两段剑攻击，并使下回合更早行动。把削盾与准备下一轮合在一次行动里
 
@@ -105,7 +107,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">守护之指挥</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-守护之指挥" data-pagefind-title={"守护之指挥"}><strong class="skill-name" data-pagefind-weight="6">守护之指挥</strong><span class="skill-cost">9 SP</span></summary>
 
 单体属防提升两回合。面对即将到来的法术时定点保护
 
@@ -118,7 +120,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">雷兽</strong><span class="skill-cost">16 SP</span></summary>
+<summary id="skill-雷兽" data-pagefind-title={"雷兽"}><strong class="skill-name" data-pagefind-weight="6">雷兽</strong><span class="skill-cost">16 SP</span></summary>
 
 单体两段雷攻击。剑弱点关闭时的补充削盾手段
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">回避之指挥</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-回避之指挥" data-pagefind-title={"回避之指挥"}><strong class="skill-name" data-pagefind-weight="6">回避之指挥</strong><span class="skill-cost">9 SP</span></summary>
 
 单体回避提升两回合。用在适合回避的物理环境，不当作确定减伤
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">五月雨斩</strong><span class="skill-cost">22 SP</span></summary>
+<summary id="skill-五月雨斩" data-pagefind-title={"五月雨斩"}><strong class="skill-name" data-pagefind-weight="6">五月雨斩</strong><span class="skill-cost">22 SP</span></summary>
 
 随机三段剑攻击。单体战削盾更集中，多敌战先考虑落点
 
@@ -157,7 +159,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">强击阵</strong><span class="skill-cost">24 SP</span></summary>
+<summary id="skill-强击阵" data-pagefind-title={"强击阵"}><strong class="skill-name" data-pagefind-weight="6">强击阵</strong><span class="skill-cost">24 SP</span></summary>
 
 前排或后排整排获得两回合物攻、属攻提升。按下一轮真正出场的人选择排
 
@@ -170,7 +172,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">一闪</strong><span class="skill-cost">60 SP</span></summary>
+<summary id="skill-一闪" data-pagefind-title={"一闪"}><strong class="skill-name" data-pagefind-weight="6">一闪</strong><span class="skill-cost">60 SP</span></summary>
 
 选择武器攻击全体敌人。耗费高，适合有准备的群体收尾
 
@@ -197,7 +199,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 必杀**阵前指挥·奋迅**对全体队友施加物攻、物防、属攻、属防提升，基础三回合，二级与三级分别延长两回合。应在破防爆发前或敌人危险阶段开始前开，而非战斗快结束才想起。解锁需要训练所二级、学全自身战技及对应职业点。持续时间升级有利于长战，但短战先解锁即可。
 
 <details class="stage-fold">
-<summary>阵容中的支援用法</summary>
+<summary id="section-5-28-4-阵容中的支援用法" data-pagefind-title="5.28.4　阵容中的支援用法">阵容中的支援用法</summary>
 
 **（3）回合安排与破防**　已开「士气高昂」且利夏尔本回合第一个用技能，强击阵选**前排**，后排雷梅靠支援获得双攻强化。条件不满足，直接选**后排**保雷梅。两种开场都等下轮再换雷梅上前。 [开战站位](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-2)
 

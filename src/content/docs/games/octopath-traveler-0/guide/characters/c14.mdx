@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C14"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-13-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-13-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -89,7 +91,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">二连斩</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-二连斩" data-pagefind-title={"二连斩"}><strong class="skill-name" data-pagefind-weight="6">二连斩</strong><span class="skill-cost">8 SP</span></summary>
 
 单体两次剑攻击。低耗、次数稳定，适合预算精确的削盾。增幅增强伤害，不把两次变成更多次。优先掌握。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753456)
 
@@ -100,7 +102,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">柄击</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-柄击" data-pagefind-title={"柄击"}><strong class="skill-name" data-pagefind-weight="6">柄击</strong><span class="skill-cost">9 SP</span></summary>
 
 选择武器攻击单体，并降低物防2回合。适合爆发前补减益，增幅可延长效果。不要在敌人只剩一盾时随意抢破防时点。常用。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753331)
 
@@ -111,7 +113,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">影法师</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-影法师" data-pagefind-title={"影法师"}><strong class="skill-name" data-pagefind-weight="6">影法师</strong><span class="skill-cost">8 SP</span></summary>
 
 单体两次暗攻击。用途主要是暗弱点削盾，增幅不增加攻击次数。没有暗弱点时通常让位给剑、枪动作。按需学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753242)
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">二段突刺</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-二段突刺" data-pagefind-title={"二段突刺"}><strong class="skill-name" data-pagefind-weight="6">二段突刺</strong><span class="skill-cost">8 SP</span></summary>
 
 单体两次枪攻击，是低耗且段数稳定的枪弱点工具。增幅增强伤害，不增加攻击次数。按下一战弱点与二连斩交替使用。可生成精粹。[效果](https://game8.jp/octopathtraveler0/753431)
 
@@ -133,7 +135,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">反击长刀</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-反击长刀" data-pagefind-title={"反击长刀"}><strong class="skill-name" data-pagefind-weight="6">反击长刀</strong><span class="skill-cost">14 SP</span></summary>
 
 为自身附加受到物理攻击时用剑反击的效果，次数随增幅为2、3、4、5。反击能无视弱点削盾。适合物理敌人，不能当作一次主动两连剑技。需要反击路线时先学。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753439)
 
@@ -144,7 +146,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">无心之矛</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-无心之矛" data-pagefind-title={"无心之矛"}><strong class="skill-name" data-pagefind-weight="6">无心之矛</strong><span class="skill-cost">18 SP</span></summary>
 
 单体枪攻击，解除自身正面效果，并按解除数量增强威力。它会牺牲原有保护和强化，不能只计算眼前伤害。使用后还要安排恢复防护。增幅提高攻击效果，并不取消代价。专门枪爆发时选用。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753421)
 
@@ -155,7 +157,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">岚月长刀</strong><span class="skill-cost">36 SP</span></summary>
+<summary id="skill-岚月长刀" data-pagefind-title={"岚月长刀"}><strong class="skill-name" data-pagefind-weight="6">岚月长刀</strong><span class="skill-cost">36 SP</span></summary>
 
 单体3至5次剑攻击，是主要剑爆发技。削盾最低按3次预算，不能把随机上限写进必成计划。增幅服务破防期伤害。剑输出路线优先。不能生成精粹。[技能](https://game8.jp/octopathtraveler0/753435)
 

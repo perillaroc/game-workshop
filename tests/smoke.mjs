@@ -53,7 +53,7 @@ try {
     await field.fill(term);
     const state = urls.length ? '找到 ' + urls.length + ' 条结果' : '没有找到匹配的结果。';
     await page.getByRole('status').filter({ hasText: state }).waitFor();
-    const links = await page.locator('dialog li a').evaluateAll(items => items.map(a => a.pathname).sort());
+    const links = await page.locator('dialog .page-result').evaluateAll(items => items.map(a => a.pathname).sort());
     assert.deepEqual(links, [...urls].sort(), term);
   }
   const tide = chapter('tide-atlas', 'survey/harbor');

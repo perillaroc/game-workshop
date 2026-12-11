@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C35"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-34-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-34-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">横一字斩</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-横一字斩" data-pagefind-title={"横一字斩"}><strong class="skill-name" data-pagefind-weight="6">横一字斩</strong><span class="skill-cost">14 SP</span></summary>
 
 敌全体剑伤害
 
@@ -107,7 +109,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">应急处理</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-应急处理" data-pagefind-title={"应急处理"}><strong class="skill-name" data-pagefind-weight="6">应急处理</strong><span class="skill-cost">6 SP</span></summary>
 
 我方单人恢复生命值
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">闪烁之光</strong><span class="skill-cost">19 SP</span></summary>
+<summary id="skill-闪烁之光" data-pagefind-title={"闪烁之光"}><strong class="skill-name" data-pagefind-weight="6">闪烁之光</strong><span class="skill-cost">19 SP</span></summary>
 
 随机目标光攻击3次
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">真空斩</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-真空斩" data-pagefind-title={"真空斩"}><strong class="skill-name" data-pagefind-weight="6">真空斩</strong><span class="skill-cost">30 SP</span></summary>
 
 单体剑大伤害
 
@@ -152,7 +154,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">全力以赴</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-全力以赴" data-pagefind-title={"全力以赴"}><strong class="skill-name" data-pagefind-weight="6">全力以赴</strong><span class="skill-cost">12 SP</span></summary>
 
 自身双攻、双防提高3回合
 
@@ -167,7 +169,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">三连斩</strong><span class="skill-cost">27 SP</span></summary>
+<summary id="skill-三连斩" data-pagefind-title={"三连斩"}><strong class="skill-name" data-pagefind-weight="6">三连斩</strong><span class="skill-cost">27 SP</span></summary>
 
 单体剑攻击3次
 
@@ -182,7 +184,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">神圣之光</strong><span class="skill-cost">30 SP</span></summary>
+<summary id="skill-神圣之光" data-pagefind-title={"神圣之光"}><strong class="skill-name" data-pagefind-weight="6">神圣之光</strong><span class="skill-cost">30 SP</span></summary>
 
 单体光攻击，增幅越高段数越多
 

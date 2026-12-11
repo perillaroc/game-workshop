@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C02"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-1-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-1-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -90,7 +92,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">应急处理</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-应急处理" data-pagefind-title={"应急处理"}><strong class="skill-name" data-pagefind-weight="6">应急处理</strong><span class="skill-cost">6 SP</span></summary>
 
 单体恢复HP，优先解决一人濒危。只有轻伤时不必抢走破防机会。增幅用于提高恢复量，精确倍率不作假定。前期优先。可转移。[机制与资格](https://game8.jp/octopathtraveler0/753223)
 
@@ -101,7 +103,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">劈柴</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-劈柴" data-pagefind-title={"劈柴"}><strong class="skill-name" data-pagefind-weight="6">劈柴</strong><span class="skill-cost">6 SP</span></summary>
 
 单体斧伤害。用于补斧弱点或收尾，不能当多段技能使用。增幅以伤害收益为主，不把增幅理解为额外攻击次数。学习优先级低。可转移。[技能](https://game8.jp/octopathtraveler0/753392)
 
@@ -112,7 +114,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">全力斩击</strong><span class="skill-cost">28 SP</span></summary>
+<summary id="skill-全力斩击" data-pagefind-title={"全力斩击"}><strong class="skill-name" data-pagefind-weight="6">全力斩击</strong><span class="skill-cost">28 SP</span></summary>
 
 全体斧攻击，适合同时压低多只斧弱点敌人的护盾。消耗明显高于劈柴，单个敌人时通常不划算。增幅提高输出，不增加固定段数。按路线需要学习。可转移。[技能](https://game8.jp/octopathtraveler0/753381)
 
@@ -123,7 +125,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">灵光一闪</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-灵光一闪" data-pagefind-title={"灵光一闪"}><strong class="skill-name" data-pagefind-weight="6">灵光一闪</strong><span class="skill-cost">6 SP</span></summary>
 
 自身获得两种随机能力强化，未增幅持续2回合，逐档增幅为4、6、8回合。增幅延长持续，并不保证抽到需要的强化。空闲回合可用，不能让重要破防回合依赖随机结果。后学。可转移。[技能](https://game8.jp/octopathtraveler0/753176)
 
@@ -134,7 +136,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">BP传递</strong><span class="skill-cost">5 SP</span></summary>
+<summary id="skill-bp传递" data-pagefind-title={"BP传递"}><strong class="skill-name" data-pagefind-weight="6">BP传递</strong><span class="skill-cost">5 SP</span></summary>
 
 给一名队友1点BP，逐档增幅提高为2、3、4点。核心优先项：优先帮助即将行动的主攻达到本轮需要的增幅档位，而不是无差别补满所有人。可转移。[技能](https://game8.jp/octopathtraveler0/753148)
 
@@ -145,7 +147,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">SP传递</strong><span class="skill-cost">以自己出手时的剩余SP为基数</span></summary>
+<summary id="skill-sp传递" data-pagefind-title={"SP传递"}><strong class="skill-name" data-pagefind-weight="6">SP传递</strong><span class="skill-cost">以自己出手时的剩余SP为基数</span></summary>
 
 以自己出手时的剩余SP为基数，未增幅与各增幅档给予目标50%、100%、150%、200%。可以将目标暂时补到通常上限以上。对方马上要连续施法时用，实际可用量取决于施放前资源。可制作。[效果](https://game8.jp/octopathtraveler0/753149) · [实战搭配](https://game8.jp/octopathtraveler0/748472)
 
@@ -156,7 +158,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">强化传递</strong><span class="skill-cost">0 SP</span></summary>
+<summary id="skill-强化传递" data-pagefind-title={"强化传递"}><strong class="skill-name" data-pagefind-weight="6">强化传递</strong><span class="skill-cost">0 SP</span></summary>
 
 把自身能力提升效果赋予一名队友，基础持续2回合。不是把身上一切正面状态原样复制，也不能以自身剩余持续时间替代技能规定。增幅延长的逐档数据暂不列。已有合适强化再用，通常晚学。不能从斯蒂娅生成精粹。[技能与限制](https://game8.jp/octopathtraveler0/753139)
 
@@ -178,7 +180,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 **全力应援**选择整排前卫或整排后卫，赋予BP恢复量增加1及SP自动恢复，基础2回合，必杀等级提升后依次延长至4、6回合。伙伴必杀需训练所达到二级并学全自有战斗技能后解锁。更适合预计还要连续作战的时段，而非敌人马上倒下时才开。[必杀与解锁](https://game8.jp/octopathtraveler0/747777)
 
 <details class="stage-fold">
-<summary>阵容中的支援用法</summary>
+<summary id="section-5-1-4-阵容中的支援用法" data-pagefind-title="5.1.4　阵容中的支援用法">阵容中的支援用法</summary>
 
 **④ 皮乌斯／斯蒂娅**　皮乌斯花 12 SP 立即恢复选定的一排。斯蒂娅留后且已开「黄金绿叶」，皮乌斯免异常。换斯蒂娅到前面供点，若皮乌斯已开「[后方恢复支援](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%90%8E%E6%96%B9%E6%81%A2%E5%A4%8D%E6%94%AF%E6%8F%B4)」，这时由他给她持续回血。 [搭档详解 1.2.2.1](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2-1) [开战站位](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2)
 

@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C12"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-11-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-11-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -87,7 +89,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">贯通突刺</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-贯通突刺" data-pagefind-title={"贯通突刺"}><strong class="skill-name" data-pagefind-weight="6">贯通突刺</strong><span class="skill-cost">12 SP</span></summary>
 
 单体枪攻击。需要枪弱点或收尾时使用，增幅提高伤害，不因名称带贯通就默认无视防御。学习优先级低于资源核心。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753428)
 
@@ -98,7 +100,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">放松筋骨</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-放松筋骨" data-pagefind-title={"放松筋骨"}><strong class="skill-name" data-pagefind-weight="6">放松筋骨</strong><span class="skill-cost">12 SP</span></summary>
 
 恢复自身HP并提高物防，防御效果持续3、5、7、9回合。适合承受物理压力时自救。它没有SP恢复，不能替代[稍作休息](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%A8%8D%E4%BD%9C%E4%BC%91%E6%81%AF)的资源职责。中等优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753175)
 
@@ -109,7 +111,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">呼雪暴</strong><span class="skill-cost">12 SP</span></summary>
+<summary id="skill-呼雪暴" data-pagefind-title={"呼雪暴"}><strong class="skill-name" data-pagefind-weight="6">呼雪暴</strong><span class="skill-cost">12 SP</span></summary>
 
 全体一次冰伤害，用于冰弱点清杂与补盾。增幅不增加攻击次数，不必为偶尔使用它抢主法师的高属攻装备。按地图需要学习。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753290)
 
@@ -120,7 +122,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">幸运之箭</strong><span class="skill-cost">35 SP</span></summary>
+<summary id="skill-幸运之箭" data-pagefind-title={"幸运之箭"}><strong class="skill-name" data-pagefind-weight="6">幸运之箭</strong><span class="skill-cost">35 SP</span></summary>
 
 单体弓大伤害，并按造成伤害获得JP。适合在安全且能打出足够伤害时兼顾成长。为了刷JP拖长危险首领战并不划算。增幅主要提高伤害及相关收益，不保证固定JP数量。中期按养成目标投入。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753368)
 
@@ -131,7 +133,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">麻痹箭</strong><span class="skill-cost">8 SP</span></summary>
+<summary id="skill-麻痹箭" data-pagefind-title={"麻痹箭"}><strong class="skill-name" data-pagefind-weight="6">麻痹箭</strong><span class="skill-cost">8 SP</span></summary>
 
 单体弓攻击，概率赋予2回合麻痹。可尝试限制能吃麻痹的敌人，但不能把概率控制写进必定成功的生存计划。增幅不自动绕过异常免疫。中等优先。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753377)
 
@@ -142,7 +144,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">投掷长箭</strong><span class="skill-cost">14 SP</span></summary>
+<summary id="skill-投掷长箭" data-pagefind-title={"投掷长箭"}><strong class="skill-name" data-pagefind-weight="6">投掷长箭</strong><span class="skill-cost">14 SP</span></summary>
 
 基础3回合内，每回合结束对敌方全体造成特殊枪伤害。它的出手时点在回合末，无法保证在敌人本轮行动前完成破防。增幅的具体收益按施放预览选择，不臆造逐档次数。适合持续战而非马上结束的遭遇。不能从她生成精粹。[技能](https://game8.jp/octopathtraveler0/753413)
 
@@ -153,7 +155,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">神秘之箭</strong><span class="skill-cost">18 SP</span></summary>
+<summary id="skill-神秘之箭" data-pagefind-title={"神秘之箭"}><strong class="skill-name" data-pagefind-weight="6">神秘之箭</strong><span class="skill-cost">18 SP</span></summary>
 
 全体弓攻击，并给前排全体回复相当于造成伤害2%的SP。核心优先项，增幅与增伤可以改善补给，但低伤害、漏击或敌方减伤都会削弱收益。它不是全队八人的SP回复。可生成精粹。[技能](https://game8.jp/octopathtraveler0/753366)
 

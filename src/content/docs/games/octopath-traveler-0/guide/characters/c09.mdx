@@ -16,9 +16,11 @@ sidebar:
 
 import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
 <a id="chapter_C09"></a>
 
-<nav class="training-shortcuts not-content" aria-label="培养速查"><a href="#section-5-8-3">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>
+<TrainingNavigation skills="#section-5-8-3" />
 
 <dl class="manual-decisions not-content">
 
@@ -92,7 +94,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">一番枪</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-一番枪" data-pagefind-title={"一番枪"}><strong class="skill-name" data-pagefind-weight="6">一番枪</strong><span class="skill-cost">9 SP</span></summary>
 
 单敌枪伤害，下回合更早行动
 
@@ -107,7 +109,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">估价</strong><span class="skill-cost">1 SP</span></summary>
+<summary id="skill-估价" data-pagefind-title={"估价"}><strong class="skill-name" data-pagefind-weight="6">估价</strong><span class="skill-cost">1 SP</span></summary>
 
 发现单敌1个弱点并显示持有物
 
@@ -122,7 +124,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill" open>
 
-<summary><strong class="skill-name">双手突刺</strong><span class="skill-cost">9 SP</span></summary>
+<summary id="skill-双手突刺" data-pagefind-title={"双手突刺"}><strong class="skill-name" data-pagefind-weight="6">双手突刺</strong><span class="skill-cost">9 SP</span></summary>
 
 单敌枪2击，物攻降低2回合
 
@@ -137,7 +139,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">商谈</strong><span class="skill-cost">10 SP</span></summary>
+<summary id="skill-商谈" data-pagefind-title={"商谈"}><strong class="skill-name" data-pagefind-weight="6">商谈</strong><span class="skill-cost">10 SP</span></summary>
 
 使单敌战后提供更多经验和金钱
 
@@ -152,7 +154,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">双腿突刺</strong><span class="skill-cost">22 SP</span></summary>
+<summary id="skill-双腿突刺" data-pagefind-title={"双腿突刺"}><strong class="skill-name" data-pagefind-weight="6">双腿突刺</strong><span class="skill-cost">22 SP</span></summary>
 
 单敌枪2击，速度降低2回合
 
@@ -167,7 +169,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">呐喊</strong><span class="skill-cost">6 SP</span></summary>
+<summary id="skill-呐喊" data-pagefind-title={"呐喊"}><strong class="skill-name" data-pagefind-weight="6">呐喊</strong><span class="skill-cost">6 SP</span></summary>
 
 自身物攻、会心提高3回合
 
@@ -182,7 +184,7 @@ import CharacterParties from '../../../../../../components/octopath/CharacterPar
 
 <details class="training-skill">
 
-<summary><strong class="skill-name">胡乱突刺</strong><span class="skill-cost">27 SP</span></summary>
+<summary id="skill-胡乱突刺" data-pagefind-title={"胡乱突刺"}><strong class="skill-name" data-pagefind-weight="6">胡乱突刺</strong><span class="skill-cost">27 SP</span></summary>
 
 指定单敌枪3击
 
