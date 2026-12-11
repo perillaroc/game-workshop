@@ -2,28 +2,28 @@ import { sectionId } from './octopath-source.mjs';
 
 const components = '../../../../../../components/octopath/';
 
-function frontmatter(title, subtitle, description, section, number, order, { label, hideToc } = {}) {
+function frontmatter(title, subtitle, description, section, number, order, { label, hideToc, descriptionInBody } = {}) {
   return [
     '---', '# 本文由攻略原稿生成。编辑方式见仓库 README。', 'title: ' + JSON.stringify(number + '　' + title),
     'description: ' + JSON.stringify(description), 'gameId: octopath-traveler-0', 'handbook:',
     '  title: ' + JSON.stringify(subtitle), '  section: ' + section, '  anchor: ' + sectionId(number),
+    ...(descriptionInBody ? ['  descriptionInBody: true'] : []),
     'draft: false', ...(hideToc ? ['tableOfContents: false'] : []), 'sidebar:', '  order: ' + order, ...(label ? ['  label: ' + JSON.stringify(label)] : []), '---',
   ].join('\n');
 }
 
-// Retain existing bookmarks when a chapter is reimported, independently of heading text.
-const legacy = {
-  '5.1.1': ['section_C02_01', 'section_C02_02', 'section_C02_05', 'section_C02_11'],
-  '5.1.2': ['section_C02_07', 'section_C02_08'], '5.1.3': ['section_C02_03'],
-  '5.1.4': ['section_C02_04'], '5.1.5': ['section_C02_06'], '5.1.6': ['section_C02_09', 'section_C02_10'],
+// The eleven headings of an earlier character guide map to six current training sections.
+const legacyTraining = {
+  joining: ['01', '02', '05', '11'], equipmentPartners: ['07', '08'], battleSkills: ['03'],
+  supportUltimate: ['04'], loadout: ['06'], practice: ['09', '10'],
 };
-function heading({ level, number, title, aliases = [] }) {
-  const ids = [sectionId(number), ...(legacy[number] ?? []), ...aliases];
+function heading({ level, number, title, aliases = [] }, older = []) {
+  const ids = [sectionId(number), ...older, ...aliases];
   return bookmarks(ids).join('\n') + '\n\n' + '#'.repeat(level - 2) + ' ' + number + '　' + title;
 }
 
 const localText = (part, page) => part.markdown.replaceAll('](' + page + '#', '](#');
-const rendered = (part, text) => heading(part) + '\n\n' + text;
+const rendered = (part, text, older) => heading(part, older) + '\n\n' + text;
 const bookmarks = ids => [...new Set(ids)].map(id => '<a id="' + id + '"></a>');
 
 function fold(label, content) {
@@ -70,36 +70,80 @@ function stagePage(data, stage, order, byHref) {
     fold(contextLabel, localText(intro, stage.href)), ...panels, '</FormationNavigation>'].join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
 }
 
+function skillCard(skill, raw, format, open) {
+  const paragraphs = [skill.effect];
+  // List entries already contain their learning advice in the original prose.
+  if (format === 'table' && skill.advice !== skill.effect) paragraphs.push('**学习与使用**　' + skill.advice);
+  const body = paragraphs.join('\n\n');
+  const links = new Map(skill.sources.map(source => [source.href, source.label]));
+  // A skill name itself can link to a mastery entry or to its source.
+  for (const [, label, href] of raw.matchAll(/\[([^\]\n]+)\]\(([^\s)]+)\)/g)) links.set(href, label);
+  const extra = [...links].filter(([href]) => !body.includes('](' + href + ')')).map(([href, label]) => '[' + label + '](' + href + ')');
+  const cost = skill.cost.split('，')[0];
+  const summary = '<summary><strong class="skill-name">' + skill.name + '</strong><span class="skill-cost">' + cost + '</span></summary>';
+  const mastery = skill.mastery.canCreate ? '可从本人制作精粹' : '本人不可制作精粹';
+  return ['<details class="training-skill"' + (open ? ' open' : '') + '>', summary,
+    body, '<span class="skill-mastery">' + mastery + '</span>',
+    extra.length && '**资料**　' + extra.join(' · '), '</details>'].filter(Boolean).join('\n\n');
+}
+
+function skillSection(actor, markdown) {
+  const lines = markdown.split('\n');
+  const table = actor.format === 'table';
+  const firstRow = table ? lines.findIndex(line => line.startsWith('|')) : -1;
+  const recommended = actor.firstJP.match(/(?:先学|先补|第一笔学)(?:习)?「([^」]+)」/)?.[1];
+  let index = 0;
+  const content = lines.map((line, i) => {
+    if (!(table ? line.startsWith('|') : line.startsWith('- **'))) return line;
+    if (table && i < firstRow + 2) return '';
+    const skill = actor.skills[index++];
+    return '\n' + skillCard(skill, line, actor.format, skill.name === recommended) + '\n';
+  });
+  return '<div class="manual-skills">\n\n' + content.join('\n').trim() + '\n\n</div>';
+}
+
+function partyIndex(data, actor) {
+  const content = [actor.available];
+  for (const i of actor.prebattleVariants) {
+    const variant = data.variants[i];
+    const links = variant.targets.map(target => '[' + target.label + '](' + target.href + ')');
+    content.push('**战前变阵**　' + variant.condition + ' ' + [...links, '[变阵原表](' + variant.href + ')'].join(' · '));
+  }
+  return '<CharacterParties memberId="' + actor.identity + '">\n\n' + content.join('\n\n') + '\n\n</CharacterParties>';
+}
+
+function companionPage(data, actor, order) {
+  const page = actor.href.split('#')[0];
+  const oldId = actor.identity.toUpperCase();
+  const root = data.sections[actor.number];
+  const shortcuts = '<nav class="training-shortcuts not-content" aria-label="培养速查">' +
+    '<a href="#' + sectionId(actor.training.battleSkills) + '">战斗技能</a><a href="#party-index-title">阵容与搭档</a></nav>';
+  const decision = (label, value) => ['<div>', '<dt>' + label + '</dt>', '<dd>', value, '</dd>', '</div>'].join('\n\n');
+  const summary = ['<dl class="manual-decisions not-content">', decision('上场时机', actor.when), decision('第一笔 JP', actor.firstJP), '</dl>'].join('\n\n');
+  const body = Object.entries(actor.training).map(([key, number]) => {
+    const part = data.sections[number];
+    let text = localText(part, page);
+    if (key === 'joining') {
+      text = text.split('\n').filter(line => !/^(?:- \*\*(?:上场时机|第一笔 JP)|\*\*可用队伍)\*\*/.test(line)).join('\n').trim();
+      text += '\n\n' + partyIndex(data, actor);
+    }
+    if (key === 'battleSkills') text = skillSection(actor, text);
+    if (key === 'supportUltimate' && actor.supportConditions.length) {
+      const examples = actor.supportConditions.map(item => item.text + ' [开战站位](' + item.href + ')');
+      text += '\n\n' + fold('阵容中的支援用法', examples.join('\n\n'));
+    }
+    return rendered(part, text, legacyTraining[key].map(suffix => 'section_' + oldId + '_' + suffix));
+  });
+  const description = actor.when.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  return [frontmatter(actor.name, actor.name, description, '同伴培养手册', actor.number, order, { label: actor.name, descriptionInBody: true }),
+    "import CharacterParties from '" + components + "CharacterParties.astro';", ...bookmarks(['chapter_' + oldId, ...(root.aliases ?? [])]),
+    shortcuts, summary, localText(root, page), ...body].filter(Boolean).join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
+}
+
 export function handbookPages(data) {
-  const stia = data.companions.find(c => c.number === '5.1');
   const pages = new Map();
   const byHref = new Map(Object.values(data.sections).map(part => [part.href, part]));
   data.stages.forEach((stage, i) => pages.set(stage.href, stagePage(data, stage, (i + 2) * 10, byHref)));
-  if (stia) {
-    const page = stia.href.split('#')[0];
-    const body = Object.values(stia.training).map(number => {
-      const part = data.sections[number];
-      let text = localText(part, page);
-      if (number === stia.training.joining) {
-        const lines = text.split('\n').filter(l => !/^- \*\*(?:上场时机|第一笔 JP)\*\*/.test(l));
-        const early = stia.available.match(/\[([^\]]+)\]\(([^)]+)\)/);
-        const earlyLink = early ? '<a href="' + early[2] + '">' + early[1] + '</a>' : '';
-        text = ['<dl class="manual-decisions not-content">',
-          '<div><dt>上场时机</dt><dd><p>' + stia.when + '</p>' + earlyLink + '</dd></div>',
-          '<div><dt>第一笔 JP</dt><dd><p>' + stia.firstJP + '</p><a href="#' + sectionId(stia.training.battleSkills) + '">查看战斗技能</a></dd></div>',
-          '</dl>', '', '<CharacterParties memberId="' + stia.identity + '" />', '', lines.join('\n').trim()].join('\n');
-      }
-      if (number === stia.training.battleSkills && stia.format === 'list') {
-        const cards = stia.skills.map(skill => '<details' + (skill.effect.includes('核心优先项') ? ' open' : '') +
-          '>\n<summary>' + skill.name + (skill.sp === null ? '' : '<span>' + skill.cost + '</span>') +
-          '</summary>\n\n' + skill.effect + '\n\n</details>');
-        text = [stia.notes, '<div class="manual-skills">', ...cards, '</div>'].join('\n\n');
-      }
-      return rendered(part, text);
-    });
-    pages.set(page, [frontmatter(stia.name, stia.name, '序章后加入家乡队伍。前排负责急救与 BP 补给，学会「黄金绿叶」后可在后排保护同列队友。', '同伴培养手册', stia.number, 20, { label: stia.name }),
-      "import CharacterParties from '" + components + "CharacterParties.astro';",
-      ...bookmarks(['chapter_C02', ...(data.sections[stia.number].aliases ?? [])]), ...body].join('\n\n') + '\n');
-  }
+  data.companions.forEach((actor, i) => pages.set(actor.href.split('#')[0], companionPage(data, actor, (i + 2) * 10)));
   return pages;
 }

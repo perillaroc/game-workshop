@@ -74,7 +74,13 @@ try {
   await writeFile(copy, lines.join('\n').replace(/^#### 1\.2\.1[^\n]*/m, '$&\n$&'));
   assert.match(importCopy(true), /重复编号/);
   await rm(copy);
+  const stored = JSON.parse(await readFile(path.join(project, 'src/data/octopath-handbook.json'), 'utf8'));
+  const characterFiles = stored.companions.map(actor => path.join(project, 'src/content/docs', actor.href.split('#')[0].slice(1, -1) + '.mdx'));
+  const readCharacters = () => Promise.all(characterFiles.map(file => readFile(file)));
+  const expected = await readCharacters();
+  for (const file of characterFiles) await rm(file);
   await build(false);
+  assert.deepEqual(await readCharacters(), expected, '只用快照应能逐字节重建全部同伴培养页');
   await verify(name(row[seat]), seat - 2, otherRow, anchor);
   assert.equal(await readFile(original, 'utf8'), manuscript);
 } finally {

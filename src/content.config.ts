@@ -37,6 +37,7 @@ export const collections = {
           title: text,
           section: text,
           anchor: text,
+          descriptionInBody: z.boolean().optional(),
         }).optional(),
         verifiedAt: z.union([z.iso.date(), z.date()]).pipe(z.coerce.date()).optional(),
       }),

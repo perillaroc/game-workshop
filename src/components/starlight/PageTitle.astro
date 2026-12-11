@@ -17,6 +17,6 @@ const sectionUrl = '/' + entry.id.slice(0, entry.id.lastIndexOf('/') + 1);
       <Icon name="chevron" size={12} /><a href={sectionUrl}>{handbook.section}</a>
     </nav>
     <h1 id="_top">{handbook.title}</h1>
-    <p>{description}</p>
+    {!handbook.descriptionInBody && <p>{description}</p>}
   </div>
 ) : <DefaultTitle />}

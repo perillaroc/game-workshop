@@ -1,7 +1,10 @@
 ---
 import { formationsFor } from '../../lib/octopath-formation';
+import handbook from '../../data/octopath-handbook.json';
 interface Props { memberId: string }
 const rows = formationsFor(Astro.props.memberId);
+const member = handbook.companions.find(actor => actor.identity === Astro.props.memberId);
+const groups = handbook.stages.map(stage => ({ stage, rows: rows.filter(row => row.stage === stage.number) })).filter(group => group.rows.length);
 const teams = '/games/octopath-traveler-0/#party-stages';
 ---
 <section class="party-index not-content" aria-labelledby="party-index-title">
@@ -9,34 +12,50 @@ const teams = '/games/octopath-traveler-0/#party-stages';
     <h3 id="party-index-title">开战阵容与搭档</h3>
     <a href={teams}>配队手册 →</a>
   </header>
-  {rows.length ? <ul role="list">
-    {rows.map(row => <li data-formation={row.id}>
-      <a class="party-name" href={row.href}>{row.label}</a>
-      <span class="position">{row.position}</span>
-      <span class="partner">同列{row.partner ? <a href={row.partner.href}>{row.partner.name}</a> : '空位'}</span>
-      {row.detail && <a class="tactics" href={row.detail}>搭档详解</a>}
-    </li>)}
-  </ul> : <p>原稿的开战阵容未安排这名同伴。</p>}
+  {!groups.length && <p class="party-empty">原稿的开战阵容未安排{member?.name ?? '这名同伴'}。</p>}
+  {groups.map(({ stage, rows }, index) => <details class="party-stage" data-stage={stage.number} open={index === 0}>
+    <summary><span class="stage-number">{stage.number}</span><strong>{stage.name}</strong><span class="count">{rows.length} 套</span></summary>
+    <ul role="list">{rows.map(row => <li data-formation={row.id}>
+        <a class="party-name" href={row.href}>{row.label}</a>
+        <span class="position">{row.position}</span>
+        <span class="partner">同列{row.partner ? <a href={row.partner.href}>{row.partner.name}</a> : '空位'}</span>
+        {row.detail && <a class="tactics" href={row.detail}>搭档详解</a>}
+    </li>)}</ul>
+  </details>)}
+  <div class="party-advice"><strong>{groups.length ? '用队建议' : '替补与同行建议'}</strong><slot /></div>
 </section>
 
 <style>
-  .party-index { margin: 1.2rem 0; }
-  header, li { display: flex; gap: .4rem .8rem; align-items: baseline; }
-  header { justify-content: space-between; padding-bottom: .45rem; border-bottom: 2px solid var(--manual-forest); }
+  .party-index { container-type: inline-size; margin: 1.2rem 0; }
+  header { display: flex; gap: .4rem .8rem; align-items: baseline; justify-content: space-between; padding-bottom: .45rem; border-bottom: 2px solid var(--manual-forest); }
   h3 { margin: 0; color: var(--sl-color-white); font-size: 1.05rem; }
   header a, .tactics { color: var(--manual-copper); font-size: .83rem; text-underline-offset: .2em; }
+  .party-stage { margin: .4rem 0 0; border: 1px solid var(--manual-line); border-radius: .3rem; background: var(--manual-surface); overflow: clip; }
+  .party-stage summary { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .4rem .7rem; cursor: pointer; color: var(--sl-color-white); }
+  .party-stage summary::-webkit-details-marker { display: none; }
+  .party-stage summary::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .party-stage[open] summary::after { transform: rotate(225deg); }
+  .party-stage[open] summary { border-bottom: 1px solid var(--manual-line); }
+  .stage-number { color: var(--manual-copper); font-weight: 650; }
+  .count { color: var(--manual-muted); font-size: .85rem; }
+  .party-advice { padding: .65rem .85rem; margin-top: .65rem; border-inline-start: 3px solid var(--manual-copper); background: var(--manual-tint); }
+  .party-advice > strong { color: var(--sl-color-white); font-size: .9rem; }
+  .party-advice :global(p) { margin: .25rem 0; }
+  .party-advice :global(a) { color: var(--manual-copper); text-underline-offset: .18em; }
+  .party-empty { margin: .65rem 0; }
   ul { margin: 0; padding: 0; list-style: none; }
-  li { display: grid; grid-template-columns: minmax(8rem,1.4fr) minmax(6.4rem,1fr) minmax(7rem,1fr) 4em; align-items: center; min-height: 2.8rem; padding: .2rem .55rem; border-bottom: 1px solid var(--manual-line); }
+  li { display: grid; gap: .4rem .8rem; grid-template-columns: minmax(8rem,1.4fr) minmax(6.4rem,1fr) minmax(7rem,1fr) 4em; align-items: center; min-height: 2.8rem; padding: .2rem .55rem; }
+  li + li { border-top: 1px solid var(--manual-line); }
   li:nth-child(odd) { background: var(--manual-tint); }
   .party-name { color: var(--sl-color-white); font-weight: 650; text-underline-offset: .2em; }
   .position, .partner { font-size: .88rem; color: var(--manual-muted); }
   .partner a { margin-left: .35em; color: var(--sl-color-white); }
   .party-name, .tactics { display: inline-flex; align-items: center; min-height: 2.75rem; }
-  @media (max-width: 40rem) {
+  @container (max-width: 39rem) {
     li { grid-template-columns: minmax(0,1fr) auto; gap: 0 .45rem; padding-block: .35rem; }
-    .party-name { grid-column: 1; grid-row: 1; min-height: 2rem; }
+    .party-name { grid-column: 1; grid-row: 1; min-height: 2.75rem; }
     .position { grid-column: 1; grid-row: 2; }
     .partner { grid-column: 2; grid-row: 1; text-align: end; }
-    .tactics { grid-column: 2; grid-row: 2; min-height: 1.8rem; justify-self: end; }
+    .tactics { grid-column: 2; grid-row: 2; min-height: 2.75rem; justify-self: end; }
   }
 </style>

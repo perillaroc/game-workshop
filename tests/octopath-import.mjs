@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { compileHandbook } from '../scripts/octopath-handbook.mjs';
 
@@ -99,14 +99,17 @@ export async function verifyImport(project, copy, manuscript) {
   const table = source.match(/^#### 5\.5\.3[^\n]*\n([\s\S]*?)(?=^#### )/m)[1];
   const reformatted = source.replace(/(^#### 5\.1\.3[^\n]*\n)[\s\S]*?(?=^#### )/m, (_, heading) => heading + table);
   assert.equal(compile(reformatted).companions[0].format, 'table', '导入器应识别原稿里实际使用的战技格式');
-  const broken = path.join(directory, 'characters/c10.md');
+  const broken = path.join(directory, 'protagonist/warrior.md');
   const page = await readFile(broken, 'utf8');
   try {
-    await writeFile(broken, page.replace('id="section-5-9"', 'id="missing-5-9"'));
-    rejects(source, /\[1\.2\.2\].*前排第 4 列.*目标锚点不存在/);
+    await writeFile(broken, page.replace('id="section-4-2"', 'id="missing-4-2"'));
+    rejects(source, /\[1\.1\.1\].*前排第 1 列.*目标锚点不存在/);
   } finally {
     await writeFile(broken, page);
   }
+  await unlink(path.join(directory, 'characters/c10.mdx'));
+  importCopy();
+  assert.deepEqual(await bytes(), good, '缺失的同伴培养页应能从原稿重新生成');
   await writeFile(copy, bad);
   assert.match(importCopy(true), /重复占位/);
   assert.deepEqual(await bytes(), good, '校验失败应保留全部已发布文件');

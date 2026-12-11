@@ -23,15 +23,19 @@
 
 导入器按卷首进度和章节编号生成 `src/data/octopath-handbook.json`。`stages` 保存分组入口，`formations` 保存开战站位、回合打法、替补与变阵。`companions` 和 `jobs` 用 `identity` 对应队员，`openingPositions` 可反查阵容、列、排与搭档。每名同伴有六节正文和逐项战技，`skills[].sp` 为 `null` 时，模板应显示原稿的 `cost` 说明。`sections` 按源编号保存带公开链接的 Markdown、原稿行号与章节地址。[生成的数据](src/data/octopath-handbook.json)
 
-随仓库保存 JSON、八个配队阶段的 MDX 和斯蒂娅的 `characters/c02.mdx`。默认位置没有原稿时，独立检出或 Cloudflare 构建会使用仓库快照。若工作区原稿正在修订，可在构建进程中设置 `OCTOPATH_GUIDE_MODE=snapshot` 使用上一次完整结果。
+随仓库保存 JSON、八个配队阶段和 35 个同伴培养页的 MDX。`characters/` 的 5.0 目录列出所有同伴。默认位置没有原稿时，独立检出或 Cloudflare 构建会使用仓库快照。若工作区原稿正在修订，可在构建进程中设置 `OCTOPATH_GUIDE_MODE=snapshot` 使用上一次完整结果。
 
 专区按存档进度列出八个阶段，也可按姓名查找 35 名同伴。配队页按原稿编号切换阵容，“复制所选链接”可分享当前队伍。打开原有的阵容、搭档或配装书签时，页面会选中所属队伍并展开对应的详解。
+
+同伴页先展示本人的上场时机和第一笔 JP。“战斗技能”可查看消耗、效果、学习建议、本人制作精粹的资格与出处。“阵容与搭档”按阶段列出实际开战位置，并展示原稿提供的替补和变阵建议。`characters/c10/#section_C10_03` 等旧书签仍可直达相应小节。
 
 改章节标题时保留源编号即可沿用原地址。发现重复编号、未登记的增删、失效引用或表格错误时，导入器报告原稿位置并保留上次结果。整版迁移时，先准备新版覆盖清单及地址映射，同页合并登记旧锚点，整页退役登记重定向。导入器按快照中的 `managedPages` 核对生成文件的归属和旧页去向。
 
 运行 `pnpm test:handbook` 会在临时副本中核对全部阵容、技能格式、改名删章、异常输入和重复导入，再交换六人队的两名成员。测试分别使用原稿和快照构建，核对配队页与斯蒂娅页显示的站位、搭档和链接。
 
 运行 `pnpm build` 后，用 `pnpm test:stages` 核对八个阶段的站位、出处和旧书签，并在浏览器中测试选队、剧情展开、同伴查询、链接分享和不同宽度下的布局。
+
+`pnpm test:companions` 读取同一份构建产物，逐人核对培养摘要、战技、参战记录、出处和书签，并用浏览器验证技能展开、搭档跳转、替补说明与不同屏幕宽度下的阅读。
 
 核对全稿覆盖与迁移书签时，先运行 `pnpm build`，再运行 `pnpm handbook:inventory`。命令按阶段核对开战表，并从构建出的 HTML 提取公开地址、锚点和旧页跳转，将本次结果写入 `.workshop-demo/octopath-inventory/`。第三版迁移前的两份归档供后续导入与比对使用。[原稿覆盖清单](docs/migrations/octopath-traveler-0-v3/content-inventory.json) · [地址与书签基线](docs/migrations/octopath-traveler-0-v3/url-baseline.json)
 

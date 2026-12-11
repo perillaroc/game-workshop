@@ -10,6 +10,7 @@ export function formationsFor(memberId: string) {
     const pair = formation.columns[seat.column - 1];
     return {
       id: formation.id,
+      stage: formation.stage,
       href: seat.href,
       label: formation.label,
       position: columnLabels[seat.column - 1] + ' · ' + seat.rank,

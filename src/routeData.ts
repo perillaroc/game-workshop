@@ -40,6 +40,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     }
     route.sidebar = [
       link('返回' + game.data.title + '专区', hub),
+      ...(actor ? [link(actor.name + '培养', path)] : []),
       ...(stage ? [link(stage.name + '配队', stage.href),
         { type: 'group' as const, label: '本阶段阵容', collapsed: false, badge: undefined,
           entries: formations.map(f => link(f.label, f.href)) },
