@@ -21,6 +21,7 @@
     "demo": "node scripts/demo.mjs preview",
     "test": "node scripts/demo.mjs test",
     "test:handbook": "node tests/octopath-handbook.mjs",
+    "test:publication": "node tests/octopath-publication.mjs",
     "test:stages": "node tests/octopath-stages.mjs",
     "test:companions": "node tests/octopath-companions.mjs",
     "test:navigation": "node tests/octopath-navigation.mjs",

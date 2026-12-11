@@ -19,11 +19,28 @@
 
 ### 更新《歧路旅人0》攻略手册
 
-编辑工作区的 `games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md`，运行 `pnpm handbook:import` 可单独导入，`pnpm build` 会先导入再构建。原稿在其他位置时，用 `OCTOPATH_GUIDE_SOURCE` 指定文件路径。`pnpm dev` 也会监听该原稿。
+编辑工作区的 `games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md` 后，在网站仓库根目录运行以下命令。原稿在其他位置时，将 `OCTOPATH_GUIDE_SOURCE` 设为文件的绝对路径。`pnpm dev` 也会监听这份原稿。
+
+```sh
+pnpm handbook:import
+pnpm check
+pnpm build
+pnpm test:publication
+```
+
+`pnpm handbook:import` 可单独更新生成文件。`pnpm build` 会先同步手册再生成静态站与搜索索引。`pnpm test:publication` 从原稿逐格读取开战表，核对正式 HTML 中的站位、同伴反查、战技和详解，并逐项比对迁移前的公开地址与书签。
 
 导入器按卷首进度和章节编号生成 `src/data/octopath-handbook.json`。`stages` 保存分组入口，`formations` 保存开战站位、回合打法、替补与变阵。`companions` 和 `jobs` 用 `identity` 对应队员，`openingPositions` 可反查阵容、列、排与搭档。每名同伴有六节正文和逐项战技，`skills[].sp` 为 `null` 时，模板应显示原稿的 `cost` 说明。`sections` 按源编号保存带公开链接的 Markdown、原稿行号与章节地址。[生成的数据](src/data/octopath-handbook.json)
 
 随仓库保存 JSON、八个配队阶段和 35 个同伴培养页的 MDX。`characters/` 的 5.0 目录列出所有同伴。默认位置没有原稿时，独立检出或 Cloudflare 构建会使用仓库快照。若工作区原稿正在修订，可在构建进程中设置 `OCTOPATH_GUIDE_MODE=snapshot` 使用上一次完整结果。
+
+在单独检出的仓库中，使用以下命令构建并预览完整站点。打开[《歧路旅人0》游戏专区](http://127.0.0.1:4322/games/octopath-traveler-0/)，从「六到八人」进入配队页。正式产物和 Pagefind 搜索索引都在 `dist/`。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm preview --host 127.0.0.1 --port 4322
+```
 
 专区按存档进度列出八个阶段，也可按姓名查找 35 名同伴。配队页按原稿编号切换阵容，“复制所选链接”可分享当前队伍。打开原有的阵容、搭档或配装书签时，页面会选中所属队伍并展开对应的详解。
 
@@ -33,13 +50,13 @@
 
 改章节标题时保留源编号即可沿用原地址。发现重复编号、未登记的增删、失效引用或表格错误时，导入器报告原稿位置并保留上次结果。整版迁移时，先准备新版覆盖清单及地址映射，同页合并登记旧锚点，整页退役登记重定向。导入器按快照中的 `managedPages` 核对生成文件的归属和旧页去向。
 
-运行 `pnpm test:handbook` 会在临时副本中核对全部阵容、技能格式、改名删章、异常输入和重复导入，再交换六人队的两名成员。测试分别使用原稿和快照构建，核对配队页与斯蒂娅页显示的站位、搭档和链接。
+运行 `pnpm test:handbook` 需要原稿。测试在临时副本处理重复导入、异常输入及章节增删，并实际构建交换前、后的两份网站。只交换 1.2.1 六人队前排的梅西与弗恩，逐格对照全部阵容和每名同伴的反查。另用两个全新的工程目录独立构建。一个直接用仓库快照生成完整站点，另一个先移除全部 43 份生成页，再从交换后的快照逐字节恢复。这两个目录均复用已安装的依赖。
 
 运行 `pnpm build` 后，用 `pnpm test:stages` 核对八个阶段的站位、出处和旧书签，并在浏览器中测试选队、剧情展开、同伴查询、链接分享和不同宽度下的布局。
 
 `pnpm test:companions` 读取同一份构建产物，逐人核对培养摘要、战技、参战记录、出处和书签，并用浏览器验证技能展开、搭档跳转、替补说明与不同屏幕宽度下的阅读。
 
-`pnpm test:navigation` 在手机、平板和桌面视口走通七人队与皮乌斯的往返，并验证八人队搭档书签、浏览历史、两个搜索范围和无脚本阅读。设置 `OCTOPATH_PREVIEW_DIR` 可将三端截图保存到指定目录。
+`pnpm test:navigation` 用浏览器实测三端从专区到七人队、皮乌斯战技和返回的路径，也打开全部旧跳转，检查跨游戏搜索、旧角色书签、窄屏长表和无脚本阅读。用 `pnpm test:navigation --screenshots ./本次验收截图` 可留存三种尺寸的专区、配队、培养页，以及梅西、亚芬、配装长表和九套阵容选择器。设置 `OCTOPATH_PREVIEW_DIR` 可单独重拍阶段 05 的三张指定截图。
 
 核对全稿覆盖与迁移书签时，先运行 `pnpm build`，再运行 `pnpm handbook:inventory`。命令按阶段核对开战表，并从构建出的 HTML 提取公开地址、锚点和旧页跳转，将本次结果写入 `.workshop-demo/octopath-inventory/`。第三版迁移前的两份归档供后续导入与比对使用。[原稿覆盖清单](docs/migrations/octopath-traveler-0-v3/content-inventory.json) · [地址与书签基线](docs/migrations/octopath-traveler-0-v3/url-baseline.json)
 

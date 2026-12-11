@@ -1,88 +1,116 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { load } from 'cheerio';
 import { verifyImport } from './octopath-import.mjs';
+import { verifyManuscript, verifyUrlBaseline } from './octopath-publication.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const original = process.env.OCTOPATH_GUIDE_SOURCE ?? path.resolve(root, '../../games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md');
+const manuscriptPath = '../../games/Octopath Traveler 0/歧路旅人0 角色培养与队伍攻略.md';
+const original = process.env.OCTOPATH_GUIDE_SOURCE ?? path.resolve(root, manuscriptPath);
 const manuscript = await readFile(original, 'utf8');
 const temp = path.join(root, '.workshop-demo');
 await mkdir(temp, { recursive: true });
-const project = await mkdtemp(path.join(temp, 'handbook-'));
-const copy = path.join(project, 'manuscript.md');
-const guide = 'games/octopath-traveler-0/guide/';
+const sandbox = await mkdtemp(path.join(temp, 'handbook-'));
+const working = path.join(sandbox, 'source-site');
+const copy = path.join(sandbox, 'manuscript.md');
 
-async function build(withSource) {
+async function copyInputs(from, to) {
+  await mkdir(to);
+  for (const item of ['src', 'public', 'scripts', 'docs/migrations', 'package.json', 'pnpm-lock.yaml', '.node-version', 'astro.config.mjs', 'tsconfig.json']) {
+    await cp(path.join(from, item), path.join(to, item), { recursive: true });
+  }
+  await symlink(path.join(root, 'node_modules'), path.join(to, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+}
+
+async function build(site, source) {
   const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' };
   delete env.OCTOPATH_GUIDE_MODE;
-  if (withSource) env.OCTOPATH_GUIDE_SOURCE = copy;
-  else delete env.OCTOPATH_GUIDE_SOURCE;
-  const child = spawn(process.execPath, [process.env.npm_execpath, 'run', 'build'], {
-    cwd: project, stdio: 'inherit', env,
-  });
+  if (source) env.OCTOPATH_GUIDE_SOURCE = source;
+  else {
+    delete env.OCTOPATH_GUIDE_SOURCE;
+    for (const item of [manuscriptPath, '.astro', 'dist']) assert.ok(!existsSync(path.resolve(site, item)), '独立构建意外读到 ' + item);
+  }
+  const child = spawn(process.execPath, [process.env.npm_execpath, 'run', 'build'], { cwd: site, stdio: 'inherit', env });
   await new Promise((resolve, reject) => {
     child.on('error', reject);
     child.on('exit', code => code === 0 ? resolve() : reject(new Error('构建失败 ' + code)));
   });
+  return path.join(site, 'dist');
 }
 
-async function verify(partner, boardColumn, partnerRow, anchor) {
-  const page = async slug => load(await readFile(path.join(project, 'dist', guide, slug, 'index.html'), 'utf8'));
-  const team = await page('teams/six-to-eight');
-  const character = await page('characters/c02');
-  const pair = team('.formation[data-formation="' + anchor + '"] li').eq(boardColumn);
-  const card = character('.party-index li[data-formation="' + anchor + '"]');
-  assert.equal(pair.find('dd a').eq(partnerRow).text(), partner);
-  assert.equal(card.find('.partner a').text(), partner);
-  assert.equal(card.find('.partner a').attr('href'), pair.find('dd a').eq(partnerRow).attr('href'));
-  assert.equal(card.find('.party-name').attr('href'), '/' + guide + 'teams/six-to-eight/#' + anchor);
-  assert.equal(card.find('.position').text(), pair.find('.pair-heading').text() + ' · ' + (partnerRow ? '前排' : '后排'));
-  console.log('两页一致：' + card.find('.party-name').text() + '，' + card.find('.position').text() + '，搭档' + partner);
+function exchangeFrontRow(source) {
+  const lines = source.split('\n');
+  const section = lines.findIndex(line => /^#### 1\.2\.1\s/.test(line));
+  assert.ok(section >= 0);
+  const end = lines.findIndex((line, i) => i > section && /^#{2,6}\s/.test(line));
+  const row = lines.findIndex((line, i) => i > section && i < end && /^\|\s*前排\s*\|/.test(line));
+  assert.ok(row > section, '1.2.1 缺少前排');
+  const cells = lines[row].split(/(?<!\\)\|/);
+  const fern = cells.findIndex(cell => cell.includes('弗恩'));
+  const macy = cells.findIndex(cell => cell.includes('梅西'));
+  assert.ok(fern >= 2 && macy >= 2 && fern !== macy, '六人队前排应有弗恩和梅西');
+  [cells[fern], cells[macy]] = [cells[macy], cells[fern]];
+  lines[row] = cells.join('|');
+  return lines.join('\n');
 }
 
 try {
-  for (const item of ['src', 'public', 'scripts', 'docs/migrations', 'package.json', 'astro.config.mjs', 'tsconfig.json']) {
-    await cp(path.join(root, item), path.join(project, item), { recursive: true });
-  }
-  await symlink(path.join(root, 'node_modules'), path.join(project, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+  await copyInputs(root, working);
   await writeFile(copy, manuscript);
-  const importCopy = await verifyImport(project, copy, manuscript);
-  const lines = manuscript.split(/\r?\n/);
-  const start = lines.findIndex(line => /^#### 1\.2\.1\s/.test(line));
-  assert.ok(start >= 0);
-  const firstRow = lines.findIndex((line, index) => index > start && /^\| *前排 *\|/.test(line));
-  assert.ok(firstRow > start);
-  const ranks = lines.slice(firstRow, firstRow + 2).map(line => line.split(/(?<!\\)\|/));
-  const stiaRow = ranks.findIndex(row => row.some(cell => /\[\[#5\.1\s/.test(cell)));
-  assert.ok(stiaRow >= 0, '六人开战表中需要有斯蒂娅');
-  const seat = ranks[stiaRow].findIndex(cell => /\[\[#5\.1\s/.test(cell));
-  const otherRow = 1 - stiaRow;
-  const row = ranks[otherRow];
-  const replacement = row.findLastIndex((cell, i) => i !== seat && cell.includes('[['));
-  assert.ok(replacement >= 2 && row[seat].includes('[['));
-  const name = cell => cell.match(/\\\|([^\]]+)\]\]/)[1];
-  const anchor = 'section-1-2-1';
-  await build(true);
-  await verify(name(row[seat]), seat - 2, otherRow, anchor);
-  [row[seat], row[replacement]] = [row[replacement], row[seat]];
-  lines[firstRow + otherRow] = row.join('|');
-  await writeFile(copy, lines.join(manuscript.includes('\r\n') ? '\r\n' : '\n'));
-  importCopy();
-  await writeFile(copy, lines.join('\n').replace(/^#### 1\.2\.1[^\n]*/m, '$&\n$&'));
+  const importCopy = await verifyImport(working, copy, manuscript);
+  const fromSource = await build(working, copy);
+  const before = verifyManuscript(fromSource, manuscript);
+
+  const standalone = path.join(sandbox, 'repository-only');
+  await copyInputs(root, standalone);
+  const published = await build(standalone);
+  const htmlFiles = async dist => (await readdir(dist, { recursive: true })).filter(file => file.endsWith('.html')).sort();
+  const pages = await htmlFiles(published);
+  assert.deepEqual(pages, await htmlFiles(fromSource), '独立构建应包含全站相同的 HTML 路径');
+  assert.ok(existsSync(path.join(published, 'pagefind/pagefind-entry.json')), '独立构建应生成搜索索引');
+  assert.deepEqual(verifyManuscript(published, manuscript), before);
+  verifyUrlBaseline(published);
+  console.log('仓库快照独立生成 ' + pages.length + ' 个 HTML 和搜索索引，全站 HTML 路径与原稿构建一致。');
+
+  const changed = exchangeFrontRow(manuscript);
+  await writeFile(copy, changed);
+  const after = verifyManuscript(await build(working, copy), changed);
+  const expected = structuredClone(before);
+  const [front, back] = expected.get('1.2.1');
+  const fern = front.indexOf('弗恩');
+  const macy = front.indexOf('梅西');
+  const stia = back.indexOf('斯蒂娅');
+  assert.ok(stia >= 0 && [fern, macy].includes(stia), '斯蒂娅应与交换的前排队员之一同列');
+  const partner = front[stia];
+  [front[fern], front[macy]] = [front[macy], front[fern]];
+  assert.deepEqual(after, expected, '仅六人队前排梅西与弗恩的站位应有变动');
+  console.log('六人队前排交换后，斯蒂娅同列搭档由' + partner + '变为' + front[stia] + '，同伴反查同步，其余 ' + (before.size - 1) + ' 套阵容逐格相同。');
+
+  const snapshot = 'src/data/octopath-handbook.json';
+  const good = await readFile(path.join(working, snapshot));
+  await writeFile(copy, changed.replace(/^#### 1\.2\.1[^\n]*/m, '$&\n$&'));
   assert.match(importCopy(true), /重复编号/);
+  assert.ok(good.equals(await readFile(path.join(working, snapshot))), '导入失败应保留交换后的快照');
   await rm(copy);
-  const stored = JSON.parse(await readFile(path.join(project, 'src/data/octopath-handbook.json'), 'utf8'));
-  const characterFiles = stored.companions.map(actor => path.join(project, 'src/content/docs', actor.href.split('#')[0].slice(1, -1) + '.mdx'));
-  const readCharacters = () => Promise.all(characterFiles.map(file => readFile(file)));
-  const expected = await readCharacters();
-  for (const file of characterFiles) await rm(file);
-  await build(false);
-  assert.deepEqual(await readCharacters(), expected, '只用快照应能逐字节重建全部同伴培养页');
-  await verify(name(row[seat]), seat - 2, otherRow, anchor);
+
+  const recovery = path.join(sandbox, 'snapshot-recovery');
+  await copyInputs(working, recovery);
+  const { managedPages } = JSON.parse(good);
+  assert.equal(managedPages.length, 43);
+  const files = managedPages.map(route => {
+    assert.match(route, /^\/games\/octopath-traveler-0\/guide\/(?:teams|characters)\/[\w-]+\/$/);
+    return path.join('src/content/docs', route.slice(1, -1) + '.mdx');
+  });
+  for (const file of files) await rm(path.join(recovery, file));
+  verifyManuscript(await build(recovery), changed);
+  for (const file of [snapshot, ...files]) {
+    assert.ok((await readFile(path.join(working, file))).equals(await readFile(path.join(recovery, file))), '快照重建差异 ' + file);
+  }
   assert.equal(await readFile(original, 'utf8'), manuscript);
+  console.log('交换后的快照在无原稿、无缓存的副本中逐字节恢复 8 个阶段页与 35 个培养页。');
 } finally {
-  if (path.dirname(project) === temp) await rm(project, { recursive: true, force: true, maxRetries: 3, retryDelay: 250 });
+  if (path.dirname(sandbox) === temp) await rm(sandbox, { recursive: true, force: true, maxRetries: 3, retryDelay: 250 });
 }

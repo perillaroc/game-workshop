@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/octopath-handbook.json', import.meta.url)));
+const { redirects } = JSON.parse(readFileSync(new URL('../docs/migrations/octopath-traveler-0-v3/url-baseline.json', import.meta.url)));
 const hub = '/games/octopath-traveler-0/';
 const stage = hub + 'guide/teams/six-to-eight/';
 const seven = stage + '#section-1-2-2';
@@ -13,14 +15,50 @@ const eightPair = stage + '#section-1-2-3-4';
 const character = hub + 'guide/characters/c10/';
 const source = character + '?formation=section-1-2-2#section-5-9';
 const screenshots = process.env.OCTOPATH_PREVIEW_DIR;
-if (screenshots) await mkdir(screenshots, { recursive: true });
+const handoff = parseArgs({ options: { screenshots: { type: 'string' } } }).values.screenshots;
+for (const dir of [screenshots, handoff].filter(Boolean)) await mkdir(dir, { recursive: true });
 
-async function capture(page, filename) {
-  if (screenshots) await page.screenshot({ path: path.join(screenshots, filename), animations: 'disabled' });
+async function capture(page, directory, filename) {
+  if (!directory) return;
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].filter(img => img.loading !== 'lazy').map(img => img.decode()));
+  });
+  await page.screenshot({ path: path.join(directory, filename), animations: 'disabled' });
 }
 
 async function fits(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
+}
+
+async function scrollLongTable(page, touch) {
+  await page.goto(stage + '#section-1-2-3-5');
+  const panel = await selected(page, '1.2.3');
+  const table = panel.locator('details[open] table').first();
+  await table.evaluate(el => el.scrollIntoView({ block: 'center' }));
+  const { x, y } = await table.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    const top = Math.max(box.top, document.querySelector('header.header').getBoundingClientRect().bottom);
+    return { x: box.right - 24, y: (top + Math.min(box.bottom, innerHeight)) / 2 };
+  });
+  if (touch) {
+    const input = await page.context().newCDPSession(page);
+    try {
+      await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (const distance of [25, 55, 85, 115]) {
+        await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
+      }
+      await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } finally {
+      await input.detach();
+    }
+  } else {
+    await page.mouse.move(x, y);
+    await page.mouse.wheel(100, 0);
+  }
+  await page.waitForFunction(el => el.scrollLeft > 0, await table.elementHandle(), { timeout: 5000 });
+  assert.equal(await page.evaluate(() => window.scrollX), 0, '横向操作应只移动配装表');
+  await fits(page);
 }
 
 async function selected(page, number) {
@@ -58,16 +96,32 @@ try {
   browser = await chromium.launch(options);
   for (const [width, height, columns] of [[360, 800, 2], [768, 1024, 4], [1440, 900, 4]]) {
     const touch = width < 1000;
+    const device = width === 360 ? '手机' : width === 768 ? '平板' : '桌面';
     const page = await browser.newPage({ baseURL, viewport: { width, height }, hasTouch: touch, isMobile: touch, colorScheme: 'light' });
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(hub);
+    await fits(page);
+    await capture(page, handoff, device + '-游戏专区.png');
     await activate(page.locator('#party-stages a[href="' + stage + '"]'), touch);
     await page.locator('stage-guide[data-ready]').waitFor({ state: 'attached' });
-    await activate(page.locator('a[data-choice="1.2.2"]'), touch);
+    const choice = page.locator('a[data-choice="1.2.2"]');
+    if (touch) await choice.tap();
+    else {
+      await page.locator('a[data-choice="1.2.1"]').focus();
+      await page.keyboard.press('Tab');
+      assert.ok(await choice.evaluate(el => document.activeElement === el));
+      await page.keyboard.press('Enter');
+    }
     const panel = await selected(page, '1.2.2');
     const board = panel.locator('.formation');
     assert.equal(await board.locator('ol').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), columns);
     assert.deepEqual(await board.locator('li').evaluateAll(items => items.map(li => [...li.querySelectorAll('dt')].map(dt => dt.textContent))), Array(4).fill(['前排', '后排']));
+    if (columns === 4) {
+      for (const rank of ['.rank:not(.reserve)', '.reserve']) {
+        const tops = await board.locator(rank).evaluateAll(rows => rows.map(row => row.getBoundingClientRect().top));
+        assert.ok(Math.max(...tops) - Math.min(...tops) <= 1, device + ' 四列' + rank + '应对齐');
+      }
+    }
     assert.equal(await page.locator('#starlight__sidebar [data-stage-member="c10"]').getAttribute('href'), source);
     assert.equal(await page.locator('#starlight__sidebar a[href="' + hub + '#guide-index"]').count(), 1);
     await fits(page);
@@ -90,15 +144,15 @@ try {
       return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
     }), '读战技时应能直接操作返回入口 ' + width);
     await fits(page);
-    if (width === 360) {
-      await page.locator('#section-5-9-3').evaluate(el => el.scrollIntoView({ block: 'start' }));
-      await page.locator('mobile-starlight-toc .display-current').filter({ hasText: '自有战斗技能' }).waitFor();
-      await capture(page, '05-手机-皮乌斯战技与返回.png');
-    }
+    await page.locator('#section-5-9-3').evaluate(el => el.scrollIntoView({ block: 'start' }));
+    if (touch) await page.locator('mobile-starlight-toc .display-current').filter({ hasText: '自有战斗技能' }).waitFor();
+    await capture(page, handoff, device + '-皮乌斯培养.png');
+    if (width === 360) await capture(page, screenshots, '05-手机-皮乌斯战技与返回.png');
     await activate(back, touch);
     await page.waitForURL(baseURL + seven);
     await selected(page, '1.2.2');
-    if (width === 768) await capture(page, '05-平板-返回七人阵容.png');
+    await capture(page, handoff, device + '-七人配队.png');
+    if (width === 768) await capture(page, screenshots, '05-平板-返回七人阵容.png');
     await page.goBack();
     assert.equal(await back.evaluate(link => link.href), baseURL + seven);
     await page.goForward();
@@ -107,12 +161,42 @@ try {
     await pairVisible(page, 'section-1-2-3-4');
     await page.reload();
     await pairVisible(page, 'section-1-2-3-4');
-    if (width === 1440) await capture(page, '05-桌面-八人搭档详解.png');
+    if (width === 1440) await capture(page, screenshots, '05-桌面-八人搭档详解.png');
     if (width === 360) {
       await page.locator('button[popovertarget="starlight__sidebar"]').tap();
       await page.locator('#starlight__sidebar [data-stage-formation="section-1-2-2"]').tap();
       await selected(page, '1.2.2');
       assert.ok(!await page.locator('#starlight__sidebar').evaluate(el => el.matches(':popover-open')));
+      await scrollLongTable(page, true);
+      await page.locator('#section-1-2-3-5').evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await capture(page, handoff, '手机-配装长表.png');
+      await page.goto(hub + 'guide/characters/c24/#party-index-title');
+      assert.match(await page.locator('.party-empty').innerText(), /开战阵容未安排亚芬/);
+      const replacement = page.locator('.party-advice').getByRole('link', { name: /缺埃斯佩路时替补/ });
+      assert.equal(await replacement.getAttribute('href'), hub + 'guide/teams/bestower-stories/#section-1-5-4');
+      await fits(page);
+      await capture(page, handoff, '手机-亚芬替补.png');
+      await replacement.tap();
+      await selected(page, '1.5.4');
+    }
+    if (width === 768) {
+      await page.locator('a[data-choice="1.2.1"]').tap();
+      const six = await selected(page, '1.2.1');
+      assert.equal(await six.locator('.formation dd a').count(), 6);
+      await six.locator('.formation').getByRole('link', { name: '梅西' }).tap();
+      await page.getByRole('navigation', { name: '培养速查' }).getByRole('link', { name: '战斗技能' }).tap();
+      const rescue = page.locator('.training-skill').filter({ has: page.getByText('救护处理', { exact: true }) });
+      if (await rescue.evaluate(el => el.open)) await rescue.locator('summary').tap();
+      await rescue.locator('summary').tap();
+      assert.match(await rescue.innerText(), /6 SP[\s\S]+自己退到后排[\s\S]+本人不可制作精粹/);
+      await page.locator('#section-5-5-3').evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await capture(page, handoff, '平板-梅西战技.png');
+      await page.locator('training-navigation [data-return]').tap();
+      await selected(page, '1.2.1');
+      await page.locator('a[data-choice="1.2.3"]').tap();
+      const eight = await selected(page, '1.2.3');
+      assert.equal(await eight.locator('.formation dd a').count(), 8);
+      await fits(page);
     }
     await page.close();
   }
@@ -134,6 +218,30 @@ try {
   await pairVisible(page, 'section-1-2-3-4');
   await page.goForward();
   await selected(page, '1.2.2');
+
+  for (const [from, to] of Object.entries(redirects)) {
+    await page.goto(from, { waitUntil: 'commit' });
+    await page.waitForURL(baseURL + to, { waitUntil: 'domcontentloaded' });
+    const id = to.split('#')[1];
+    const number = id.slice('section-'.length).split('-').slice(0, 3).join('.');
+    const panel = await selected(page, number);
+    const target = panel.locator('[id="' + id + '"]');
+    assert.ok(await target.evaluate(el => {
+      const fold = el.closest('details');
+      const y = el.getBoundingClientRect().top;
+      return (!fold || fold.open) && y >= document.querySelector('header.header').getBoundingClientRect().bottom && y < innerHeight;
+    }), from + ' 应打开并定位 ' + id);
+  }
+  await page.goto(character + '#section_C10_03');
+  const oldSkill = page.locator('.training-skill').filter({ has: page.getByText('恢复魔法', { exact: true }) });
+  assert.ok(await page.locator('#section_C10_03').evaluate(el => {
+    const top = el.getBoundingClientRect().top;
+    return top >= document.querySelector('header.header').getBoundingClientRect().bottom && top < innerHeight;
+  }), '旧角色书签应直达战技');
+  if (await oldSkill.evaluate(el => el.open)) await activate(oldSkill.locator('summary'), false);
+  await activate(oldSkill.locator('summary'), false);
+  assert.match(await oldSkill.innerText(), /12 SP[\s\S]+整排前卫或整排后卫/);
+  console.log(Object.keys(redirects).length + ' 个迁移前整页地址逐个打开到对应阵容或搭档小节，旧角色战技书签和键盘展开通过。');
 
   const indexed = await page.evaluate(async () => {
     const index = await import('/pagefind/pagefind.js');
@@ -189,14 +297,30 @@ try {
   const skillHeading = page.getByRole('heading', { name: /自有战斗技能/ });
   assert.ok(await skillHeading.evaluate(el => el.getBoundingClientRect().top >= document.querySelector('.training-shortcuts').getBoundingClientRect().bottom));
   await fits(page);
-  await page.goto(stage + '#section-1-2-3-5');
-  await selected(page, '1.2.3');
-  const table = page.locator('[data-stage-panel="1.2.3"] details[open] table').first();
-  assert.ok(await table.evaluate(el => {
-    el.scrollLeft = 80;
-    return el.scrollWidth > el.clientWidth && el.scrollLeft > 0;
-  }));
+  await scrollLongTable(page, false);
+  await page.goto(seven);
+  const narrow = await selected(page, '1.2.2');
+  const longName = narrow.locator('.formation').getByRole('link', { name: '阿蕾可西雅' });
+  assert.ok(await longName.evaluate(link => {
+    const cell = link.closest('li').getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    const lines = [...range.getClientRects()];
+    return lines.length > 0 && lines.every(r => r.width > 0 && r.left >= cell.left && r.right <= cell.right);
+  }), '320 像素长名应在所属站位内可读');
   await fits(page);
+  await page.goto(hub + 'guide/teams/bestower-stories/');
+  const picker = page.getByRole('combobox', { name: '选择阵容或剧情说明' });
+  assert.equal(await picker.locator('option').count(), 9);
+  for (let n = 1; n <= 9; n++) {
+    const number = '1.5.' + n;
+    await picker.selectOption(number);
+    const panel = await selected(page, number);
+    assert.equal(await panel.locator('.formation').count(), 1);
+    await fits(page);
+  }
+  await picker.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  await capture(page, handoff, '窄屏-三条授予线.png');
   const plain = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 360, height: 800 }, hasTouch: true });
   await plain.goto(eightPair);
   assert.equal(await plain.locator('[data-stage-panel]:visible').count(), 3);
@@ -206,7 +330,7 @@ try {
   await plain.locator('.party-index a.party-name[href="' + seven + '"]').tap();
   await plain.waitForURL(baseURL + seven);
   assert.deepEqual(errors, []);
-  console.log('来源反查、旧跳转与历史、320 像素表内滚动、关闭 JavaScript 后的书签与往返通过。');
+  console.log('六、七、八人切换、梅西表格战技、亚芬替补、320 像素下九套阵容和长名、320 与 360 像素表内滚动、关闭 JavaScript 后的往返通过。');
 } finally {
   if (browser) await browser.close();
   await server.stop();
