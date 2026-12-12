@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { importSky } from '../scripts/guides/source.mjs';
+import { itinerary } from '../scripts/guides/itinerary.mjs';
+const { stops, nodes, actors } = itinerary(importSky());
+const all = Object.values(nodes);
+assert.equal(actors.length, 8);
+assert.equal(stops.flatMap(s => s.quick).length, 30);
+assert.equal(stops.flatMap(s => s.options).length, 76);
+assert.equal(all.filter(n => n.origins.length > 0).length, 66);
+assert.equal(all.filter(n => n.origins.length === 2).length, 10);
+assert.equal(all.filter(n => n.leave).length, 6);
+assert.deepEqual(nodes['c3-1-5'].origins.map(o => o.key), ['grancel', 'sealed-area']);
+assert.deepEqual(stops[2].times[0].guest, ['克萝赛']);
+assert.deepEqual(stops[2].times[0].temporary, ['阿加特']);
+assert.deepEqual(stops[4].times[3].groups, [['约书亚','奥利维尔','阵'], ['艾丝蒂尔','雪拉扎德','克萝赛']]);
+assert.deepEqual(stops[5].times[0].members, ['艾丝蒂尔','约书亚','克萝赛','奥利维尔']);
+assert.deepEqual(stops[5].times[1].reserve, ['雪拉扎德','阿加特','阵','缇妲']);
+console.log('6 地、8 人，30 快捷、76 备选、66 唯一、10 共用、6 离队通过');
