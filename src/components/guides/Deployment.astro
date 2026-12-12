@@ -1,0 +1,21 @@
+---
+import type { moon } from '../../../scripts/guides/houses.mjs';
+interface Props { data: { rows: ReturnType<typeof moon>; dedue: string } }
+const { rows, dedue } = Astro.props.data;
+---
+<section class="folio" data-focus="am" data-deployment>
+  <small>战争篇 · 苍月之章　/　第 13 章</small>
+  <h2>超难 · 按批次到场</h2>
+  <p class="note">齐员时共 {rows.flatMap(r => r.members).length} 人。杜笃缺席，<a href={dedue.replace('#', '?from=teams&route=am&chapter=13#')}>查杜笃归队条件 →</a></p>
+  {rows.map(r => <article data-arrival={r.members.length} data-line={r.line}>
+    <small>{r.trigger} · {r.members.length} 人</small>
+    <h3>{r.members.join('、')}</h3>
+    <p>{r.text}</p>
+  </article>)}
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-deployment]')!;
+  const select = () => { root.hidden = location.hash !== '#am' || ![null, '13'].includes(new URLSearchParams(location.search).get('chapter')); };
+  select();
+  window.addEventListener('hashchange', select);
+</script>

@@ -2,7 +2,8 @@ import { cpSync, mkdirSync, mkdtempSync, symlinkSync, unlinkSync, writeFileSync 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { root, locations, read, digest } from '../scripts/guides/files.mjs';
-import { importSky } from '../scripts/guides/source.mjs';
+import { importSky, importHouses } from '../scripts/guides/source.mjs';
+import { housesSnapshot } from '../scripts/guides/houses.mjs';
 import { skySnapshot } from '../scripts/guides/sky.mjs';
 
 export function isolatedProject() {
@@ -32,5 +33,6 @@ export function preview(base, key, data) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const base = isolatedProject();
   preview(base, 'sky', skySnapshot(importSky()));
+  preview(base, 'houses', housesSnapshot(importHouses()));
   console.log(base);
 }

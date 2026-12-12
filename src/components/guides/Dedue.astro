@@ -1,0 +1,26 @@
+---
+import type { dedueFacts } from '../../../scripts/guides/houses.mjs';
+interface Props { data: ReturnType<typeof dedueFacts> }
+const { status, learn, event, intro, anchors } = Astro.props.data;
+---
+<section class="folio" data-dedue data-focus="dedue">
+  <div data-moon hidden>
+    <a class="back" href={anchors.am.replace('#', '?chapter=13#')}>← 返回苍月 · 第 13 章</a>
+    <p class="note" data-line={status.line}>本战缺席 · {status.cells[5]}　<a href={anchors.gilbert}>查看吉尔伯特</a></p>
+  </div>
+  <details>
+    <summary>查看归队与外传条件（含战争篇剧情）</summary>
+    <p>{intro}</p>
+    <p data-line={event.line}>{event.cells[0]} · {event.cells[1]} <a href={anchors.events}>第 11 章 · 奖励与日历</a></p>
+  </details>
+  <article data-line={learn.line}>
+    <small>个人战技　/　<a href={anchors.bl}>第 12 章完整习得表</a></small>
+    <p>{learn.cells[1]}</p>
+  </article>
+</section>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('from') === 'teams' && q.get('route') === 'am' && q.get('chapter') === '13') {
+    document.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
+  }
+</script>

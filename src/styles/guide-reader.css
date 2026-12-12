@@ -1,3 +1,11 @@
+.guide-reader.houses, html:has(.guide-reader.houses) {
+  --manual-forest: #233853; --manual-tint: #25344a; --manual-surface: #162436;
+  --manual-muted: #bed2ec; --manual-line: #536882; --manual-copper: #e6c388;
+}
+html[data-theme="light"]:has(.guide-reader.houses), html[data-theme="light"] .guide-reader.houses {
+  --manual-tint: #eef2f7; --manual-surface: #fffefa; --manual-muted: #455979;
+  --manual-line: #c1ccdb; --manual-copper: #895222;
+}
 .guide-reader, .guide-original { --ink: var(--sl-color-white); --edge: var(--manual-line); }
 .sl-markdown-content .guide-reader {
   color: var(--sl-color-text); line-height: 1.75; overflow-wrap: anywhere;
