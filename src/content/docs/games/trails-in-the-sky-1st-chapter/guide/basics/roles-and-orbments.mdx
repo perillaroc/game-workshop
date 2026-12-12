@@ -1,13 +1,28 @@
 ---
-title: "1. 先选职责，再配回路"
-description: "了解职责、结晶线配魔法、装备更新与头目战。"
+# 由原稿生成，编辑方法见 README。
+title: 1. 先选职责，再配回路
+description: 了解职责、结晶线配魔法、装备更新与头目战。
 gameId: trails-in-the-sky-1st-chapter
 draft: false
 sidebar:
   order: 10
+handbook:
+  title: 1. 先选职责，再配回路
+  section: 基础知识
+  anchor: chapter-1
+  descriptionInBody: true
 ---
 
-<a id="chapter-1"></a>
+import Reader from '../../../../../../components/guides/Reader.astro';
+import Panel from '../../../../../../components/guides/Arts.astro';
+import book from '../../../../../../data/sky-guide.json';
+
+<Reader game="sky" line={84} version={book.version}>
+  <Panel data={book.panels['chapter-1']} />
+</Reader>
+
+<details class="guide-original">
+<summary>完整原文、数据表与出处</summary>
 
 <a id="roles"></a>
 ## 1.1 八人定位速查
@@ -123,3 +138,5 @@ sidebar:
 插入发动 S战技要求至少 100 CP，发动时消耗全部 CP，并可打断正常行动顺序立即使用 S战技；威力随消耗量变化，伤害最高可达通常基准的 1.5 倍。[官方说明书：S战技](https://www.cloudedleopardent.com/game/sora/zh-hans/manual/page/06/03.html)
 
 建议不要为凑满 CP 而错过救场或清掉危险敌人的机会，也不要一开场就让所有角色同时耗尽 CP。是否保留一人的 S战技，要看其作用是回复、救援还是范围伤害。普通战技同样消耗 CP，辅助角色若依赖战技维持节奏，不能只按“能否放 S战技”判断资源是否充足。
+
+</details>

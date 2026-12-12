@@ -61,16 +61,17 @@ export function progressPages(book, index) {
   });
 }
 
-export function skyDraft(book) {
-  const index = itinerary(book);
-  return snapshot(book, [...progressPages(book, index), ...trainingPages(book, index, shieldPlans(book)),
-    artsPage(book), collectionPage(book, index)]);
-}
-
 export function skySnapshot(book) {
-  const shield = shieldPlans(book);
-  return snapshot(book, [
-    pageModel(book, 'progress-2', 'Shield', '地区行程', { ...shield, actor: false }),
-    pageModel(book, 'c6', 'Shield', '人物培养', { ...shield, actor: true }),
-  ]);
+  const index = itinerary(book);
+  const data = snapshot(book, [...progressPages(book, index), ...trainingPages(book, index, shieldPlans(book)),
+    artsPage(book), collectionPage(book, index)]);
+  const intro = book.pages['introduction/'].sections.flatMap(s => s.tables)[0].rows;
+  data.hub = { actors: index.actors, stops: index.stops.map(s => {
+    const row = intro.find(r => r.cells[0].includes('(#party-now-' + s.n + ')'));
+    if (!row) book.fail(1, '行程入口缺失 ' + s.key);
+    const title = plain(row.cells[0]) + (s.n === 6 ? ' · 封印区域' : '');
+    return { title, url: s.url, name: s.name, question: row.cells[1], key: s.key,
+      timing: book.anchors['progress-' + s.n + '-loadouts-timing'], quick: s.quick };
+  }) };
+  return data;
 }

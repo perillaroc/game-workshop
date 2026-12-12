@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { importSky } from '../scripts/guides/source.mjs';
-import { skyDraft } from '../scripts/guides/sky.mjs';
-const data = skyDraft(importSky());
+import { skySnapshot } from '../scripts/guides/sky.mjs';
+const data = skySnapshot(importSky());
 const pages = Object.entries(data.panels).filter(([id]) => id.startsWith('progress-')).map(([, d]) => d);
 assert.equal(pages.length, 6);
 const [rolent, bose, ruan, zeiss, grancel, sealed] = pages;

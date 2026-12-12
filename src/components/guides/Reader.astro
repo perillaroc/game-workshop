@@ -30,12 +30,25 @@ const { game, line, version } = Astro.props;
         field.select();
       }
     };
+    // Native fragment navigation expands <details> after the scripts run. Move
+    // enhanced anchors onto their panels before that happens. The static HTML
+    // keeps the original anchor for readers without scripting and for Pagefind.
+    for (const panel of root.querySelectorAll<HTMLElement>('[data-focus]')) {
+      const id = panel.dataset.focus!;
+      const original = document.getElementById(id);
+      if (original?.closest('.guide-original') && original.matches('a[id]')) {
+        original.dataset.original = id;
+        original.removeAttribute('id');
+        panel.id = id;
+      }
+    }
     const control = new AbortController();
-    watchHandbookFragment(control.signal, target => {
+    const locate = watchHandbookFragment(control.signal, target => {
       root.dispatchEvent(new CustomEvent('locate', { detail: target }));
       if (!target) return;
       return Array.from(root.querySelectorAll<HTMLElement>('[data-focus]'))
         .find(el => el.dataset.focus?.split(' ').includes(target.id));
     });
+    window.addEventListener('load', () => locate(), { once: true });
   }
 </script>

@@ -4,6 +4,7 @@ import { browserTest, sky } from './guide-browser.mjs';
 await browserTest(async open => {
   const page = await open();
   await page.goto(sky.guide + 'progress/bose/#party-now-2');
+  await page.locator('[data-time="2"]').click();
   for (const plan of ['early', 'shield-olivier', 'shield-scherazard']) {
     await page.locator('[data-plan="' + plan + '"]').click();
     await page.locator('[data-plan="' + plan + '"][aria-current]').waitFor();

@@ -43,8 +43,10 @@ export async function browserTest(test, base = process.env.GUIDE_PROJECT || root
   }
 }
 export const activate = async locator => {
+  const href = await locator.evaluate(el => el instanceof HTMLAnchorElement ? el.href : null);
   if (locator.page().viewportSize().width < 1000) await locator.tap();
   else { await locator.focus(); await locator.press('Enter'); }
-  await locator.page().waitForLoadState();
+  if (href) await locator.page().waitForURL(href);
+  else await locator.page().waitForLoadState();
 };
 export const fits = async page => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());

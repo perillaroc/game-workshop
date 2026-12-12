@@ -14,6 +14,7 @@ await browserTest(async open => {
       await page.goto(game.hub);
       await fits(page);
       await activate(page.locator('.field a[href*="' + entry + '"]').first());
+      if (isSky) await activate(page.locator('[data-time="2"]'));
       await page.locator(actor).first().waitFor();
       if (isSky) await activate(page.locator('[data-plan="shield-scherazard"]'));
       await page.locator(state).first().waitFor();

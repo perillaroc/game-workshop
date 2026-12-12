@@ -1,14 +1,29 @@
 ---
-title: "5. 雪拉扎德：魔法输出与行动支援"
-description: "按战技、魔法和队伍职责查八名角色的装备与逐孔配装。"
+# 由原稿生成，编辑方法见 README。
+title: 5. 雪拉扎德：魔法输出与行动支援
+description: 按战技、魔法和队伍职责查八名角色的装备与逐孔配装。
 gameId: trails-in-the-sky-1st-chapter
 draft: false
 sidebar:
   order: 30
-  label: "雪拉扎德"
+  label: 雪拉扎德
+handbook:
+  title: 5. 雪拉扎德：魔法输出与行动支援
+  section: 人物培养
+  anchor: c5
+  descriptionInBody: true
 ---
 
-<a id="c5"></a>
+import Reader from '../../../../../../components/guides/Reader.astro';
+import Panel from '../../../../../../components/guides/Training.astro';
+import book from '../../../../../../data/sky-guide.json';
+
+<Reader game="sky" line={1982} version={book.version}>
+  <Panel data={book.panels['c5']} />
+</Reader>
+
+<details class="guide-original">
+<summary>完整原文、数据表与出处</summary>
 
 <a id="c5-role"></a>
 ## 5.1 定位与培养选择
@@ -335,3 +350,5 @@ sidebar:
 以下按装备与配件、回路位置与属性、全部魔法分表展示；重点用途紧随配置说明。完整清单为按资料逐线计算的结果，不冒充实机测试。按每条线路分别累加，未列属性为0；共通孔参与两条线，但短线不能与长线合并。3级升为3＋不改变下表使用的元素值。回路数值核自[重制版回路表](https://privespa.org/sora1st/data/quartz.html)，魔法门槛与简体名参照[重制版魔法表](https://www.gamersky.com/handbook/202509/2017215.shtml)并与[魔法需求资料](https://privespa.org/sora1st/data/arts.html)交叉比对。
 
 核算常用门槛：风之领域需风3；狂怒风暴需风4、时2、幻2；风之翼击需风4、幻4；时间加速改需时3、空3；全面魔力封锁需时3、幻3；大地防护需地2、幻2；大地之墙需地4、空3；中回复术·复需水4、风2、空2；钻石星尘需水5、空5。
+
+</details>

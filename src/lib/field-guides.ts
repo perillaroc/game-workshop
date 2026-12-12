@@ -7,7 +7,26 @@ export function editionFor(id: string): Edition | undefined {
   return Object.hasOwn(fieldGuides, id) ? fieldGuides[id as keyof typeof fieldGuides] : undefined;
 }
 
-export function shortcuts(edition: Edition): [string, string][] {
+interface SkyHub {
+  actors: { name: string; url: string }[];
+  stops: { name: string; title: string; question: string; key: string; url: string; timing?: string; quick: {name:string; href:string}[] }[];
+}
+// These server-only imports are optional so either game can return to its handwritten directory.
+const snapshots = import.meta.glob<{ default: { hub: SkyHub } }>('../data/*-guide.json', { eager: true });
+export const itinerary = snapshots['../data/sky-guide.json']?.default.hub;
+
+export function shortcuts(edition: Edition, path = ''): [string, string][] {
+  if (edition === 'sky' && itinerary) {
+    const relative = (url: string) => url.split('/guide/')[1];
+    const stop = itinerary.stops.find(s => s.url.split('#')[0] === path);
+    const options: [string, string][] = itinerary.stops.map(s => [s.name, relative(s.url)]);
+    if (stop) {
+      if (stop.timing) options.push(['获取时点与替代', relative(stop.timing)]);
+      for (const q of stop.quick) options.push([q.name, relative(q.href).replace('#', '?from=' + stop.key + '#')]);
+    }
+    options.push(['魔法反查', 'basics/roles-and-orbments/#arts-by-goal'], ['地区收集', 'appendix/collectibles-and-clear-save/']);
+    return options;
+  }
   return edition === 'sky' ? [
     ['柏斯 · 黄玉之盾', 'progress/bose/#party-now-2'],
     ['奥利维尔 · 同线回路', 'characters/olivier/#c6-1-1'],

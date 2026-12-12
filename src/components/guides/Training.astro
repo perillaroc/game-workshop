@@ -49,9 +49,9 @@ const { actor, paths, role, craft, magic, shield } = Astro.props.data;
     function update(target: HTMLElement | null) {
       const original = document.querySelector('.guide-original');
       const inBody = target && original?.contains(target);
-      const previous = inBody && [...original!.querySelectorAll('a[id]')].filter(a =>
+      const previous = inBody && [...original!.querySelectorAll<HTMLAnchorElement>('a[id], a[data-original]')].filter(a =>
         !!(a.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)).at(-1);
-      const id = target?.tagName.startsWith('H') && previous ? previous.id : target?.id;
+      const id = target?.tagName.startsWith('H') && previous ? previous.dataset.original || previous.id : target?.id;
       const chosen = steps.find(s => s.dataset.step === id || s.dataset.step!.startsWith(id + '-')) ?? steps[0];
       const branch = chosen.closest<HTMLElement>('[data-branch]')!;
       const q = new URLSearchParams(location.search);

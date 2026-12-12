@@ -34,7 +34,7 @@ const bose = guide + 'progress/bose/';
     const plan = rows.find(r => r.dataset.planResult === query.get('plan'))?.dataset.planResult ?? 'early';
     for (const row of rows) row.hidden = row.dataset.planResult !== plan;
     panel.querySelector('[data-plan="' + plan + '"]')?.setAttribute('aria-current', 'true');
-    if (query.get('from') === 'bose') {
+    if (query.get('from') === 'bose' && query.get('plan') === plan) {
       for (const a of panel.querySelectorAll<HTMLElement>('[data-from]')) a.hidden = false;
     }
   }
