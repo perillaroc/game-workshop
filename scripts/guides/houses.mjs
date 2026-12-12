@@ -1,6 +1,7 @@
 import { pageModel, snapshot } from './pages.mjs';
 import { people } from './roster.mjs';
 import { ordersPage } from './orders.mjs';
+import { recruitmentPage } from './calendar.mjs';
 
 import { brief, tablesFor } from './house-text.mjs';
 
@@ -40,7 +41,8 @@ export function houseOrders(book, actors) {
 }
 
 export function housesDraft(book) {
-  return snapshot(book, [houseOrders(book, people(book))]);
+  const rows = people(book);
+  return snapshot(book, [houseOrders(book, rows), recruitmentPage(book, rows)]);
 }
 
 export function housesSnapshot(book) {

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { importHouses } from '../scripts/guides/source.mjs';
+import { housesDraft } from '../scripts/guides/houses.mjs';
+const { rows, calendar, extra, support } = housesDraft(importHouses()).panels.recruitment;
+assert.equal(rows.flatMap(p => p.states).length, 160);
+assert.equal(support.rows.length, 6);
+assert.equal(new Set(calendar.map(e => e.line)).size, 25);
+assert.equal(calendar.length, 27);
+assert.equal(extra.length, 5);
+assert.equal(rows.find(p => p.id === 'hilda').states[1].value, '仅 12 章挖');
+const lorenz = calendar.find(e => e.action.includes('金鹿的守护之地'));
+assert.match(lorenz.action, /招洛廉兹.+莉丝缇亚无需在场/);
+assert.deepEqual(lorenz.ranges.all, [7,11]);
+assert.deepEqual(calendar.find(e => e.action.includes('沉睡于沙砾')).ranges, { vw:[17,21] });
+assert.deepEqual(calendar.find(e => e.period.includes('湖水')).ranges, {cf:[15,17], ss:[15,21], am:[15,21], vw:[15,22]});
+assert(calendar.every(e => e.result && e.action && Object.values(e.ranges).every(([a,b]) => a <= b)));
+console.log('160 条路线状态、6 行支援、25 行日历拆为 27 项与 5 段分线补充通过');
