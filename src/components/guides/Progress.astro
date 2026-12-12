@@ -1,0 +1,57 @@
+---
+import Shield from './Shield.astro';
+import type { shieldPlans } from '../../../scripts/guides/sky.mjs';
+type Choice = { id: string; label: string; name: string; href: string };
+type Moment = { label: string; members:string[]; temporary?:string[]; guest?:string[]; reserve?:string[];
+  items:string[][]; advice:string[]; groups:string[][]; line:number };
+interface Props { data: { key:string; n:number; moments:Moment[]; quick:Choice[]; options:Choice[];
+  notes:string[]; nearby:{label:string;href:string}[]; away:{id:string;url:string;title:string}[];
+  shield: (ReturnType<typeof shieldPlans> & { actor:boolean }) | null } }
+const { key, n, moments, notes, quick, options, nearby, shield, away } = Astro.props.data;
+const id = 'party-now-' + n;
+const context = (url:string) => url.replace('#', '?from=' + key + '#');
+---
+<section class="folio" data-progress={key} data-focus={id}>
+  <small>行程 0{n}　/　选择存档时点</small>
+  <nav class="choices" aria-label="存档时点">
+    {moments.map((m, i) => <a data-time={i} href={'?time=' + i + '#' + id}>{m.label}</a>)}
+  </nav>
+  {moments.map((m, i) => <div data-moment={i} data-line={m.line}>
+    <small>{m.label}　/　{m.groups.length ? '固定两队' : n === 6 ? '入场方案' : '当前能上场'}</small>
+    <h2 data-members>{m.members.join('、')}</h2>
+    {m.temporary && <p>临时参战或随进度变动 · {m.temporary.join('、')}</p>}
+    {m.guest && <p>短暂同行 · {m.guest.join('、')}</p>}
+    {m.reserve && <p>据点替补 · {m.reserve.join('、')}</p>}
+    {shield && i === 2 && <Shield data={shield} />}
+    {m.advice.map(a => <p class="note">{a}</p>)}
+    <div class="pair">{m.items.map(([title, ...parts]) => <article><h3>{title}</h3>{parts.map(s => <p>{s}</p>)}</article>)}</div>
+  </div>)}
+  <h3>本章逐孔配装</h3>
+  <nav class="choices">{quick.map(q => <a data-quick={q.id} data-origin href={context(q.href)}>{q.label}</a>)}</nav>
+  <details>
+    <summary>资源、替代与离开前核对</summary>
+    {notes.map(p => <p>{p}</p>)}
+  </details>
+  <nav class="choices">{nearby.map(l => <a href={l.href}>{l.label}</a>)}</nav>
+  <details>
+    <summary>全部备选路线 · {options.length} 条</summary>
+    {options.map(o => <p><a data-option={o.id} data-origin href={context(o.href)}>{o.name} · {o.label}</a></p>)}
+  </details>
+  {away.length > 0 && <details><summary>暂离成员与资源交接</summary>
+    {away.map(a => <p><a data-origin href={context(a.url)}>{a.title}</a></p>)}</details>}
+</section>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-progress]')) {
+    const q = new URLSearchParams(location.search);
+    const choices = [...panel.querySelectorAll<HTMLElement>('[data-moment]')];
+    const plan = ['early', 'shield-scherazard', 'shield-olivier'].includes(q.get('plan') ?? '') && panel.dataset.progress === 'bose';
+    const index = plan ? '2' : choices.find(el => el.dataset.moment === q.get('time'))?.dataset.moment ?? '0';
+    choices.forEach(el => { el.hidden = el.dataset.moment !== index; });
+    panel.querySelector('[data-time="' + index + '"]')?.setAttribute('aria-current', 'true');
+    for (const link of panel.querySelectorAll<HTMLAnchorElement>('[data-origin]')) {
+      const url = new URL(link.href);
+      url.searchParams.set(plan ? 'plan' : 'time', plan ? q.get('plan')! : index);
+      link.href = url.href;
+    }
+  }
+</script>

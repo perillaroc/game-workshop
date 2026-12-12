@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { importSky } from '../scripts/guides/source.mjs';
+import { skyDraft } from '../scripts/guides/sky.mjs';
+const data = skyDraft(importSky());
+const pages = Object.entries(data.panels).filter(([id]) => id.startsWith('progress-')).map(([, d]) => d);
+assert.equal(pages.length, 6);
+const [rolent, bose, ruan, zeiss, grancel, sealed] = pages;
+assert.deepEqual(rolent.moments.map(m => m.items.length), [2,3,3]);
+assert.equal(bose.shield.plans.length, 3);
+assert.match(ruan.moments[0].items[0][2], /回复术·复/);
+assert.match(zeiss.moments[1].items[0][2], /因伤退出/);
+assert.equal(grancel.moments[3].items.length, 2);
+assert.equal(grancel.moments[3].members.length, 6);
+assert.equal(sealed.moments[0].items.length, 4);
+assert.equal(sealed.moments[1].items.length, 3);
+assert.equal(sealed.moments[2].items.at(-1)[0], '第四层');
+assert(!JSON.stringify(sealed.moments[0].items).includes('第四层'));
+console.log('六地时点、分组、入场与逐层换装通过');

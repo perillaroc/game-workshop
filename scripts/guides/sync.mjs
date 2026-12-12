@@ -83,7 +83,7 @@ function transaction(base, site, changes, allowed, afterWrite) {
   } finally { rmSync(stage, { recursive: true, force: true }); }
 }
 
-export function syncGuide(key, { base = root, migrate = false, env = process.env, afterWrite = undefined } = {}) {
+export function syncGuide(key, { base = root, migrate = false, env = process.env, afterWrite = undefined, compile = compilers[key] } = {}) {
   const site = locations(key, base);
   if (!existsSync(site.pages)) return;
   const snapshot = path.join(base, 'src/data', key + '-guide.json');
@@ -101,7 +101,7 @@ export function syncGuide(key, { base = root, migrate = false, env = process.env
     if (previous) validate(previous, site, files);
     let data = previous;
     if (useSource) {
-      data = compilers[key](importBook(site, file));
+      data = compile(importBook(site, file));
       data.integrity = digest(JSON.stringify(data));
     }
     validate(data, site, files);
