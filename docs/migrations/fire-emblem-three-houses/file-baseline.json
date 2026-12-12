@@ -1,0 +1,404 @@
+{
+  "id": "fire-emblem-three-houses",
+  "files": [
+    {
+      "route": "ashen-wolves/anna/",
+      "from": "ashen-wolves/anna.md",
+      "to": "ashen-wolves/anna.mdx",
+      "managed": true,
+      "sha256LF": "1ff4ddf47534248dd5fa89d8e2c999f8ee95bacfff7669e044377cd6a56483e9"
+    },
+    {
+      "route": "ashen-wolves/balthus/",
+      "from": "ashen-wolves/balthus.md",
+      "to": "ashen-wolves/balthus.mdx",
+      "managed": true,
+      "sha256LF": "69e240a53898b2d7a333b99d1d1b4e2a4e4a33d504b9f00c3307cd608b070469"
+    },
+    {
+      "route": "ashen-wolves/constance/",
+      "from": "ashen-wolves/constance.md",
+      "to": "ashen-wolves/constance.mdx",
+      "managed": true,
+      "sha256LF": "ac81cf96fd6640ce6c07d34c6375ebd93bab706dca2daa8a87a6c15f840f3f9e"
+    },
+    {
+      "route": "ashen-wolves/hapi/",
+      "from": "ashen-wolves/hapi.md",
+      "to": "ashen-wolves/hapi.mdx",
+      "managed": true,
+      "sha256LF": "7dbe7fc439de88077a4ceebfd96a63714ed10974fcd8221bdf32fda365cb4b51"
+    },
+    {
+      "route": "ashen-wolves/",
+      "from": "ashen-wolves/index.md",
+      "to": "ashen-wolves/index.md",
+      "managed": false,
+      "sha256LF": "1ed671ca53256be3189772cf44015b0312db6891eddc185af0eafdfdef860eea"
+    },
+    {
+      "route": "ashen-wolves/jeritza/",
+      "from": "ashen-wolves/jeritza.md",
+      "to": "ashen-wolves/jeritza.mdx",
+      "managed": true,
+      "sha256LF": "690222ef54bb917865c20dff0a20b5f142b96e59eef05cb744ae8d326f642a1b"
+    },
+    {
+      "route": "ashen-wolves/yuri/",
+      "from": "ashen-wolves/yuri.md",
+      "to": "ashen-wolves/yuri.mdx",
+      "managed": true,
+      "sha256LF": "535040d0bdcb8dda1609736d666a04e9e4bf7ec0b10aedf64010f9a39e8e8cd6"
+    },
+    {
+      "route": "black-eagles/bernadetta/",
+      "from": "black-eagles/bernadetta.md",
+      "to": "black-eagles/bernadetta.mdx",
+      "managed": true,
+      "sha256LF": "0d691a178b55f9b3c70f21f89efb22f0b1f12c09b8557d4f82ad53f9018f61c2"
+    },
+    {
+      "route": "black-eagles/caspar/",
+      "from": "black-eagles/caspar.md",
+      "to": "black-eagles/caspar.mdx",
+      "managed": true,
+      "sha256LF": "28ac312118fc1410b0da389cf07fa76a34237ee7b12b05ea74426698af877353"
+    },
+    {
+      "route": "black-eagles/dorothea/",
+      "from": "black-eagles/dorothea.md",
+      "to": "black-eagles/dorothea.mdx",
+      "managed": true,
+      "sha256LF": "eb3abdd54c25cee719f42bee0b0bb52637d8c42d465e4b4f8f9f191e8671dca9"
+    },
+    {
+      "route": "black-eagles/edelgard/",
+      "from": "black-eagles/edelgard.md",
+      "to": "black-eagles/edelgard.mdx",
+      "managed": true,
+      "sha256LF": "663e10fcdb677301a77ab33c71076655ddb0aa448a2ac9b1d5dba371cae9a506"
+    },
+    {
+      "route": "black-eagles/ferdinand/",
+      "from": "black-eagles/ferdinand.md",
+      "to": "black-eagles/ferdinand.mdx",
+      "managed": true,
+      "sha256LF": "e08456994d09419b1604e87258fafb2a885620b191dfe8ebfe8e3e6674f73def"
+    },
+    {
+      "route": "black-eagles/hubert/",
+      "from": "black-eagles/hubert.md",
+      "to": "black-eagles/hubert.mdx",
+      "managed": true,
+      "sha256LF": "df605b7151253892c1699b94b7bfc55d7b7c0ed9a5ff3d6672d5d4efcf3955bc"
+    },
+    {
+      "route": "black-eagles/",
+      "from": "black-eagles/index.md",
+      "to": "black-eagles/index.md",
+      "managed": false,
+      "sha256LF": "767e2215368dba59097e01108d7fa3c6d5707f3b0d2bf10b7f47415ccc493ac0"
+    },
+    {
+      "route": "black-eagles/linhardt/",
+      "from": "black-eagles/linhardt.md",
+      "to": "black-eagles/linhardt.mdx",
+      "managed": true,
+      "sha256LF": "58bc64c4774c5bb99ff74c6b2b959b4999db5efd748968bb123a22fb2837319c"
+    },
+    {
+      "route": "black-eagles/petra/",
+      "from": "black-eagles/petra.md",
+      "to": "black-eagles/petra.mdx",
+      "managed": true,
+      "sha256LF": "764ef998c359a572b949f0bb2a3076545fc53d9546a3a2a05a0facaecd060f7a"
+    },
+    {
+      "route": "blue-lions/annette/",
+      "from": "blue-lions/annette.md",
+      "to": "blue-lions/annette.mdx",
+      "managed": true,
+      "sha256LF": "18dc5586cd3008ed3ef55a759496ba913ddc45abcbdef42d37b3ee84689f5605"
+    },
+    {
+      "route": "blue-lions/ashe/",
+      "from": "blue-lions/ashe.md",
+      "to": "blue-lions/ashe.mdx",
+      "managed": true,
+      "sha256LF": "c9e356d5509f523b1f7ee14af2ed77f7495258afa396a5a73850bb9a33418ced"
+    },
+    {
+      "route": "blue-lions/dedue/",
+      "from": "blue-lions/dedue.md",
+      "to": "blue-lions/dedue.mdx",
+      "managed": true,
+      "sha256LF": "13eee9d29393d97e0712f962a3720d0c077c12ead89e30051e8c1cc487468a04"
+    },
+    {
+      "route": "blue-lions/dimitri/",
+      "from": "blue-lions/dimitri.md",
+      "to": "blue-lions/dimitri.mdx",
+      "managed": true,
+      "sha256LF": "35e759e641c611d9af623b105ace6dc65d745b923a8c0e72fb6f166a0732bc47"
+    },
+    {
+      "route": "blue-lions/felix/",
+      "from": "blue-lions/felix.md",
+      "to": "blue-lions/felix.mdx",
+      "managed": true,
+      "sha256LF": "f26fe9e9dcbe79116a902abfd69deb0926ffe4a2288fefbace58961a1800aa56"
+    },
+    {
+      "route": "blue-lions/",
+      "from": "blue-lions/index.md",
+      "to": "blue-lions/index.md",
+      "managed": false,
+      "sha256LF": "21d355624b31efd70b04350ce57805d95d08809cfc58c0f91682f578a3849c0d"
+    },
+    {
+      "route": "blue-lions/ingrid/",
+      "from": "blue-lions/ingrid.md",
+      "to": "blue-lions/ingrid.mdx",
+      "managed": true,
+      "sha256LF": "1bcf88c7315203c06448a3c7c9d0d6a1fd42a3aa055d35a1bc867e4da1677aea"
+    },
+    {
+      "route": "blue-lions/mercedes/",
+      "from": "blue-lions/mercedes.md",
+      "to": "blue-lions/mercedes.mdx",
+      "managed": true,
+      "sha256LF": "e3c16b3d30049d07b367f24714f49e388ca2a6350f14eef7ef9a4ff1da42f7be"
+    },
+    {
+      "route": "blue-lions/sylvain/",
+      "from": "blue-lions/sylvain.md",
+      "to": "blue-lions/sylvain.mdx",
+      "managed": true,
+      "sha256LF": "f5669ddf7ed4b9fdeb4ca38e4bbee4e2186e7fa8ad1d63239e1c83a502053a09"
+    },
+    {
+      "route": "certification/",
+      "from": "certification.md",
+      "to": "certification.md",
+      "managed": false,
+      "sha256LF": "d7e6639367f6f3cf7dd48cc0df103bcba5aff82adf157c1bbf698ce018ffd50c"
+    },
+    {
+      "route": "characters/",
+      "from": "characters.md",
+      "to": "characters.mdx",
+      "managed": true,
+      "sha256LF": "88301680741f8a7d282fd79832e3d3926329b04b605cc6dd695a148f6f5be14c"
+    },
+    {
+      "route": "church/alois/",
+      "from": "church/alois.md",
+      "to": "church/alois.mdx",
+      "managed": true,
+      "sha256LF": "c14eb098709a17ee13b31178545f72a756720bd11338ad6ce270d55603e833c4"
+    },
+    {
+      "route": "church/byleth/",
+      "from": "church/byleth.md",
+      "to": "church/byleth.mdx",
+      "managed": true,
+      "sha256LF": "837ce4dcdd46120fd282a070b8788a79ca76006e3717dcaa2b83978da21ba3e5"
+    },
+    {
+      "route": "church/catherine/",
+      "from": "church/catherine.md",
+      "to": "church/catherine.mdx",
+      "managed": true,
+      "sha256LF": "1b06e7c04ffe4c75b4197686b8e9598897908d7b27ba38349b0a32f50fe5959b"
+    },
+    {
+      "route": "church/cyril/",
+      "from": "church/cyril.md",
+      "to": "church/cyril.mdx",
+      "managed": true,
+      "sha256LF": "f2745fab9695cbe057bb0379f1c91b97f1ad6657ebf1e0839ce867f122aba778"
+    },
+    {
+      "route": "church/flayn/",
+      "from": "church/flayn.md",
+      "to": "church/flayn.mdx",
+      "managed": true,
+      "sha256LF": "0f6a8cab298d030afa38de13d1d21794407c90433eabed270fa11c62aa05d343"
+    },
+    {
+      "route": "church/gilbert/",
+      "from": "church/gilbert.md",
+      "to": "church/gilbert.mdx",
+      "managed": true,
+      "sha256LF": "afc6ebc9e897cd28d9c96e39c81f33f0a80fe7de4c1d15674911730a6cf1dc2b"
+    },
+    {
+      "route": "church/hanneman/",
+      "from": "church/hanneman.md",
+      "to": "church/hanneman.mdx",
+      "managed": true,
+      "sha256LF": "cb0c717bdeb0f032d98c4f1f02a38a650373a506b46d5af6dd938b2997d4f10b"
+    },
+    {
+      "route": "church/",
+      "from": "church/index.md",
+      "to": "church/index.md",
+      "managed": false,
+      "sha256LF": "8f5e80385d59688d7cb5d4ac31040b1926401d5e4f18c6837f94ddb9e0f17bcb"
+    },
+    {
+      "route": "church/manuela/",
+      "from": "church/manuela.md",
+      "to": "church/manuela.mdx",
+      "managed": true,
+      "sha256LF": "416fb1e3ce89729a949c004547914b184d8cfa0ed2a63b9cfe0efe061672a265"
+    },
+    {
+      "route": "church/seteth/",
+      "from": "church/seteth.md",
+      "to": "church/seteth.mdx",
+      "managed": true,
+      "sha256LF": "058de818a01abfc7c741b01ccd4e1f99dfadda4637d1bf47dbaf891398299c7f"
+    },
+    {
+      "route": "church/shamir/",
+      "from": "church/shamir.md",
+      "to": "church/shamir.mdx",
+      "managed": true,
+      "sha256LF": "b6458da93905c520d5c479d48a44a53fb11abed101f8283f6e7afd4f97408447"
+    },
+    {
+      "route": "golden-deer/claude/",
+      "from": "golden-deer/claude.md",
+      "to": "golden-deer/claude.mdx",
+      "managed": true,
+      "sha256LF": "3a0a6797b63a543a71e0bff623a0db2960856e1ec9b08ea42c019c33523683ea"
+    },
+    {
+      "route": "golden-deer/hilda/",
+      "from": "golden-deer/hilda.md",
+      "to": "golden-deer/hilda.mdx",
+      "managed": true,
+      "sha256LF": "2fe9b4c8a8bdbcb68be459356d60d2e925ebeb1c8ecfa1bd0bae55b23136597a"
+    },
+    {
+      "route": "golden-deer/ignatz/",
+      "from": "golden-deer/ignatz.md",
+      "to": "golden-deer/ignatz.mdx",
+      "managed": true,
+      "sha256LF": "4fd99f87611fbbb5ad8859565bbfa028388cfdf8e5afcafdda90fe76849d0e76"
+    },
+    {
+      "route": "golden-deer/",
+      "from": "golden-deer/index.md",
+      "to": "golden-deer/index.md",
+      "managed": false,
+      "sha256LF": "dbeb01be62d6b4b1ec3a9a358829f1a1d5622417776dda5b9ea3fc3981b2beaf"
+    },
+    {
+      "route": "golden-deer/leonie/",
+      "from": "golden-deer/leonie.md",
+      "to": "golden-deer/leonie.mdx",
+      "managed": true,
+      "sha256LF": "91198664bef217b61484e48058bf7a0e763cb26bb3e0b542210fdeb4522910c4"
+    },
+    {
+      "route": "golden-deer/lorenz/",
+      "from": "golden-deer/lorenz.md",
+      "to": "golden-deer/lorenz.mdx",
+      "managed": true,
+      "sha256LF": "ecbaf2498e68218b287f7011817689362224fe848f4a6e839adccd82d52526e9"
+    },
+    {
+      "route": "golden-deer/lysithea/",
+      "from": "golden-deer/lysithea.md",
+      "to": "golden-deer/lysithea.mdx",
+      "managed": true,
+      "sha256LF": "c5c0025d1592c38fbbf85bf18c1d1300e8734e79d8acd0086886f9e319037cc4"
+    },
+    {
+      "route": "golden-deer/marianne/",
+      "from": "golden-deer/marianne.md",
+      "to": "golden-deer/marianne.mdx",
+      "managed": true,
+      "sha256LF": "baa99c25d1d49225d87c3898e8256f06d7b4cdc3f50f50e38dfb845a0b71e749"
+    },
+    {
+      "route": "golden-deer/raphael/",
+      "from": "golden-deer/raphael.md",
+      "to": "golden-deer/raphael.mdx",
+      "managed": true,
+      "sha256LF": "b334aa4c3cc8f8bbee7e2bc3f5de6993750002b944e77051792cf407e5d61b76"
+    },
+    {
+      "route": "introduction/",
+      "from": "introduction.md",
+      "to": "introduction.md",
+      "managed": false,
+      "sha256LF": "89c76092836a7c5da61477f4dead0c309317d5b6e4c87db174aaadb70f9ba18d"
+    },
+    {
+      "route": "reference/community-cases/",
+      "from": "reference/community-cases.md",
+      "to": "reference/community-cases.md",
+      "managed": false,
+      "sha256LF": "9a73528928da40b382d9813db60b71bcfeab98068e2b9536da873e3a9b5d1f2d"
+    },
+    {
+      "route": "reference/learnsets/",
+      "from": "reference/learnsets.md",
+      "to": "reference/learnsets.mdx",
+      "managed": true,
+      "sha256LF": "5a6b347d244d7e4672e36d9062e9cd839b4755f515ade5018ad29563f242786d"
+    },
+    {
+      "route": "reference/recruitment/",
+      "from": "reference/recruitment.md",
+      "to": "reference/recruitment.mdx",
+      "managed": true,
+      "sha256LF": "28863e31ab80c156abfc369a09cd93c6c08702d0ff822b27e9879640006f939b"
+    },
+    {
+      "route": "reference/revision-notes/",
+      "from": "reference/revision-notes.md",
+      "to": "reference/revision-notes.md",
+      "managed": false,
+      "sha256LF": "a95d1530594024a9fda675afd2f95d68cd6b1b38af3bcb585f44876c756ce9d4"
+    },
+    {
+      "route": "reference/scenarios/",
+      "from": "reference/scenarios.md",
+      "to": "reference/scenarios.md",
+      "managed": false,
+      "sha256LF": "bd23862c48fffa23d1529e44fa8feb59aac174e2d6e195fba0e7348bf8ac7430"
+    },
+    {
+      "route": "summary/",
+      "from": "summary/index.md",
+      "to": "summary/index.md",
+      "managed": false,
+      "sha256LF": "08dfd057b75478b2b0e757eb1a76fabc3999dfdfd95d9d290d47640e1bc44f4c"
+    },
+    {
+      "route": "summary/teams/",
+      "from": "summary/teams.md",
+      "to": "summary/teams.mdx",
+      "managed": true,
+      "sha256LF": "bd0293f534583d55a290de0a2f018a603e54dfbac2132d4833881b0b8319ff6f"
+    },
+    {
+      "route": "summary/topics/",
+      "from": "summary/topics.md",
+      "to": "summary/topics.md",
+      "managed": false,
+      "sha256LF": "e6083546edef16c52c7ad3c97a07cdccb5d077e8c77b79ff5d706aa161ba14d6"
+    },
+    {
+      "route": "systems/",
+      "from": "systems.md",
+      "to": "systems.md",
+      "managed": false,
+      "sha256LF": "a9502ef7b75256d0e0e34d38a2b0a9bc6c92df6f69c0647862619f22a6398a5d"
+    }
+  ]
+}

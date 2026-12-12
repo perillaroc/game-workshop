@@ -1,0 +1,194 @@
+{
+  "id": "trails-in-the-sky-1st-chapter",
+  "files": [
+    {
+      "route": "appendix/chinese-terminology/",
+      "from": "appendix/chinese-terminology.md",
+      "to": "appendix/chinese-terminology.md",
+      "managed": false,
+      "sha256LF": "0603c788e379444ee7ea4cd263e75468bbb2d501feeb6b46c851c67e6bd8233f"
+    },
+    {
+      "route": "appendix/collectibles-and-clear-save/",
+      "from": "appendix/collectibles-and-clear-save.md",
+      "to": "appendix/collectibles-and-clear-save.mdx",
+      "managed": true,
+      "sha256LF": "7896b685ca21ae95eeae3082615b50faa2301dcf7337ef1177a604219115cde0"
+    },
+    {
+      "route": "appendix/faq-and-sources/",
+      "from": "appendix/faq-and-sources.md",
+      "to": "appendix/faq-and-sources.md",
+      "managed": false,
+      "sha256LF": "850f90f9384110fa0275e0a58a00d1f5e5539332a5b641548a0dee06f91a94aa"
+    },
+    {
+      "route": "appendix/",
+      "from": "appendix/index.md",
+      "to": "appendix/index.md",
+      "managed": false,
+      "sha256LF": "4b5e32ec75f8ab9dfa41f4d01327b9cca00e9e642fa910b01ab0b2679b51338d"
+    },
+    {
+      "route": "appendix/loadout-checks/",
+      "from": "appendix/loadout-checks.md",
+      "to": "appendix/loadout-checks.md",
+      "managed": false,
+      "sha256LF": "c1f29cea48ff07505fc132598d18609dcb6248dcadec6886b8691fc569d52256"
+    },
+    {
+      "route": "appendix/party-and-resources/",
+      "from": "appendix/party-and-resources.md",
+      "to": "appendix/party-and-resources.md",
+      "managed": false,
+      "sha256LF": "73f1e780a2fbcc0ad0b9b0ade6fa60f6c3e9fc5ecf6b76240f8ed78af1dc332e"
+    },
+    {
+      "route": "appendix/rewards-and-cooking/",
+      "from": "appendix/rewards-and-cooking.md",
+      "to": "appendix/rewards-and-cooking.md",
+      "managed": false,
+      "sha256LF": "674794385f23785a349f856707339f4956e32922c48cf3cf0c3818ea19f49d93"
+    },
+    {
+      "route": "basics/equipment-and-bosses/",
+      "from": "basics/equipment-and-bosses.md",
+      "to": "basics/equipment-and-bosses.md",
+      "managed": false,
+      "sha256LF": "2f3093233171bedf2c19232f3875194191e727a78446ecc8ffc5c9f9d8a16d63"
+    },
+    {
+      "route": "basics/",
+      "from": "basics/index.md",
+      "to": "basics/index.md",
+      "managed": false,
+      "sha256LF": "aa2610f211546bcc8cc43db280c860f2ca5838ed5ed7a599297c7418c7e898ed"
+    },
+    {
+      "route": "basics/roles-and-orbments/",
+      "from": "basics/roles-and-orbments.md",
+      "to": "basics/roles-and-orbments.mdx",
+      "managed": true,
+      "sha256LF": "d2937c6a4633bd72e75973dbc1025417c9df07073b7af13ec10d6cfefd6da9f0"
+    },
+    {
+      "route": "characters/agate/",
+      "from": "characters/agate.md",
+      "to": "characters/agate.mdx",
+      "managed": true,
+      "sha256LF": "7a0183ef20ff70b614f2394087dfc197d9a31397995d91f2fde227a4f5bf371b"
+    },
+    {
+      "route": "characters/estelle/",
+      "from": "characters/estelle.md",
+      "to": "characters/estelle.mdx",
+      "managed": true,
+      "sha256LF": "2979f4c51bc77fb89ba86e9352889bb7398ff26dd17b5df833621668ea29173f"
+    },
+    {
+      "route": "characters/",
+      "from": "characters/index.md",
+      "to": "characters/index.md",
+      "managed": false,
+      "sha256LF": "30481540b273c56785757cab33627db94ace87d5a4e964292ee5d3cc052d66fa"
+    },
+    {
+      "route": "characters/joshua/",
+      "from": "characters/joshua.md",
+      "to": "characters/joshua.mdx",
+      "managed": true,
+      "sha256LF": "62ce7df81cd0f7ff7cc1fc24124ecee0623bc219f678b3022573bb99e0dd59b9"
+    },
+    {
+      "route": "characters/kloe/",
+      "from": "characters/kloe.md",
+      "to": "characters/kloe.mdx",
+      "managed": true,
+      "sha256LF": "5c7ab90b2801417bfa97c69ec22734c3416194fee7e7f8f8940bc01f4230f7eb"
+    },
+    {
+      "route": "characters/olivier/",
+      "from": "characters/olivier.md",
+      "to": "characters/olivier.mdx",
+      "managed": true,
+      "sha256LF": "db5f52511375d90503fb638194809ab3931e75724f10e135488786f1c60e35de"
+    },
+    {
+      "route": "characters/scherazard/",
+      "from": "characters/scherazard.md",
+      "to": "characters/scherazard.mdx",
+      "managed": true,
+      "sha256LF": "fc4dd9033c107858fe4ca0ded59459e957cefd757a5dc57b8e56a4b42b238778"
+    },
+    {
+      "route": "characters/tita/",
+      "from": "characters/tita.md",
+      "to": "characters/tita.mdx",
+      "managed": true,
+      "sha256LF": "84bdc5070395c91093735d7fd87db8522246d38cfd861e32311d5af7ad5ec758"
+    },
+    {
+      "route": "characters/zin/",
+      "from": "characters/zin.md",
+      "to": "characters/zin.mdx",
+      "managed": true,
+      "sha256LF": "13cc7838f7aa2e31dc71cf48a9499210d4c37ccf6c6719d07b335127bd9e0ec8"
+    },
+    {
+      "route": "introduction/",
+      "from": "introduction.md",
+      "to": "introduction.md",
+      "managed": false,
+      "sha256LF": "c8fb36761fa892fb66d1230ab381c93bb5ea139b337f2bc0f25ab067ef15a6e2"
+    },
+    {
+      "route": "progress/bose/",
+      "from": "progress/bose.md",
+      "to": "progress/bose.mdx",
+      "managed": true,
+      "sha256LF": "11d812b255b77ffafe49ab6deabf559ed84865b1da4307caba00ccab322ae327"
+    },
+    {
+      "route": "progress/grancel/",
+      "from": "progress/grancel.md",
+      "to": "progress/grancel.mdx",
+      "managed": true,
+      "sha256LF": "b80e514a49d64cc4f65efeb072abb21ddb7a1fec9135c0ef0c36093a3154f1d9"
+    },
+    {
+      "route": "progress/",
+      "from": "progress/index.md",
+      "to": "progress/index.md",
+      "managed": false,
+      "sha256LF": "c9a56dd42c793feb219ba22ada0647e7366946851c0930b39835bcae4887caba"
+    },
+    {
+      "route": "progress/rolent/",
+      "from": "progress/rolent.md",
+      "to": "progress/rolent.mdx",
+      "managed": true,
+      "sha256LF": "164ddf789c773b096692abd92a26e0ba0746ba79dbe328201fbeddb240bff3a8"
+    },
+    {
+      "route": "progress/ruan/",
+      "from": "progress/ruan.md",
+      "to": "progress/ruan.mdx",
+      "managed": true,
+      "sha256LF": "b4fed2f5262fe305673e72e7cd45ed5fe3b0f4358cc57652a407d0fbb5bff5af"
+    },
+    {
+      "route": "progress/sealed-area/",
+      "from": "progress/sealed-area.md",
+      "to": "progress/sealed-area.mdx",
+      "managed": true,
+      "sha256LF": "3745cb28ab00b93275b2cf2ce48c502d7ae2d3849f266fa8eff452d32b5e04fb"
+    },
+    {
+      "route": "progress/zeiss/",
+      "from": "progress/zeiss.md",
+      "to": "progress/zeiss.mdx",
+      "managed": true,
+      "sha256LF": "5c56ac7d6aaa093e50b1eac9ca5c3ae421e428b68498dfb289330ee958eead48"
+    }
+  ]
+}
