@@ -1,0 +1,89 @@
+---
+import Shield from './Shield.astro';
+import type { shieldPlans } from '../../../scripts/guides/sky.mjs';
+interface Step {
+  id:string; title:string; line:number; leave:boolean;
+  from:{key:string; name:string; url:string; quick:boolean; count:number}[];
+  prose:string[];
+  circuits:{label:string; centre:string; sum:string; slots:string[]}[];
+  cards:{title:string; line:number; rows:string[][]; equipment:boolean}[];
+}
+interface Props { data: { actor:{name:string}; role:string; craft:string; magic:string;
+  paths:{id:string; title:string; steps:Step[]}[]; shield: (ReturnType<typeof shieldPlans> & { actor:boolean }) | null } }
+const { actor, paths, role, craft, magic, shield } = Astro.props.data;
+---
+<section class="folio" data-training>
+  <p>{role}</p>
+  <nav class="choices" aria-label="培养路线">{paths.map(p =>
+    <a href={'#' + p.steps[0].id} data-path={p.id}>{p.title.replace(/^.+?：/, '')}</a>)}</nav>
+  {paths.map(p => <section class="folio" data-branch={p.id}>
+    <nav class="choices" aria-label={p.title}>{p.steps.map(s =>
+      <a href={'#' + s.id} data-step-link={s.id}>{s.title.split('：')[0].replace(/^[\d.]+ /, '')}</a>)}</nav>
+    {p.steps.map(s => <section class="folio" data-step={s.id} data-line={s.line} data-focus={s.id}>
+      <div>{s.from.map(o => <a hidden data-return-stop={o.key} data-count={o.count} href={o.url} class="back">← 返回{o.name}整备</a>)}</div>
+      <small>{actor.name}　/　{p.title}　/　{s.leave ? '离队交接' : '获取与调整'}</small>
+      <h2>{s.title}</h2>
+      {s.id === 'c6-1-1' && shield && <Shield data={shield} />}
+      {s.prose[0] && <p class="note">{s.prose[0]}</p>}
+      {s.circuits.map(c => <article>
+        <h3>{c.label}</h3>
+        <div class="slots"><span>中央 · {c.centre}</span>{c.slots.map(x => <span>{x}</span>)}</div>
+        <p>同线合计 · {c.sum}</p>
+      </article>)}
+      {s.circuits.length > 0 && <p>中央槽共用一枚。每条线单独计算。</p>}
+      {s.prose.slice(1).map(t => <p>{t}</p>)}
+      {s.cards.map(c => <details data-line={c.line} open={!c.equipment && /回路位置/.test(c.title)}>
+        <summary>{c.title}</summary>
+        {c.rows.map(([label, ...cells]) => <p><strong>{label}</strong>　{cells.join(' · ')}</p>)}
+      </details>)}
+      <nav class="choices" aria-label="相关行程">{s.from.map(o =>
+        <a href={o.url} data-stop={o.key} data-primary={o.quick || undefined}>{o.name}{o.quick ? ' · 快捷' : ''}</a>)}</nav>
+    </section>)}
+  </section>)}
+  <nav class="choices"><a href={craft}>关键战技</a><a href={magic}>按目标查魔法</a></nav>
+</section>
+<script>
+  for (const guide of document.querySelectorAll<HTMLElement>('[data-training]')) {
+    const container = guide.closest('.guide-reader')!;
+    const steps = Array.from(guide.querySelectorAll<HTMLElement>('[data-step]'));
+    function update(target: HTMLElement | null) {
+      const original = document.querySelector('.guide-original');
+      const inBody = target && original?.contains(target);
+      const previous = inBody && [...original!.querySelectorAll('a[id]')].filter(a =>
+        !!(a.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)).at(-1);
+      const id = target?.tagName.startsWith('H') && previous ? previous.id : target?.id;
+      const chosen = steps.find(s => s.dataset.step === id || s.dataset.step!.startsWith(id + '-')) ?? steps[0];
+      const branch = chosen.closest<HTMLElement>('[data-branch]')!;
+      const q = new URLSearchParams(location.search);
+      const origin = q.get('from');
+      const buttons = [...chosen.querySelectorAll<HTMLAnchorElement>('[data-return-stop]')];
+      const from = buttons.find(a => a.dataset.returnStop === origin);
+      const t = q.get('time');
+      const plan = q.get('plan');
+      const validPlan = origin === 'bose' && ['early', 'shield-olivier', 'shield-scherazard'].includes(plan ?? '');
+      for (const a of buttons) {
+        const url = new URL(a.href);
+        url.search = '';
+        if (t && /^\d$/.test(t) && Number(t) < Number(a.dataset.count)) url.searchParams.set('time', t);
+        if (validPlan) url.searchParams.set('plan', plan!);
+        a.href = url.href;
+        a.hidden = a !== from || (validPlan && chosen.dataset.step === 'c6-1-1');
+      }
+      for (const row of steps) row.hidden = row !== chosen;
+      for (const b of guide.querySelectorAll<HTMLElement>('[data-branch]')) b.hidden = b !== branch;
+      for (const link of guide.querySelectorAll<HTMLAnchorElement>('[data-path],[data-step-link]')) {
+        const path = link.dataset.path;
+        const match = path ? path === branch.dataset.branch : link.dataset.stepLink === chosen.dataset.step;
+        if (match) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+        if (!path) continue;
+        const peers = steps.filter(s => s.dataset.step!.startsWith(path + '-'));
+        const same = from && peers.find(s => !!s.querySelector('[data-return-stop="' + origin + '"]'));
+        link.href = '#' + (same || peers[0]).dataset.step;
+      }
+    }
+    container.addEventListener('locate', e => update((e as CustomEvent).detail));
+    try { update(document.getElementById(decodeURIComponent(location.hash.slice(1)))); }
+    catch { update(null); }
+  }
+</script>

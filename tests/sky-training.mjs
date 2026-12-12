@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { importSky } from '../scripts/guides/source.mjs';
+import { shieldPlans } from '../scripts/guides/sky.mjs';
+import { itinerary } from '../scripts/guides/itinerary.mjs';
+import { trainingPages } from '../scripts/guides/training.mjs';
+
+const b = importSky();
+const actors = trainingPages(b, itinerary(b), shieldPlans(b));
+const paths = actors.flatMap(p => p.data.paths);
+const steps = paths.flatMap(p => p.steps);
+assert.deepEqual([actors.length, paths.length, steps.length], [8,17,72]);
+assert(steps.every(s => s.from.length && (s.prose.length || s.cards.length)));
+const joshua = steps.find(s => s.id === 'c4-1-2');
+assert.deepEqual(joshua.circuits.map(c => [c.centre, ...c.slots]), [['行动力2','攻击2','EP2','驱动2','HP2'],['行动力2','命中2']]);
+assert.match(joshua.prose.join(''), /群疗也随之消失/);
+const left = steps.filter(s => s.leave);
+assert.equal(left.length, 6);
+assert(left.every(s => !s.cards.length && !s.circuits.length));
+assert.match(left.find(s => s.id === 'c6-1-2').prose.join(''), /转交当前法师/);
+console.log('8 人 17 路 72 节，约书亚分线与奥利维尔离队通过');

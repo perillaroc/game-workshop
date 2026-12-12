@@ -1,5 +1,6 @@
 import { pageModel, snapshot } from './pages.mjs';
 import { itinerary } from './itinerary.mjs';
+import { trainingPages } from './training.mjs';
 
 export const plain = text => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('**', '');
 export function shieldPlans(book) {
@@ -59,8 +60,8 @@ export function progressPages(book, index) {
 }
 
 export function skyDraft(book) {
-  return snapshot(book, [...progressPages(book, itinerary(book)),
-    pageModel(book, 'c6', 'Shield', '人物培养', { ...shieldPlans(book), actor: true })]);
+  const index = itinerary(book);
+  return snapshot(book, [...progressPages(book, index), ...trainingPages(book, index, shieldPlans(book))]);
 }
 
 export function skySnapshot(book) {
