@@ -11,13 +11,14 @@ interface Props { data:{
   learned:ComponentProps<typeof SkillList>['actor'] & { source:string; line:number };
   dedue:ReturnType<typeof dedueFacts> | null;
 } }
-const { id, group, mode, school, guide, direction, states, lessons, status, exception, trait, notes, train, stats, learned, dedue } = Astro.props.data;
+const { id, group, mode, school, guide, states, lessons, status, exception, trait, notes, train, stats, learned, dedue } = Astro.props.data;
 ---
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <a hidden class="back" data-back></a>
-  <small>{group}　/　{direction}</small>
-  {states.map(s => <p hidden data-route-state={s.route} data-available={s.value !== '—' ? 'yes' : 'no'} class="note">{s.label} · {s.value}　{exception}</p>)}
-  {dedue && <p class="note" data-moon hidden>第 13～15 章缺席　<a href={dedue.anchors.gilbert}>查看替补吉尔伯特</a></p>}
+  <small>{group}　/　培养与出击</small>
+  {states.map(s => <p hidden data-route-state={s.route} data-available={s.value !== '—' ? 'yes' : 'no'} class="note">{s.label} · {s.value}　{exception}
+    {dedue && s.route === 'am' && <a data-moon hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
+  </p>)}
   <details>
     <summary>{dedue ? '查看归队与外传条件' : '入队与路线去留'}（含剧情）</summary>
     <p>{status}</p><p>{exception}</p>

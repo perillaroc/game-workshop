@@ -20,7 +20,7 @@ const bose = guide + 'progress/bose/';
           <span>{i === 0 && '共通幻孔 · '}{p.id === 'shield-scherazard' && s === '黄玉之盾' ? 'HP2' : s}</span>)}</div>}
         <p>原配置的装备、魔法清单与替代条件见下方完整原文。</p>
       </> : <div class="pair">{['雪拉扎德', '奥利维尔'].map((name, i) =>
-        <article><h3>{name}</h3><p>{p.cells[i + 1]}</p>
+        <article><h3>{name}</h3><p>{p.cells[i + 1].replace('上一行同一位置', '原黄玉之盾孔').replace('可按上一行无黄玉配法', '可按「给雪拉扎德」中的无黄玉配法')}</p>
           <a href={guide + 'characters/' + (i ? 'olivier/' : 'scherazard/') + '?from=bose&plan=' + p.id + (i ? '#c6-1-1' : '#c5-2-2')}>看{name}的同线回路 →</a>
         </article>)}</div>}
       <p class="note">{caution}</p>

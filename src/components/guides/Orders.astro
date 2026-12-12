@@ -29,7 +29,7 @@ const { routes, academy, guide } = Astro.props.data;
         {r.id === 'am' && <> · 杜笃缺席，<a href={guide + 'blue-lions/dedue/?from=teams&route=am&chapter=13#dedue'}>查杜笃归队条件 →</a></>}
       </p>
       {r.fixed.map(f => <article data-arrival={f.members.length} data-line={f.line}>
-        <small>{f.trigger} · {f.members.length} 人</small><h3>{f.members.join('、')}</h3><p>{f.text}</p>
+        <small>{f.trigger}{!f.trigger.endsWith('人') && ' · ' + f.members.length + ' 人'}</small><h3>{f.members.join('、')}</h3><p>{f.text}</p>
       </article>)}
     </section>}
     {r.rows.map(row => <article data-line={row.line} data-army>
@@ -49,7 +49,7 @@ const { routes, academy, guide } = Astro.props.data;
     const routes = [...root.querySelectorAll<HTMLElement>('[data-deployment]')];
     const buttons = [...root.querySelectorAll<HTMLAnchorElement>('[data-war-link]')];
     function show() {
-      let id = location.hash.slice(1).replace(/^case-/, '');
+      const id = location.hash.slice(1).replace(/^case-/, '');
       const current = routes.find(r => r.dataset.deployment === id);
       const q = new URLSearchParams(location.search);
       const raw = q.get('chapter');
@@ -58,6 +58,7 @@ const { routes, academy, guide } = Astro.props.data;
       const invalid = !!current && (n < 13 || n > end || (!!raw && !/^\d+$/.test(raw)));
       const alert = root.querySelector<HTMLElement>('[data-range-alert]')!;
       alert.hidden = !invalid;
+      if (current) current.prepend(alert);
       alert.textContent = invalid ? '本线只有第 13–' + end + ' 章。请重新选择章数。' : '';
       root.querySelector<HTMLElement>('[data-academy]')!.hidden = !!current;
       for (const a of buttons) {
