@@ -37,6 +37,7 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeToggle.astro',
         Search: './src/components/starlight/Search.astro',
         PageTitle: './src/components/starlight/PageTitle.astro',
+        Pagination: './src/components/starlight/Pagination.astro',
       },
       customCss: ['./src/styles/reading.css'],
       favicon: '/favicon.svg',

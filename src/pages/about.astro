@@ -2,12 +2,17 @@
 import Portal from '../layouts/Portal.astro';
 import Icon from '../components/Icon.astro';
 ---
-<Portal active="about" title="关于工坊" description="了解 Perillaroc 游戏工坊的攻略、工具与作品收录方式。">
+<Portal active="about" title="关于工坊" description="了解 Perillaroc 游戏工坊的攻略、工具和网站代码的许可范围。">
   <section class="about-panel">
     <img src="/favicon.svg" width="66" height="66" alt="" />
     <h1>关于工坊</h1>
     <div class="prose"><p>我是 Perillaroc。这里是我整理游戏攻略、游玩笔记和自制工具的地方。</p>
     <p>从游戏专区可以按顺序阅读攻略，也可以直接打开相关网页作品。桌面工具的使用说明和下载入口收录在工具详情页，版本更新以原项目的发布记录为准。</p></div>
     <a href="/games/" class="button button-green">浏览游戏 <Icon name="arrow" size={18} /></a>
+    <section class="prose license-details" aria-labelledby="license">
+      <h2 id="license">许可范围</h2>
+      <p>网站源代码、脚本和测试代码采用 <a href="https://opensource.org/license/mit">MIT 许可证</a>（© 2026 Perillaroc）。复制或分发代码时，请保留版权声明和许可文本。</p>
+      <p>本站攻略含 AI 生成内容。游戏攻略、数据快照、插画和工坊标识不在 MIT 许可范围内。第三方素材和依赖项遵循各自的许可。</p>
+    </section>
   </section>
 </Portal>

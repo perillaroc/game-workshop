@@ -58,6 +58,17 @@ try {
   }
   const tide = chapter('tide-atlas', 'survey/harbor');
   const ember = chapter('ember-relay', 'trail/lanterns');
+  for (const url of ['/', '/games/tide-atlas/', '/tools/tide-ruler/', tide]) {
+    await page.goto(url);
+    const notice = page.locator('footer .license-notice[data-pagefind-ignore]');
+    assert.ok(await notice.isVisible(), 'Missing license notice on ' + url);
+    assert.equal(await notice.getByRole('link', { name: 'MIT 许可证' }).getAttribute('href'), 'https://opensource.org/license/mit');
+  }
+  await page.locator('footer').getByRole('link', { name: '许可范围' }).click();
+  await page.waitForURL('/about/#license');
+  assert.equal(await page.locator('#license').textContent(), '许可范围');
+  console.log('MIT license notices and scope link passed.');
+
   const themeButton = page.getByRole('button', { name: '深色模式', exact: true });
   async function expectTheme(theme) {
     await page.locator('html[data-theme="' + theme + '"]').waitFor({ state: 'attached' });

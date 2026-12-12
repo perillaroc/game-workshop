@@ -153,6 +153,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .about-panel { margin: clamp(10px, 2vw, 28px) auto; max-width: 760px; padding: clamp(26px, 4.5vw, 72px); border-block: 1px solid var(--line); }
 .about-panel > img, .error-code { margin-bottom: 22px; }
 .about-panel .prose { margin-block: 22px; }
+.about-panel .license-details { margin-block: 2rem 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .error-code { font: bold 32px/1 Georgia, serif; color: var(--rust); }
 @media (min-width: 960px) {
   .game-card { display: grid; grid-template-columns: 40% minmax(0, 1fr); }
@@ -162,6 +163,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 }
 @media (max-width: 760px) {
   .masthead-inner { min-height: 65px; gap: 18px; }
+  .footer-inner { flex-direction: column; gap: 10px; padding-block: 20px; }
   .workshop-brand strong { font-size: 22px; }
   .workshop-brand img { width: 33px; height: 33px; }
   .brand-cn { font-size: 14px; }
@@ -202,7 +204,6 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 @media (max-width: 365px) {
   .hero-break { display: none; }
   .hero-copy { padding-inline: 18px; }
-  .footer-inner { flex-wrap: wrap; justify-content: start; align-content: center; padding: 12px 0; gap: 5px 14px; }
 }
 @media (max-width: 350px) {
   .masthead-inner .workshop-brand { gap: 6px; }

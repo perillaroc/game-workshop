@@ -1,0 +1,28 @@
+<p class="license-notice" data-pagefind-ignore>
+  <span>网站代码采用 <a href="https://opensource.org/license/mit">MIT 许可证</a></span>
+  <a href="/about/#license">许可范围</a>
+</p>
+
+<style>
+  .license-notice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: .3rem 1rem;
+    margin: 0;
+    color: var(--muted, var(--sl-color-text));
+    font-size: .8125rem;
+    line-height: 1.8;
+  }
+  .license-notice span { white-space: nowrap; }
+  .license-notice a {
+    color: inherit;
+    text-underline-offset: .22em;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .license-notice a:is(:hover, :focus-visible) {
+    color: var(--rust, var(--sl-color-text-accent));
+    text-decoration-color: currentColor;
+  }
+</style>
