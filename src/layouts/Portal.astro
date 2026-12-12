@@ -1,6 +1,8 @@
 ---
 import Brand from '../components/Brand.astro';
 import Search from '../components/Search.astro';
+import ThemeProvider from '../components/ThemeProvider.astro';
+import ThemeSelect from '../components/ThemeSelect.astro';
 import '../styles/portal.css';
 
 interface Props {
@@ -25,7 +27,7 @@ const nav = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f5ed" />
+    <ThemeProvider />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
@@ -46,7 +48,10 @@ const nav = [
         <nav aria-label="主导航" class="site-nav">
           {nav.map(({ key, href, text }) => <a href={href} aria-current={active === key ? (Astro.url.pathname === href ? 'page' : 'location') : undefined}>{text}</a>)}
         </nav>
-        <div class="header-search"><Search gameId={gameId} /></div>
+        <div class="header-tools">
+          <Search gameId={gameId} />
+          <ThemeSelect />
+        </div>
       </div>
     </header>
     <main id="main-content" class="wrap main-content" tabindex="-1"><slot /></main>

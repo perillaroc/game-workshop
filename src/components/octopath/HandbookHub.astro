@@ -113,7 +113,7 @@ const companions = handbook.companions;
   .stages { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
   .stages li { border-bottom: 1px solid var(--line); }
   .stages a { height: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .65rem; padding: 1rem .7rem; }
-  .stages a:hover, .index-groups summary:hover, .index-groups > a:hover { background: #edeedf; }
+  .stages a:hover, .index-groups summary:hover, .index-groups > a:hover { background: var(--tint); }
   .chapter-ref { align-self: start; font: italic 1.1rem/1.7 Georgia, serif; color: var(--rust); }
   .stages strong { font-size: 1.03rem; }
   .stages small { display: block; margin-top: .12rem; font-size: .82rem; color: var(--muted); }
@@ -122,6 +122,7 @@ const companions = handbook.companions;
   .lookup h2 { font-size: 1.35rem; }
   companion-lookup { display: block; }
   companion-lookup input { width: 100%; border: 1px solid var(--line); border-radius: .2rem; background: var(--paper); color: var(--ink); padding: .65rem .7rem; font: inherit; font-size: .9rem; }
+  companion-lookup input::placeholder { color: var(--muted); opacity: 1; }
   companion-lookup ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .8rem; list-style: none; margin: .45rem 0 0; padding: 0; }
   companion-lookup li a, .equipment-links a { color: var(--ink); min-height: 2.75rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
   companion-lookup .matches { color: var(--muted); font-size: .85rem; }

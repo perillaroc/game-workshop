@@ -40,7 +40,14 @@ const sky = edition === 'sky';
 </div>
 <style>
   .field { --deep: #16433c; --glow: #f9d99b; }
-  .houses { --deep: #182e4b; --ink: #1a3150; --line: #c4cddb; }
+  .houses {
+    --deep: #182e4b;
+    --ink: light-dark(#1a3150, #e1eaf8);
+    --line: light-dark(#c4cddb, #536882);
+    --surface: light-dark(#fdfbf4, #1c2c40);
+    --tint: light-dark(#eef2f7, #253b55);
+    color: var(--ink);
+  }
   .field-banner { background: var(--deep); color: white; position: relative; isolation: isolate; overflow: hidden; border-radius: .45rem; }
   .field-banner img { position: absolute; right: 0; top: 0; width: 78%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }
   .field-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,var(--deep) 24%,transparent 83%); z-index: -1; }

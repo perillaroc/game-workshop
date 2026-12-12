@@ -24,6 +24,7 @@ html[data-theme="light"]:has(.guide-reader.houses), html[data-theme="light"] .gu
   & summary { cursor: pointer; min-height: 2.75rem; padding-block: .45rem; }
   & article p a { display: inline-block; }
   & .choices :is(input, select) { min-width: 0; width: auto; }
+  & input::placeholder { color: var(--manual-muted); opacity: 1; }
   & [data-academy] article + article { margin-top: 0; }
   & [data-range-alert] { padding-inline: .65rem; }
   & h2, & h3 { font-family: 'Noto Serif SC', 'Songti SC', serif; color: var(--ink); text-wrap: balance; }

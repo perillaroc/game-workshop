@@ -1,0 +1,48 @@
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f8f6ee" />
+<script is:inline>
+  // Resolve the theme before first paint, keeping existing Starlight preferences.
+  (() => {
+    const key = 'starlight-theme';
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    let preference = 'auto';
+
+    function apply(value) {
+      preference = value === 'light' || value === 'dark' ? value : 'auto';
+      const theme = preference === 'auto' ? (system.matches ? 'dark' : 'light') : preference;
+      document.documentElement.dataset.theme = theme;
+      themeColor.content = theme === 'dark' ? '#172620' : '#f8f6ee';
+      document.querySelectorAll('select[data-theme-select]').forEach(select => {
+        select.value = preference;
+      });
+    }
+
+    function restore() {
+      let value = preference;
+      try { value = localStorage.getItem(key); }
+      catch { /* Keep the in-page preference when storage is blocked. */ }
+      apply(value);
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => apply(preference));
+    document.addEventListener('change', event => {
+      if (!(event.target instanceof HTMLSelectElement) || !event.target.hasAttribute('data-theme-select')) return;
+      apply(event.target.value);
+      try {
+        if (preference === 'auto') localStorage.removeItem(key);
+        else localStorage.setItem(key, preference);
+      } catch { /* The selection still works on this page when storage is blocked. */ }
+    });
+    system.addEventListener('change', () => {
+      if (preference === 'auto') apply('auto');
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) restore();
+    });
+  })();
+</script>

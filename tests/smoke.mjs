@@ -58,6 +58,38 @@ try {
   }
   const tide = chapter('tide-atlas', 'survey/harbor');
   const ember = chapter('ember-relay', 'trail/lanterns');
+  const picker = page.getByRole('combobox', { name: '选择主题' });
+  async function expectTheme(theme, preference = 'auto') {
+    await page.locator('html[data-theme="' + theme + '"]').waitFor({ state: 'attached' });
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), theme);
+    assert.equal(await picker.inputValue(), preference);
+  }
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expectTheme('dark');
+  const background = () => page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor);
+  const dark = await background();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expectTheme('light');
+  assert.notEqual(await background(), dark);
+  await picker.selectOption('dark');
+  assert.equal(await background(), dark);
+  await page.reload();
+  await expectTheme('dark', 'dark');
+  await page.goto(tide);
+  await expectTheme('dark', 'dark');
+  await picker.selectOption('light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/tools/tide-ruler/');
+  await expectTheme('light', 'light');
+  await picker.selectOption('auto');
+  await expectTheme('dark');
+  await page.goto('/games/tide-atlas/');
+  await expectTheme('dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expectTheme('light');
+  console.log('System theme changes, manual overrides and shared portal and guide preferences passed.');
+
   await openSearch(tide);
   assert.ok(await page.getByRole('radio', { name: '本游戏' }).isChecked());
   await expectHits('信标', [tide]);
@@ -87,6 +119,9 @@ try {
   }
   await page.locator('button[popovertarget="starlight__sidebar"]').click();
   assert.ok(await page.locator('#starlight__sidebar a[aria-current="page"]').isVisible());
+  await picker.selectOption('dark');
+  await page.goto('/');
+  await expectTheme('dark', 'dark');
   assert.equal((await page.request.get('/a-missing-chapter/')).status(), 404);
   assert.deepEqual(errors, []);
   console.log('Mobile layout, deep URLs and 404 passed.');

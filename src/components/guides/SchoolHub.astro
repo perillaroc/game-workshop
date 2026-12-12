@@ -43,7 +43,7 @@ const wars = [['cf','红花'],['ss','银雪'],['am','苍月'],['vw','翠风']];
   .school h2 { font-size:1.45rem; margin:0 0 .65rem; }
   form,nav { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 1.55rem; }
   .school :is(select, button, a) { border:1px solid var(--line); background:var(--surface); color:inherit; border-radius:.2rem; min-height:2.8rem; padding:.45rem .9rem; font:inherit; cursor:pointer; }
-  .school button { color:white; background:var(--deep); border-color:var(--deep); font-weight:650; }
+  .school button { color:white; background:light-dark(var(--deep), #345b84); border-color:transparent; font-weight:650; }
   .school a { display:flex; justify-content:space-between; align-items:center; text-decoration:none; gap:.65rem; font-weight:650; }
   .school a:hover { text-decoration:underline; }
   .school [data-battle] { margin-top:.65rem; }
@@ -52,6 +52,6 @@ const wars = [['cf','红花'],['ss','银雪'],['am','苍月'],['vw','翠风']];
   [data-war="am"] { border-bottom-color:#326a9b !important; }
   [data-war="vw"] { border-bottom-color:#ab8525 !important; }
   aside a { margin-bottom:.5rem; padding-block:1rem !important; }
-  aside span { color:#785023; font-size:.85rem; }
+  aside span { color:light-dark(#785023, #e6c388); font-size:.85rem; }
   @media(max-width:47rem) { .school { grid-template-columns:1fr; gap:.6rem; } nav {display:grid; grid-template-columns:1fr 1fr;} }
 </style>

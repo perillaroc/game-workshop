@@ -33,6 +33,8 @@ export default defineConfig({
       disable404Route: true,
       routeMiddleware: './src/routeData.ts',
       components: {
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
         Search: './src/components/starlight/Search.astro',
         PageTitle: './src/components/starlight/PageTitle.astro',
       },
