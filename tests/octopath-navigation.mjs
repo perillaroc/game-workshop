@@ -5,9 +5,10 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
+import { readOctopathData } from '../scripts/guides/files.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/octopath-handbook.json', import.meta.url)));
-const { redirects } = JSON.parse(readFileSync(new URL('../docs/migrations/octopath-traveler-0-v3/url-baseline.json', import.meta.url)));
+const { redirects } = readOctopathData('url-baseline.json');
 const hub = '/games/octopath-traveler-0/';
 const stage = hub + 'guide/teams/six-to-eight/';
 const seven = stage + '#section-1-2-2';

@@ -8,9 +8,9 @@ import { importParties } from './octopath-parties.mjs';
 import { importTraining } from './octopath-training.mjs';
 import { handbookPages } from './octopath-pages.mjs';
 import { guideRedirects } from './guide-redirects.mjs';
+import { readOctopathData } from './guides/files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const catalog = path.join(root, 'docs/migrations/octopath-traveler-0-v3');
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 const json = file => JSON.parse(read(file));
 
@@ -73,7 +73,7 @@ function publish(directory, snapshot, compiled) {
   if (!data?.companions) throw new Error('缺少完整的攻略手册快照 ' + snapshot);
   const redirects = guideRedirects();
   if (compiled) {
-    const aliases = json(path.join(root, 'docs/migrations/octopath-traveler-0-anchors.json'));
+    const aliases = readOctopathData('anchors.json');
     const destinations = new Map(Object.values(data.sections).map(s => [s.href, s]));
     for (const [alias, relative] of Object.entries(aliases)) {
       const target = destinations.get(guide + relative);
@@ -125,7 +125,7 @@ export function syncOctopathHandbook() {
   const snapshot = path.join(root, 'src/data/octopath-handbook.json');
   const useSource = process.env.OCTOPATH_GUIDE_MODE !== 'snapshot' && (process.env.OCTOPATH_GUIDE_SOURCE || existsSync(sourceFile));
   const compiled = useSource ? compileHandbook(read(sourceFile), sourceFile, directory,
-    json(path.join(catalog, 'content-inventory.json')), json(path.join(catalog, 'url-baseline.json'))) : null;
+    readOctopathData('content-inventory.json'), readOctopathData('url-baseline.json')) : null;
   if (compiled) mkdirSync(path.dirname(snapshot), { recursive: true });
   withWriter(snapshot, () => publish(directory, snapshot, compiled));
   if (useSource) return path.resolve(sourceFile);

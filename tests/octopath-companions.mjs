@@ -3,10 +3,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { preview } from 'astro';
 import { load } from 'cheerio';
 import { chromium } from 'playwright';
+import { readOctopathData } from '../scripts/guides/files.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const data = JSON.parse(read('src/data/octopath-handbook.json'));
-const baseline = JSON.parse(read('docs/migrations/octopath-traveler-0-v3/url-baseline.json'));
+const baseline = readOctopathData('url-baseline.json');
 const directory = '/games/octopath-traveler-0/guide/characters/';
 const html = route => load(read('dist' + route + 'index.html'));
 const attr = (selection, name) => selection.toArray().map(el => el.attribs[name]);

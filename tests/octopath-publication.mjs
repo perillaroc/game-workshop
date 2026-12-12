@@ -4,12 +4,12 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { load } from 'cheerio';
 import { inspectPublished } from '../scripts/octopath-published-urls.mjs';
+import { readOctopathData } from '../scripts/guides/files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const archive = name => JSON.parse(readFileSync(path.join(root, 'docs/migrations', name), 'utf8'));
-const inventory = archive('octopath-traveler-0-v3/content-inventory.json');
-const baseline = archive('octopath-traveler-0-v3/url-baseline.json');
-const legacy = archive('octopath-traveler-0-anchors.json');
+const inventory = readOctopathData('content-inventory.json');
+const baseline = readOctopathData('url-baseline.json');
+const legacy = readOctopathData('anchors.json');
 const addresses = new Map(inventory.sections.map(s => [s.id, s.href]));
 const columns = ['第一列', '第二列', '第三列', '第四列'];
 const ranks = ['前排', '后排'];

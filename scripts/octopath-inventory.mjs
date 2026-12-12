@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gamePath, inspectPublished } from './octopath-published-urls.mjs';
+import { readOctopathData } from './guides/files.mjs';
 import { cells, entryGroups, headingParts, progressTable, numberedLinks } from './octopath-source.mjs';
 
 // The reviewed third-edition checklist. 1.4.5 and 1.7.5 are story notes.
@@ -184,7 +185,7 @@ function run() {
   const source = { file: path.basename(manuscript), edition: text.split('\n').find(line => /版\s*·/.test(line))?.trim(),
     sha256LF: createHash('sha256').update(text).digest('hex') };
   const differences = { missing: [], duplicate: [], added: [], changed: [] };
-  const legacy = JSON.parse(read(path.join(root, 'docs/migrations/octopath-traveler-0-anchors.json')));
+  const legacy = readOctopathData('anchors.json');
   const site = inspectPublished(path.join(root, 'dist'), legacy, differences);
   const inventory = { source, ...scanBook(text, site, differences) };
   for (const row of inventory.coverage) console.log(row.section + ' 开战表 ' + row.counted + ' / ' + row.expected);

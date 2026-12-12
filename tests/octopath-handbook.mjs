@@ -19,7 +19,7 @@ const copy = path.join(sandbox, 'manuscript.md');
 
 async function copyInputs(from, to) {
   await mkdir(to);
-  for (const item of ['src', 'public', 'scripts', 'docs/migrations', 'package.json', 'pnpm-lock.yaml', '.node-version', 'astro.config.mjs', 'tsconfig.json']) {
+  for (const item of ['src', 'public', 'scripts', 'package.json', 'pnpm-lock.yaml', '.node-version', 'astro.config.mjs', 'tsconfig.json']) {
     await cp(path.join(from, item), path.join(to, item), { recursive: true });
   }
   await symlink(path.join(root, 'node_modules'), path.join(to, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');

@@ -4,6 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
+const dataDirectory = (base, id) => path.join(base, 'scripts/guides/data', id);
+
+export function readOctopathData(name, base = root) {
+  return JSON.parse(read(path.join(dataDirectory(base, 'octopath-traveler-0'), name)));
+}
+
 export const games = {
   sky: { id: 'trails-in-the-sky-1st-chapter', manuscript: 'Trails in the Sky 1st Chapter/空之轨迹1st_角色培养攻略.md' },
   houses: { id: 'fire-emblem-three-houses', manuscript: 'Fire Emblem Three Houses/全角色培养攻略（完整版）.md' },
@@ -17,7 +23,7 @@ export function locations(key, base = root) {
     key, id, hub, guide: hub + 'guide/',
     source: path.resolve(base, '../../games', manuscript),
     pages: path.join(base, 'src/content/docs', hub, 'guide'),
-    archive: path.join(base, 'docs/migrations', id),
+    archive: dataDirectory(base, id),
     output: path.join(base, '.workshop-demo/guide-inventory', id),
     dist: path.join(base, 'dist', hub),
   };

@@ -3,13 +3,13 @@ import { spawnSync } from 'node:child_process';
 import { readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { compileHandbook } from '../scripts/octopath-handbook.mjs';
+import { readOctopathData } from '../scripts/guides/files.mjs';
 
 export async function verifyImport(project, copy, manuscript) {
   const directory = path.join(project, 'src/content/docs/games/octopath-traveler-0/guide');
-  const migration = path.join(project, 'docs/migrations/octopath-traveler-0-v3');
   const json = async file => JSON.parse(await readFile(file, 'utf8'));
-  const inventory = await json(path.join(migration, 'content-inventory.json'));
-  const urls = await json(path.join(migration, 'url-baseline.json'));
+  const inventory = readOctopathData('content-inventory.json', project);
+  const urls = readOctopathData('url-baseline.json', project);
   const source = manuscript.replace(/\r\n/g, '\n');
   const compile = text => compileHandbook(text, copy, directory, inventory, urls);
   function importCopy(expectFailure = false) {
