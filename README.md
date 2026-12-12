@@ -6,7 +6,7 @@
 
 在仓库根运行 `pnpm install --frozen-lockfile`、`pnpm build`、`pnpm preview --port 4322`，打开终端显示的地址。从首页进入游戏专区后，可以按原稿顺序阅读，也可以从速查表点进角色详情。构建预览支持中文正文搜索。
 
-本次更新的三份 Markdown 原稿位于工作区的 `games/`。网站构建所需正文存放在本仓库的 `src/content/docs/games/`。
+攻略原稿位于工作区的 `games/`。网站构建所需正文和手册快照分别存放在本仓库的 `src/content/docs/games/` 和 `src/data/`。
 
 | 攻略 | Web 阅读入口 |
 | --- | --- |
@@ -16,6 +16,50 @@
 | 《空之轨迹 the 1st》角色培养与队伍搭配攻略（第 10 版） | 从六个存档阶段查整队配装，也可查八名角色的培养路线、魔法与地区收集 |
 
 《歧路旅人0》的[第二版锚点映射](docs/migrations/octopath-traveler-0-anchors.json)记录了旧篇章在 `/games/octopath-traveler-0/guide/` 下对应的第三版地址。旧配队和搭档页面会跳转到第三版对应小节。旧角色书签 `characters/c06/#section_C06_03` 仍可直达梅西的自有战斗技能。
+
+### 更新《空之轨迹 the 1st》和《火焰纹章 风花雪月》
+
+从仓库根执行。安装依赖使用 `pnpm install --frozen-lockfile`。原稿位于仓库外，路径中的空格和中文属于文件名。
+
+| 手册 | 默认原稿 | 单独更新 | 自定义原稿绝对路径 | 仓库快照 |
+| --- | --- | --- | --- | --- |
+| [空之轨迹](http://127.0.0.1:4322/games/trails-in-the-sky-1st-chapter/) | `../../games/Trails in the Sky 1st Chapter/空之轨迹1st_角色培养攻略.md` | `pnpm sky:import` | `SKY_GUIDE_SOURCE` | [sky-guide.json](src/data/sky-guide.json) |
+| [风花雪月](http://127.0.0.1:4322/games/fire-emblem-three-houses/) | `../../games/Fire Emblem Three Houses/全角色培养攻略（完整版）.md` | `pnpm houses:import` | `HOUSES_GUIDE_SOURCE` | [houses-guide.json](src/data/houses-guide.json) |
+
+编辑原稿后运行对应导入命令，检查 `git diff --stat` 和受影响页面。提交时同时包含该作的 JSON 与 MDX。空轨生成六地进度、八人培养和两篇查表页，另保留 11 篇手写攻略。风花雪月生成 40 篇人物页及名册、出击、招募与外传、个人习得四篇攻略，另保留 13 篇手写攻略。两作沿用原有公开路径和书签。
+
+`pnpm dev` 监听可用的原稿，`pnpm check` 和 `pnpm build` 会在 Astro 启动时按游戏同步。默认原稿缺失时自动读该作快照。显式路径错误会停止导入。需要暂时跳过正在改写的原稿时，在新的 PowerShell 窗口中清除失效的原稿路径，并为对应游戏设置模式。下例使用两款新手册的快照，《歧路旅人0》仍按原有配置处理。
+
+```powershell
+$env:SKY_GUIDE_SOURCE = $null
+$env:HOUSES_GUIDE_SOURCE = $null
+$env:SKY_GUIDE_MODE = 'snapshot'
+$env:HOUSES_GUIDE_MODE = 'snapshot'
+pnpm check
+pnpm build
+pnpm preview --port 4322
+```
+
+预览结束后关闭该窗口即可恢复默认模式。用构建预览验证 Pagefind。可从[柏斯整备](http://127.0.0.1:4322/games/trails-in-the-sky-1st-chapter/guide/progress/bose/?plan=shield-scherazard#party-now-2)进入奥利维尔，从[苍月出击](http://127.0.0.1:4322/games/fire-emblem-three-houses/guide/summary/teams/?chapter=13#am)进入杜笃，再检查两处返回入口。
+
+#### 改稿、查错与旧书签
+
+1. [空轨迁移档案](docs/migrations/trails-in-the-sky-1st-chapter/) 和 [风花雪月迁移档案](docs/migrations/fire-emblem-three-houses/) 各含三份基线。`content-inventory.json` 登记章节、表头和目标，`file-baseline.json` 限定首次替换路径和原始哈希，`url-baseline.json` 登记旧标题所属小节和整页跳转。常规导入不改这些档案。
+2. 若提示手写页有差异，按错误行对照原稿与保留页。确认正文后同步维护该手写页、`content-inventory.json` 中的 `bodyHash` 和保留页的哈希记录，保留迁移前记录供审查。表头、时间窗口和人物关系有变化时先更新相应的 [解析与映射](scripts/guides/)，补失败用例再导入。`--migrate` 仅供核对原始哈希后的首次路径替换。已登记的 MDX 被手改时，先保存差异，把修改转入源文件再恢复生成页。导入器会保留现有文件并指出冲突路径。
+3. 仅调整显示标题时也要保留旧标题的书签和所属章节，尤其要逐个检查重复标题。跨页迁移时在 [整页跳转](scripts/guide-redirects.mjs) 登记原路径，片段更名需在目标内容上保留旧锚点并更新相应映射及测试。不要用当前输出覆盖旧地址基线。`node scripts/guides/urls.mjs` 将本次地址写入 `.workshop-demo/guide-inventory/`，用于比对。
+4. 检查失败时按原稿行或受管路径修复后重跑对应导入。写入异常会回滚。若进程被强制停止，保留 `.workshop-demo/pending-<游戏键>/` 日志，重新运行该作导入，恢复完成后再构建。若系统报告中断后有新编辑，先另存改动并核对备份。缺失的受管页可通过完整快照重建。快照损坏时从同一条已验证提交恢复快照和受管页。
+5. 有原稿的开发环境先执行 `pnpm check`、`pnpm build`，再按[工程回归记录](docs/migrations/guides-verification.md)运行专项核对。跨页状态使用本作来源键和章节参数，正式书签始终保留正文片段。设置 `GUIDE_SCREENSHOTS` 为输出目录后运行 `pnpm test:guide-layout`，可得到两个专区的三种屏幕、三类页面截图。
+
+#### 单独回退一款手册
+
+先运行 `pnpm test:guide-rollback`。它需要本地 Git 历史包含[迁移前版本](docs/migrations/handbooks-baseline.md) `c974bec`，通过 `git show` 读取原始文件。脚本在两个新副本中分别回退 `sky` 和 `houses`，只在副本上写入，完成后清理。构建完成后检查原有公开地址、旧标题及正文书签、整页跳转、通用专区，以及保留手册的快照哈希、搜索和人物往返。演练脚本见 [guide-rollback.mjs](tests/guide-rollback.mjs)。
+
+需要实际回退时，在独立分支按以下范围准备一次提交。若只想绕过未完成的改稿，先使用上面的单作快照模式。
+
+1. 停止正在写文件的本地开发进程。保存当前变更、原稿、该作快照与三份迁移档案。核对 `file-baseline.json` 中 `managed` 为真的条目与快照 `managedPages`。若当前 MDX 哈希有差异、出现同名 MD 或原始文件哈希不符，先保留并核对差异再继续。迁移以来的原稿更新需要另行合入恢复的手写页。
+2. 只从 [Astro 同步列表](astro.config.mjs) 和 [专区注册表](src/lib/field-guides.ts) 移出目标游戏。共享组件仍支持两种手册，保留 `Edition` 的完整联合类型 `'sky' | 'houses'`。保留其他游戏的注册项和[既有跳转](scripts/guide-redirects.mjs)，包括风花雪月旧名册。
+3. 逐项取回 `c974bec` 中 `from` 对应的 MD，按统一换行后的 SHA-256 核对。仅替换该作已登记的 `to` 文件，空轨 16 篇，风花雪月 44 篇。保留目录页等未托管文件。将该作的 `src/data/<游戏键>-guide.json` 及迁移目录中的三份 JSON 同步移出工作版本，保留原分支的档案供复核。
+4. 运行 `pnpm check`、`pnpm build` 和 `pnpm preview --port 4322`。用备份的地址清单比对旧链接，确认被回退的游戏显示通用专区、原手写页可读。复查另一作的搜索、整备或出击、人物返回及快照哈希。只提交目标游戏与上述注册调整。恢复增强版时，从同一个已验证版本成套恢复该作注册、档案、快照和 MDX，避免与手写 MD 同路径并存。
 
 ### 更新《歧路旅人0》攻略手册
 
