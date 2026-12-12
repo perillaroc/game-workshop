@@ -10,6 +10,7 @@
 | [火焰纹章 风花雪月](https://game-workshop.perillaroc.workers.dev/games/fire-emblem-three-houses/) | 学院日历、招募条件、外传期限和各条路线的出击阵容 |
 | [歧路旅人0](https://game-workshop.perillaroc.workers.dev/games/octopath-traveler-0/) | 各阶段的队伍搭配、前后排站位、装备和精粹出处 |
 | [空之轨迹 the 1st](https://game-workshop.perillaroc.workers.dev/games/trails-in-the-sky-1st-chapter/) | 各地区的队伍配装、回路与魔法搭配、宝箱和委托 |
+| [十三机兵防卫圈](https://game-workshop.perillaroc.workers.dev/games/13-sentinels-aegis-rim/) | 低剧透剧情分支、机兵培养、各波次的任务与奖励、文件及事件编号反查 |
 
 点击页头的放大镜，或按 `Ctrl + K`（macOS 用 `⌘ + K`）搜索角色、技能或物品。专区和攻略页默认只搜当前游戏，切换到「全站」即可跨游戏搜索。
 

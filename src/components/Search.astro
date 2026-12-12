@@ -40,6 +40,8 @@ const { gameId } = Astro.props;
 </workshop-search>
 
 <script>
+  import { guide as sentinelGuide } from '../lib/sentinels.mjs';
+
   interface SearchResult {
     url: string;
     meta: { title?: string };
@@ -123,7 +125,8 @@ const { gameId } = Astro.props;
               }
             }
             item.append(link);
-            if (new URL(result.url, document.baseURI).pathname.startsWith('/games/fire-emblem-three-houses/guide/')) {
+            const path = new URL(result.url, document.baseURI).pathname;
+            if (path.startsWith('/games/fire-emblem-three-houses/guide/') || path.startsWith(sentinelGuide)) {
               const fold = document.createElement('details');
               const title = document.createElement('summary');
               title.textContent = '展开匹配内容（可能含剧情）';

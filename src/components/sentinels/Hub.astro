@@ -1,0 +1,151 @@
+---
+import type { getGuideNavigation } from '../../lib/navigation';
+import { areas, cast, guide } from '../../lib/sentinels.mjs';
+import Icon from '../Icon.astro';
+import GuideTree from '../GuideTree.astro';
+import Skyline from './Skyline.astro';
+import Lookup from './Lookup.astro';
+
+interface Props { title: string; navigation: ReturnType<typeof getGuideNavigation> }
+const { title, navigation } = Astro.props;
+---
+<div class="sentinels">
+  <section class="dusk">
+    <Skyline />
+    <p>一周目低剧透攻略　 /　 Switch · NORMAL</p>
+    <h1>{title}</h1>
+    <nav aria-label="开始阅读">
+      <a href={navigation.startHref}>从序章开始 <Icon name="arrow" size={18} /></a>
+      <a href={guide + 'remembrance/#itinerary'}>推荐顺序</a>
+      <a href="#guide-index">全部目录 ↓</a>
+    </nav>
+  </section>
+
+  <nav class="mobile-shortcuts" aria-label="快速定位">
+    <a href="#story">人物与机兵</a><a href="#battle">关卡奖励</a><a href="#archive">编号反查</a>
+  </nav>
+  <div class="quick" id="lookup">
+    <section class="people" id="story">
+      <header><h2>追忆篇</h2><a href={guide + 'remembrance/#rates'}>进度与解锁 <Icon name="arrow" size={16} /></a></header>
+      <p>点人名查分支，点机号查培养。</p>
+      <nav aria-label="人物与机兵">
+        {cast.map(({ name, key, number, generation }) => (
+          <div class="person">
+            <a href={guide + 'remembrance/' + key + '/'}>{name}</a>
+            <a class="machine" aria-label={name + ' · ' + number + ' 号机培养'} href={guide + 'pilots/generation-' + generation + '/#pilot-' + key}>{number} 号机</a>
+          </div>
+        ))}
+        <a class="all" href={guide + 'pilots/'}>芯片与轮换 <Icon name="arrow" size={16} /></a>
+      </nav>
+    </section>
+    <section class="waves" id="battle">
+      <header><h2>崩坏篇</h2><a href={guide + 'destruction/#wave-gates'}>关卡开放条件 <Icon name="arrow" size={16} /></a></header>
+      <p>选择波次，查出击阵容、任务和 S 评价奖励。</p>
+      {areas.map(area => (
+        <nav class="wave-row" aria-label={'第 ' + area + ' 区域'}>
+          <a class="area" href={guide + 'destruction/area-' + area + '/'}>第 {area} 区域</a>
+          {Array.from({ length: 10 }, (_, i) => i + 1).map(n =>
+            <a class="wave" aria-label={area + '-' + n} href={guide + 'destruction/area-' + area + '/#wave-' + area + '-' + String(n).padStart(2, '0')}>{n}</a>)}
+        </nav>
+      ))}
+      <nav class="links" aria-label="战斗补充">
+        <a href={guide + 'destruction/#score'}>失分排查</a>
+        <a href={guide + 'destruction/finale/'}>最终区域</a>
+        <a href={guide + 'destruction/finale/#extra'}>通关后挑战</a>
+      </nav>
+    </section>
+    <section class="archive" id="archive">
+      <header><h2>探明篇</h2><a href={guide + 'analysis/#points'}>文件点数 <Icon name="arrow" size={16} /></a></header>
+      <Lookup />
+      <nav class="links" aria-label="收集与补漏">
+        <a href={guide + 'analysis/files/'}>文件 000–249</a>
+        <a href={guide + 'analysis/events/'}>回想 001–315</a>
+        <a href={guide + 'completion/'}>完成度与奖杯</a>
+      </nav>
+    </section>
+  </div>
+
+  <section class="directory-section" id="guide-index">
+    <div class="section-heading"><h2>攻略目录</h2><span class="section-total">{navigation.chapters.length} 篇</span></div>
+    <GuideTree nodes={navigation.tree} />
+  </section>
+</div>
+<style>
+  .dusk {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.6rem, 4vw, 3.4rem);
+    border-radius: .45rem;
+    background: #212039;
+    color: #fffaf0;
+  }
+  .dusk::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, #201e38 8%, #27233ee8 30%, transparent 70%);
+  }
+  .dusk p { color: #ffcf9d; font-size: .88rem; font-weight: 600; letter-spacing: .07em; }
+  h1 { margin-block: .5rem 1.25rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.35; }
+  .dusk nav, .links, .quick header, .person, .dusk a, .quick a {
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .dusk nav, .links, .quick header { flex-wrap: wrap; }
+  .dusk a, .quick a { min-height: 2.75rem; text-decoration: none; font-weight: 600; }
+  .dusk a { padding-inline: .9rem; border: 1px solid #ffffff82; border-radius: .25rem; font-size: .94rem; background: #201e3866; }
+  .dusk a:first-child { color: #221f36; background: #ffcf9d; border-color: transparent; }
+  .dusk a:hover { background: #fff3d9; color: #221f36; }
+  .mobile-shortcuts { display: none; }
+  .quick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem clamp(1.5rem, 4vw, 3.8rem);
+    margin-top: 2rem;
+  }
+  .quick > section { min-width: 0; }
+  .quick header { justify-content: space-between; }
+  .quick header a, .links a, .all { font-size: .9rem; color: var(--rust); }
+  .quick h2 { font-size: clamp(1.5rem, 2vw, 1.85rem); }
+  .quick p { margin: .1rem 0 1rem; color: var(--muted); font-size: .94rem; }
+  .quick a:hover { text-decoration: underline; text-underline-offset: .23em; }
+  .people { grid-row: span 2; }
+  .people nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
+  .person, .all { border-block-start: 1px solid var(--line); padding-block: .36rem; }
+  .person a:first-child { flex: 1; }
+  .machine { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .person:hover .machine { color: var(--rust); }
+  .wave-row { display: grid; grid-template-columns: 5rem repeat(10, minmax(0, 1fr)); gap: .32rem; margin-block: .4rem; }
+  .area { font-size: .92rem; }
+  .wave { justify-content: center; font-variant-numeric: tabular-nums; background: var(--surface); border: 1px solid var(--line); border-radius: .25rem; }
+  .wave:hover { color: var(--rust); border-color: var(--rust); }
+  .links { column-gap: 1.25rem; row-gap: 0; }
+  .archive { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .archive :global(.lookup) { margin-bottom: .2rem; }
+  @media (width < 72rem) {
+    .wave-row { grid-template-columns: 4.6rem repeat(5, minmax(0,1fr)); }
+    .wave-row .area { grid-row: span 2; }
+    .people nav { column-gap: 1rem; }
+  }
+  @media (width < 53rem) {
+    .mobile-shortcuts { display: flex; margin-top: .7rem; border-bottom: 1px solid var(--line); }
+    .mobile-shortcuts a { flex: 1; text-align: center; line-height: 2.8rem; font-size: .91rem; color: var(--rust); text-underline-offset: .24em; }
+    .quick { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+    .waves { border-top: 1px solid var(--line); padding-top: 1rem; }
+    .dusk { padding: 8.2rem 1.25rem 1.5rem; }
+    .dusk::before { background: linear-gradient(to bottom, transparent 4.5rem, #212039 10.5rem); }
+  }
+  @media (width < 30rem) {
+    .dusk { padding-inline: .9rem; }
+    .dusk p { font-size: .78rem; letter-spacing: .02em; }
+    .dusk nav { gap: .35rem; }
+    .dusk a { font-size: .84rem; padding-inline: .43rem; gap: .25rem; }
+    .people nav { column-gap: .85rem; }
+    .person { gap: .25rem; font-size: .94rem; }
+    .machine { font-size: .79rem; }
+    .links { column-gap: .75rem; }
+  }
+  @media (width < 22rem) {
+    .people nav { grid-template-columns: 1fr; }
+    .person { padding-block: 0; }
+    h1 { font-size: 1.7rem; }
+  }
+</style>

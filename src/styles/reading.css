@@ -27,6 +27,27 @@
 .sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; }
 .sl-markdown-content :is(pre, img) { max-width: 100%; }
 
+html:has(meta[data-pagefind-filter][content="13-sentinels-aegis-rim"]) .sl-markdown-content {
+  .sentinel-record {
+    margin-block: 0;
+    padding: .85rem .6rem;
+    border-block-end: 1px solid var(--manual-line);
+    scroll-margin-block-start: 1.2rem;
+  }
+  .sentinel-record:target {
+    background: var(--manual-tint);
+    box-shadow: inset .22rem 0 var(--manual-copper);
+  }
+  .sentinel-record strong:first-child { font-variant-numeric: tabular-nums; color: var(--manual-copper); }
+  a[id]:empty { scroll-margin-block-start: .8rem; }
+  a[id]:empty + .level-h2 { margin-top: 1.2rem; }
+  details { background: var(--manual-surface); border-color: var(--manual-line); }
+  summary { color: var(--sl-color-white); }
+  table:has(th:nth-child(4)) th { min-width: 6.2rem; }
+  table:has(th:nth-child(4)) td:nth-child(2) { min-width: 10rem; }
+  table:has(th:nth-child(4)) td:first-child { min-width: 9rem; }
+}
+
 /* Keep theme switching next to search on phones, outside the chapter menu. */
 @media (width < 50rem) {
   .header .right-group { display: flex; }

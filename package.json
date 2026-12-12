@@ -42,6 +42,8 @@
     "handbook:import": "node scripts/octopath-handbook.mjs",
     "sky:import": "node scripts/guides/sync.mjs sky",
     "houses:import": "node scripts/guides/sync.mjs houses",
+    "sentinels:import": "node scripts/guides/sentinels.mjs",
+    "test:sentinels": "node tests/sentinels.mjs",
     "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },
   "dependencies": {

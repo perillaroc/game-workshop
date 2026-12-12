@@ -1,0 +1,18 @@
+title: 十三机兵防卫圈
+summary: 按主角和场景查推进条件，按波次查出击阵容与奖励。输入秘密文件或事件回想编号，直接找到对应分支。
+published: true
+order: 50
+guideEntry: /games/13-sentinels-aegis-rim/guide/introduction/
+guideGroups:
+  - id: remembrance
+    label: 追忆篇
+    order: 20
+  - id: destruction
+    label: 崩坏篇
+    order: 30
+  - id: pilots
+    label: 机兵与队伍
+    order: 40
+  - id: analysis
+    label: 探明篇
+    order: 50

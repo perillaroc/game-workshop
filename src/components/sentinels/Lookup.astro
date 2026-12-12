@@ -1,0 +1,74 @@
+---
+import { archives, guide } from '../../lib/sentinels.mjs';
+
+interface Props { initial?: keyof typeof archives }
+const { initial = 'file' } = Astro.props;
+---
+<form class="lookup" data-sentinel-lookup hidden data-pagefind-ignore aria-label="按编号查询">
+  <select aria-label="收集类型">
+    {Object.entries(archives).map(([key, entry]) =>
+      <option value={key} selected={initial === key} data-min={entry.min} data-max={entry.max}
+        data-url={guide + 'analysis/' + entry.page + '/'}>{entry.title}</option>)}
+  </select>
+  <input type="text" aria-label="编号" inputmode="numeric" required autocomplete="off" />
+  <button type="submit">查编号</button>
+</form>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-sentinel-lookup]')) {
+    const select = form.querySelector('select')!;
+    const input = form.querySelector('input')!;
+    const pad = (s: string) => s.padStart(3, '0');
+    function validate() {
+      const { min, max } = select.selectedOptions[0].dataset;
+      const text = input.value.trim();
+      input.placeholder = pad(min!) + '–' + max;
+      const valid = /^\d{1,3}$/.test(text) && Number(text) >= Number(min) && Number(text) <= Number(max);
+      input.setCustomValidity(valid ? '' : '请输入 ' + input.placeholder + ' 之间的编号');
+    }
+    validate();
+    form.hidden = false;
+    input.addEventListener('input', validate);
+    select.addEventListener('change', validate);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const hash = '#' + select.value + '-' + pad(input.value.trim());
+      const path = select.selectedOptions[0].dataset.url!;
+      if (location.pathname === path && location.hash === hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      } else {
+        location.assign(path + hash);
+      }
+    });
+  }
+</script>
+<style>
+  .lookup:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .5rem;
+    margin-block: 1rem;
+  }
+  .lookup :is(input, select, button) {
+    min-width: 0;
+    min-height: 2.8rem;
+    margin: 0;
+    padding: .45rem .7rem;
+    font: 1rem/1.45 var(--sans, var(--sl-font));
+    border-radius: .3rem;
+    border: 1px solid var(--line, var(--manual-line));
+    color: inherit;
+    background: var(--surface, var(--manual-surface));
+  }
+  .lookup input { font-variant-numeric: tabular-nums; width: 100%; }
+  .lookup :is(select, button) { cursor: pointer; }
+  .lookup button { background: #863f29; color: #fff8ed; font-weight: 650; border-color: transparent; }
+  .lookup button:hover { background: #a54b30; }
+  @media (width < 26rem) {
+    .lookup:not([hidden]) { gap: .25rem; }
+    .lookup :is(select, input, button) { padding-inline: .35rem; }
+  }
+  @media (width < 21rem) {
+    .lookup:not([hidden]) { grid-template-columns: auto 1fr; }
+    .lookup button { grid-column: 1 / -1; }
+  }
+</style>

@@ -5,6 +5,8 @@ import Icon from '../../../components/Icon.astro';
 import GuideTree from '../../../components/GuideTree.astro';
 import HandbookHub from '../../../components/octopath/HandbookHub.astro';
 import FieldHub from '../../../components/guides/FieldHub.astro';
+import SentinelsHub from '../../../components/sentinels/Hub.astro';
+import { sentinelId } from '../../../lib/sentinels.mjs';
 import { editionFor } from '../../../lib/field-guides';
 import { getCatalog, toolUrl } from '../../../lib/content';
 import { getGuideNavigation } from '../../../lib/navigation';
@@ -29,6 +31,7 @@ const edition = editionFor(game.id);
   <nav class="crumbs" aria-label="面包屑"><a href="/games/">游戏目录</a><Icon name="chevron" size={12} /><span aria-current="page">{game.data.title}</span></nav>
   <article data-pagefind-body>
     {game.id === 'octopath-traveler-0' ? <HandbookHub title={game.data.title} navigation={navigation} />
+      : game.id === sentinelId ? <SentinelsHub title={game.data.title} navigation={navigation} />
       : edition ? <FieldHub title={game.data.title} edition={edition} navigation={navigation} guide={`/games/${game.id}/guide/`} />
       : <Fragment>
     <section class:list={['game-banner', { 'without-cover': !game.data.cover }]}>

@@ -27,7 +27,7 @@ function validate(data, site, files) {
 
 // Store the previous bytes next to the staged files. A killed process leaves a journal
 // for the next writer. Recovery never follows file names supplied by the snapshot.
-function transaction(base, site, changes, allowed, afterWrite) {
+export function transaction(base, site, changes, allowed, afterWrite) {
   const parent = path.join(base, '.workshop-demo');
   mkdirSync(parent, { recursive: true });
   const pending = path.join(parent, 'pending-' + site.key);

@@ -1,0 +1,73 @@
+---
+const blocks = [32, 87, 48, 37, 64, 107, 43, 41, 67, 49, 86, 65, 51, 36, 61, 43, 33, 72, 54, 38, 48, 34, 28, 53, 45, 79, 71, 56, 104, 64, 47, 59];
+---
+<svg viewBox="0 0 960 300" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#242e54" /><stop offset=".34" stop-color="#7a617f" />
+      <stop offset=".62" stop-color="#ed9076" /><stop offset=".84" stop-color="#ffce87" />
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff6ca" /><stop offset=".36" stop-color="#ffb053" stop-opacity=".66" />
+      <stop offset="1" stop-color="#f97763" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="windows" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M1 5h6" stroke="#ffcd8d" stroke-width="3" />
+    </pattern>
+    <g id="pole" stroke="#28243e">
+      <path d="M0 0v190" stroke-width="6" />
+      <path d="M-27 11h53m-50 24h49M-17 11 0 27l16-16M-20 3v7m9-7v7M11 3v7m9-7v7M-20 27v7m40-7v7" stroke-width="3"/>
+      <path fill="#28243e" d="M-14 46h14v20h-14zm16-8h11v22H2z" />
+    </g>
+    <g id="car">
+      <rect x="0" y="0" width="99" height="20" rx="2" fill="#201f38"/>
+      <path d="M5 7h9m3 0h10m7 0h12m3 0h13m3 0h10m6 0h12" stroke-width="6" stroke="#ffd195"/>
+      <path d="M0 14h99" stroke="#eb816a"/>
+      <path d="M19 0v-2h16v2m26 0v-2h16v2" stroke="#24213b" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h960v300H0z"/>
+  <circle cx="697" cy="175" r="171" fill="url(#halo)" />
+  <circle cx="697" cy="175" r="54" fill="#fff0b1" />
+  <g stroke="#fff2d7" opacity=".55">
+    <path d="M443 25l88 13 69 56 64-56 80 26 50-37 75 36 32-32" stroke-width=".55"/>
+    <path d="m614 9 88 52m-9-33 45 27m78 36 89 52" />
+    {[[443,25],[531,38],[600,94],[664,38],[744,64],[794,27],[869,63],[901,31],[593,26],[474,92],[826,75],[721,85],[869,102]].map(([x,y]) =>
+      <circle cx={x} cy={y} r="2" fill="#fff3cf" />)}
+  </g>
+  <g fill="#ffdaad" opacity=".58">
+    <path d="m533 148 111-4 99 4zm173 5 181-6-34 5zm-158 14 105-3 22 3zm133 25 109-3 6 3z"/>
+    <path d="M781 107l81-5 26-9 72-2v10zm-382 4 60-15 15 1 13 6 58 5z"/>
+  </g>
+  <path fill="#855573" d="M250 244v-70l111-11 56 29 56-13 81 22 94 4 69-6 87 5 94-32 62-8v80z"/>
+  {blocks.map((height, i) => (
+    <g transform={`translate(${i * 30} ${266 - height})`}>
+      <path fill={i % 3 ? '#534360' : '#75516a'} d={`M0 0h32v${height}H0z`} />
+      <rect x="6" y="-5" width="11" height="5" fill="#574560" />
+      <rect x="3" y="5" width="25" height={height / 2} fill="url(#windows)" opacity={i % 3 ? '.36' : '.14'} />
+    </g>
+  ))}
+  <g stroke="#3c304d" stroke-width="2">
+    <path d="m778 238 29-128 26 128m-43-50 30-14-24-19 19-9-15-8m-9 36 35 22-47 34m15-70h24m-28 20h34m-42 32h48M807 120V87"/>
+    <path d="M800 133h15m-30 44h42m-26-66h12" stroke-width="5"/>
+    <circle cx="807" cy="86" r="3" fill="#ffb094" stroke="none"/>
+  </g>
+  <g transform="translate(551 226)">
+    <use href="#car" /><use href="#car" x="101" /><use href="#car" x="202" />
+    <path d="m45 0 10-6-9-5m182 11 12-6-11-5" stroke="#201f38" stroke-width="2"/>
+  </g>
+  <g fill="#211f39">
+    <path d="M0 245h960v10H0zm475 10h15v45h-15zm178 0h15v45h-15zm178 0h15v45h-15z"/>
+    <path d="M0 300v-74h273v32h91v-26h104v38h65v-8h28v14h86v-11h88v6h70v-36h83v-39h72v104z"/>
+  </g>
+  <path d="M391 213h569m-569 3h569" stroke="#222039"/>
+  <use href="#pole" transform="translate(504 113) scale(.85)"/>
+  <use href="#pole" transform="translate(881 45) scale(1.5)"/>
+  <g stroke="#28243e" stroke-width="1.6">
+    <path d="M160 4q150 112 327 118 191 30 365-61l108-50M160 20q163 107 360 102 221 18 390-61l50-25M170 63q148 73 316 80 196 35 367-46l107-44M155 81q174 64 367 62 217 28 387-46l51-18"/>
+  </g>
+</svg>
+<style>
+  svg { position: absolute; inset: 0 0 0 auto; height: 100%; width: 100%; z-index: -2; }
+  @media (width < 53rem) { svg { height: 11rem; } }
+</style>
