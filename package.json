@@ -32,6 +32,8 @@
     "test:guide-links": "node tests/guide-migration.mjs sky houses && node tests/guide-bookmarks.mjs && node tests/guide-journeys.mjs",
     "test:guide-search": "node tests/guide-search.mjs && node tests/guide-hubs.mjs",
     "test:guide-layout": "node tests/guide-responsive.mjs && node tests/sky-layout.mjs && node tests/houses-walk.mjs",
+    "test:guide-recovery": "node tests/guide-import.mjs && node tests/guide-recovery.mjs",
+    "test:guide-standalone": "node tests/guide-standalone.mjs",
     "test:houses": "node tests/houses-people.mjs && node tests/houses-academy.mjs && node tests/houses-orders.mjs && node tests/houses-calendar.mjs && node tests/houses-skills.mjs && node tests/houses-training.mjs",
     "test:houses-change": "node tests/houses-change.mjs",
     "test:houses-browser": "node tests/guide-migration.mjs houses && node tests/houses-roster.mjs && node tests/guide-moon.mjs && node tests/houses-walk.mjs",

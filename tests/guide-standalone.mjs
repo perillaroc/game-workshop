@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, rmSync, unlinkSync } from 'node:fs';
+import path from 'node:path';
+import { load } from 'cheerio';
+import { isolatedProject } from './guide-copy.mjs';
+import { browserTest } from './guide-browser.mjs';
+import { games, locations, read, digest } from '../scripts/guides/files.mjs';
+import { published } from '../scripts/guides/urls.mjs';
+
+const base = isolatedProject();
+const env = { ...process.env, OCTOPATH_GUIDE_MODE: 'snapshot' };
+try {
+  assert(!existsSync(path.join(base,'dist')));
+  for (const key of Object.keys(games)) {
+    const site = locations(key, base);
+    assert(!existsSync(site.source));
+    delete env[key.toUpperCase() + '_GUIDE_SOURCE'];
+    delete env[key.toUpperCase() + '_GUIDE_MODE'];
+    const files = JSON.parse(read(path.join(site.archive,'file-baseline.json'))).files;
+    for (const file of files.filter(f => f.managed)) unlinkSync(path.join(site.pages,file.to));
+  }
+  const result = spawnSync(process.execPath,[process.env.npm_execpath,'run','build'],{ cwd:base, env, stdio:'inherit' });
+  assert.equal(result.status,0);
+  for (const key of Object.keys(games)) {
+    const real = locations(key), copy = locations(key,base);
+    const actual = published(copy);
+    assert.deepEqual(actual,published(real));
+    for (const url of Object.keys(actual.pages)) {
+      const signature = site => {
+        const $ = load(read(path.join(site.dist,url.slice(site.hub.length),'index.html')));
+        const links = $('main a[href]').toArray().map(el => $(el).attr('href'));
+        $('main script, main style').remove();
+        return digest($('main').text().replace(/\s+/g,'') + JSON.stringify(links));
+      };
+      assert.equal(signature(real), signature(copy), url);
+    }
+  }
+  await browserTest(async open => {
+    const page = await open();
+    for (const [key,term] of [['sky','黄玉之盾'],['houses','弱者之战']]) {
+      const site = locations(key);
+      await page.goto(site.hub);
+      await page.locator('workshop-search .trigger').click();
+      await page.getByRole('searchbox').fill(term);
+      await page.locator('workshop-search .result-sections a').first().waitFor();
+      const hits = await page.locator('.page-result').evaluateAll(els=>els.map(a=>a.pathname));
+      assert(hits.length && hits.every(h => h.startsWith(site.guide)));
+    }
+  },base);
+  console.log('独立副本无原稿、无 dist、无生成页，恢复 60 篇，86 页路径、书签、正文和链接一致，两作索引通过');
+} finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }

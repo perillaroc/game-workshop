@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { locations, read, digest, games } from '../scripts/guides/files.mjs';
@@ -22,6 +23,40 @@ try {
     assert.equal(sync(), undefined);
     assert.throws(() => sync(path.join(base, 'missing.md')), /原稿不存在/);
     assert.deepEqual(before(), initial);
+    const source = read(file);
+    const fault = path.join(base, 'fault.md');
+    const other = path.join(base, 'src/data', (key === 'sky' ? 'houses' : 'sky') + '-guide.json');
+    const otherHash = digest(readFileSync(other));
+    const reject = (text, message) => {
+      assert.notEqual(text,source);
+      writeFileSync(fault,text);
+      assert.throws(() => sync(fault), message);
+      assert.deepEqual(before(), initial);
+      assert.equal(digest(readFileSync(other)),otherHash);
+    };
+    reject(source.replace(/^\|/m,'|错列|'), /错列/);
+    reject(source.replace(/^<a id="[^"]+"><\/a>/m,'$&\n$&'), /锚点重复/);
+    if (key === 'houses') reject(source.replace(/^\| \[杜笃\]\(#dedue\) \| 枪 C\+ .+\n/m,''), /漏列 杜笃/);
+    const rawSnapshot = readFileSync(snapshot);
+    const broken = JSON.parse(read(snapshot));
+    broken.managedPages[0].to = '../stray.mdx';
+    writeFileSync(snapshot, JSON.stringify(broken));
+    assert.throws(() => sync(), /未登记/);
+    writeFileSync(snapshot, rawSnapshot);
+    // Abrupt exit bypasses both finally and the in-process rollback path.
+    const edit = key === 'sky'
+      ? source.replace(/^(\*\*本章逐孔配装\*\*.*\[雪拉扎德\]\()#c5-2-2\)/m, '$1#c5-1-2)')
+      : source.replace(/^(\| \[杜笃\]\(#dedue\) \| 枪 C\+ )复仇/m, '$1复仇【断点】');
+    assert.notEqual(edit,source);
+    writeFileSync(fault,edit);
+    const child = spawnSync(process.execPath, ['--input-type=module','-e',
+      "import {syncGuide} from './scripts/guides/sync.mjs'; syncGuide(process.env.KEY,{afterWrite(){process.exit(87)}});"],
+      { cwd:base, env:{ ...process.env, KEY:key, [variable]:fault, [key.toUpperCase() + '_GUIDE_MODE']:'source' } });
+    assert.equal(child.status,87,child.stderr.toString());
+    assert(existsSync(path.join(base,'.workshop-demo','pending-' + key,'journal.json')));
+    sync();
+    assert.deepEqual(before().map(r => r[0]), initial.map(r => r[0]));
+    assert.equal(digest(readFileSync(other)),otherHash);
     for (const target of targets.slice(0, 2)) unlinkSync(target);
     assert.throws(() => sync(null, { afterWrite() { throw new Error('中断'); } }), /中断/);
     assert(targets.slice(0, 2).every(p => !existsSync(p)), '已撤回部分写入');
@@ -32,6 +67,6 @@ try {
     assert.throws(() => sync(file), /手改/);
     assert.equal(read(targets[0]), '保留本地修改');
     writeFileSync(targets[0], backup);
-    console.log(key, declared.length, 'pages, repeat, fallback, interruption, manual edit OK');
+    console.log(key, declared.length, 'pages, repeat, bad source, snapshot, exception, crashed writer, manual edit OK');
   }
 } finally { rmSync(base, { recursive: true, force: true, maxRetries: 3 }); }
