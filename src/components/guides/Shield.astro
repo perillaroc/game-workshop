@@ -1,0 +1,41 @@
+---
+import type { shieldPlans } from '../../../scripts/guides/sky.mjs';
+interface Props { data: ReturnType<typeof shieldPlans> & { actor: boolean } }
+const { plans, actor, guide, row, slots, loss, caution } = Astro.props.data;
+const bose = guide + 'progress/bose/';
+---
+<section data-shield data-focus={actor ? 'c6-1-1' : 'party-now-2'} class="folio">
+  <small>{actor ? '第一章　/　奥利维尔' : '琥珀之塔二层　/　正式合流后'}</small>
+  <h2>{actor ? '单线六孔 · 地系与回复' : '唯一的黄玉之盾给谁？'}</h2>
+  {!actor && <nav class="choices" aria-label="黄玉之盾分配">
+    {plans.map(p => <a data-plan={p.id} href={bose + '?plan=' + p.id + '#party-now-2'}>{p.label}</a>)}
+  </nav>}
+  {plans.map(p => (
+    <div data-plan-result={p.id} data-line={p.line}>
+      {actor && <a class="back" data-from="bose" hidden href={bose + '?plan=' + p.id + '#party-now-2'}>← 返回柏斯 · {p.label}</a>}
+      <strong>{p.cells[0]}</strong>
+      {actor ? <>
+        <p>{p.id === 'early' ? row : p.id === 'shield-scherazard' ? loss : p.cells[2]}</p>
+        {p.id !== 'early' && <div class="slots">{slots.join('、').split('、').map((s: string, i: number) =>
+          <span>{i === 0 && '共通幻孔 · '}{p.id === 'shield-scherazard' && s === '黄玉之盾' ? 'HP2' : s}</span>)}</div>}
+        <p>原配置的装备、魔法清单与替代条件见下方完整原文。</p>
+      </> : <div class="pair">{['雪拉扎德', '奥利维尔'].map((name, i) =>
+        <article><h3>{name}</h3><p>{p.cells[i + 1]}</p>
+          <a href={guide + 'characters/' + (i ? 'olivier/' : 'scherazard/') + '?from=bose&plan=' + p.id + (i ? '#c6-1-1' : '#c5-2-2')}>看{name}的同线回路 →</a>
+        </article>)}</div>}
+      <p class="note">{caution}</p>
+    </div>
+  ))}
+</section>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-shield]')) {
+    const query = new URLSearchParams(location.search);
+    const rows = Array.from(panel.querySelectorAll<HTMLElement>('[data-plan-result]'));
+    const plan = rows.find(r => r.dataset.planResult === query.get('plan'))?.dataset.planResult ?? 'early';
+    for (const row of rows) row.hidden = row.dataset.planResult !== plan;
+    panel.querySelector('[data-plan="' + plan + '"]')?.setAttribute('aria-current', 'true');
+    if (query.get('from') === 'bose') {
+      for (const a of panel.querySelectorAll<HTMLElement>('[data-from]')) a.hidden = false;
+    }
+  }
+</script>

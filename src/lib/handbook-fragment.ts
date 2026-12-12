@@ -1,9 +1,9 @@
 // Run after the selected panel becomes visible so a nested bookmark can be opened and scrolled into view.
-export function watchHandbookFragment(signal: AbortSignal, select?: (target: HTMLElement | null) => void) {
+export function watchHandbookFragment(signal: AbortSignal, select?: (target: HTMLElement | null) => HTMLElement | void) {
   function update(scroll = true) {
     let target: HTMLElement | null = null;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Invalid incoming escape. */ }
-    select?.(target);
+    target = select?.(target) || target;
     if (!target) return;
     for (let node: HTMLElement | null = target; node; node = node.parentElement) {
       if (node instanceof HTMLDetailsElement) node.open = true;

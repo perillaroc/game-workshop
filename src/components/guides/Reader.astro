@@ -1,0 +1,41 @@
+---
+import '../../styles/guide-reader.css';
+interface Props { game: string; line: number; version: string }
+const { game, line, version } = Astro.props;
+---
+<div class:list={['guide-reader', game]} data-pagefind-ignore>
+  <slot />
+  <div class="source-strip"><span>{version} · 原稿第 {line} 行起</span>
+    <button type="button" hidden data-copy>复制当前链接</button>
+    <output aria-live="polite"></output>
+    <input aria-label="当前链接" hidden readonly />
+  </div>
+</div>
+<script>
+  import { watchHandbookFragment } from '../../lib/handbook-fragment';
+  for (const root of document.querySelectorAll<HTMLElement>('.guide-reader')) {
+    const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const field = root.querySelector<HTMLInputElement>('input[readonly]')!;
+    const status = root.querySelector('output')!;
+    copy.hidden = false;
+    copy.onclick = async () => {
+      field.hidden = true;
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = '链接已复制';
+      } catch {
+        status.textContent = '请手动复制';
+        field.value = location.href;
+        field.hidden = false;
+        field.select();
+      }
+    };
+    const control = new AbortController();
+    watchHandbookFragment(control.signal, target => {
+      root.dispatchEvent(new CustomEvent('locate', { detail: target }));
+      if (!target) return;
+      return Array.from(root.querySelectorAll<HTMLElement>('[data-focus]'))
+        .find(el => el.dataset.focus?.split(' ').includes(target.id));
+    });
+  }
+</script>
