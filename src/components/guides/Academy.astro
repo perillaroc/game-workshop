@@ -1,0 +1,65 @@
+---
+interface Props { data: {
+  periods:{line:number; start:number; end:number; cells:string[]}[];
+  groups:{id:string; name:string; members:{url:string;name:string}[]; suggestion:string[]}[];
+  chapters:{n:number; title:string; period:number; events:{line:number;last:number;type:string;title:string;text:string;house:string;url?:string}[]}[];
+  save:string; condition:string; events:string; guide:string;
+} }
+const { groups, chapters, periods, save, condition, events, guide } = Astro.props.data;
+---
+<section class="folio" data-academy data-focus="academy">
+  <small>学院篇　/　月度安排</small>
+  <form class="choices" action={guide + 'summary/teams/#academy'}>
+    <select name="house" aria-label="学级"><option value="">不限学级</option>{groups.map(g => <option value={g.id}>{g.name}</option>)}</select>
+    <select name="chapter" aria-label="学院章节">{chapters.map(c => <option value={c.n}>{c.title}</option>)}</select>
+    <button>查本章</button>
+  </form>
+  {chapters.map(c => <section class="folio" data-school-chapter={c.n}>
+    <h2>{c.title} · 先办什么</h2>
+    {c.n === 11 && <p class="note" data-class="be">{save}</p>}
+    {c.events.map(e => <article data-class={e.house || undefined} data-line={e.line}>
+      <small>{e.type}　/　{e.last === c.n ? '本章截止' : e.title}</small>
+      <p>{e.text}</p>
+      {e.url && <a href={e.url}>查看阿罗伊斯的培养 →</a>}
+    </article>)}
+    {c.events.length > 1 && <p>外传请在最后一个可出击的自由日之前安排。<a href={events.replace('#', '?chapter=' + c.n + '#')}>查看详细条件</a></p>}
+  </section>)}
+  {periods.map(p => <section class="folio" data-period={p.start + '-' + p.end}>
+    <small>{p.cells[0]}　/　指导与主线出击</small>
+    <p>{p.cells[1]}</p><p class="note">{p.cells[2]}</p>
+  </section>)}
+  {groups.map(g => <article data-class={g.id}>
+    <h3>{g.name} · 指导核心与轮换</h3>
+    <p>{g.suggestion[0]}</p><p>{g.suggestion[1]}</p>
+    <nav class="choices">{g.members.map(m => <a data-student href={m.url}>{m.name}</a>)}</nav>
+  </article>)}
+  <details data-focus="black-eagles" data-branch-story>
+    <summary>黑鹫分线条件与成员去留（含剧情）</summary><p>{condition}</p>
+  </details>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-academy]')) {
+    const q = new URLSearchParams(location.search);
+    const branch = () => location.hash === '#black-eagles';
+    function show() {
+      const house = branch() ? 'be' : q.get('house') ?? '';
+      const n = branch() ? 11 : /^(?:[0-9]|1[0-2])$/.test(q.get('chapter') ?? '') ? Number(q.get('chapter')) : 0;
+      const select = root.querySelector<HTMLSelectElement>('[name=house]')!;
+      select.value = house;
+      if (!select.value) select.value = '';
+      root.querySelector<HTMLSelectElement>('[name=chapter]')!.value = String(n);
+      for (const el of root.querySelectorAll<HTMLElement>('[data-school-chapter]')) el.hidden = Number(el.dataset.schoolChapter) !== n;
+      for (const el of root.querySelectorAll<HTMLElement>('[data-period]')) {
+        const [a, b] = el.dataset.period!.split('-').map(Number);
+        el.hidden = n < a || n > b;
+      }
+      for (const el of root.querySelectorAll<HTMLElement>('[data-class]')) el.hidden = el.dataset.class !== house;
+      for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-student]')) {
+        link.search = new URLSearchParams({ from: 'academy', house, chapter: String(n) }).toString();
+      }
+      if (branch()) root.querySelector<HTMLDetailsElement>('[data-branch-story]')!.open = true;
+    }
+    show();
+    root.closest('.guide-reader')?.addEventListener('locate', show);
+  }
+</script>

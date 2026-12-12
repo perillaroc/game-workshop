@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { importHouses } from '../scripts/guides/source.mjs';
+import { people } from '../scripts/guides/roster.mjs';
+import { academy } from '../scripts/guides/academy.mjs';
+const book = importHouses();
+const a = academy(book, people(book));
+assert.deepEqual(a.groups.map(g => g.members.length), [8,8,8]);
+assert.deepEqual([a.periods.length, a.chapters.length], [5,13]);
+assert.match(a.periods.find(p => p.line === a.chapters[6].period).cells[2], /第 6 章课题级长缺席/);
+assert.match(a.chapters[9].events[0].text, /第二周结束前/);
+assert.match(a.chapters[11].events[0].text, /阿罗伊斯/);
+assert.match(a.save, /第 11 章.+存档/);
+assert.match(a.condition, /C\+.+帝都/);
+console.log('学院 3 学级、5 进度、13 章覆盖，缺席、白鹭杯、邀请及分线通过');
