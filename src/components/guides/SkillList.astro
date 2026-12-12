@@ -1,0 +1,9 @@
+---
+interface Props { actor: { groups:{category:string; empty:string; skills:{ label:string; english:string }[]}[]; caveat:string } }
+const { actor } = Astro.props;
+---
+{actor.groups.map(g => <section data-category={g.category}>
+  <strong>{g.category}</strong>
+  <div class="slots">{g.empty || g.skills.map(s => <span data-skill={s.english} title={s.english || undefined}>{s.label}</span>)}</div>
+</section>)}
+{actor.caveat && <p class="note">{actor.caveat}</p>}

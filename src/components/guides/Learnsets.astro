@@ -1,0 +1,59 @@
+---
+import SkillList from './SkillList.astro';
+import type { ComponentProps } from 'astro/types';
+type Person = ComponentProps<typeof SkillList>['actor'] & { id:string; url:string; name:string; line:number };
+interface Props { data:{ people:Person[]; scope:string; system:string; names:{cells:string[]}[] } }
+const { people, scope, system, names } = Astro.props.data;
+---
+<section class="folio" data-lookup>
+  <small>个人习得　/　按人名、战技或魔法查找</small>
+  <form class="choices">
+    <input name="skill" type="search" aria-label="人物或招式" placeholder="近距离连射、传送、Physic" />
+    <select name="category" aria-label="类别"><option value="">全部类别</option>
+      <option>个人战技</option><option>理学</option><option>信仰</option>
+    </select>
+    <button>查询</button><a href="?">清除</a>
+  </form>
+  <nav class="choices"><a href="?skill=近距离连射">近距离连射</a><a href="?skill=传送">传送</a>
+    <a href={system}>职业与整备</a><a href="#names">中英索引</a></nav>
+  <p class="note">{scope}</p>
+  <output aria-live="polite" data-hits></output>
+  {people.map(p => <article data-learn={p.id} data-name={p.name} data-line={p.line}>
+    <h3><a href={p.url}>{p.name}</a></h3>
+    <SkillList actor={p} />
+  </article>)}
+  <details data-focus="names"><summary>中英名称索引</summary>
+    {names.map(r => <p><strong>{r.cells[0]}</strong>　{r.cells[1]}</p>)}
+  </details>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lookup]')) {
+    const search = root.querySelector<HTMLInputElement>('[name=skill]')!;
+    const category = root.querySelector<HTMLSelectElement>('[name=category]')!;
+    const q = new URLSearchParams(location.search);
+    search.value = q.get('skill') ?? '';
+    category.value = q.get('category') ?? '';
+    const filter = () => {
+      let count = 0;
+      const query = search.value.trim().toLowerCase();
+      for (const p of root.querySelectorAll<HTMLElement>('[data-learn]')) {
+        const person = p.dataset.name!.includes(query);
+        let matches = false;
+        for (const g of p.querySelectorAll<HTMLElement>('[data-category]')) {
+          let found = false;
+          for (const skill of g.querySelectorAll<HTMLElement>('[data-skill]')) {
+            skill.hidden = !person && !(skill.textContent + ' ' + skill.dataset.skill).toLowerCase().includes(query);
+            if (!skill.hidden) found = true;
+          }
+          g.hidden = (!!category.value && category.value !== g.dataset.category) || !(found || person);
+          if (!g.hidden) matches = true;
+        }
+        p.hidden = !matches;
+        if (matches) count++;
+      }
+      root.querySelector('[data-hits]')!.textContent = count ? '符合条件 · ' + count + ' 人' : '未找到，试试清除类别或缩短名称。';
+    };
+    search.oninput = category.onchange = filter;
+    filter();
+  }
+</script>

@@ -2,6 +2,7 @@ import { pageModel, snapshot } from './pages.mjs';
 import { people } from './roster.mjs';
 import { ordersPage } from './orders.mjs';
 import { recruitmentPage } from './calendar.mjs';
+import { learnsets, learnsetsPage } from './learnsets.mjs';
 
 import { brief, tablesFor } from './house-text.mjs';
 
@@ -42,7 +43,8 @@ export function houseOrders(book, actors) {
 
 export function housesDraft(book) {
   const rows = people(book);
-  return snapshot(book, [houseOrders(book, rows), recruitmentPage(book, rows)]);
+  const skills = learnsets(book, rows);
+  return snapshot(book, [houseOrders(book, rows), recruitmentPage(book, rows), learnsetsPage(book, skills)]);
 }
 
 export function housesSnapshot(book) {
