@@ -1,4 +1,6 @@
 import { pageModel, snapshot } from './pages.mjs';
+import { people } from './roster.mjs';
+import { ordersPage } from './orders.mjs';
 
 import { brief, tablesFor } from './house-text.mjs';
 
@@ -27,6 +29,18 @@ export function dedueFacts(book) {
   return { status, learn, event, intro: brief(intro.raw), anchors: {
     events: book.anchors.events, gilbert: book.anchors.gilbert, bl: book.anchors.bl, am: book.anchors.am,
   } };
+}
+
+export function houseOrders(book, actors) {
+  return ordersPage(book, actors, {
+    am: moon(book),
+    ss: arrivals(book, 'ss', [['主角', '西提司'], ['多洛缇雅', '卡斯帕尔', '佩托拉'], ['菲尔迪南特', '贝尔娜提塔', '林哈尔特']]),
+    vw: arrivals(book, 'vw', [['主角', '库罗德'], ['洛廉兹', '伊古纳兹', '希尔妲', '雷欧妮'], ['莉丝缇亚', '玛莉安奴', '拉斐尔']]),
+  });
+}
+
+export function housesDraft(book) {
+  return snapshot(book, [houseOrders(book, people(book))]);
 }
 
 export function housesSnapshot(book) {
