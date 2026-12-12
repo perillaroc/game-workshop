@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { importHouses } from '../scripts/guides/source.mjs';
+import { housesDraft } from '../scripts/guides/houses.mjs';
+const panels = housesDraft(importHouses()).panels;
+const actors = Object.values(panels).filter(p => p.train);
+assert.equal(actors.length, 40);
+assert.equal(actors.filter(p => p.mode === 'normal').length, 36);
+assert.deepEqual(actors.filter(p => p.mode === 'paths').map(p => p.id), ['edelgard','constance']);
+assert.deepEqual(actors.filter(p => p.mode === 'pair').map(p => p.id), ['bernadetta','dorothea']);
+assert.equal(actors.flatMap(p => p.lessons).length, 116);
+assert(actors.every(p => p.stats.length === 9 && p.stats.every(s => s.initial && s.growth.endsWith('%')) && p.id === p.learned.id));
+const d = panels.dedue;
+assert.match(d.status, /存活.+第 16 章.+第 2 回合.+错过/);
+assert.match(d.dedue.status.cells[5], /13～15 章缺席/);
+assert.match(d.trait, /主君之盾.+待命.+防守.+不能.+魔法/);
+assert.equal(d.lessons[1].href, '#522复仇拳击和治疗的先后');
+console.log('40 人、36+4 训练表、360 组属性、116 实战入口与杜笃去留通过');

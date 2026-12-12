@@ -1,0 +1,88 @@
+---
+import type { ComponentProps } from 'astro/types';
+import type { dedueFacts } from '../../../scripts/guides/houses.mjs';
+import SkillList from './SkillList.astro';
+
+interface Props { data:{
+  id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
+  states:{route:string;label:string;value:string}[]; lessons:{title:string;line:number;href:string}[];
+  status:string; exception:string; trait:string; notes:string[];
+  train:{line:number;header:string[];rows:string[][]}; stats:{label:string;initial:string;growth:string}[];
+  learned:ComponentProps<typeof SkillList>['actor'] & { source:string; line:number };
+  dedue:ReturnType<typeof dedueFacts> | null;
+} }
+const { id, group, mode, school, guide, direction, states, lessons, status, exception, trait, notes, train, stats, learned, dedue } = Astro.props.data;
+---
+<section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
+  <a hidden class="back" data-back></a>
+  <small>{group}　/　{direction}</small>
+  {states.map(s => <p hidden data-route-state={s.route} data-available={s.value !== '—' ? 'yes' : 'no'} class="note">{s.label} · {s.value}　{exception}</p>)}
+  {dedue && <p class="note" data-moon hidden>第 13～15 章缺席　<a href={dedue.anchors.gilbert}>查看替补吉尔伯特</a></p>}
+  <details>
+    <summary>{dedue ? '查看归队与外传条件' : '入队与路线去留'}（含剧情）</summary>
+    <p>{status}</p><p>{exception}</p>
+    {dedue && <p data-line={dedue.event.line}>{dedue.event.cells[0]} · {dedue.event.cells[1]} <a href={dedue.anchors.events}>外传日历</a></p>}
+    <p><a href={guide + 'reference/recruitment/?person=' + encodeURIComponent(Astro.props.data.name) + '#recruit'}>四线招募与支援折算 →</a></p>
+  </details>
+  <p>{trait}</p>
+  <h2>{mode === 'paths' ? '按培养目标对照' : mode === 'pair' ? '按存档看训练和成型配置' : '训练安排'}</h2>
+  {mode === 'paths' && <div class="choices" data-branches>
+    {train.header.slice(1).map((label,i) => <button data-goal={i + 1}>{label}</button>)}
+    <button data-goal="all" aria-pressed="true">对照</button>
+  </div>}
+  <div data-line={train.line} class="folio">
+    {train.rows.map(([label, ...cells]) => <article>
+      <h3>{label}</h3>
+      <div class:list={{ pair: mode === 'paths' }}>
+        {cells.map((cell,i) => <div data-column={i + 1}>{cells.length > 1 && <small>{train.header[i + 1]}</small>}<p>{cell}</p></div>)}
+      </div>
+    </article>)}
+  </div>
+  {notes.map(n => <p>{n}</p>)}
+  <article data-line={learned.line}>
+    <h3>个人习得</h3>
+    <SkillList actor={learned} />
+    {dedue && <p><a href={lessons[1].href}>复仇与治疗时机 →</a></p>}
+    <p><a href={learned.source}>第 12 章 · 同组完整习得表</a></p>
+  </article>
+  <details>
+    <summary>Lv.1 基准与个人成长率</summary>
+    <table><thead><tr><th>属性</th><th>Lv.1</th><th>个人成长率</th></tr></thead>
+      <tbody>{stats.map(s => <tr><th>{s.label}</th><td>{s.initial}</td><td>{s.growth}</td></tr>)}</tbody></table>
+  </details>
+  <details><summary>进阶实战 · {lessons.length} 节（含剧情）</summary>
+    {lessons.map(l => <p><a data-lesson={l.line} href={l.href}>{l.title}</a></p>)}
+  </details>
+</section>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-officer]')) {
+    const query = new URLSearchParams(location.search);
+    const route = query.get('route');
+    const house = query.get('house');
+    const chapter = query.get('chapter') ?? '';
+    const n = Number(chapter);
+    const back = panel.querySelector<HTMLAnchorElement>('[data-back]')!;
+    const data = panel.dataset;
+    const state = Array.from(panel.querySelectorAll<HTMLElement>('[data-route-state]')).find(el => el.dataset.routeState === route);
+    if (state && state.dataset.available === 'yes' && route && /^1[3-9]$|^2[0-2]$/.test(chapter) && n <= (route === 'cf' ? 18 : route === 'ss' ? 21 : 22)) {
+      state.hidden = false;
+      if (data.officer === 'dedue' && n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
+      if (query.get('from') === 'teams') {
+        back.href = data.teams + '?chapter=' + n + '#' + route;
+        back.textContent = '← 返回' + state.textContent!.split(' · ')[0] + ' · 第 ' + n + ' 章';
+        back.hidden = false;
+      }
+    } else if (query.get('from') === 'academy' && house && house === data.school && /^(?:[0-9]|1[0-2])$/.test(chapter)) {
+      back.href = data.teams + '?house=' + house + '&chapter=' + n + '#academy';
+      back.textContent = '← 返回学院 · ' + (n ? '第 ' + n + ' 章' : '序章');
+      back.hidden = false;
+    }
+    const goals = panel.querySelectorAll<HTMLButtonElement>('[data-goal]');
+    for (const button of goals) button.onclick = () => {
+      for (const option of goals) option.setAttribute('aria-pressed', String(option === button));
+      for (const col of panel.querySelectorAll<HTMLElement>('[data-column]')) {
+        col.hidden = button.dataset.goal !== 'all' && col.dataset.column !== button.dataset.goal;
+      }
+    };
+  }
+</script>
