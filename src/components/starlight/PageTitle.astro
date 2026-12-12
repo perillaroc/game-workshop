@@ -2,19 +2,21 @@
 import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
 import { getEntry } from 'astro:content';
 import Icon from '../Icon.astro';
-import { gameUrl } from '../../lib/content';
+import { gameUrl, getCatalog } from '../../lib/content';
 import '../../styles/handbook-reader.css';
 
 const { entry } = Astro.locals.starlightRoute;
 const { handbook, gameId, description } = entry.data;
 const game = handbook && await getEntry('games', gameId);
-const sectionUrl = '/' + entry.id.slice(0, entry.id.lastIndexOf('/') + 1);
+const parent = entry.id.slice(0, entry.id.lastIndexOf('/'));
+const hasParent = handbook && (await getCatalog()).docs.some(doc => doc.id === parent);
+const sectionUrl = hasParent ? '/' + parent + '/' : gameUrl(gameId) + '#guide-index';
 ---
 {handbook && game ? (
   <div class="handbook-heading" id={handbook.anchor}>
     <nav aria-label="攻略位置" data-pagefind-ignore>
       <Icon name="book" size={17} /><a href={gameUrl(gameId)}>{game.data.title}</a>
-      <Icon name="chevron" size={12} /><a href={sectionUrl}>{handbook.section}</a>
+      <Icon name="chevron" size={12} /><a href={sectionUrl}>{hasParent ? handbook.section : '攻略目录'}</a>
     </nav>
     <h1 id="_top">{handbook.title}</h1>
     {!handbook.descriptionInBody && <p>{description}</p>}

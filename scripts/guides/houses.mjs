@@ -4,6 +4,7 @@ export const brief = text => text.replace(/\[[^\]]*\]\(https?:\/\/[^)]+\)/g, '')
   .replace(/\[([^\]]+)\]\(#[^)]+\)/g, '$1').replaceAll('**', '');
 export const tablesFor = (book, route) => book.pages[route].sections.flatMap(s => s.tables);
 
+/** @returns {{ trigger:string, members:string[], text:string, line:number }[]} */
 export function arrivals(book, route, groups) {
   const section = book.index[route];
   const { rows } = section.tables[0];

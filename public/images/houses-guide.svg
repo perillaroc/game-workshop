@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="lattice" width="44" height="64" patternUnits="userSpaceOnUse"><path d="M22 0 44 32 22 64 0 32Z" fill="none" stroke="#577396" stroke-width=".6"/><circle cx="22" cy="0" r="2" fill="#a49c78"/></pattern>
+        <g id="pennant">
+          <path d="M0-8V127L37 162 74 127V-8Z" fill="currentColor" stroke="#ac905f"/>
+          <path d="M6 0V124L37 153 68 124V0M11 0V122L37 146 63 122V0" fill="none" stroke="#efcf8a" stroke-width=".8"/>
+          <path d="M37 40 56 79 37 118 18 79Z M37 49V109M21 79H53" fill="none" stroke="#e3c487"/>
+          <path d="M37 57 41 75 51 79 41 83 37 101 33 83 23 79 33 75Z" fill="#e3c487"/>
+        </g>
+      </defs>
+      <rect width="730" height="200" fill="#233651"/>
+      <rect width="730" height="200" fill="url(#lattice)" opacity=".58"/>
+      <g fill="none" stroke="#ab945f" opacity=".6"><circle cx="512" cy="180" r="218"/><circle cx="512" cy="180" r="209"/><path d="M280 180H730M306 191H730M311 0 512 200 713 0"/></g>
+      <g id="flags">
+        <use href="#pennant" x="334" y="-27" style="color:#853c45"/>
+        <use href="#pennant" x="425" y="-27" style="color:#747787"/>
+        <use href="#pennant" x="516" y="0" style="color:#285a90"/>
+        <use href="#pennant" x="607" y="-27" style="color:#827033"/>
+      </g>
+    </svg>

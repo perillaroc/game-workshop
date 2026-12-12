@@ -1,0 +1,48 @@
+---
+import type { getGuideNavigation } from '../../lib/navigation';
+import { shortcuts, type Edition } from '../../lib/field-guides';
+import GuideTree from '../GuideTree.astro';
+
+interface Props { title: string; edition: Edition; guide: string; navigation: ReturnType<typeof getGuideNavigation> }
+const { title, edition, guide, navigation } = Astro.props;
+const sky = edition === 'sky';
+---
+<div class:list={['field', edition]}>
+  <section class="field-banner">
+    <img alt="" src={`/images/${edition}-guide.svg`} fetchpriority="high" />
+    <div>
+      <small>{sky ? '利贝尔旅行手册　/　第 10 版' : '士官学校教务簿　/　完整版'}</small>
+      <h1>{title}</h1>
+      <nav><a href={navigation.startHref}>从头读</a><a href="#guide-index">完整目录 ↓</a></nav>
+    </div>
+  </section>
+  <nav class="destinations" aria-label="攻略速查" data-pagefind-ignore>
+    {shortcuts(edition).map(([label, href]) => <a href={guide + href}>{label}<span>→</span></a>)}
+  </nav>
+  <section class="directory-section" id="guide-index">
+    <div class="section-heading"><h2>攻略目录</h2><span class="section-total">{navigation.chapters.length} 篇</span></div>
+    <GuideTree nodes={navigation.tree} />
+  </section>
+</div>
+<style>
+  .field { --deep: #16433c; --glow: #f9d99b; }
+  .houses { --deep: #182e4b; --ink: #1a3150; --line: #c4cddb; }
+  .field-banner { background: var(--deep); color: white; position: relative; isolation: isolate; overflow: hidden; border-radius: .45rem; }
+  .field-banner img { position: absolute; right: 0; top: 0; width: 78%; height: 100%; object-fit: cover; object-position: right center; z-index: -2; }
+  .field-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,var(--deep) 24%,transparent 83%); z-index: -1; }
+  .field-banner div { padding: clamp(1.5rem,4vw,3.2rem); }
+  small { color: var(--glow); letter-spacing: .12em; font-weight: 650; }
+  h1 { margin: .5rem 0 1.3rem; font-size: clamp(1.8rem,4vw,3.3rem); line-height: 1.3; text-shadow: 0 2px 7px #10233199; }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem; }
+  nav a { display: flex; align-items: center; min-height: 2.8rem; padding: .55rem 1rem; border-radius: .22rem; font-weight: 650; text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .field-banner a { border: 1px solid #ffffff77; }
+  .field-banner a:first-child { color: var(--deep); background: var(--glow); }
+  .destinations { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); }
+  .destinations a { color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 1rem; justify-content: space-between; }
+  @media (max-width: 45rem) {
+    .field-banner img { width: 100%; height: 50%; }
+    .field-banner div { padding-top: 7rem; }
+    .field-banner::before { background: linear-gradient(0deg,var(--deep) 51%,transparent 85%); }
+  }
+</style>
