@@ -4,7 +4,7 @@ import { browserTest, sky, houses, fits } from './guide-browser.mjs';
 await browserTest(async open => {
   const page = await open();
   for (const [site, target, selector] of [
-    [sky, 'progress/bose/', '[data-progress]'], [houses, 'summary/teams/', '[data-deployment]'],
+    [sky, 'progress/bose/', '[data-progress]'], [houses, 'summary/teams/?chapter=13#am', '[data-deployment=am]'],
   ]) {
     await page.goto(site.hub);
     await page.locator('.field a[href*="' + target + '"]').first().click();

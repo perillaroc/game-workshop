@@ -122,7 +122,14 @@ const { gameId } = Astro.props;
                 excerpt.append(part);
               }
             }
-            item.append(link, excerpt);
+            item.append(link);
+            if (new URL(result.url, document.baseURI).pathname.startsWith('/games/fire-emblem-three-houses/guide/')) {
+              const fold = document.createElement('details');
+              const title = document.createElement('summary');
+              title.textContent = '展开匹配内容（可能含剧情）';
+              fold.append(title, excerpt);
+              item.append(fold);
+            } else item.append(excerpt);
             const sections = matchingSections(result, input.value.trim());
             if (sections) item.append(sections);
             list.append(item);

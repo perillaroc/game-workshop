@@ -69,7 +69,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   route.pagination = { prev: pageAt(-1), next: pageAt(1) };
   route.head = [
     ...route.head,
-    ...(!context.site && route.entry.data.handbook ? [{ tag: 'link' as const, attrs: { rel: 'canonical', href: path } }] : []),
+    ...(!context.site && (route.entry.data.handbook || edition) ? [{ tag: 'link' as const, attrs: { rel: 'canonical', href: path } }] : []),
     { tag: 'meta', attrs: { 'data-pagefind-filter': 'game[content]', content: gameId } },
     { tag: 'meta', attrs: { 'data-pagefind-meta': 'kind[content]', content: 'guide' } },
   ];
