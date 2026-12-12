@@ -1,0 +1,29 @@
+---
+interface Art { goal:string; name:string; cost:string; rule:string; method:string; loss:string; href:string; line:number }
+interface Props { data: { arts:Art[]; note:string } }
+const { arts, note } = Astro.props.data;
+---
+<section class="folio" data-arts data-focus="arts-by-goal">
+  <small>魔法反查　/　按目标或名称查找</small>
+  <nav class="choices" aria-label="目标魔法">
+    {arts.map((a, i) => <a href={'?art=' + i + '#arts-by-goal'} data-art-link={i}>{a.name}</a>)}
+  </nav>
+  {arts.map((a, i) => <article data-art={i} data-line={a.line}>
+    <small>{a.goal}</small>
+    <h2>{a.name}</h2>
+    <div class="slots"><span>同线 · {a.rule}</span><span>基础 {a.cost} EP</span></div>
+    <p>{a.method}</p>
+    <p class="note">缺件替代　{a.loss}</p>
+    <a href={a.href}>查看对应地区配法 →</a>
+  </article>)}
+  <details><summary>同线计算和实机核验范围</summary><p>{note}</p>
+    <p>按资料计算，未在游戏内逐套复跑。以存档中已取得的回路、开孔及持有魔法为准。</p>
+  </details>
+</section>
+<script>
+  const art = new URLSearchParams(location.search).get('art');
+  if (art && /^[0-7]$/.test(art)) {
+    document.querySelector('[data-art-link="' + art + '"]')?.setAttribute('aria-current', 'true');
+    for (const row of document.querySelectorAll<HTMLElement>('[data-art]')) row.hidden = row.dataset.art !== art;
+  }
+</script>
