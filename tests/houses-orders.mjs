@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { importHouses } from '../scripts/guides/source.mjs';
-import { housesDraft } from '../scripts/guides/houses.mjs';
-const { routes } = housesDraft(importHouses()).panels.routes;
+import { housesSnapshot } from '../scripts/guides/houses.mjs';
+const { routes } = housesSnapshot(importHouses()).panels.routes;
 assert.deepEqual(routes.map(r => r.fixed.flatMap(f => f.members).length), [0,8,9,9]);
 assert.deepEqual(routes.map(r => r.rows.flatMap(row => row.limits.map(c => c.limit))), [
   [11,11,11,11,10,12], [10,9,9,10,10,10,11,12], [11,10,10,10,12,11,10,12,12], [11,10,10,10,11,11,11,12,12],

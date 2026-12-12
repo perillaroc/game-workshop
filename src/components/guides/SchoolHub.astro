@@ -1,0 +1,57 @@
+---
+interface Props { guide:string }
+const { guide } = Astro.props;
+const teams = guide + 'summary/teams/';
+const houses = [['be','黑鹫'],['bl','青狮子'],['gd','金鹿']];
+const wars = [['cf','红花'],['ss','银雪'],['am','苍月'],['vw','翠风']];
+---
+<section class="school" data-pagefind-ignore>
+  <div>
+    <h2>学院日历</h2>
+    <p>按当前章节查截止事项、指导重点和主线出击。</p>
+    <form action={teams + '#academy'}>
+      <select name="house" aria-label="选择学级"><option value="">不限学级</option>
+        {houses.map(([id,name]) => <option value={id}>{name}</option>)}
+      </select>
+      <select name="chapter" aria-label="学院章节">{Array.from({length:13}, (_, n) =>
+        <option value={n}>{n === 0 ? '序章' : '第 ' + n + ' 章'}</option>)}</select>
+      <button>查本章 →</button>
+    </form>
+    <h2>战争篇出击</h2>
+    <p>含路线剧情。先选章节，再进入本线名单和战例。</p>
+    <select data-battle aria-label="战争章节">{Array.from({length:10}, (_, n) => <option value={n+13}>第 {n+13} 章</option>)}</select>
+    <nav aria-label="战争路线">
+      {wars.map(([id,name]) => <a data-war={id} href={teams + '?chapter=13#' + id}>{name} <span>→</span></a>)}
+    </nav>
+  </div>
+  <aside>
+    <h2>查人和查表</h2>
+    <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
+    <a href={guide + 'reference/recruitment/'}>招募与外传 <span>第 11 章 →</span></a>
+    <a href={guide + 'reference/learnsets/'}>个人战技与魔法 <span>第 12 章 →</span></a>
+    <a href={guide + 'reference/scenarios/'}>存档走读 <span>第 14 章 →</span></a>
+  </aside>
+</section>
+<script>
+  const picker = document.querySelector<HTMLSelectElement>('[data-battle]');
+  if (picker) picker.onchange = () => {
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.school [data-war]')) a.search = '?chapter=' + picker.value;
+  };
+</script>
+<style>
+  .school { display:grid; grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr); gap:2.2rem; margin-top:2rem; color:var(--ink); }
+  .school h2 { font-size:1.45rem; margin:0 0 .65rem; }
+  form,nav { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 1.55rem; }
+  .school :is(select, button, a) { border:1px solid var(--line); background:var(--surface); color:inherit; border-radius:.2rem; min-height:2.8rem; padding:.45rem .9rem; font:inherit; cursor:pointer; }
+  .school button { color:white; background:var(--deep); border-color:var(--deep); font-weight:650; }
+  .school a { display:flex; justify-content:space-between; align-items:center; text-decoration:none; gap:.65rem; font-weight:650; }
+  .school a:hover { text-decoration:underline; }
+  .school [data-battle] { margin-top:.65rem; }
+  nav a { flex:auto; border-bottom:3px solid #855055 !important; }
+  [data-war="ss"] { border-bottom-color:#888 !important; }
+  [data-war="am"] { border-bottom-color:#326a9b !important; }
+  [data-war="vw"] { border-bottom-color:#ab8525 !important; }
+  aside a { margin-bottom:.5rem; padding-block:1rem !important; }
+  aside span { color:#785023; font-size:.85rem; }
+  @media(max-width:47rem) { .school { grid-template-columns:1fr; gap:.6rem; } nav {display:grid; grid-template-columns:1fr 1fr;} }
+</style>

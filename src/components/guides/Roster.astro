@@ -1,0 +1,58 @@
+---
+interface Row { id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
+interface Props { data: { rows:Row[]; routes:[string,string][] } }
+const { rows, routes } = Astro.props.data;
+---
+<section class="folio" data-roster>
+  <small>人物名册　/　含免费更新及扩展票</small>
+  <form class="choices">
+    <input type="search" name="name" placeholder="贝雷特、贝雷丝…" aria-label="姓名" />
+    <select name="group" aria-label="所属"><option value="">所有所属</option>
+      {[...new Set(rows.map(r => r.group))].map(g => <option>{g}</option>)}</select>
+    <select name="edition" aria-label="版本"><option value="">所有版本</option><option value="base">无需扩展票</option><option value="paid">扩展票</option></select>
+    <select name="route" aria-label="路线"><option value="">不显示分线信息</option>
+      {routes.map(([id,name]) => <option value={id}>{name}</option>)}</select>
+    <button>查询</button><a href="?">清除筛选</a>
+  </form>
+  <output data-hits aria-live="polite"></output>
+  <div class="pair">
+    {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
+      <small>{r.group}</small>
+      <h3><a href={r.url}>{r.name}</a></h3>
+      {routes.map(([key, label],i) => <p hidden data-enlist={key} class="note">{label} · {r.states[i]}　{r.note}</p>)}
+      <p>{r.direction}</p>
+    </article>)}
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-roster]')) {
+    const q = new URLSearchParams(location.search);
+    const form = root.querySelector('form')!;
+    for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')) input.value = q.get(input.name) ?? '';
+    function update() {
+      const filter = new FormData(form);
+      const name = String(filter.get('name') ?? '').trim();
+      const group = filter.get('group');
+      const version = filter.get('edition');
+      const route = String(filter.get('route') ?? '');
+      let found = 0;
+      for (const el of root.querySelectorAll<HTMLElement>('[data-member]')) {
+        const d = el.dataset;
+        el.hidden = !d.name!.includes(name) || (!!group && group !== d.group) || (!!version && version !== d.version);
+        if (!el.hidden) found++;
+        for (const info of el.querySelectorAll<HTMLElement>('[data-enlist]')) info.hidden = route !== info.dataset.enlist;
+        const a = el.querySelector('a')!;
+        const next = new URLSearchParams();
+        if (route) next.set('route', route);
+        if (route && route === q.get('route') && q.get('from') === 'teams') {
+          next.set('from', 'teams');
+          next.set('chapter', q.get('chapter') ?? '');
+        }
+        a.search = next.toString();
+      }
+      root.querySelector('[data-hits]')!.textContent = found ? found + ' / 40 人' : '没有匹配的人物。清除筛选可恢复完整名册。';
+    }
+    form.oninput = update;
+    update();
+  }
+</script>

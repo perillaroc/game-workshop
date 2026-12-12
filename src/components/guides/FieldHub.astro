@@ -1,6 +1,7 @@
 ---
 import type { getGuideNavigation } from '../../lib/navigation';
-import { itinerary, shortcuts, type Edition } from '../../lib/field-guides';
+import { itinerary, type Edition } from '../../lib/field-guides';
+import SchoolHub from './SchoolHub.astro';
 import GuideTree from '../GuideTree.astro';
 
 interface Props { title: string; edition: Edition; guide: string; navigation: ReturnType<typeof getGuideNavigation> }
@@ -31,9 +32,7 @@ const sky = edition === 'sky';
         <a href={guide + 'appendix/collectibles-and-clear-save/#collect-by-region'}>查宝箱和委托 <span>→</span></a>
       </nav>
     </aside>
-  </div> : <nav class="destinations" aria-label="攻略速查" data-pagefind-ignore>
-    {shortcuts(edition).map(([label, href]) => <a href={guide + href}>{label}<span>→</span></a>)}
-  </nav>}
+  </div> : !sky && <SchoolHub guide={guide} />}
   <section class="directory-section" id="guide-index">
     <div class="section-heading"><h2>攻略目录</h2><span class="section-total">{navigation.chapters.length} 篇</span></div>
     <GuideTree nodes={navigation.tree} />

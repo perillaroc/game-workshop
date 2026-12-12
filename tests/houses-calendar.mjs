@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { importHouses } from '../scripts/guides/source.mjs';
-import { housesDraft } from '../scripts/guides/houses.mjs';
-const { rows, calendar, extra, support } = housesDraft(importHouses()).panels.recruitment;
+import { housesSnapshot } from '../scripts/guides/houses.mjs';
+const { rows, calendar, extra, support } = housesSnapshot(importHouses()).panels.recruitment;
 assert.equal(rows.flatMap(p => p.states).length, 160);
 assert.equal(support.rows.length, 6);
 assert.equal(new Set(calendar.map(e => e.line)).size, 25);

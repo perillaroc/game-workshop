@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { importHouses } from '../scripts/guides/source.mjs';
-import { housesDraft } from '../scripts/guides/houses.mjs';
-const panels = housesDraft(importHouses()).panels;
+import { housesSnapshot } from '../scripts/guides/houses.mjs';
+const panels = housesSnapshot(importHouses()).panels;
 const actors = Object.values(panels).filter(p => p.train);
 assert.equal(actors.length, 40);
 assert.equal(actors.filter(p => p.mode === 'normal').length, 36);

@@ -34,9 +34,9 @@ export function shortcuts(edition: Edition, path = ''): [string, string][] {
     ['魔法反查', 'basics/roles-and-orbments/#arts-by-goal'],
     ['宝箱与委托', 'appendix/collectibles-and-clear-save/#collect-by-region'],
   ] : [
-    ['苍月 · 第 13 章', 'summary/teams/?chapter=13#am'],
-    ['杜笃 · 训练与归队', 'blue-lions/dedue/#dedue'],
-    ['学级与出击', 'summary/teams/#academy'], ['人物名册', 'characters/'],
+    ['学院日历', 'summary/teams/#academy'], ['人物名册', 'characters/'],
+    ['红花出击', 'summary/teams/?chapter=13#cf'], ['银雪出击', 'summary/teams/?chapter=13#ss'],
+    ['苍月出击', 'summary/teams/?chapter=13#am'], ['翠风出击', 'summary/teams/?chapter=13#vw'],
     ['招募与外传', 'reference/recruitment/'], ['个人习得', 'reference/learnsets/'],
   ];
 }

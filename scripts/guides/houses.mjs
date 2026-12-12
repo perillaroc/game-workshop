@@ -4,6 +4,7 @@ import { ordersPage } from './orders.mjs';
 import { recruitmentPage } from './calendar.mjs';
 import { learnsets, learnsetsPage } from './learnsets.mjs';
 import { personPages } from './person.mjs';
+import { war } from './academy.mjs';
 
 import { brief, tablesFor } from './house-text.mjs';
 
@@ -42,16 +43,13 @@ export function houseOrders(book, actors) {
   });
 }
 
-export function housesDraft(book) {
+export function housesSnapshot(book) {
   const rows = people(book);
   const skills = learnsets(book, rows);
+  const roster = rows.map(({ id, name, group, paid, url, direction, recruit }) => ({
+    id, name, group, paid, url, direction, states: recruit.cells.slice(1, 5), note: brief(recruit.cells[5]),
+  }));
   return snapshot(book, [houseOrders(book, rows), recruitmentPage(book, rows), learnsetsPage(book, skills),
+    pageModel(book, 'characters', 'Roster', '人物名册', { rows:roster, routes:Object.entries(war) }),
     ...personPages(book, rows, skills, dedueFacts(book))]);
-}
-
-export function housesSnapshot(book) {
-  return snapshot(book, [
-    pageModel(book, 'routes', 'Deployment', '整备与出击', { rows: moon(book), dedue: book.anchors.dedue }),
-    pageModel(book, 'dedue', 'Dedue', '青狮子学级', dedueFacts(book)),
-  ]);
 }
