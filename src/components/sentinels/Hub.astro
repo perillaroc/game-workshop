@@ -14,9 +14,10 @@ const { title, navigation } = Astro.props;
     <Skyline />
     <p>一周目低剧透攻略　 /　 Switch · NORMAL</p>
     <h1>{title}</h1>
+    <p class="opening">七场教学 → 1-1 至 1-5 → 选南奈津乃</p>
     <nav aria-label="开始阅读">
-      <a href={navigation.startHref}>从序章开始 <Icon name="arrow" size={18} /></a>
-      <a href={guide + 'remembrance/#itinerary'}>推荐顺序</a>
+      <a href={navigation.startHref}>推荐游玩顺序 <Icon name="arrow" size={18} /></a>
+      <a href={guide + 'introduction/#start'}>序章教学</a>
       <a href="#guide-index">全部目录 ↓</a>
     </nav>
   </section>
@@ -85,7 +86,8 @@ const { title, navigation } = Astro.props;
     background: linear-gradient(90deg, #201e38 8%, #27233ee8 30%, transparent 70%);
   }
   .dusk p { color: #ffcf9d; font-size: .88rem; font-weight: 600; letter-spacing: .07em; }
-  h1 { margin-block: .5rem 1.25rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.35; }
+  h1 { margin-block: .5rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.35; }
+  .dusk .opening { color: #fffaf0; letter-spacing: 0; font-size: clamp(.86rem, 1.2vw, 1.04rem); margin-bottom: 1.1rem; }
   .dusk nav, .links, .quick header, .person, .dusk a, .quick a {
     display: flex; align-items: center; gap: .5rem;
   }
@@ -144,6 +146,7 @@ const { title, navigation } = Astro.props;
     .links { column-gap: .75rem; }
   }
   @media (width < 22rem) {
+    .dusk nav a:first-child { flex-basis: 100%; justify-content: center; }
     .people nav { grid-template-columns: 1fr; }
     .person { padding-block: 0; }
     h1 { font-size: 1.7rem; }

@@ -27,7 +27,9 @@
 
 [导入脚本](../scripts/guides/sentinels.mjs)只读取 `../../games/13 Sentinels Aegis Rim/十三机兵防卫圈 低剧透通关与收集攻略.md`。通关后解析、底表和试读样章留在原稿目录。修改时保留各段的 `<a id="…"></a>` 和其后的空行，脚本会把跨章节的链接改写为站内地址。站内搜索默认折叠本作的匹配内容。
 
-执行 `pnpm sentinels:import` 后一并保留生成的 29 篇 MDX 和 JSON 快照。运行 `pnpm build` 后用 `pnpm test:sentinels` 核对人物、波次、编号、搜索和手机布局。
+推荐游玩顺序从主册开头的 `itinerary` 到 `quick-reference` 之前，单独生成首篇 `guide/itinerary/`。保留五段开头的 `order-*` 锚点，方便按波次续读。原有 `guide/remembrance/#itinerary` 书签仍可打开新章节。
+
+执行 `pnpm sentinels:import` 后一并保留生成的 30 篇 MDX 和 JSON 快照。运行 `pnpm build` 后用 `pnpm test:sentinels` 核对推荐路线、旧书签、人物、波次、编号、搜索和手机布局。
 
 ### 更新《歧路旅人0》攻略手册
 

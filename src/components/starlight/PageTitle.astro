@@ -3,6 +3,7 @@ import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
 import { getEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import { gameUrl, getCatalog } from '../../lib/content';
+import { sentinelId } from '../../lib/sentinels.mjs';
 import '../../styles/handbook-reader.css';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -11,14 +12,20 @@ const game = handbook && await getEntry('games', gameId);
 const parent = entry.id.slice(0, entry.id.lastIndexOf('/'));
 const hasParent = handbook && (await getCatalog()).docs.some(doc => doc.id === parent);
 const sectionUrl = hasParent ? '/' + parent + '/' : gameUrl(gameId) + '#guide-index';
+const showOrder = gameId === sentinelId && handbook?.anchor !== 'itinerary';
+const oldOrderPage = showOrder && handbook?.anchor === 'people';
 ---
 {handbook && game ? (
   <div class="handbook-heading" id={handbook.anchor}>
     <nav aria-label="攻略位置" data-pagefind-ignore>
       <Icon name="book" size={17} /><a href={gameUrl(gameId)}>{game.data.title}</a>
       <Icon name="chevron" size={12} /><a href={sectionUrl}>{hasParent ? handbook.section : '攻略目录'}</a>
+      {showOrder && game && <><Icon name="chevron" size={12} /><a id={oldOrderPage ? 'itinerary' : undefined} href={game.data.guideEntry}>推荐游玩顺序</a></>}
     </nav>
     <h1 id="_top">{handbook.title}</h1>
     {!handbook.descriptionInBody && <p>{description}</p>}
   </div>
 ) : <DefaultTitle />}
+{oldOrderPage && <script is:inline>
+  if (location.hash === '#itinerary') location.replace(document.getElementById('itinerary').href);
+</script>}

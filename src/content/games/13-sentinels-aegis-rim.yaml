@@ -1,8 +1,8 @@
 title: 十三机兵防卫圈
-summary: 按主角和场景查推进条件，按波次查出击阵容与奖励。输入秘密文件或事件回想编号，直接找到对应分支。
+summary: 跟着推荐游玩顺序完成一周目，也可以按人物查剧情和培养、按波次查奖励、按编号找文件和回想。
 published: true
 order: 50
-guideEntry: /games/13-sentinels-aegis-rim/guide/introduction/
+guideEntry: /games/13-sentinels-aegis-rim/guide/itinerary/
 guideGroups:
   - id: remembrance
     label: 追忆篇

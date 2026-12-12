@@ -4,7 +4,7 @@ import { getGuideNavigation, type GuideNode } from './lib/navigation';
 import handbook from './data/octopath-handbook.json';
 import { formationsFor } from './lib/octopath-formation';
 import { editionFor, shortcuts } from './lib/field-guides';
-import { sentinelId, guide as sentinelGuide } from './lib/sentinels.mjs';
+import { sentinelId } from './lib/sentinels.mjs';
 
 export const onRequest = defineRouteMiddleware(async (context) => {
   const route = context.locals.starlightRoute;
@@ -40,9 +40,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     ];
   } else if (game && gameId === sentinelId) {
     route.sidebar = [
-      link('返回' + game.data.title + '专区', gameUrl(gameId)),
-      link('按人名、波次或编号查找', gameUrl(gameId) + '#lookup'),
-      link('推荐通关顺序', sentinelGuide + 'remembrance/#itinerary'),
+      link('返回游戏专区', gameUrl(gameId)),
+      link('人物、波次与编号', gameUrl(gameId) + '#lookup'),
       ...tree.map(sidebar),
     ];
   } else if (game && gameId === 'octopath-traveler-0' && route.entry.data.handbook) {

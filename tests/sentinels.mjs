@@ -8,9 +8,10 @@ import { compileSentinels, syncSentinels } from '../scripts/guides/sentinels.mjs
 import { activate, browserTest, fits } from './guide-browser.mjs';
 
 const hub = '/games/' + sentinelId + '/';
+const itinerary = guide + 'itinerary/';
 const snapshot = 'src/data/sentinels-guide.json';
 const book = JSON.parse(read(snapshot));
-assert.equal(book.pages.length, 29);
+assert.equal(book.pages.length, 30);
 const pages = new Set();
 const anchors = new Set();
 const links = [];
@@ -34,13 +35,13 @@ for (const { file, sha256LF } of book.pages) {
     if (dest.origin === 'https://test.local') links.push(dest);
   }
 }
-assert.equal(folds, 99);
+assert.equal(folds, 98);
 assert.equal([...anchors].filter(a => a.startsWith('rem-')).length, 98);
 assert.equal([...anchors].filter(a => /^wave-\d/.test(a)).length, 30);
 assert.equal([...anchors].filter(a => /^file-\d/.test(a)).length, 250);
 assert.equal([...anchors].filter(a => /^event-\d/.test(a)).length, 315);
-assert.equal(anchors.size, 765 + 4); // plus four machine generation headings
-assert.equal(links.length, 2396);
+assert.equal(anchors.size, 771 + 4); // plus four machine generation headings
+assert.equal(links.length, 2426);
 for (const link of links) assert(pages.has(link.pathname) && anchors.has(link.hash.slice(1)), link.href);
 
 // Recover all chapters without the original .md. Use a scratch catalog with no other games.
@@ -73,6 +74,24 @@ await browserTest(async open => {
     assert.equal(await page.locator('.person').count(), cast.length);
     assert.equal(await page.locator('.wave').count(), areas.length * 10);
     assert.equal(await page.locator('#guide-index a').count(), pages.size);
+    const first = page.locator('.dusk nav a').first();
+    assert.equal(await first.innerText(), '推荐游玩顺序');
+    assert.equal(await first.getAttribute('href'), itinerary);
+    assert.equal(await page.locator('#guide-index a').first().getAttribute('href'), itinerary);
+    assert(await first.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+    await activate(first);
+    await fits(page);
+    const order = page.locator('.sl-markdown-content');
+    assert.equal(await order.locator('details').count(), 0);
+    assert.equal(await order.locator('h2').count(), 5);
+    assert.match(await order.locator('p').first().innerText(), /七场教学.*1-1.*1-5.*南 03.*南 02/);
+    assert(await order.locator('p').first().evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+    await activate(order.locator('a[href="#order-2-5"]'));
+    await activate(order.locator('a[href$="#rem-minami-04"]'));
+    assert(page.url().endsWith('remembrance/minami/#rem-minami-04'));
+    await activate(page.locator('.handbook-heading a[href="' + itinerary + '"]'));
+    assert(page.url().endsWith(itinerary));
+    await page.goto(hub);
     if (size[0] < 840) await activate(page.locator('.mobile-shortcuts a[href="#archive"]'));
     const form = page.locator('form[data-sentinel-lookup]');
     const field = form.getByRole('textbox');
@@ -116,6 +135,10 @@ await browserTest(async open => {
   }
 
   const page = await open();
+  await page.goto(guide + 'remembrance/#itinerary');
+  await page.waitForURL('**' + itinerary);
+  await page.goto(guide + 'introduction/#start');
+  assert.equal(await page.locator('#start:target').count(), 1);
   await page.goto('/');
   await activate(page.locator('a.game-card[href="' + hub + '"]'));
   const indexed = await page.evaluate(async game => {
@@ -134,4 +157,4 @@ await browserTest(async open => {
   await result.locator('a.page-result').click();
   await page.waitForURL('**/remembrance/amiguchi/');
 });
-console.log('十三机兵防卫圈：29 篇攻略、快照恢复、全书跳转、三档尺寸下的查询与站内搜索通过。');
+console.log('十三机兵防卫圈：30 篇攻略、推荐顺序与旧书签、快照恢复、全书跳转、三档尺寸下的查询与站内搜索通过。');

@@ -41,6 +41,24 @@ html:has(meta[data-pagefind-filter][content="13-sentinels-aegis-rim"]) .sl-markd
   .sentinel-record strong:first-child { font-variant-numeric: tabular-nums; color: var(--manual-copper); }
   a[id]:empty { scroll-margin-block-start: .8rem; }
   a[id]:empty + .level-h2 { margin-top: 1.2rem; }
+  p:has(> a[href="#order-start"]) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(.2rem, 1vw, .65rem);
+    a {
+      display: grid;
+      place-items: center;
+      min-height: 2.8rem;
+      border: 1px solid var(--manual-line);
+      border-radius: .3rem;
+      background: var(--manual-surface);
+      font-size: clamp(.8rem, 3.6vw, 1rem);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover, a:focus-visible { background: var(--manual-tint); border-color: var(--manual-copper); }
+  }
+  &:has(#order-start) a[href*="#rem-"] { white-space: nowrap; }
   details { background: var(--manual-surface); border-color: var(--manual-line); }
   summary { color: var(--sl-color-white); }
   table:has(th:nth-child(4)) th { min-width: 6.2rem; }
