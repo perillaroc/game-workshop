@@ -27,6 +27,8 @@
     "test:navigation": "node tests/octopath-navigation.mjs",
     "test:sky": "node tests/sky-index.mjs && node tests/sky-progress.mjs && node tests/sky-training.mjs && node tests/sky-arts.mjs && node tests/sky-collect.mjs",
     "test:sky-change": "node tests/sky-change.mjs",
+    "test:sky-publication": "node tests/guide-publication.mjs sky",
+    "test:houses-publication": "node tests/guide-publication.mjs houses",
     "test:houses": "node tests/houses-people.mjs && node tests/houses-academy.mjs && node tests/houses-orders.mjs && node tests/houses-calendar.mjs && node tests/houses-skills.mjs && node tests/houses-training.mjs",
     "test:houses-change": "node tests/houses-change.mjs",
     "test:houses-browser": "node tests/guide-migration.mjs houses && node tests/houses-roster.mjs && node tests/guide-moon.mjs && node tests/houses-walk.mjs",

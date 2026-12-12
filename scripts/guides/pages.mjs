@@ -16,7 +16,8 @@ export function pageModel(book, entry, component, group, data) {
     `<Reader game="${book.site.key}" line={${line}} version={book.version}>`,
     `  <Panel data={book.panels['${entry}']} />`, '</Reader>', '',
     '<details class="guide-original">', '<summary>完整原文、数据表与出处</summary>', '',
-    page.body, '', '</details>', '',
+    // GFM treats an unseparated source paragraph as a new table row.
+    page.body.replace(/^(\|[^\n]*\|)\n(?=[^\n|])/gm, '$1\n\n'), '', '</details>', '',
   ].join('\n');
   return { entry, from: page.from, to: page.to, route, text, sha256LF: digest(text), data };
 }
