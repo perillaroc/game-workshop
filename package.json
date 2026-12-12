@@ -26,6 +26,8 @@
     "test:companions": "node tests/octopath-companions.mjs",
     "test:navigation": "node tests/octopath-navigation.mjs",
     "handbook:import": "node scripts/octopath-handbook.mjs",
+    "sky:import": "node scripts/guides/sync.mjs sky",
+    "houses:import": "node scripts/guides/sync.mjs houses",
     "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },
   "dependencies": {

@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { guideRedirects } from './scripts/guide-redirects.mjs';
 import { syncOctopathHandbook } from './scripts/octopath-handbook.mjs';
+import { syncGuide } from './scripts/guides/sync.mjs';
 
 export default defineConfig({
   site: process.env.SITE_URL || process.env.URL || undefined,
@@ -13,12 +14,16 @@ export default defineConfig({
   redirects: guideRedirects(),
   integrations: [
     {
-      name: 'octopath-handbook-source',
+      name: 'handbook-sources',
       hooks: {
         'astro:config:setup': ({ addWatchFile, command }) => {
           if (command === 'preview') return;
           const source = syncOctopathHandbook();
           if (source) addWatchFile(source);
+          for (const key of ['sky', 'houses']) {
+            const manuscript = syncGuide(key);
+            if (manuscript) addWatchFile(manuscript);
+          }
         },
       },
     },
