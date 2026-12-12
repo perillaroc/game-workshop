@@ -1,0 +1,31 @@
+---
+interface Region { key:string; name:string; count:string; total:number; line:number; areas:string[]; warnings:string[][]; href:string }
+interface Props { data: { regions:Region[]; audit:string[]; cooking:string; books:string } }
+const { regions, audit, cooking, books } = Astro.props.data;
+---
+<section class="folio" data-focus="collect-by-region">
+  <small>宝箱核对　/　全程 {regions.at(-1)?.total} 箱</small>
+  <nav class="choices" aria-label="地区">{regions.map(r => <a data-region-link={r.key} href={'?region=' + r.key + '#collect-by-region'}>{r.name} · {r.total}</a>)}</nav>
+  {regions.map(r => <section class="folio" data-region={r.key} data-line={r.line}>
+    <h2>{r.name}</h2>
+    <p class="note">地区小计 {r.count} 箱　/　拿齐累计 {r.total} 箱</p>
+    {r.warnings.map(([title, check, missed]) => <article>
+      <h3>{title}</h3><p>{check}</p><p><strong>已经过了</strong>　{missed}</p>
+    </article>)}
+    <div class="slots">{r.areas.map(area => <span>{area}</span>)}</div>
+    <a href={r.href}>返回{r.name}整备 →</a>
+  </section>)}
+  <article data-focus="quest-audit">
+    <h3>委托还差一件 · 72／73</h3>
+    <p>{audit[0]}</p>
+    <details><summary>展开庆典的回报时点（结局提示）</summary><p>庆典开始后{audit[1]}</p></details>
+  </article>
+  <nav class="choices"><a href={cooking}>料理</a><a href={books}>小说与兑换</a><a href="#clear-save">通关存档</a></nav>
+</section>
+<script>
+  const options = Array.from(document.querySelectorAll<HTMLElement>('[data-region]'));
+  const choice = new URLSearchParams(location.search).get('region');
+  const active = options.find(r => r.dataset.region === choice) ?? options[0];
+  for (const r of options) r.hidden = r !== active;
+  document.querySelector('[data-region-link="' + active.dataset.region + '"]')?.setAttribute('aria-current', 'true');
+</script>

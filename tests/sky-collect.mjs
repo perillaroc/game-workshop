@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { importSky } from '../scripts/guides/source.mjs';
+import { itinerary } from '../scripts/guides/itinerary.mjs';
+import { collectionPage } from '../scripts/guides/collect.mjs';
+const book = importSky();
+const { regions, audit } = collectionPage(book, itinerary(book)).data;
+assert.deepEqual(regions.map(r => +r.count), [32,45,31,42,22,40]);
+assert.deepEqual(regions.map(r => r.total), [32,77,108,150,172,212]);
+assert.equal(regions.flatMap(r => r.warnings).length, 9);
+assert.match(regions[1].warnings[0][1], /废坑.+空贼堡垒/);
+assert.match(audit[0], /先看当前剧情/);
+assert.match(audit[1], /72／73.+73／73/);
+console.log('六地地图逐项求和、累计、9 处封路与委托时点通过');

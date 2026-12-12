@@ -32,7 +32,7 @@ const context = (url:string) => url.replace('#', '?from=' + key + '#');
     <summary>资源、替代与离开前核对</summary>
     {notes.map(p => <p>{p}</p>)}
   </details>
-  <nav class="choices">{nearby.map(l => <a href={l.href}>{l.label}</a>)}</nav>
+  <nav class="choices">{nearby.map(l => <a href={l.href.replace('#collect-by-region', '?region=' + key + '#collect-by-region')}>{l.label}</a>)}</nav>
   <details>
     <summary>全部备选路线 · {options.length} 条</summary>
     {options.map(o => <p><a data-option={o.id} data-origin href={context(o.href)}>{o.name} · {o.label}</a></p>)}
