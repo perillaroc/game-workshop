@@ -108,12 +108,8 @@ training-navigation[data-has-source] [data-return]::before { content: '←'; mar
 }
 @media (max-width: 35rem) {
   html:has(.handbook-heading) {
-    --sl-nav-gap: .5rem;
     --sl-mobile-toc-height: 2.75rem;
-    .site-title { gap: .4rem; font-size: 1.1rem; }
-    .site-title span { text-overflow: ellipsis; }
-    workshop-search .trigger { width: 2.75rem; min-height: 2.75rem; }
-    workshop-search .trigger span { display: none; }
+    .site-title { gap: .4rem; }
     .content-panel:first-child { padding-block: .9rem .75rem; }
     .sl-markdown-content .level-h2 { margin-top: .95rem; }
   }

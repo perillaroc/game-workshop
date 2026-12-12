@@ -58,11 +58,16 @@ try {
   }
   const tide = chapter('tide-atlas', 'survey/harbor');
   const ember = chapter('ember-relay', 'trail/lanterns');
-  const picker = page.getByRole('combobox', { name: '选择主题' });
-  async function expectTheme(theme, preference = 'auto') {
+  const themeButton = page.getByRole('button', { name: '深色模式', exact: true });
+  async function expectTheme(theme) {
     await page.locator('html[data-theme="' + theme + '"]').waitFor({ state: 'attached' });
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), theme);
-    assert.equal(await picker.inputValue(), preference);
+    assert.equal(await page.getByRole('combobox', { name: '选择主题', includeHidden: true }).count(), 0);
+    assert.equal(await page.getByText('跟随系统', { exact: true }).count(), 0);
+    assert.equal(await themeButton.getAttribute('aria-pressed'), String(theme === 'dark'));
+    assert.equal(await themeButton.getAttribute('title'), theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+    const icon = theme === 'dark' ? 'sun' : 'moon';
+    assert(await themeButton.locator('svg:visible').evaluate((svg, name) => svg.classList.contains(name), icon));
   }
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
@@ -72,17 +77,22 @@ try {
   await page.emulateMedia({ colorScheme: 'light' });
   await expectTheme('light');
   assert.notEqual(await background(), dark);
-  await picker.selectOption('dark');
+  await themeButton.click();
+  await expectTheme('dark');
   assert.equal(await background(), dark);
   await page.reload();
-  await expectTheme('dark', 'dark');
+  await expectTheme('dark');
   await page.goto(tide);
-  await expectTheme('dark', 'dark');
-  await picker.selectOption('light');
+  await expectTheme('dark');
+  await themeButton.press('Space');
+  await expectTheme('light');
   await page.emulateMedia({ colorScheme: 'dark' });
+  await expectTheme('dark');
+  await themeButton.click();
+  await expectTheme('light');
   await page.goto('/tools/tide-ruler/');
-  await expectTheme('light', 'light');
-  await picker.selectOption('auto');
+  await expectTheme('light');
+  await themeButton.click();
   await expectTheme('dark');
   await page.goto('/games/tide-atlas/');
   await expectTheme('dark');
@@ -117,11 +127,13 @@ try {
     await page.goto(url);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow on ' + url);
   }
+  await themeButton.click();
+  await expectTheme('dark');
   await page.locator('button[popovertarget="starlight__sidebar"]').click();
   assert.ok(await page.locator('#starlight__sidebar a[aria-current="page"]').isVisible());
-  await picker.selectOption('dark');
+  assert.equal(await themeButton.count(), 1);
   await page.goto('/');
-  await expectTheme('dark', 'dark');
+  await expectTheme('dark');
   assert.equal((await page.request.get('/a-missing-chapter/')).status(), 404);
   assert.deepEqual(errors, []);
   console.log('Mobile layout, deep URLs and 404 passed.');

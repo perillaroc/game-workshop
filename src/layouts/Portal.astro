@@ -2,7 +2,7 @@
 import Brand from '../components/Brand.astro';
 import Search from '../components/Search.astro';
 import ThemeProvider from '../components/ThemeProvider.astro';
-import ThemeSelect from '../components/ThemeSelect.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/portal.css';
 
 interface Props {
@@ -50,7 +50,7 @@ const nav = [
         </nav>
         <div class="header-tools">
           <Search gameId={gameId} />
-          <ThemeSelect />
+          <ThemeToggle />
         </div>
       </div>
     </header>

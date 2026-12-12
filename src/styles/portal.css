@@ -174,12 +174,10 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .tool-columns { grid-template-columns: 1fr; }
 }
 @media (max-width: 660px) {
-  .masthead-inner { display: grid; grid-template-columns: auto 1fr auto; gap: 0 8px; padding-top: 12px; }
-  .masthead-inner .workshop-brand { grid-column: 1 / 3; grid-row: 1; justify-self: start; }
-  .header-tools { display: contents; }
-  .header-tools workshop-search { grid-column: 3; grid-row: 1; justify-self: end; }
-  .header-tools .theme-select { grid-column: 2 / -1; grid-row: 2; justify-self: end; }
-  .site-nav { grid-column: 1; grid-row: 2; gap: 22px; }
+  .masthead-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding-top: 8px; }
+  .masthead-inner .workshop-brand { justify-self: start; }
+  .header-tools { grid-column: 2; grid-row: 1; gap: 0; }
+  .site-nav { grid-column: 1 / -1; grid-row: 2; gap: 22px; }
   .site-nav a { padding: 8px 2px; font-size: 13px; }
 }
 @media (max-width: 575px) {
@@ -197,18 +195,21 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .empty-state { gap: 12px; }
   .tool-facts { padding: 18px; }
 }
+@media (max-width: 390px) {
+  .header-tools .trigger { width: 2.75rem; min-height: 2.75rem; }
+  .header-tools .trigger span { display: none; }
+}
 @media (max-width: 365px) {
   .hero-break { display: none; }
   .hero-copy { padding-inline: 18px; }
   .footer-inner { flex-wrap: wrap; justify-content: start; align-content: center; padding: 12px 0; gap: 5px 14px; }
 }
-@media (max-width: 340px) {
-  .header-tools .trigger { width: 2.75rem; }
-  .header-tools .trigger span { display: none; }
+@media (max-width: 350px) {
+  .masthead-inner .workshop-brand { gap: 6px; }
+  .masthead-inner .workshop-brand strong { font-size: 19px; }
+  .masthead-inner .brand-cn { font-size: 12px; }
 }
-@media (max-width: 305px) {
+@media (max-width: 319px) {
   .masthead-inner .brand-cn { display: none; }
-  .site-nav { gap: 9px; }
-  .site-nav a { padding-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

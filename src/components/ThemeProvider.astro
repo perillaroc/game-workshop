@@ -5,38 +5,46 @@
   (() => {
     const key = 'starlight-theme';
     const system = matchMedia('(prefers-color-scheme: dark)');
+    const systemTheme = () => system.matches ? 'dark' : 'light';
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    let preference = 'auto';
+    let preference = null;
 
-    function apply(value) {
-      preference = value === 'light' || value === 'dark' ? value : 'auto';
-      const theme = preference === 'auto' ? (system.matches ? 'dark' : 'light') : preference;
+    function apply() {
+      const theme = preference ?? systemTheme();
       document.documentElement.dataset.theme = theme;
       themeColor.content = theme === 'dark' ? '#172620' : '#f8f6ee';
-      document.querySelectorAll('select[data-theme-select]').forEach(select => {
-        select.value = preference;
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+        button.setAttribute('aria-pressed', String(theme === 'dark'));
+        button.title = theme === 'dark' ? '切换到浅色模式' : '切换到深色模式';
       });
     }
 
     function restore() {
-      let value = preference;
-      try { value = localStorage.getItem(key); }
-      catch { /* Keep the in-page preference when storage is blocked. */ }
-      apply(value);
+      try {
+        const value = localStorage.getItem(key);
+        preference = value === 'light' || value === 'dark' ? value : null;
+      } catch { /* Keep the in-page preference when storage is blocked. */ }
+      apply();
+    }
+
+    function toggle() {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      // Switching back to the system color resumes automatic updates.
+      preference = next === systemTheme() ? null : next;
+      apply();
+      try {
+        if (preference) localStorage.setItem(key, preference);
+        else localStorage.removeItem(key);
+      } catch { /* The selection still works on this page when storage is blocked. */ }
     }
 
     restore();
-    document.addEventListener('DOMContentLoaded', () => apply(preference));
-    document.addEventListener('change', event => {
-      if (!(event.target instanceof HTMLSelectElement) || !event.target.hasAttribute('data-theme-select')) return;
-      apply(event.target.value);
-      try {
-        if (preference === 'auto') localStorage.removeItem(key);
-        else localStorage.setItem(key, preference);
-      } catch { /* The selection still works on this page when storage is blocked. */ }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => button.addEventListener('click', toggle));
+      apply();
     });
     system.addEventListener('change', () => {
-      if (preference === 'auto') apply('auto');
+      if (!preference) apply();
     });
     window.addEventListener('storage', event => {
       if (event.key === key || event.key === null) restore();

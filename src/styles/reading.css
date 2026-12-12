@@ -27,6 +27,24 @@
 .sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; }
 .sl-markdown-content :is(pre, img) { max-width: 100%; }
 
+/* Keep theme switching next to search on phones, outside the chapter menu. */
+@media (width < 50rem) {
+  .header .right-group { display: flex; }
+  .header .social-icons:empty, .mobile-preferences .theme-toggle { display: none; }
+  .header .title-wrapper { margin-inline-end: auto; }
+  .site-title span { text-overflow: ellipsis; }
+}
+@media (max-width: 35rem) {
+  :root { --sl-nav-gap: .25rem; }
+  .site-title { font-size: clamp(.9375rem, 4.25vw, 1.1rem); }
+  workshop-search .trigger { width: 2.75rem; min-height: 2.75rem; }
+  workshop-search .trigger span { display: none; }
+}
+@media (max-width: 22rem) {
+  .site-title::before { display: none; }
+  .site-title span { white-space: normal; text-wrap: balance; line-height: 1.2; }
+}
+
 @media (max-width: 48rem) {
   /* Keep party and equipment columns readable in the Octopath guide. */
   html:has(meta[data-pagefind-filter][content="octopath-traveler-0"]) .sl-markdown-content table:has(thead th:nth-child(4)) {

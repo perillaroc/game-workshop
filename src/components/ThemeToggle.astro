@@ -1,0 +1,20 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle data-pagefind-ignore aria-label="深色模式">
+  <Icon name="moon" class="moon" size="1.25rem" />
+  <Icon name="sun" class="sun" size="1.25rem" />
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem;
+    padding: 0; border: 0; border-radius: 50%; color: inherit; background: transparent; cursor: pointer;
+  }
+  .theme-toggle:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+  .theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  :global(html[data-theme='light']) .theme-toggle :global(.sun),
+  :global(html[data-theme='dark']) .theme-toggle :global(.moon) { display: none; }
+  @media (scripting: none) { .theme-toggle { display: none; } }
+</style>
