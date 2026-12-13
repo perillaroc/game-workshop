@@ -39,7 +39,7 @@ export function syncAzuma({ base = root, env = process.env, mode, afterWrite, ex
   return withWriter(manifest, () => {
     // Always undo an interrupted transaction first, using the code-owned allow-list.
     transaction(base, site, null, allowed);
-    const prev = existsSync(manifest) ? verify(JSON.parse(read(manifest))) : undefined;
+    const prev = existsSync(manifest) ? verify(JSON.parse(read(manifest)), mode === 'source') : undefined;
     assert(prev || mode !== 'snapshot', '缺少龙之天地快照，首次使用请运行 pnpm azuma:import');
     const current = new Map();
     for (const name of managed) {

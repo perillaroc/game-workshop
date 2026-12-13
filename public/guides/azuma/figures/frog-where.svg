@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 388" width="852" height="388" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>一块蛙石和一档回礼怎样分</title>
+<rect x="0" y="0" width="852" height="388" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">一块蛙石和一档回礼怎样分</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M148 151 L305 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 151) rotate(0)" fill="#175747"/>
+<path d="M426 151 L583 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 151) rotate(0)" fill="#175747"/>
+<path d="M148 283 L305 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 283) rotate(0)" fill="#985320"/>
+<path d="M426 283 L583 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 283) rotate(0)" fill="#985320"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">查单点</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">例 · 番茄酱</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">夏蛙24</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">浅滩的大蛙石</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">献牵绊之舞</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">同时学番茄汁</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">查累计</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">例 · 草莓牛奶</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">达到50块</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">春之里绘马架旁</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">找呱太</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">核第4档配方</text>
+<text x="426" y="363" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">找一块，计一处。一次获得几张配方都只算一处。</text>
+</svg>

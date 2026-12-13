@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 520" width="852" height="520" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>差一个箱　先分清三种情况</title>
+<rect x="0" y="0" width="852" height="520" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">差一个箱　先分清三种情况</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M148 151 L305 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 151) rotate(0)" fill="#175747"/>
+<path d="M426 151 L583 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 151) rotate(0)" fill="#175747"/>
+<path d="M148 283 L305 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 283) rotate(0)" fill="#985320"/>
+<path d="M426 283 L583 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 283) rotate(0)" fill="#985320"/>
+<path d="M148 415 L305 415" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 415) rotate(0)" fill="#32538b"/>
+<path d="M426 415 L583 415" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 415) rotate(0)" fill="#32538b"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">看得见，够不到</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">先对相对高度</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">找上层起跳台</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">检查风口、挂轴或水阵</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">落在箱子所在层</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">核所得与背包</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">连图标也没有</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">查是否属于隐藏箱</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">锡杖拿在手上</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">贴近屋背或崖顶</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">先看箱，再看蝶</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">显形后蓝蝶可消失</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">想学配方</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">对照已学列表</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">查蛙石或小祠</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">也可能是累计回礼</text>
+<rect x="584" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="704" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">拿到做法后</text>
+<text x="704" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">还要准备材料</text>
+<text x="426" y="495" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">缺一个材料，先从物品名跳到没有开过的箱号。</text>
+</svg>

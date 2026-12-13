@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { stringify } from 'yaml';
+import { searchFiles, splitSearch } from './search.mjs';
 import { digest } from '../guides/files.mjs';
 import { config, docFile, edition, game, id, pages, routes, sections, v2 } from './catalog.mjs';
 
@@ -10,17 +11,21 @@ const bundles = ['names', 'map', 'party', 'food', 'village', 'skills', 'checks',
 const dataFile = name => assets + 'data/' + name + '.json';
 const figures = Object.entries(v2.chapters).flatMap(([key, p]) =>
   p.figures.map(name => (key === 'C1' ? 'choices/' : 'figures/') + name + '.svg'));
-export const managed = new Set([snapshot, registration, 'src/data/azuma/chapters.json', 'src/data/azuma/choices.json',
+export const managed = new Set([snapshot, registration, ...searchFiles, 'src/data/azuma/chapters.json', 'src/data/azuma/choices.json',
   ...pages.map(docFile), ...bundles.map(dataFile), ...[...figures, 'cover.svg'].map(f => assets + f)]);
 
 const encode = obj => JSON.stringify(obj) + '\n';
 const seal = obj => ({ ...obj, integrity: digest(JSON.stringify(obj)) });
-export function verify(manifest) {
+export function verify(manifest, updating = false) {
   assert(manifest?.schema === edition.schema && manifest?.gameId === id, '不支持的龙之天地快照版本');
   const { integrity, ...content } = manifest;
   assert.equal(seal(content).integrity, integrity, '龙之天地快照摘要错误');
   const names = Object.keys(manifest.files);
-  assert(names.length === managed.size - 1 && !names.includes(snapshot) && names.every(x => managed.has(x)),
+  const registered = new Set(names);
+  // Append-only additions can be populated during an explicit source import.
+  // Removed or unregistered files require a deliberate migration.
+  assert(!registered.has(snapshot) && names.every(x => managed.has(x)) &&
+    [...managed].every(x => x === snapshot || registered.has(x) || (updating && searchFiles.includes(x))),
     '受管清单变化，请核对新旧地址及快照');
   return manifest;
 }
@@ -135,6 +140,7 @@ export function compile(data) {
     assert(tag in lookup && alias in lookup, '异名索引缺少目标 ' + tag);
   }
   for (const [name, tag] of data.bundles.names.direct) assert(tag in lookup, '直达记录无目标 ' + name);
+  splitSearch(data.bundles, lookup).forEach((shard, i) => save(searchFiles[i], encode(shard)));
   const manifest = seal({
     schema: edition.schema, gameId: id, edition, main: sumCounts(main), choices: data.chapters.at(-1).counts,
     sources, files: Object.fromEntries([...out].map(([file, text]) => [file, digest(text)])),

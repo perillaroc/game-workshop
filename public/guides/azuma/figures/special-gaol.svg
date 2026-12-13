@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 652" width="852" height="652" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>宵暗之牢　门关上，人才能去深处</title>
+<rect x="0" y="0" width="852" height="652" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">宵暗之牢　门关上，人才能去深处</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M148 151 L305 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 151) rotate(0)" fill="#175747"/>
+<path d="M426 151 L583 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 151) rotate(0)" fill="#175747"/>
+<path d="M704 151 L704 243" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 243) rotate(90)" fill="#175747"/>
+<path d="M704 283 L547 283" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(547 283) rotate(180)" fill="#32538b"/>
+<path d="M426 283 L269 283" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 283) rotate(180)" fill="#32538b"/>
+<path d="M148 283 L148 375" stroke="#773451" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 375) rotate(90)" fill="#773451"/>
+<path d="M148 415 L305 415" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 415) rotate(0)" fill="#175747"/>
+<path d="M426 415 L583 415" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 415) rotate(0)" fill="#175747"/>
+<path d="M704 415 L704 507" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 507) rotate(90)" fill="#985320"/>
+<path d="M704 547 L547 547" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(547 547) rotate(180)" fill="#985320"/>
+<path d="M426 547 L269 547" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 547) rotate(180)" fill="#175747"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">地藏走廊</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">左后方破木箱</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">入口 A → 绿</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">圆圈白旗</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">第二道 B → 绿</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">记住齿轮位置</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">庭院 C → 绿</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">B 旁齿轮降下</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">回 B 踩齿轮</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">第一次越墙</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">内侧 D → 绿</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">米袋翻回入口</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">入口 A → 红</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">正面门关上</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">踩 A 旁齿轮</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">第二次越墙</text>
+<rect x="584" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="704" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">左后方石齿轮</text>
+<text x="704" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">别再改开关</text>
+<rect x="584" y="508" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">牢蛙03</text>
+<text x="704" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">金手镯</text>
+<rect x="306" y="508" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="426" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">木齿轮返回</text>
+<text x="426" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">米袋出暗室</text>
+<rect x="28" y="508" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">接主路③</text>
+<text x="148" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">往右再往左</text>
+<text x="426" y="627" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">只取四箱走到庭院来回传送。去深处需 A 红，B、C、D 绿。</text>
+</svg>

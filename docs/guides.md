@@ -18,6 +18,9 @@
 | 火焰纹章 风花雪月 | `pnpm houses:import` | `HOUSES_GUIDE_SOURCE` | [houses-guide.json](../src/data/houses-guide.json) |
 | 歧路旅人0 | `pnpm handbook:import` | `OCTOPATH_GUIDE_SOURCE` | [octopath-handbook.json](../src/data/octopath-handbook.json) |
 | 十三机兵防卫圈 | `pnpm sentinels:import` | `SENTINELS_GUIDE_SOURCE` | [sentinels-guide.json](../src/data/sentinels-guide.json) |
+| 符文工房 龙之天地 | `pnpm azuma:import` | `AZUMA_GUIDE_SOURCE` | [分章与资源清单](../src/data/azuma/manifest.json) |
+
+[龙之天地维护与验收](azuma.md)说明多文件导入、独立构建和旧版手账编号的处理。该作默认验证仓库快照，导入时使用整个游戏项目目录。
 
 [《空之轨迹》和《风花雪月》](../scripts/guides/files.mjs)以及[《歧路旅人0》](../scripts/octopath-handbook.mjs)的导入脚本默认从 `../../games/` 读取原稿，路径相对于仓库根目录。原稿在其他位置时，将对应的环境变量设为文件的绝对路径。导入生成的 MDX 章节和 JSON 快照应一同提交。
 

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 652" width="852" height="652" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>宿愿之洞　哪些路今天可以跳过</title>
+<rect x="0" y="0" width="852" height="652" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">宿愿之洞　哪些路今天可以跳过</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M148 151 L305 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 151) rotate(0)" fill="#175747"/>
+<path d="M426 151 L583 151" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 151) rotate(0)" fill="#985320"/>
+<path d="M426 151 L426 243" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 243) rotate(90)" fill="#175747"/>
+<path d="M426 283 L269 283" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 283) rotate(180)" fill="#175747"/>
+<path d="M148 283 L148 375" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 375) rotate(90)" fill="#985320"/>
+<path d="M148 283 L341.75757575757575 375" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(341.75757575757575 375) rotate(25.399309570776808)" fill="#175747"/>
+<path d="M426 415 L583 415" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 415) rotate(0)" fill="#175747"/>
+<path d="M704 415 L704 507" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 507) rotate(90)" fill="#175747"/>
+<path d="M704 547 L547 547" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(547 547) rotate(180)" fill="#175747"/>
+<path d="M426 547 L269 547" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 547) rotate(180)" fill="#175747"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">夏村东口</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">沿海边标记前进</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">亭子、吊桥</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">确认追踪宿愿之洞</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">饭团营地</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">吊桥西南，可回访</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">宿愿之洞门口</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">开龙神像，查祠堂</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">洞内邪秽</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">近处与远处分开处理</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">火台小室</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">找可点亮的台座</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">营火之后</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">亡灵骑战武者</text>
+<rect x="584" y="376" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">春村铁匠</text>
+<text x="704" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">办完剧情再返夏村</text>
+<rect x="584" y="508" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">夏神神社</text>
+<text x="704" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">18 至 21 时</text>
+<rect x="306" y="508" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">海边清场</text>
+<text x="426" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">回村找草津、翡翠</text>
+<rect x="28" y="508" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">夏村开拓区</text>
+<text x="148" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">两店两旗，报告祭</text>
+<text x="426" y="627" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">按事件顺序示意。火台小室不计主线完成条件，远处净化先检查神器。</text>
+</svg>

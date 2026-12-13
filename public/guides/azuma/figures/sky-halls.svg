@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 622" width="820" height="622" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">四殿做完后，看地面三处等级</title><desc id="d">空中四座殿、地面三村等级，进度分开查。</desc>
+<rect width="820" height="622" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">四殿做完后，看地面三处等级</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">空中四座殿、地面三村等级，进度分开查。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">夏村</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">冬村睡醒后，找祭开候补</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">同伴最多六名，场上三名，先在村内排好。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">上空</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">春鼓 · 夏剑 · 秋扇 · 冬伞</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">清场后走到中央再舞，逐个查任务勾选。</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#f5e6ec"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#82334d"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">结界外</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#82334d">从春殿附近朝北飞，等画面切换</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">回村到龙神社睡觉。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">茶屋</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">春村 6–22 时，三个议题各谈一次</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">谈完结束会议，核夏、秋、冬各村的显示等级。</text>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">冬村</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">三村都到 3 级后找吹雪</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">学必胜之舞 → 龙神社过夜 → 找村雨。</text>
+</svg>

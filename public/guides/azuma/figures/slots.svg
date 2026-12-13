@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 720" width="820" height="720" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">外出轮换　先记位置，再背名字</title><desc id="d">以 T01 为例　主角另计。仅适用于六人齐全、自由轮换的阶段。</desc>
+<rect width="820" height="720" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">外出轮换　先记位置，再背名字</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">以 T01 为例　主角另计。仅适用于六人齐全、自由轮换的阶段。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">出村</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">① 伊吕波　② 丽日　③ 村雨</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">后排依次是 ④ 萨扎、⑤ 玛罗、⑥ 吹雪。</text>
+<path d="M84 197 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">转 1</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">② 丽日　③ 村雨　④ 萨扎</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">引敌位接班，回复位仍是丽日。</text>
+<path d="M84 295 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">转 2</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">③ 村雨　④ 萨扎　⑤ 玛罗</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">回复位接班，留意玛罗的削弱对象。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">转 3</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">④ 萨扎　⑤ 玛罗　⑥ 吹雪</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">开场三人全部离场，自己补主要伤害。</text>
+<path d="M84 491 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">转 4</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">⑤ 玛罗　⑥ 吹雪　① 伊吕波</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">伊吕波回来，丽日仍在等。</text>
+<path d="M84 589 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="606" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="620" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="658" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">转 5</text>
+<text x="166" y="640" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">⑥ 吹雪　① 伊吕波　② 丽日</text>
+<text x="166" y="672" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">丽日回来，再转一次恢复初始三人。</text>
+</svg>

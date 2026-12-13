@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 720" width="820" height="720" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">冬之里  /  先找现在亮着的目标</title><desc id="d">同一把伞在桥边横渡，在西侧借风登高。路线示意，不按比例。</desc>
+<rect width="820" height="720" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">冬之里  /  先找现在亮着的目标</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">同一把伞在桥边横渡，在西侧借风登高。路线示意，不按比例。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">冬 01</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">村内问渡濑 → 西侧瀑布下</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">钓上一条 → 沿路返回 → 渡濑家 → 龙神社睡觉</text>
+<path d="M84 197 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">冬 02</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">有伞后再问话 → 三处水面</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">每次调查都对照任务标志。跨断桥时走冬 03</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">冬 03</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">断桥边起跳 → 伞滑翔 → 对岸</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">这是横渡。差一个调查点就回到上行查余下标志</text>
+<path d="M84 393 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">冬 04</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">听到呼声 → 西侧龙神像 → 上升风</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">这是登高。飞到上层找渡濑，净化后进入雪狼岳</text>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">岳 01</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">山道向北 → 广场 → 白狼</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">回冬村龙神社，完成勾玉教学。东侧滑翔另走</text>
+<path d="M84 589 h12 l-6 10Z" fill="#87421d"/>
+<rect x="22" y="606" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="620" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="658" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">村内</text>
+<text x="166" y="640" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">三件放在冬村 → 报告吹雪</text>
+<text x="166" y="672" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">确认渔业与比赛提示，睡觉后去夏村见祭</text>
+</svg>

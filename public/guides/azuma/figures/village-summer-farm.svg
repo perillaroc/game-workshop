@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="2292" viewBox="0 0 1024 2292" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">夏之里　·　生产布局</title><desc id="d">5 级参考　实住 14 人　住房 16 床　岗位 10　设施 7　摆设 3</desc><rect width="1024" height="2292" fill="#FBF8EE"/>
+<rect x="0" y="0" width="1024" height="126" rx="0" fill="#143C42" stroke="none" stroke-width="1"/>
+<text x="38" y="51" font-size="36" font-weight="700" text-anchor="start" fill="#FFF9EB">夏之里　·　生产布局</text>
+<text x="988" y="52" font-size="22" font-weight="500" text-anchor="end" fill="#D2E8E2">方格规划  /  非实测</text>
+<text x="39" y="98" font-size="24" font-weight="500" text-anchor="start" fill="#E3F2E8">5 级参考　实住 14 人　住房 16 床　岗位 10　设施 7　摆设 3</text>
+<rect x="38" y="153" width="28" height="24" rx="5" fill="#F6DEB6" stroke="#93501B" stroke-width="1"/>
+<text x="78" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#93501B">住房</text>
+<rect x="176" y="153" width="28" height="24" rx="5" fill="#F3D5D4" stroke="#953E46" stroke-width="1"/>
+<text x="216" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#953E46">店铺</text>
+<rect x="314" y="153" width="28" height="24" rx="5" fill="#D8E8F9" stroke="#265373" stroke-width="1"/>
+<text x="354" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#265373">设施</text>
+<rect x="452" y="153" width="28" height="24" rx="5" fill="#EFE0F6" stroke="#744581" stroke-width="1"/>
+<text x="492" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#744581">摆设</text>
+<rect x="590" y="153" width="28" height="24" rx="5" fill="#D3E8CC" stroke="#38613A" stroke-width="1"/>
+<text x="630" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#38613A">田地</text>
+<rect x="728" y="153" width="28" height="24" rx="5" fill="#D7F0EE" stroke="#246C71" stroke-width="1"/>
+<text x="768" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#246C71">水田</text>
+<rect x="866" y="153" width="28" height="24" rx="5" fill="#62B3C5" stroke="#133D60" stroke-width="1"/>
+<text x="906" y="174" font-size="22" font-weight="700" text-anchor="start" fill="#133D60">水渠</text>
+<rect x="32" y="210" width="960" height="56" rx="9" fill="#EEF0E7" stroke="none" stroke-width="1"/>
+<text x="56" y="247" font-size="26" font-weight="700" text-anchor="start" fill="#20363B">A 地　20 × 13 格</text>
+<text x="970" y="246" font-size="21" font-weight="500" text-anchor="end" fill="#425C59">预留 101 格　·　下方省略 1 行空地</text>
+<rect x="70" y="310" width="880" height="528" rx="1" fill="#FFFDF7" stroke="#A4B5AF" stroke-width="2"/>
+<text x="92.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">1</text>
+<path d="M114 310v528" stroke="#D0D8D0"/>
+<text x="136.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">2</text>
+<path d="M158 310v528" stroke="#D0D8D0"/>
+<text x="180.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">3</text>
+<path d="M202 310v528" stroke="#D0D8D0"/>
+<text x="224.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">4</text>
+<path d="M246 310v528" stroke="#D0D8D0"/>
+<text x="268.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">5</text>
+<path d="M290 310v528" stroke="#D0D8D0"/>
+<text x="312.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">6</text>
+<path d="M334 310v528" stroke="#D0D8D0"/>
+<text x="356.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">7</text>
+<path d="M378 310v528" stroke="#D0D8D0"/>
+<text x="400.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">8</text>
+<path d="M422 310v528" stroke="#D0D8D0"/>
+<text x="444.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">9</text>
+<path d="M466 310v528" stroke="#D0D8D0"/>
+<text x="488.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">10</text>
+<path d="M510 310v528" stroke="#D0D8D0"/>
+<text x="532.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">11</text>
+<path d="M554 310v528" stroke="#D0D8D0"/>
+<text x="576.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">12</text>
+<path d="M598 310v528" stroke="#D0D8D0"/>
+<text x="620.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">13</text>
+<path d="M642 310v528" stroke="#D0D8D0"/>
+<text x="664.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">14</text>
+<path d="M686 310v528" stroke="#D0D8D0"/>
+<text x="708.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">15</text>
+<path d="M730 310v528" stroke="#D0D8D0"/>
+<text x="752.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">16</text>
+<path d="M774 310v528" stroke="#D0D8D0"/>
+<text x="796.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">17</text>
+<path d="M818 310v528" stroke="#D0D8D0"/>
+<text x="840.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">18</text>
+<path d="M862 310v528" stroke="#D0D8D0"/>
+<text x="884.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">19</text>
+<path d="M906 310v528" stroke="#D0D8D0"/>
+<text x="928.0" y="299" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">20</text>
+<text x="53" y="339" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">1</text>
+<path d="M70 354h880" stroke="#D0D8D0"/>
+<text x="53" y="383" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">2</text>
+<path d="M70 398h880" stroke="#D0D8D0"/>
+<text x="53" y="427" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">3</text>
+<path d="M70 442h880" stroke="#D0D8D0"/>
+<text x="53" y="471" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">4</text>
+<path d="M70 486h880" stroke="#D0D8D0"/>
+<text x="53" y="515" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">5</text>
+<path d="M70 530h880" stroke="#D0D8D0"/>
+<text x="53" y="559" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">6</text>
+<path d="M70 574h880" stroke="#D0D8D0"/>
+<text x="53" y="603" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">7</text>
+<path d="M70 618h880" stroke="#D0D8D0"/>
+<text x="53" y="647" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">8</text>
+<path d="M70 662h880" stroke="#D0D8D0"/>
+<text x="53" y="691" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">9</text>
+<path d="M70 706h880" stroke="#D0D8D0"/>
+<text x="53" y="735" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">10</text>
+<path d="M70 750h880" stroke="#D0D8D0"/>
+<text x="53" y="779" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">11</text>
+<path d="M70 794h880" stroke="#D0D8D0"/>
+<text x="53" y="823" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">12</text>
+<g><title>茶屋　列2 行2　预留6×5</title>
+<rect x="116" y="356" width="260" height="216" rx="6" fill="#F3D5D4" stroke="#953E46" stroke-width="2"/>
+<text x="246.0" y="460.0" font-size="27" font-weight="700" text-anchor="middle" fill="#953E46">茶屋</text>
+<text x="246.0" y="489.0" font-size="19" font-weight="500" text-anchor="middle" fill="#953E46">6×5</text>
+</g>
+<g><title>杂货店　列9 行2　预留4×4</title>
+<rect x="424" y="356" width="172" height="172" rx="6" fill="#F3D5D4" stroke="#953E46" stroke-width="2"/>
+<text x="510.0" y="438.0" font-size="27" font-weight="700" text-anchor="middle" fill="#953E46">杂货店</text>
+<text x="510.0" y="467.0" font-size="19" font-weight="500" text-anchor="middle" fill="#953E46">4×4</text>
+</g>
+<g><title>碧海旗　列2 行8　预留1×1</title>
+<rect x="116" y="620" width="40" height="40" rx="6" fill="#EFE0F6" stroke="#744581" stroke-width="2"/>
+<text x="136.0" y="648.0" font-size="23" font-weight="700" text-anchor="middle" fill="#744581">1</text>
+</g>
+<g><title>碧海旗　列7 行8　预留1×1</title>
+<rect x="336" y="620" width="40" height="40" rx="6" fill="#EFE0F6" stroke="#744581" stroke-width="2"/>
+<text x="356.0" y="648.0" font-size="23" font-weight="700" text-anchor="middle" fill="#744581">1</text>
+</g>
+<g><title>朴素民居　列14 行2　预留6×3</title>
+<rect x="644" y="356" width="260" height="128" rx="6" fill="#F6DEB6" stroke="#93501B" stroke-width="2"/>
+<text x="774.0" y="416.0" font-size="27" font-weight="700" text-anchor="middle" fill="#93501B">朴素民居</text>
+<text x="774.0" y="445.0" font-size="19" font-weight="500" text-anchor="middle" fill="#93501B">6×3</text>
+</g>
+<g><title>朴素民居　列14 行7　预留6×3</title>
+<rect x="644" y="576" width="260" height="128" rx="6" fill="#F6DEB6" stroke="#93501B" stroke-width="2"/>
+<text x="774.0" y="636.0" font-size="27" font-weight="700" text-anchor="middle" fill="#93501B">朴素民居</text>
+<text x="774.0" y="665.0" font-size="19" font-weight="500" text-anchor="middle" fill="#93501B">6×3</text>
+</g>
+<g><title>简陋民居　列9 行7　预留4×3</title>
+<rect x="424" y="576" width="172" height="128" rx="6" fill="#F6DEB6" stroke="#93501B" stroke-width="2"/>
+<text x="510.0" y="636.0" font-size="27" font-weight="700" text-anchor="middle" fill="#93501B">简陋民居</text>
+<text x="510.0" y="665.0" font-size="19" font-weight="500" text-anchor="middle" fill="#93501B">4×3</text>
+</g>
+<g><title>夏季落叶　列14 行11　预留1×1</title>
+<rect x="644" y="752" width="40" height="40" rx="6" fill="#EFE0F6" stroke="#744581" stroke-width="2"/>
+<text x="664.0" y="780.0" font-size="23" font-weight="700" text-anchor="middle" fill="#744581">2</text>
+</g>
+<g><title>面包店街摊　列2 行10　预留2×2</title>
+<rect x="116" y="708" width="84" height="84" rx="6" fill="#F3D5D4" stroke="#953E46" stroke-width="2"/>
+<text x="158.0" y="746.0" font-size="25" font-weight="700" text-anchor="middle" fill="#953E46">面包摊</text>
+<text x="158.0" y="775.0" font-size="19" font-weight="500" text-anchor="middle" fill="#953E46">2×2</text>
+</g>
+<rect x="62" y="853" width="34" height="33" rx="7" fill="#EFE0F6" stroke="#744581" stroke-width="1"/>
+<text x="79" y="877" font-size="20" font-weight="700" text-anchor="middle" fill="#744581">1</text>
+<text x="105" y="877" font-size="22" font-weight="500" text-anchor="start" fill="#20363B">碧海旗</text>
+<rect x="297" y="853" width="34" height="33" rx="7" fill="#EFE0F6" stroke="#744581" stroke-width="1"/>
+<text x="314" y="877" font-size="20" font-weight="700" text-anchor="middle" fill="#744581">2</text>
+<text x="340" y="877" font-size="22" font-weight="500" text-anchor="start" fill="#20363B">夏季落叶</text>
+<rect x="32" y="920" width="960" height="56" rx="9" fill="#EEF0E7" stroke="none" stroke-width="1"/>
+<text x="56" y="957" font-size="26" font-weight="700" text-anchor="start" fill="#20363B">B 地　20 × 8 格</text>
+<text x="970" y="956" font-size="21" font-weight="500" text-anchor="end" fill="#425C59">预留 69 格　·　下方省略 1 行空地</text>
+<rect x="70" y="1020" width="880" height="308" rx="1" fill="#FFFDF7" stroke="#A4B5AF" stroke-width="2"/>
+<text x="92.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">1</text>
+<path d="M114 1020v308" stroke="#D0D8D0"/>
+<text x="136.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">2</text>
+<path d="M158 1020v308" stroke="#D0D8D0"/>
+<text x="180.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">3</text>
+<path d="M202 1020v308" stroke="#D0D8D0"/>
+<text x="224.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">4</text>
+<path d="M246 1020v308" stroke="#D0D8D0"/>
+<text x="268.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">5</text>
+<path d="M290 1020v308" stroke="#D0D8D0"/>
+<text x="312.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">6</text>
+<path d="M334 1020v308" stroke="#D0D8D0"/>
+<text x="356.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">7</text>
+<path d="M378 1020v308" stroke="#D0D8D0"/>
+<text x="400.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">8</text>
+<path d="M422 1020v308" stroke="#D0D8D0"/>
+<text x="444.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">9</text>
+<path d="M466 1020v308" stroke="#D0D8D0"/>
+<text x="488.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">10</text>
+<path d="M510 1020v308" stroke="#D0D8D0"/>
+<text x="532.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">11</text>
+<path d="M554 1020v308" stroke="#D0D8D0"/>
+<text x="576.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">12</text>
+<path d="M598 1020v308" stroke="#D0D8D0"/>
+<text x="620.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">13</text>
+<path d="M642 1020v308" stroke="#D0D8D0"/>
+<text x="664.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">14</text>
+<path d="M686 1020v308" stroke="#D0D8D0"/>
+<text x="708.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">15</text>
+<path d="M730 1020v308" stroke="#D0D8D0"/>
+<text x="752.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">16</text>
+<path d="M774 1020v308" stroke="#D0D8D0"/>
+<text x="796.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">17</text>
+<path d="M818 1020v308" stroke="#D0D8D0"/>
+<text x="840.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">18</text>
+<path d="M862 1020v308" stroke="#D0D8D0"/>
+<text x="884.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">19</text>
+<path d="M906 1020v308" stroke="#D0D8D0"/>
+<text x="928.0" y="1009" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">20</text>
+<text x="53" y="1049" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">1</text>
+<path d="M70 1064h880" stroke="#D0D8D0"/>
+<text x="53" y="1093" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">2</text>
+<path d="M70 1108h880" stroke="#D0D8D0"/>
+<text x="53" y="1137" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">3</text>
+<path d="M70 1152h880" stroke="#D0D8D0"/>
+<text x="53" y="1181" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">4</text>
+<path d="M70 1196h880" stroke="#D0D8D0"/>
+<text x="53" y="1225" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">5</text>
+<path d="M70 1240h880" stroke="#D0D8D0"/>
+<text x="53" y="1269" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">6</text>
+<path d="M70 1284h880" stroke="#D0D8D0"/>
+<text x="53" y="1313" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">7</text>
+<g><title>田地　列2 行2　预留6×5</title>
+<rect x="116" y="1066" width="260" height="216" rx="6" fill="#D3E8CC" stroke="#38613A" stroke-width="2"/>
+<path d="M158 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M202 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M246 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M290 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M334 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M119 1108h254" stroke="#38613A" opacity=".24"/>
+<path d="M119 1152h254" stroke="#38613A" opacity=".24"/>
+<path d="M119 1196h254" stroke="#38613A" opacity=".24"/>
+<path d="M119 1240h254" stroke="#38613A" opacity=".24"/>
+<text x="246.0" y="1170.0" font-size="27" font-weight="700" text-anchor="middle" fill="#38613A">田地</text>
+<text x="246.0" y="1199.0" font-size="19" font-weight="500" text-anchor="middle" fill="#38613A">6×5</text>
+</g>
+<g><title>田地　列9 行2　预留6×5</title>
+<rect x="424" y="1066" width="260" height="216" rx="6" fill="#D3E8CC" stroke="#38613A" stroke-width="2"/>
+<path d="M466 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M510 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M554 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M598 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M642 1069v210" stroke="#38613A" opacity=".24"/>
+<path d="M427 1108h254" stroke="#38613A" opacity=".24"/>
+<path d="M427 1152h254" stroke="#38613A" opacity=".24"/>
+<path d="M427 1196h254" stroke="#38613A" opacity=".24"/>
+<path d="M427 1240h254" stroke="#38613A" opacity=".24"/>
+<text x="554.0" y="1170.0" font-size="27" font-weight="700" text-anchor="middle" fill="#38613A">田地</text>
+<text x="554.0" y="1199.0" font-size="19" font-weight="500" text-anchor="middle" fill="#38613A">6×5</text>
+</g>
+<g><title>出货仓库　列16 行2　预留3×3</title>
+<rect x="732" y="1066" width="128" height="128" rx="6" fill="#D8E8F9" stroke="#265373" stroke-width="2"/>
+<text x="796.0" y="1126.0" font-size="27" font-weight="700" text-anchor="middle" fill="#265373">出货仓库</text>
+<text x="796.0" y="1155.0" font-size="19" font-weight="500" text-anchor="middle" fill="#265373">3×3</text>
+</g>
+<rect x="32" y="1374" width="960" height="56" rx="9" fill="#EEF0E7" stroke="none" stroke-width="1"/>
+<text x="56" y="1411" font-size="26" font-weight="700" text-anchor="start" fill="#20363B">C 地　8 × 20 格</text>
+<text x="970" y="1410" font-size="21" font-weight="500" text-anchor="end" fill="#425C59">预留 72 格　·　下方省略 5 行空地</text>
+<rect x="334" y="1474" width="352" height="660" rx="1" fill="#FFFDF7" stroke="#A4B5AF" stroke-width="2"/>
+<text x="356.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">1</text>
+<path d="M378 1474v660" stroke="#D0D8D0"/>
+<text x="400.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">2</text>
+<path d="M422 1474v660" stroke="#D0D8D0"/>
+<text x="444.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">3</text>
+<path d="M466 1474v660" stroke="#D0D8D0"/>
+<text x="488.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">4</text>
+<path d="M510 1474v660" stroke="#D0D8D0"/>
+<text x="532.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">5</text>
+<path d="M554 1474v660" stroke="#D0D8D0"/>
+<text x="576.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">6</text>
+<path d="M598 1474v660" stroke="#D0D8D0"/>
+<text x="620.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">7</text>
+<path d="M642 1474v660" stroke="#D0D8D0"/>
+<text x="664.0" y="1463" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">8</text>
+<text x="317" y="1503" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">1</text>
+<path d="M334 1518h352" stroke="#D0D8D0"/>
+<text x="317" y="1547" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">2</text>
+<path d="M334 1562h352" stroke="#D0D8D0"/>
+<text x="317" y="1591" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">3</text>
+<path d="M334 1606h352" stroke="#D0D8D0"/>
+<text x="317" y="1635" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">4</text>
+<path d="M334 1650h352" stroke="#D0D8D0"/>
+<text x="317" y="1679" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">5</text>
+<path d="M334 1694h352" stroke="#D0D8D0"/>
+<text x="317" y="1723" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">6</text>
+<path d="M334 1738h352" stroke="#D0D8D0"/>
+<text x="317" y="1767" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">7</text>
+<path d="M334 1782h352" stroke="#D0D8D0"/>
+<text x="317" y="1811" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">8</text>
+<path d="M334 1826h352" stroke="#D0D8D0"/>
+<text x="317" y="1855" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">9</text>
+<path d="M334 1870h352" stroke="#D0D8D0"/>
+<text x="317" y="1899" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">10</text>
+<path d="M334 1914h352" stroke="#D0D8D0"/>
+<text x="317" y="1943" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">11</text>
+<path d="M334 1958h352" stroke="#D0D8D0"/>
+<text x="317" y="1987" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">12</text>
+<path d="M334 2002h352" stroke="#D0D8D0"/>
+<text x="317" y="2031" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">13</text>
+<path d="M334 2046h352" stroke="#D0D8D0"/>
+<text x="317" y="2075" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">14</text>
+<path d="M334 2090h352" stroke="#D0D8D0"/>
+<text x="317" y="2119" font-size="19" font-weight="500" text-anchor="middle" fill="#456665">15</text>
+<g><title>田地　列2 行2　预留6×6</title>
+<rect x="380" y="1520" width="260" height="260" rx="6" fill="#D3E8CC" stroke="#38613A" stroke-width="2"/>
+<path d="M422 1523v254" stroke="#38613A" opacity=".24"/>
+<path d="M466 1523v254" stroke="#38613A" opacity=".24"/>
+<path d="M510 1523v254" stroke="#38613A" opacity=".24"/>
+<path d="M554 1523v254" stroke="#38613A" opacity=".24"/>
+<path d="M598 1523v254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1562h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1606h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1650h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1694h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1738h254" stroke="#38613A" opacity=".24"/>
+<text x="510.0" y="1646.0" font-size="27" font-weight="700" text-anchor="middle" fill="#38613A">田地</text>
+<text x="510.0" y="1675.0" font-size="19" font-weight="500" text-anchor="middle" fill="#38613A">6×6</text>
+</g>
+<g><title>田地　列2 行9　预留6×6</title>
+<rect x="380" y="1828" width="260" height="260" rx="6" fill="#D3E8CC" stroke="#38613A" stroke-width="2"/>
+<path d="M422 1831v254" stroke="#38613A" opacity=".24"/>
+<path d="M466 1831v254" stroke="#38613A" opacity=".24"/>
+<path d="M510 1831v254" stroke="#38613A" opacity=".24"/>
+<path d="M554 1831v254" stroke="#38613A" opacity=".24"/>
+<path d="M598 1831v254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1870h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1914h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 1958h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 2002h254" stroke="#38613A" opacity=".24"/>
+<path d="M383 2046h254" stroke="#38613A" opacity=".24"/>
+<text x="510.0" y="1954.0" font-size="27" font-weight="700" text-anchor="middle" fill="#38613A">田地</text>
+<text x="510.0" y="1983.0" font-size="19" font-weight="500" text-anchor="middle" fill="#38613A">6×6</text>
+</g>
+<rect x="32" y="2180" width="960" height="83" rx="10" fill="#EAF1EB" stroke="none" stroke-width="1"/>
+<text x="53" y="2213" font-size="21" font-weight="500" text-anchor="start" fill="#20363B">左上角为第 1 列、第 1 行。按同一地块内的格数读，地块之间不表示相对方位。</text>
+<text x="53" y="2243" font-size="21" font-weight="500" text-anchor="start" fill="#20363B">摆设序号按地块重排。半格占用向上取整。空白留给通道、入口和原有障碍。</text>
+</svg>

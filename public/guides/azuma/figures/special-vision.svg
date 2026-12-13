@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 520" width="852" height="520" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>樱幻异乡　一座桥分开两段林地</title>
+<rect x="0" y="0" width="852" height="520" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">樱幻异乡　一座桥分开两段林地</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M148 151 L305 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 151) rotate(0)" fill="#175747"/>
+<path d="M426 151 L583 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 151) rotate(0)" fill="#175747"/>
+<path d="M704 151 L704 243" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 243) rotate(90)" fill="#175747"/>
+<path d="M704 283 L547 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(547 283) rotate(180)" fill="#985320"/>
+<path d="M426 283 L269 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 283) rotate(180)" fill="#985320"/>
+<path d="M148 283 L148 375" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 375) rotate(90)" fill="#175747"/>
+<path d="M148 415 L305 415" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 415) rotate(0)" fill="#175747"/>
+<path d="M426 415 L583 415" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 415) rotate(0)" fill="#175747"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">入口北岔</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">莲花、照烧金枪鱼</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">第一祠与大树</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">小广场取双玉</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">破屋和桥</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">两道菜、御柱</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">桥头西岔</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">取黄核</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">广场西侧</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">楼橹、火之结晶</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">广场东北</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">六处热地、绿藤</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">清通中央</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">第二祠、双玉</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">空树与北面像</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">鬼面、泰平戒指</text>
+<rect x="584" y="376" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="704" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">北端神座</text>
+<text x="704" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">牵绊之舞</text>
+<text x="426" y="495" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">西北的藤后面是结晶。去第二祠请先清开东北一侧。</text>
+</svg>

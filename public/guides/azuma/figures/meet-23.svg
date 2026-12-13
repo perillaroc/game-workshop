@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">彼方 · 从上次完成的位置续读</title><desc id="d">数字为牵绊等级 · 约定日看任务栏 · 换日从对应提示算</desc>
+<rect width="820" height="524" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">彼方 · 从上次完成的位置续读</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">数字为牵绊等级 · 约定日看任务栏 · 换日从对应提示算</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">3</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">天之国 → 春、夏、秋三个村</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">三处帮忙的场面逐个对勾。还少一个就不算看完。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">4–6</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">两度回天之国 → 冬野外 → 春村民居</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">牵绊 5 有支援战。下一段在 10–17 时去木工铺附近。</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">7</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">天之国告白 → 首次约会去秋村口</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">都在各自约定日的 12–15 时。提前安排回复替补。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#f5e6ec"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#82334d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">8–10</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#82334d">第二次约会 → 满一天 → 第二次天岩户</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">回天之国后查第六段亲交。求婚当天集合地换到夏村。</text>
+</svg>

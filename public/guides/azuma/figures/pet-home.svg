@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 622" width="820" height="622" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">第一只水牛　交涉、入住与练级</title><desc id="d">先看目的　只交任务走前三步，想改变产物再练级</desc>
+<rect width="820" height="622" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">第一只水牛　交涉、入住与练级</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">先看目的　只交任务走前三步，想改变产物再练级</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">开门</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">打完巨岚天狗兽，回秋村接教学</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">确认牧场可用，有足够空位。备药草、杂草。</text>
+<path d="M84 197 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">交涉</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">秋野小高地找水牛哞哞</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">先跳牵绊之舞，见笑脸再完成遭遇并对话。</text>
+<path d="M84 295 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">入住</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">给喜欢的东西，成功后命名</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">查牧场名单，找小太郎交差，安排畜牧。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">带出</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">到村内换掉一个输出位，留防护与回复</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">记下水牛等级，回旧区域练。不要直接带去开荒。</text>
+<path d="M84 491 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">回村</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">撤出编队，重新查牧场名单与收取物</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">缺普通牛奶就先留低级个体。送回森林会消失。</text>
+</svg>

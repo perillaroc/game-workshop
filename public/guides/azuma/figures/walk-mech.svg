@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 916" width="852" height="916" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>机关迷宫　先分挂轴，再数四个房间</title>
+<rect x="0" y="0" width="852" height="916" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">机关迷宫　先分挂轴，再数四个房间</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M426 151 L269 150.99999999999997" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 150.99999999999997) rotate(180)" fill="#985320"/>
+<path d="M426 151 L426 243" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 243) rotate(90)" fill="#175747"/>
+<path d="M426 283 L583 283" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 283) rotate(0)" fill="#985320"/>
+<path d="M426 283 L426 375" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 375) rotate(90)" fill="#175747"/>
+<path d="M426 415 L269 415" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 415) rotate(180)" fill="#985320"/>
+<path d="M148 415 L148 507" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 507) rotate(90)" fill="#32538b"/>
+<path d="M426 415 L426 507" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 507) rotate(90)" fill="#175747"/>
+<path d="M426 547 L583 547" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 547) rotate(0)" fill="#32538b"/>
+<path d="M148 547 L148 639" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 639) rotate(90)" fill="#175747"/>
+<path d="M148 679 L148 771" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 771) rotate(90)" fill="#32538b"/>
+<path d="M704 547 L704 639" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 639) rotate(90)" fill="#175747"/>
+<path d="M704 679 L704 771" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 771) rotate(90)" fill="#175747"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">机箱04　银</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">入门破左挂轴</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">机 01　尽头</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">右挂轴通路</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">机 02　南门</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">再转北风车</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">机 03　土箱</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">从右侧跳上层</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">西侧两次献舞</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">花瓶和小祠</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">机 04　中央通道</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">北侧还有风结晶</text>
+<rect x="28" y="508" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="148" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">机 05　拉杆</text>
+<text x="148" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">西北房另拿卷轴</text>
+<rect x="306" y="508" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="426" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">中央大门</text>
+<text x="426" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">红钮四处后回来</text>
+<rect x="584" y="508" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="704" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">东侧围攻</text>
+<text x="704" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">打破南侧挂轴</text>
+<rect x="28" y="640" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="148" y="671" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">①　西南房</text>
+<text x="148" y="699" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">双风车、西侧台</text>
+<rect x="28" y="772" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="148" y="803" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">②　西房</text>
+<text x="148" y="831" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">再切拉杆、东南台</text>
+<rect x="584" y="640" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="704" y="671" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">③　东南房</text>
+<text x="704" y="699" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">西侧台绕到开关</text>
+<rect x="584" y="772" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="704" y="803" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">④　东北房</text>
+<text x="704" y="831" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">南台绕入、回中央</text>
+<text x="426" y="891" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">① 后折回拉杆房。④ 后回中央门。西北卷轴房与红钮房分别检查。</text>
+</svg>

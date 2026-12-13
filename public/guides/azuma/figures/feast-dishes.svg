@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 622" width="820" height="622" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">宴会备料　酒用生米，蛋包饭用熟饭</title><desc id="d">最后一行只在自制调料时计入，买了两份酱就不重复买番茄和盐。</desc>
+<rect width="820" height="622" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">宴会备料　酒用生米，蛋包饭用熟饭</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">最后一行只在自制调料时计入，买了两份酱就不重复买番茄和盐。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">先给魁</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">大米 1 ＋ 睡眠粉 1 → 斩蛇酒</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">亲手做酒并交付，再找丽日拿三份配方。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">丽日①</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">米饭 1 ＋ 蛋 1 ＋ 番茄酱 1 → 蛋包饭</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">米饭要自己煮，另取大米 1。</text>
+<path d="M84 295 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">丽日②</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">绞肉 1 ＋ 番茄酱 1 → 汉堡肉</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">这里要用到第二份酱。</text>
+<path d="M84 393 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">丽日③</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">牛奶 1 ＋ 小麦粉 1 ＋ 奶酪 1 → 奶汁烤菜</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">三道菜都做完，带去找丽日。</text>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">缺酱</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">番茄 2 ＋ 盐 2 → 番茄酱 2</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">只有一份缺口时，各用 1。</text>
+</svg>

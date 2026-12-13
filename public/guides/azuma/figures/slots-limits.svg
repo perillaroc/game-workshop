@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 496" width="820" height="496" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">名单受限　/　先看还能改几格</title><desc id="d">缺员、暂离和强制单人各有处理方法。主角始终单独计算。</desc>
+<rect x="0" y="0" width="820" height="496" rx="22" fill="#fcfaf2"/>
+<rect x="0" y="0" width="820" height="104" rx="22" fill="#153e41"/>
+<rect x="0" y="48" width="820" height="56" rx="0" fill="#153e41"/>
+<text x="30" y="46" font-size="32" fill="#fffdf6" font-weight="700" text-anchor="start">名单受限　/　先看还能改几格</text>
+<text x="31" y="81" font-size="21" fill="#d7eadf" font-weight="500" text-anchor="start">缺员、暂离和强制单人各有处理方法。主角始终单独计算。</text>
+<rect x="22" y="126" width="776" height="106" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="140" width="110" height="78" rx="12" fill="#1e5944"/>
+<text x="89" y="201" font-size="23" fill="white" font-weight="700" text-anchor="middle">缺员</text>
+<text x="163" y="166" font-size="25" fill="#1e5944" font-weight="700" text-anchor="start">保留引敌与回复，按实际名单换人</text>
+<text x="163" y="204" font-size="20" fill="#263f45" font-weight="500" text-anchor="start">只有四五人时先转一次，记下谁退、谁进。</text>
+<circle cx="65" cy="159" r="8" fill="white" stroke="#fff" stroke-width="2"/>
+<circle cx="89" cy="159" r="8" fill="white" stroke="#fff" stroke-width="2"/>
+<circle cx="113" cy="159" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="22" y="243" width="776" height="106" rx="12" fill="#e7edf9"/>
+<rect x="34" y="257" width="110" height="78" rx="12" fill="#324b7a"/>
+<text x="89" y="318" font-size="23" fill="white" font-weight="700" text-anchor="middle">暂离</text>
+<text x="163" y="283" font-size="25" fill="#324b7a" font-weight="700" text-anchor="start">任务带走同伴，先回村检查前后两排</text>
+<text x="163" y="321" font-size="20" fill="#263f45" font-weight="500" text-anchor="start">六神暂离查 T20。剧情另有点名，先为指定人物腾位。</text>
+<path stroke="white" stroke-width="5" fill="none" d="M80 267v20m18 0v-20"/>
+<rect x="22" y="360" width="776" height="106" rx="12" fill="#fce9d6"/>
+<rect x="34" y="374" width="110" height="78" rx="12" fill="#87421d"/>
+<text x="89" y="435" font-size="23" fill="white" font-weight="700" text-anchor="middle">单人</text>
+<text x="163" y="400" font-size="25" fill="#87421d" font-weight="700" text-anchor="start">强制独行时，提前给主角配好恢复手段</text>
+<text x="163" y="438" font-size="20" fill="#263f45" font-weight="500" text-anchor="start">进罗刹峡前检查装备与能直接吃的东西，不等队友补救。</text>
+<circle cx="89" cy="393" r="9" fill="white"/>
+</svg>

@@ -12,9 +12,9 @@
     }
   },
   "scripts": {
-    "dev": "astro dev",
-    "check": "node scripts/validate-content.mjs && astro check",
-    "build": "node scripts/validate-content.mjs && astro build && node scripts/check-output.mjs",
+    "dev": "node scripts/azuma/import.mjs --prepare && astro dev",
+    "check": "node scripts/azuma/import.mjs --prepare && node scripts/validate-content.mjs && astro check",
+    "build": "node scripts/azuma/import.mjs --prepare && node scripts/validate-content.mjs && astro build && node scripts/check-output.mjs",
     "preview": "astro preview",
     "deploy": "pnpm build && wrangler deploy",
     "demo:build": "node scripts/demo.mjs build",
@@ -49,6 +49,7 @@
     "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
     "@astrojs/starlight": "0.42.9",
     "astro": "7.4.7",
     "github-slugger": "2.0.0",

@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import { guideRedirects } from './scripts/guide-redirects.mjs';
 import { syncOctopathHandbook } from './scripts/octopath-handbook.mjs';
 import { syncGuide } from './scripts/guides/sync.mjs';
@@ -14,6 +15,7 @@ export default defineConfig({
   prerenderConflictBehavior: 'error',
   redirects: guideRedirects(),
   integrations: [
+    sitemap({ filter: url => !new URL(url).pathname.startsWith('/games/rune-factory-guardians-of-azuma/spoilers/') }),
     {
       name: 'handbook-sources',
       hooks: {

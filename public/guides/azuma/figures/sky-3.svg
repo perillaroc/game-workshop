@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="1650" viewBox="0 0 1152 1650" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>外环　同岛找物</title>
+<rect x="0" y="0" width="1152" height="1650" rx="23" fill="#f7f6eb"/>
+<text x="34" y="52" font-size="34" fill="#173e3c" text-anchor="start" font-weight="720">外环　同岛找物</text>
+<circle cx="711" cy="41" r="9" fill="#155d4c" stroke="white" stroke-width="2"/>
+<text x="729" y="48" font-size="20" fill="#3d5360" text-anchor="start" font-weight="600">蛙石</text>
+<circle cx="845" cy="41" r="9" fill="#a64814" stroke="white" stroke-width="2"/>
+<text x="863" y="48" font-size="20" fill="#3d5360" text-anchor="start" font-weight="600">宝箱</text>
+<circle cx="979" cy="41" r="9" fill="#404c97" stroke="white" stroke-width="2"/>
+<text x="997" y="48" font-size="20" fill="#3d5360" text-anchor="start" font-weight="600">小祠堂</text>
+<text x="36" y="93" font-size="19" fill="#476263" text-anchor="start" font-weight="530">上方参照北。每格只比较同一岛的点。圆点看位置，标签省略前缀「空」，编号与下表一致。</text>
+<rect x="18" y="121" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="30" y="176" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="38" y="158" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">19　瞌睡岛</text>
+<path d="M113 183 L113 421" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 242 L362 242" stroke="#bed0c6" stroke-width="1"/>
+<path d="M200 183 L200 421" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 300 L362 300" stroke="#bed0c6" stroke-width="1"/>
+<path d="M287 183 L287 421" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 358 L362 358" stroke="#bed0c6" stroke-width="1"/>
+<path d="M237 211 L275 211" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M163 388 L201 388" stroke="#155d4c" stroke-width="1.8"/>
+<circle cx="237" cy="211" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="163" cy="388" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<rect x="248" y="197" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="275" y="218" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙37</text>
+<rect x="174" y="374" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="201" y="395" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙40</text>
+<text x="36" y="459" font-size="18" fill="#476263" text-anchor="start" font-weight="600">2 点　·　高度差另查逐点表</text>
+<rect x="393" y="121" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="405" y="176" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="413" y="158" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">20　废坑岛</text>
+<text x="575" y="285" font-size="22" fill="#1a3840" text-anchor="middle" font-weight="600">顺风口上到顶部</text>
+<text x="575" y="329" font-size="19" fill="#1a3840" text-anchor="middle" font-weight="600">西北鸟居 → 金华坑道</text>
+<text x="411" y="459" font-size="18" fill="#476263" text-anchor="start" font-weight="600">无可投影点，见岛卡</text>
+<rect x="768" y="121" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="780" y="176" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="788" y="158" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">21　妖怪岛</text>
+<path d="M863 183 L863 421" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 242 L1112 242" stroke="#bed0c6" stroke-width="1"/>
+<path d="M950 183 L950 421" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 300 L1112 300" stroke="#bed0c6" stroke-width="1"/>
+<path d="M1037 183 L1037 421" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 358 L1112 358" stroke="#bed0c6" stroke-width="1"/>
+<path d="M827 310 L865 310" stroke="#a64814" stroke-width="1.8"/>
+<path d="M1074 288 L1036 288" stroke="#155d4c" stroke-width="1.8"/>
+<circle cx="827" cy="310" r="6" fill="#a64814" stroke="white" stroke-width="2"/>
+<circle cx="1074" cy="288" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<rect x="838" y="296" width="54" height="28" rx="7" fill="#a64814"/>
+<text x="865" y="317" font-size="18" fill="white" text-anchor="middle" font-weight="600">箱23</text>
+<rect x="1009" y="274" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="1036" y="295" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙42</text>
+<text x="786" y="459" font-size="18" fill="#476263" text-anchor="start" font-weight="600">2 点　·　高度差另查逐点表</text>
+<rect x="18" y="492" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="30" y="547" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="38" y="529" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">22　大寒岛</text>
+<path d="M113 554 L113 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 613 L362 613" stroke="#bed0c6" stroke-width="1"/>
+<path d="M200 554 L200 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 671 L362 671" stroke="#bed0c6" stroke-width="1"/>
+<path d="M287 554 L287 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 729 L362 729" stroke="#bed0c6" stroke-width="1"/>
+<path d="M231 759 L269 759" stroke="#a64814" stroke-width="1.8"/>
+<path d="M121 702 L159 702" stroke="#a64814" stroke-width="1.8"/>
+<path d="M279 582 L317 582" stroke="#155d4c" stroke-width="1.8"/>
+<circle cx="231" cy="759" r="6" fill="#a64814" stroke="white" stroke-width="2"/>
+<circle cx="121" cy="702" r="6" fill="#a64814" stroke="white" stroke-width="2"/>
+<circle cx="279" cy="582" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<rect x="242" y="745" width="54" height="28" rx="7" fill="#a64814"/>
+<text x="269" y="766" font-size="18" fill="white" text-anchor="middle" font-weight="600">箱31</text>
+<rect x="132" y="688" width="54" height="28" rx="7" fill="#a64814"/>
+<text x="159" y="709" font-size="18" fill="white" text-anchor="middle" font-weight="600">箱32</text>
+<rect x="290" y="568" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="317" y="589" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙24</text>
+<text x="36" y="830" font-size="18" fill="#476263" text-anchor="start" font-weight="600">3 点　·　高度差另查逐点表</text>
+<rect x="393" y="492" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="405" y="547" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="413" y="529" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">23　东三龟岛</text>
+<path d="M488 554 L488 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M413 613 L737 613" stroke="#bed0c6" stroke-width="1"/>
+<path d="M575 554 L575 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M413 671 L737 671" stroke="#bed0c6" stroke-width="1"/>
+<path d="M662 554 L662 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M413 729 L737 729" stroke="#bed0c6" stroke-width="1"/>
+<path d="M575 670 L613 670" stroke="#404c97" stroke-width="1.8"/>
+<circle cx="575" cy="670" r="6" fill="#404c97" stroke="white" stroke-width="2"/>
+<rect x="586" y="656" width="54" height="28" rx="7" fill="#404c97"/>
+<text x="613" y="677" font-size="18" fill="white" text-anchor="middle" font-weight="600">祠04</text>
+<text x="411" y="830" font-size="18" fill="#476263" text-anchor="start" font-weight="600">单点只标编号，位置见文字</text>
+<rect x="768" y="492" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="780" y="547" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="788" y="529" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">24　稻草人岛</text>
+<path d="M863 554 L863 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 613 L1112 613" stroke="#bed0c6" stroke-width="1"/>
+<path d="M950 554 L950 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 671 L1112 671" stroke="#bed0c6" stroke-width="1"/>
+<path d="M1037 554 L1037 792" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 729 L1112 729" stroke="#bed0c6" stroke-width="1"/>
+<path d="M971 623 L1009 623" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M1074 717 L1036 717" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M827 705 L865 705" stroke="#404c97" stroke-width="1.8"/>
+<circle cx="971" cy="623" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="1074" cy="717" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="827" cy="705" r="6" fill="#404c97" stroke="white" stroke-width="2"/>
+<rect x="982" y="609" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="1009" y="630" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙20</text>
+<rect x="1009" y="703" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="1036" y="724" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙27</text>
+<rect x="838" y="691" width="54" height="28" rx="7" fill="#404c97"/>
+<text x="865" y="712" font-size="18" fill="white" text-anchor="middle" font-weight="600">祠05</text>
+<text x="786" y="830" font-size="18" fill="#476263" text-anchor="start" font-weight="600">3 点　·　高度差另查逐点表</text>
+<rect x="18" y="863" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="30" y="918" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="38" y="900" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">25　双龟岛</text>
+<path d="M113 925 L113 1163" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 984 L362 984" stroke="#bed0c6" stroke-width="1"/>
+<path d="M200 925 L200 1163" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 1042 L362 1042" stroke="#bed0c6" stroke-width="1"/>
+<path d="M287 925 L287 1163" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 1100 L362 1100" stroke="#bed0c6" stroke-width="1"/>
+<path d="M324 1066 L286 1066" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M77 1016 L115 1016" stroke="#155d4c" stroke-width="1.8"/>
+<circle cx="324" cy="1066" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="77" cy="1016" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<rect x="259" y="1052" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="286" y="1073" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙14</text>
+<rect x="88" y="1002" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="115" y="1023" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙41</text>
+<text x="36" y="1201" font-size="18" fill="#476263" text-anchor="start" font-weight="600">2 点　·　高度差另查逐点表</text>
+<rect x="393" y="863" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="405" y="918" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="413" y="900" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">26　幻影岛</text>
+<text x="575" y="1027" font-size="22" fill="#1a3840" text-anchor="middle" font-weight="600">查龙神像附近的田</text>
+<text x="575" y="1071" font-size="19" fill="#1a3840" text-anchor="middle" font-weight="600">金马铃薯及种子</text>
+<text x="411" y="1201" font-size="18" fill="#476263" text-anchor="start" font-weight="600">无可投影点，见岛卡</text>
+<rect x="768" y="863" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="780" y="918" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="788" y="900" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">27　朦胧岛</text>
+<path d="M863 925 L863 1163" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 984 L1112 984" stroke="#bed0c6" stroke-width="1"/>
+<path d="M950 925 L950 1163" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 1042 L1112 1042" stroke="#bed0c6" stroke-width="1"/>
+<path d="M1037 925 L1037 1163" stroke="#bed0c6" stroke-width="1"/>
+<path d="M788 1100 L1112 1100" stroke="#bed0c6" stroke-width="1"/>
+<path d="M950 1041 L988 1041" stroke="#a64814" stroke-width="1.8"/>
+<circle cx="950" cy="1041" r="6" fill="#a64814" stroke="white" stroke-width="2"/>
+<rect x="961" y="1027" width="54" height="28" rx="7" fill="#a64814"/>
+<text x="988" y="1048" font-size="18" fill="white" text-anchor="middle" font-weight="600">箱33</text>
+<text x="786" y="1201" font-size="18" fill="#476263" text-anchor="start" font-weight="600">单点只标编号，位置见文字</text>
+<rect x="18" y="1234" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="30" y="1289" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="38" y="1271" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">28　毒岛</text>
+<path d="M113 1296 L113 1534" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 1355 L362 1355" stroke="#bed0c6" stroke-width="1"/>
+<path d="M200 1296 L200 1534" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 1413 L362 1413" stroke="#bed0c6" stroke-width="1"/>
+<path d="M287 1296 L287 1534" stroke="#bed0c6" stroke-width="1"/>
+<path d="M38 1471 L362 1471" stroke="#bed0c6" stroke-width="1"/>
+<path d="M77 1488 L115 1488" stroke="#a64814" stroke-width="1.8"/>
+<path d="M324 1477 L286 1477" stroke="#a64814" stroke-width="1.8"/>
+<path d="M133 1336 L171 1336" stroke="#155d4c" stroke-width="1.8"/>
+<circle cx="77" cy="1488" r="6" fill="#a64814" stroke="white" stroke-width="2"/>
+<circle cx="324" cy="1477" r="6" fill="#a64814" stroke="white" stroke-width="2"/>
+<circle cx="133" cy="1336" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<rect x="88" y="1474" width="54" height="28" rx="7" fill="#a64814"/>
+<text x="115" y="1495" font-size="18" fill="white" text-anchor="middle" font-weight="600">箱21</text>
+<rect x="259" y="1463" width="54" height="28" rx="7" fill="#a64814"/>
+<text x="286" y="1484" font-size="18" fill="white" text-anchor="middle" font-weight="600">箱22</text>
+<rect x="144" y="1322" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="171" y="1343" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙19</text>
+<text x="36" y="1572" font-size="18" fill="#476263" text-anchor="start" font-weight="600">3 点　·　高度差另查逐点表</text>
+<rect x="393" y="1234" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="405" y="1289" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="413" y="1271" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">29　结缘神社</text>
+<path d="M488 1296 L488 1534" stroke="#bed0c6" stroke-width="1"/>
+<path d="M413 1355 L737 1355" stroke="#bed0c6" stroke-width="1"/>
+<path d="M575 1296 L575 1534" stroke="#bed0c6" stroke-width="1"/>
+<path d="M413 1413 L737 1413" stroke="#bed0c6" stroke-width="1"/>
+<path d="M662 1296 L662 1534" stroke="#bed0c6" stroke-width="1"/>
+<path d="M413 1471 L737 1471" stroke="#bed0c6" stroke-width="1"/>
+<path d="M570 1324 L608 1324" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M580 1501 L618 1501" stroke="#404c97" stroke-width="1.8"/>
+<circle cx="570" cy="1324" r="6" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="580" cy="1501" r="6" fill="#404c97" stroke="white" stroke-width="2"/>
+<rect x="581" y="1310" width="54" height="28" rx="7" fill="#155d4c"/>
+<text x="608" y="1331" font-size="18" fill="white" text-anchor="middle" font-weight="600">蛙06</text>
+<rect x="591" y="1487" width="54" height="28" rx="7" fill="#404c97"/>
+<text x="618" y="1508" font-size="18" fill="white" text-anchor="middle" font-weight="600">祠03</text>
+<text x="411" y="1572" font-size="18" fill="#476263" text-anchor="start" font-weight="600">2 点　·　高度差另查逐点表</text>
+<rect x="768" y="1234" width="364" height="359" rx="17" fill="#ffffff"/>
+<rect x="780" y="1289" width="340" height="251" rx="10" fill="#eaf0eb"/>
+<text x="788" y="1271" font-size="23" fill="#91461f" text-anchor="start" font-weight="700">30　故乡的村子</text>
+<text x="950" y="1398" font-size="22" fill="#1a3840" text-anchor="middle" font-weight="600">装备锡杖，按地标查</text>
+<text x="950" y="1442" font-size="19" fill="#1a3840" text-anchor="middle" font-weight="600">乡箱01 小屋　乡箱02 石墙</text>
+<text x="786" y="1572" font-size="18" fill="#476263" text-anchor="start" font-weight="600">无可投影点，见岛卡</text>
+<text x="28" y="1632" font-size="17" fill="#476263" text-anchor="start" font-weight="600">不同岛采用不同缩放。地图未画道路和悬崖，跳岛请沿正文顺序。</text>
+</svg>

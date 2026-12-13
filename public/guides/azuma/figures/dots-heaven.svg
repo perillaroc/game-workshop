@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="902" height="818" viewBox="0 0 902 818" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>天之国点位图</title>
+<rect x="0" y="0" width="902" height="818" fill="#faf8ee" rx="20"/>
+<text x="32" y="50" text-anchor="start" font-size="31" font-weight="720" fill="#173e3c">天之国　/　天区相对点位</text>
+<text x="868" y="49" text-anchor="end" font-size="22" font-weight="700" fill="#155d4c">↑ 北向参考　15 点</text>
+<text x="31" y="86" text-anchor="start" font-size="18" font-weight="520" fill="#4a6364">只比较同一场景的位置。表中带“另查”的记录不投影。</text>
+<rect x="65" y="132" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<text x="129.33333333333331" y="124" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">A</text>
+<text x="43" y="194.8" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">1</text>
+<rect x="193.66666666666666" y="132" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<text x="258" y="124" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">B</text>
+<rect x="322.3333333333333" y="132" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<text x="386.66666666666663" y="124" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">C</text>
+<rect x="451" y="132" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<text x="515.3333333333333" y="124" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">D</text>
+<rect x="579.6666666666666" y="132" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<text x="644" y="124" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">E</text>
+<rect x="708.3333333333333" y="132" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<text x="772.6666666666666" y="124" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">F</text>
+<rect x="65" y="245.6" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<text x="43" y="308.4" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">2</text>
+<rect x="193.66666666666666" y="245.6" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="322.3333333333333" y="245.6" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="451" y="245.6" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="579.6666666666666" y="245.6" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="708.3333333333333" y="245.6" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="65" y="359.2" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<text x="43" y="422" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">3</text>
+<rect x="193.66666666666666" y="359.2" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="322.3333333333333" y="359.2" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="451" y="359.2" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="579.6666666666666" y="359.2" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="708.3333333333333" y="359.2" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="65" y="472.79999999999995" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<text x="43" y="535.5999999999999" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">4</text>
+<rect x="193.66666666666666" y="472.79999999999995" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="322.3333333333333" y="472.79999999999995" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="451" y="472.79999999999995" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="579.6666666666666" y="472.79999999999995" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="708.3333333333333" y="472.79999999999995" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="65" y="586.4" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<text x="43" y="649.2" text-anchor="middle" font-size="18" font-weight="600" fill="#143d3f">5</text>
+<rect x="193.66666666666666" y="586.4" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="322.3333333333333" y="586.4" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="451" y="586.4" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<rect x="579.6666666666666" y="586.4" width="127.66666666666666" height="112.6" fill="#f2f2e7" rx="0"/>
+<rect x="708.3333333333333" y="586.4" width="127.66666666666666" height="112.6" fill="#e6eee8" rx="0"/>
+<path d="M158 676 L193 676" stroke="#a64814" stroke-width="1.9"/><circle cx="158" cy="676" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M494 463 L529 463" stroke="#a64814" stroke-width="1.9"/><circle cx="494" cy="463" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M595 441 L630 441" stroke="#a64814" stroke-width="1.9"/><circle cx="595" cy="441" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M107 300 L142 300" stroke="#a64814" stroke-width="1.9"/><circle cx="107" cy="300" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M91 271 L126 260" stroke="#a64814" stroke-width="1.9"/><circle cx="91" cy="271" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M326 194 L291 194" stroke="#a64814" stroke-width="1.9"/><circle cx="326" cy="194" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M351 194 L386 194" stroke="#a64814" stroke-width="1.9"/><circle cx="351" cy="194" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M614 156 L649 156" stroke="#a64814" stroke-width="1.9"/><circle cx="614" cy="156" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M788 304 L753 304" stroke="#a64814" stroke-width="1.9"/><circle cx="788" cy="304" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M533 506 L568 506" stroke="#a64814" stroke-width="1.9"/><circle cx="533" cy="506" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M646 642 L681 642" stroke="#a64814" stroke-width="1.9"/><circle cx="646" cy="642" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M681 311 L646 311" stroke="#a64814" stroke-width="1.9"/><circle cx="681" cy="311" r="5.5" fill="#a64814" stroke="white" stroke-width="1.6"/>
+<path d="M773 642 L808 642" stroke="#155d4c" stroke-width="1.9"/><circle cx="773" cy="642" r="5.5" fill="#155d4c" stroke="white" stroke-width="1.6"/>
+<path d="M811 303 L846 303" stroke="#155d4c" stroke-width="1.9"/><circle cx="811" cy="303" r="5.5" fill="#155d4c" stroke="white" stroke-width="1.6"/>
+<path d="M640 666 L675 677" stroke="#404c97" stroke-width="1.9"/><circle cx="640" cy="666" r="5.5" fill="#404c97" stroke="white" stroke-width="1.6"/>
+<rect x="168" y="663" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="193" y="682" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱01</text>
+<rect x="504" y="450" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="529" y="469" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱02</text>
+<rect x="605" y="428" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="630" y="447" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱03</text>
+<rect x="117" y="287" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="142" y="306" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱04</text>
+<rect x="101" y="247" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="126" y="266" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱05</text>
+<rect x="266" y="181" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="291" y="200" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱06</text>
+<rect x="361" y="181" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="386" y="200" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱07</text>
+<rect x="624" y="143" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="649" y="162" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱08</text>
+<rect x="728" y="291" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="753" y="310" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱09</text>
+<rect x="543" y="493" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="568" y="512" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱10</text>
+<rect x="656" y="629" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="681" y="648" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱11</text>
+<rect x="621" y="298" width="50" height="26" fill="#a64814" rx="5"/>
+<text x="646" y="317" text-anchor="middle" font-size="17" font-weight="650" fill="white">箱12</text>
+<rect x="783" y="629" width="50" height="26" fill="#155d4c" rx="5"/>
+<text x="808" y="648" text-anchor="middle" font-size="17" font-weight="650" fill="white">蛙02</text>
+<rect x="821" y="290" width="50" height="26" fill="#155d4c" rx="5"/>
+<text x="846" y="309" text-anchor="middle" font-size="17" font-weight="650" fill="white">蛙05</text>
+<rect x="650" y="664" width="50" height="26" fill="#404c97" rx="5"/>
+<text x="675" y="683" text-anchor="middle" font-size="17" font-weight="650" fill="white">祠02</text>
+<rect x="66" y="740" width="14" height="14" fill="#a64814" rx="4"/>
+<text x="88" y="754" text-anchor="start" font-size="19" font-weight="640" fill="#a64814">宝箱　12 点</text>
+<rect x="299" y="740" width="14" height="14" fill="#155d4c" rx="4"/>
+<text x="321" y="754" text-anchor="start" font-size="19" font-weight="640" fill="#155d4c">青蛙石　2 点</text>
+<rect x="532" y="740" width="14" height="14" fill="#404c97" rx="4"/>
+<text x="554" y="754" text-anchor="start" font-size="19" font-weight="640" fill="#404c97">祠堂　1 点</text>
+<text x="65" y="792" text-anchor="start" font-size="17" font-weight="530" fill="#526065">以连线末端的圆点为准。格号按列、行读，轴向与高度按资料推定，非实测比例地图。</text>
+</svg>

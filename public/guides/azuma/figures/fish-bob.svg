@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 426" width="820" height="426" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">垂钓  /  等浮标完全沉下去</title><desc id="d">不同平台按键不同，按画面提示操作。</desc>
+<rect width="820" height="426" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">垂钓  /  等浮标完全沉下去</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">不同平台按键不同，按画面提示操作。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">找鱼</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">水面有鱼影 → 选钓竿 → 把落点放到鱼前方</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">没有鱼影先沿岸挪几步。教学要留在瀑布目标区</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">先等</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">浮标还露着，轻晃或点动</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">先等。此时提竿很容易一无所获</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">收竿</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">浮标整个没入水面 → 按屏幕上的收竿提示</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">看鱼获名和图鉴登记。赶主线钓到第一条就折返</text>
+</svg>

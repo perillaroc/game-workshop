@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="1136" viewBox="0 0 1152 1136" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>上空　各岛相对方位</title>
+<rect x="0" y="0" width="1152" height="1136" rx="23" fill="#f7f6eb"/>
+<text x="34" y="52" font-size="34" fill="#173e3c" text-anchor="start" font-weight="720">上空　各岛相对方位</text>
+<circle cx="711" cy="41" r="9" fill="#155d4c" stroke="white" stroke-width="2"/>
+<text x="729" y="48" font-size="20" fill="#3d5360" text-anchor="start" font-weight="600">内环</text>
+<circle cx="845" cy="41" r="9" fill="#3d5392" stroke="white" stroke-width="2"/>
+<text x="863" y="48" font-size="20" fill="#3d5360" text-anchor="start" font-weight="600">中环</text>
+<circle cx="979" cy="41" r="9" fill="#91461f" stroke="white" stroke-width="2"/>
+<text x="997" y="48" font-size="20" fill="#3d5360" text-anchor="start" font-weight="600">外环</text>
+<text x="36" y="93" font-size="19" fill="#476263" text-anchor="start" font-weight="530">用岛上收集点的中心估计各岛方位。圆点不是着陆口。飞抵附近需再找龙鸟居，中心标记仅作方向参照。</text>
+<rect x="25" y="117" width="1102" height="929" rx="17" fill="#e9f0e9"/>
+<circle cx="576" cy="583" r="164" fill="none" stroke="#c3d3c8" stroke-width="1.7" stroke-dasharray="7 9"/>
+<circle cx="576" cy="583" r="284" fill="none" stroke="#c3d3c8" stroke-width="1.7" stroke-dasharray="7 9"/>
+<circle cx="576" cy="583" r="422" fill="none" stroke="#c3d3c8" stroke-width="1.7" stroke-dasharray="7 9"/>
+<path d="M576 120 L576 1040" stroke="#bed0c6" stroke-width="1"/>
+<path d="M36 583 L1115 583" stroke="#bed0c6" stroke-width="1"/>
+<text x="576" y="142" font-size="20" fill="#1a3840" text-anchor="middle" font-weight="600">北</text>
+<text x="576" y="1031" font-size="20" fill="#1a3840" text-anchor="middle" font-weight="600">南</text>
+<text x="1107" y="591" font-size="20" fill="#1a3840" text-anchor="middle" font-weight="600">东</text>
+<text x="47" y="591" font-size="20" fill="#1a3840" text-anchor="middle" font-weight="600">西</text>
+<path d="M708 509 L802 509" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M660 727 L566 727" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M402 668 L496 668" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M490 404 L584 420" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M625 630 L698 630" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M710 679 L794 679" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M563 779 L636 779" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M485 511 L558 511" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M415 515 L342 515" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M682 414 L755 414" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M591 380 L664 364" stroke="#155d4c" stroke-width="1.8"/>
+<path d="M841 735 L914 735" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M645 871 L718 871" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M323 428 L396 428" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M714 287 L787 287" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M851 466 L924 466" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M246 706 L319 706" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M433 878 L506 878" stroke="#3d5392" stroke-width="1.8"/>
+<path d="M991 362 L918 362" stroke="#91461f" stroke-width="1.8"/>
+<path d="M132 513 L205 513" stroke="#91461f" stroke-width="1.8"/>
+<path d="M814 202 L887 202" stroke="#91461f" stroke-width="1.8"/>
+<path d="M1006 576 L922 576" stroke="#91461f" stroke-width="1.8"/>
+<path d="M191 850 L275 850" stroke="#91461f" stroke-width="1.8"/>
+<path d="M559 999 L632 999" stroke="#91461f" stroke-width="1.8"/>
+<path d="M578 177 L651 177" stroke="#91461f" stroke-width="1.8"/>
+<path d="M189 299 L251 299" stroke="#91461f" stroke-width="1.8"/>
+<path d="M986 874 L902 874" stroke="#91461f" stroke-width="1.8"/>
+<circle cx="708" cy="509" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="660" cy="727" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="402" cy="668" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="490" cy="404" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="625" cy="630" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="710" cy="679" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="563" cy="779" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="485" cy="511" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="415" cy="515" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="682" cy="414" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="591" cy="380" r="8" fill="#155d4c" stroke="white" stroke-width="2"/>
+<circle cx="841" cy="735" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="645" cy="871" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="323" cy="428" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="714" cy="287" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="851" cy="466" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="246" cy="706" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="433" cy="878" r="8" fill="#3d5392" stroke="white" stroke-width="2"/>
+<circle cx="991" cy="362" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="132" cy="513" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="814" cy="202" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="1006" cy="576" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="191" cy="850" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="559" cy="999" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="578" cy="177" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="189" cy="299" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<circle cx="986" cy="874" r="8" fill="#91461f" stroke="white" stroke-width="2"/>
+<rect x="719" y="491" width="166" height="36" rx="7" fill="#155d4c"/>
+<text x="802" y="516" font-size="20" fill="white" text-anchor="middle" font-weight="600">01 春之神乐殿</text>
+<rect x="483" y="709" width="166" height="36" rx="7" fill="#155d4c"/>
+<text x="566" y="734" font-size="20" fill="white" text-anchor="middle" font-weight="600">02 夏之神乐殿</text>
+<rect x="413" y="650" width="166" height="36" rx="7" fill="#155d4c"/>
+<text x="496" y="675" font-size="20" fill="white" text-anchor="middle" font-weight="600">03 秋之神乐殿</text>
+<rect x="501" y="402" width="166" height="36" rx="7" fill="#155d4c"/>
+<text x="584" y="427" font-size="20" fill="white" text-anchor="middle" font-weight="600">04 冬之神乐殿</text>
+<rect x="636" y="612" width="124" height="36" rx="7" fill="#155d4c"/>
+<text x="698" y="637" font-size="20" fill="white" text-anchor="middle" font-weight="600">05 竹笋岛</text>
+<rect x="721" y="661" width="146" height="36" rx="7" fill="#155d4c"/>
+<text x="794" y="686" font-size="20" fill="white" text-anchor="middle" font-weight="600">06 驻扎地岛</text>
+<rect x="574" y="761" width="124" height="36" rx="7" fill="#155d4c"/>
+<text x="636" y="786" font-size="20" fill="white" text-anchor="middle" font-weight="600">07 日出岛</text>
+<rect x="496" y="493" width="124" height="36" rx="7" fill="#155d4c"/>
+<text x="558" y="518" font-size="20" fill="white" text-anchor="middle" font-weight="600">08 蘑菇岛</text>
+<rect x="280" y="497" width="124" height="36" rx="7" fill="#155d4c"/>
+<text x="342" y="522" font-size="20" fill="white" text-anchor="middle" font-weight="600">09 陷阱岛</text>
+<rect x="693" y="396" width="124" height="36" rx="7" fill="#155d4c"/>
+<text x="755" y="421" font-size="20" fill="white" text-anchor="middle" font-weight="600">10 矿石岛</text>
+<rect x="602" y="346" width="124" height="36" rx="7" fill="#155d4c"/>
+<text x="664" y="371" font-size="20" fill="white" text-anchor="middle" font-weight="600">11 垂钓岛</text>
+<rect x="852" y="717" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="914" y="742" font-size="20" fill="white" text-anchor="middle" font-weight="600">12 黎明岛</text>
+<rect x="656" y="853" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="718" y="878" font-size="20" fill="white" text-anchor="middle" font-weight="600">13 墓地岛</text>
+<rect x="334" y="410" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="396" y="435" font-size="20" fill="white" text-anchor="middle" font-weight="600">14 囚禁岛</text>
+<rect x="725" y="269" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="787" y="294" font-size="20" fill="white" text-anchor="middle" font-weight="600">15 冰雪岛</text>
+<rect x="862" y="448" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="924" y="473" font-size="20" fill="white" text-anchor="middle" font-weight="600">16 鬼之岛</text>
+<rect x="257" y="688" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="319" y="713" font-size="20" fill="white" text-anchor="middle" font-weight="600">17 天之岛</text>
+<rect x="444" y="860" width="124" height="36" rx="7" fill="#3d5392"/>
+<text x="506" y="885" font-size="20" fill="white" text-anchor="middle" font-weight="600">18 空盗岛</text>
+<rect x="856" y="344" width="124" height="36" rx="7" fill="#91461f"/>
+<text x="918" y="369" font-size="20" fill="white" text-anchor="middle" font-weight="600">19 瞌睡岛</text>
+<rect x="143" y="495" width="124" height="36" rx="7" fill="#91461f"/>
+<text x="205" y="520" font-size="20" fill="white" text-anchor="middle" font-weight="600">21 妖怪岛</text>
+<rect x="825" y="184" width="124" height="36" rx="7" fill="#91461f"/>
+<text x="887" y="209" font-size="20" fill="white" text-anchor="middle" font-weight="600">22 大寒岛</text>
+<rect x="849" y="558" width="146" height="36" rx="7" fill="#91461f"/>
+<text x="922" y="583" font-size="20" fill="white" text-anchor="middle" font-weight="600">23 东三龟岛</text>
+<rect x="202" y="832" width="146" height="36" rx="7" fill="#91461f"/>
+<text x="275" y="857" font-size="20" fill="white" text-anchor="middle" font-weight="600">24 稻草人岛</text>
+<rect x="570" y="981" width="124" height="36" rx="7" fill="#91461f"/>
+<text x="632" y="1006" font-size="20" fill="white" text-anchor="middle" font-weight="600">25 双龟岛</text>
+<rect x="589" y="159" width="124" height="36" rx="7" fill="#91461f"/>
+<text x="651" y="184" font-size="20" fill="white" text-anchor="middle" font-weight="600">27 朦胧岛</text>
+<rect x="200" y="281" width="102" height="36" rx="7" fill="#91461f"/>
+<text x="251" y="306" font-size="20" fill="white" text-anchor="middle" font-weight="600">28 毒岛</text>
+<rect x="829" y="856" width="146" height="36" rx="7" fill="#91461f"/>
+<text x="902" y="881" font-size="20" fill="white" text-anchor="middle" font-weight="600">29 结缘神社</text>
+<text x="31" y="1085" font-size="20" fill="#3f575c" text-anchor="start" font-weight="600">20 废坑岛、26 幻影岛、30 故乡的村子未用收集坐标定位。龙柩城按主线指向的中央任务标记找。</text>
+</svg>

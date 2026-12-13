@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">冬之神乐殿　从落点到献舞</title><desc id="d">顺路收集可回访，任务核对以台心献舞后的变化为准。</desc>
+<rect width="820" height="524" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">冬之神乐殿　从落点到献舞</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">顺路收集可回访，任务核对以台心献舞后的变化为准。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">落地</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">冬之神乐殿 → 祠堂</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">取两项耳环配方，向里继续走。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">深处</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">登台清敌 → 台心伞之舞</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">看冬殿已完成，再查其余三处。</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">顺手</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">灯笼蛙石和两箱朝气之本</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">动作遗漏时优先回台心。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#f5e6ec"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#82334d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">回程</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#82334d">四项齐全 → 结界外</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">仍有未完成项就飞对应殿。</text>
+</svg>

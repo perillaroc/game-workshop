@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">从圣树开始的一套低投入开局</title><desc id="d">上面两行适合还没有队伍的存档，下面两行从组队教学以后开始</desc>
+<rect width="820" height="524" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">从圣树开始的一套低投入开局</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">上面两行适合还没有队伍的存档，下面两行从组队教学以后开始</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">先开树</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">标记枯树 → 圣树 → 见丽日</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">等菜单出现。遇到教程先点指定格。</text>
+<path d="M84 197 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">能回来</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">一棵常用树 ＋ 鼓 ＋ 饭团</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">在普通敌人旁试一轮，看能否撤开、补血再继续。</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">能同行</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">伊吕波、丽日、村雨或拓弥</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">优先两套头肩。练一个人的关键牵绊，再投下一人。</text>
+<path d="M84 393 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">到夏村</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">火系净化 ＋ 玛罗进入培养名单</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">不花通用点开五套奥义。需要远程时才试弓或符咒。</text>
+</svg>

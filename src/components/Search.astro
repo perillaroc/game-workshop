@@ -41,9 +41,12 @@ const { gameId } = Astro.props;
 
 <script>
   import { guide as sentinelGuide } from '../lib/sentinels.mjs';
+  import { azumaId, guide as azumaGuide, hub as azumaHub } from '../lib/azuma/paths';
+  import { normalizeTerm, protectedTitle, shard } from '../lib/azuma/terms.mjs';
 
   interface SearchResult {
     url: string;
+    exact?: boolean;
     meta: { title?: string };
     excerpt: string;
     sub_results: { title: string; url: string; anchor?: { element: string }; locations: number[] }[];
@@ -57,6 +60,27 @@ const { gameId } = Astro.props;
 
   const bundle = '/pagefind/pagefind.js';
   const pageSize = 10;
+
+  type AzumaMatches = Record<string, Array<[string, string, string]>>;
+  const shards = new Map<number, Promise<AzumaMatches>>();
+  async function exactMatches(term: string, game: string | false | undefined): Promise<Hit[]> {
+    if (game && game !== azumaId) return [];
+    const n = shard(term);
+    if (!shards.has(n)) {
+      const request = fetch('/guides/azuma/find/' + n + '.json').then(r => {
+        if (!r.ok) throw new Error('未能读取专名索引');
+        return r.json();
+      }).catch(() => { shards.delete(n); return {}; });
+      shards.set(n, request);
+    }
+    const terms = (await shards.get(n))!;
+    const key = normalizeTerm(term);
+    if (!Object.hasOwn(terms, key)) return [];
+    return terms[key]!.map(([part, title, category]) => ({
+      data: async () => ({ url: azumaGuide + part, exact: true, meta: { title },
+        excerpt: '龙之天地 · ' + category, sub_results: [] }),
+    }));
+  }
 
   function matchingSections(result: SearchResult, term: string) {
     const sections = result.sub_results.filter(section => section.anchor && section.anchor.element !== 'h1');
@@ -95,6 +119,8 @@ const { gameId } = Astro.props;
       let shown = 0;
       let revision = 0;
       let timer: number;
+      const seen = new Set<string>();
+      let partial = false;
 
       function showError() {
         status.textContent = import.meta.env.DEV
@@ -109,11 +135,22 @@ const { gameId } = Astro.props;
           const page = await Promise.all(hits.slice(shown, shown + pageSize).map(hit => hit.data()));
           if (revision !== current) return;
           for (const result of page) {
+            const dest = new URL(result.url, document.baseURI);
+            if (seen.has(dest.href)) continue;
+            seen.add(dest.href);
             const item = document.createElement('li');
             const link = document.createElement('a');
             link.className = 'page-result';
             link.href = result.url;
             link.textContent = result.meta.title || result.url;
+            if (result.exact) {
+              item.className = 'az-exact';
+              const subtitle = document.createElement('small');
+              subtitle.textContent = result.excerpt;
+              item.append(link, subtitle);
+              list.append(item);
+              continue;
+            }
             const excerpt = document.createElement('p');
             for (const part of result.excerpt.split(/(<mark>.*?<\/mark>)/gs)) {
               if (part.startsWith('<mark>')) {
@@ -125,20 +162,30 @@ const { gameId } = Astro.props;
               }
             }
             item.append(link);
-            const path = new URL(result.url, document.baseURI).pathname;
-            if (path.startsWith('/games/fire-emblem-three-houses/guide/') || path.startsWith(sentinelGuide)) {
+            const path = dest.pathname;
+            const azuma = path.startsWith(azumaHub);
+            const sections = matchingSections(result, input.value.trim());
+            if (azuma || path.startsWith('/games/fire-emblem-three-houses/guide/') || path.startsWith(sentinelGuide)) {
               const fold = document.createElement('details');
               const title = document.createElement('summary');
               title.textContent = '展开匹配内容（可能含剧情）';
-              fold.append(title, excerpt);
+              fold.append(title);
+              if (azuma && protectedTitle(path)) {
+                const full = document.createElement('strong');
+                full.textContent = link.textContent;
+                link.textContent = '龙之天地 · 后期攻略';
+                fold.append(full);
+              }
+              fold.append(excerpt);
+              if (azuma && sections) fold.append(sections);
               item.append(fold);
             } else item.append(excerpt);
-            const sections = matchingSections(result, input.value.trim());
-            if (sections) item.append(sections);
+            if (!azuma && sections) item.append(sections);
             list.append(item);
           }
           shown += page.length;
-          status.textContent = hits.length ? `找到 ${hits.length} 条结果` : '没有找到匹配的结果。';
+          status.textContent = hits.length ? `找到 ${hits.length - shown + seen.size} 条结果` +
+            (partial ? '，全文索引暂不可用' : '') : '没有找到匹配的结果。';
           more.hidden = shown >= hits.length;
         } catch {
           if (revision === current) showError();
@@ -151,6 +198,8 @@ const { gameId } = Astro.props;
         const current = ++revision;
         window.clearTimeout(timer);
         hits = [];
+        seen.clear();
+        partial = false;
         shown = 0;
         list.replaceChildren();
         more.hidden = true;
@@ -160,11 +209,16 @@ const { gameId } = Astro.props;
         status.textContent = '正在搜索…';
         timer = window.setTimeout(async () => {
           try {
-            const index: Pagefind = await import(/* @vite-ignore */ bundle);
             const game = local?.checked && this.dataset.game;
-            const response = await index.search(term, game ? { filters: { game } } : undefined);
+            const [direct, response] = await Promise.all([
+              exactMatches(term, game),
+              import(/* @vite-ignore */ bundle).then((index: Pagefind) =>
+                index.search(term, game ? { filters: { game } } : undefined)).catch(() => null),
+            ]);
             if (revision !== current) return;
-            hits = response.results;
+            if (!response && !direct.length) return showError();
+            partial = !response;
+            hits = [...direct, ...(response?.results ?? [])];
             await appendPage(current);
           } catch {
             if (revision === current) showError();
@@ -174,10 +228,13 @@ const { gameId } = Astro.props;
 
       open.addEventListener('click', () => {
         if (dialog.open) return;
+        const previous = this.dataset.game === azumaId ? input.value : '';
         form.reset();
+        input.value = previous;
         schedule();
         dialog.showModal();
         input.focus();
+        input.select();
       });
       dialog.addEventListener('close', () => {
         window.clearTimeout(timer);
@@ -255,6 +312,8 @@ const { gameId } = Astro.props;
   .results :global(li) { margin: .7rem 0 0; padding: .7rem 0 0; border-top: 1px solid var(--rule); }
   .results :global(a) { color: var(--accent); text-underline-offset: .2em; font-weight: 650; }
   .results :global(p) { margin: .25rem 0 0; color: var(--muted); overflow-wrap: anywhere; font-size: .9rem; }
+  .results :global(.az-exact small) { display: block; margin: .18rem 0 0; color: var(--muted); }
+  .results :global(.az-exact a::before) { content: "直达"; margin-right: .6em; padding: .15em .4em; border: 1px solid var(--rule); border-radius: .35em; display: inline-block; font-size: .75rem; }
   .results :global(mark) { background: #daeac2; color: #1c3624; }
   .results :global(.result-sections) { margin-top: .4rem; padding-inline-start: .75rem; border-inline-start: 2px solid var(--rule); }
   .results :global(.result-sections a) { display: block; padding-block: .3rem; font-size: .92rem; font-weight: 500; overflow-wrap: anywhere; }

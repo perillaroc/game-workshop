@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 622" width="820" height="622" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">大寒岛 · 进门前后对照</title><desc id="d">这是主线单人关。片尾后终末之森的四角试炼另见第九篇。</desc>
+<rect width="820" height="622" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">大寒岛 · 进门前后对照</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">这是主线单人关。片尾后终末之森的四角试炼另见第九篇。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">村里</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">备好 HP、RP 两类成品，把借出的玉装回来</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">只算主角手里的资源。试一轮没有同伴的短战。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">前半</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">马头鬼、凶神木看地，胜后各查按钮</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">缺地系装备看鼓的地属性舞。留一次回复。</text>
+<path d="M84 295 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">后半</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">亡灵骑战武者、白狼看火</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">每一间都要找按钮。过完白狼再检查剩余食物。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">最后</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">两个目标分别清空 HP，再跟神薙教学</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">先走出圆与直线重合区。两条都空才等画面提示。</text>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#f5e6ec"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#82334d"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">回程</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#82334d">回到龙神社休息，重新核对名单</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">剧情恢复后再把玉和装备还给同伴。</text>
+</svg>

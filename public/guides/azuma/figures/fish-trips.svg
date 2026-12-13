@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">今天去哪一处水面找缺项</title><desc id="d">路线按候选水域排列 · 无法保证一趟集齐</desc>
+<rect width="820" height="524" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">今天去哪一处水面找缺项</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">路线按候选水域排列 · 无法保证一趟集齐</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">教学</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">冬之原野西侧瀑布 → 渡濑家</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">先完成一次有效垂钓。回程走一遍剧情触发区。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">白天</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">缺枪乌贼去垂钓岛，先找昼间鱼影</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">还想做海鲜锅就留鲍鱼，鳕场蟹可在同岛查。</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">入夜</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">垂钓岛留到夜里，再追螯龙虾和金章鱼</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">同一晚缺红叶比目鱼、翻车鱼，也把鱼名记下来。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#f5e6ec"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#82334d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">雨天</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#82334d">春台地补伊富鱼、古代鱼，夏海边补河豚</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">冬原野可改找比目鱼和枪乌贼。洞内与洞口分开查。</text>
+</svg>

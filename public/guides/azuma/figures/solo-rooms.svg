@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 520" width="852" height="520" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>罗刹峡　从中央读四个方位</title>
+<rect x="0" y="0" width="852" height="520" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">罗刹峡　从中央读四个方位</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M426 415 L426 323" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 323) rotate(-90)" fill="#175747"/>
+<path d="M426 283 L232.2424242424242 191" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(232.2424242424242 191) rotate(-154.6006904292232)" fill="#175747"/>
+<path d="M426 283 L619.7575757575758 191" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(619.7575757575758 191) rotate(-25.399309570776808)" fill="#175747"/>
+<path d="M426 283 L269 283" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 283) rotate(180)" fill="#175747"/>
+<path d="M426 283 L583 283" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 283) rotate(0)" fill="#175747"/>
+<path d="M426 283 L426 191" stroke="#773451" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 191) rotate(-90)" fill="#773451"/>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">中央广场</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">每过一间回来看门</text>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">① 西北</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">马头鬼 · 土</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">② 东北</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">凶神木 · 土</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">③ 正西</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">亡灵骑战武者 · 火</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">④ 正东</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">白狼 · 火</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">最后向北</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">两条清空后照教学</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">入口</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">先按路上与中央两钮</text>
+<text x="426" y="495" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">各房首领结束后在原房按按钮。最后才进北门，神薙在那里面学。</text>
+</svg>

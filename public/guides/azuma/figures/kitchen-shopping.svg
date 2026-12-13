@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">从原料数到成品 · 两处需要预留两份</title><desc id="d">已买米饭省大米 1 · 已买奶酪省牛奶 1 和盐 1</desc>
+<rect width="820" height="524" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">从原料数到成品 · 两处需要预留两份</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">已买米饭省大米 1 · 已买奶酪省牛奶 1 和盐 1</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">魁</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">第一份大米＋睡眠粉 → 斩蛇酒</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">先交酒，再问丽日拿到三道主菜的方法。</text>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">丽日</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">第二份大米 → 米饭，配蛋、第一份酱</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">做蛋包饭。仓里只剩大米就先拿回来煮。</text>
+<path d="M84 295 h12 l-6 10Z" fill="#324b7a"/>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">丽日</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">绞肉＋第二份酱 → 汉堡肉</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">酱若自制，两道合计要番茄和盐各 2。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">丽日</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">牛奶＋小麦粉＋奶酪 → 奶汁烤菜</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">奶酪也做就多留一份奶和盐。做完查三件成品。</text>
+</svg>

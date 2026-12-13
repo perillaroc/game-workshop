@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 520" width="852" height="520" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>第 6 层　三种颜色需要折返一次</title>
+<rect x="0" y="0" width="852" height="520" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">第 6 层　三种颜色需要折返一次</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M148 151 L305 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 151) rotate(0)" fill="#175747"/>
+<path d="M426 151 L583 151" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 151) rotate(0)" fill="#175747"/>
+<path d="M704 151 L704 243" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 243) rotate(90)" fill="#175747"/>
+<path d="M704 283 L547 283" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(547 283) rotate(180)" fill="#175747"/>
+<path d="M426 283 L269 283" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 283) rotate(180)" fill="#175747"/>
+<path d="M148 283 L148 375" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(148 375) rotate(90)" fill="#175747"/>
+<path d="M148 415 L305 415" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(305 415) rotate(0)" fill="#175747"/>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">进洞先看祠</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">第一处绿藤先绕过</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">前进找红花</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">伞 · 清热花</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="704" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">回到绿藤</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">扇 · 清绿色</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">往红花旧址走</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">剑 · 清露出的紫花</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">深入再找两处</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">近处和高墙都查</text>
+<rect x="28" y="244" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">F3 蛙石与像</text>
+<text x="148" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">山门 · 存档</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">温罗王</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">光 · 受困时查鬼面</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">角落的像</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">再往前接红桥</text>
+<text x="426" y="495" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">第二格到第三格要折返。前段颜色清了仍过不去，就抬头看墙。</text>
+</svg>

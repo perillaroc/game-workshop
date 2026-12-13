@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 652" width="852" height="652" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="img"><title>冬之原野  /  村外怎么走</title>
+<rect x="0" y="0" width="852" height="652" rx="20" fill="#fcfaf2"/>
+<text x="24" y="45" font-size="29" font-weight="800" text-anchor="start" fill="#163d35">冬之原野  /  村外怎么走</text>
+<circle cx="395" cy="76" r="7" fill="#175747"/>
+<text x="409" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#175747">主线</text>
+<circle cx="511" cy="76" r="7" fill="#32538b"/>
+<text x="525" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#32538b">高差 / 区域</text>
+<circle cx="627" cy="76" r="7" fill="#985320"/>
+<text x="641" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#985320">选走 / 回访</text>
+<circle cx="743" cy="76" r="7" fill="#773451"/>
+<text x="757" y="82" font-size="15" font-weight="600" text-anchor="start" fill="#773451">关卡</text>
+<text x="24" y="82" font-size="17" font-weight="550" text-anchor="start" fill="#626955">示意图 · 方向看文字，虚线为选走路线</text>
+<path d="M426 547 L269 547" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 547) rotate(180)" fill="#175747"/>
+<path d="M426 547 L426 455" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 455) rotate(-90)" fill="#175747"/>
+<path d="M426 415 L583 415" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(583 415) rotate(0)" fill="#32538b"/>
+<path d="M426 415 L269 415" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 415) rotate(180)" fill="#985320"/>
+<path d="M426 415 L426 323" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 323) rotate(-90)" fill="#175747"/>
+<path d="M426 283 L426 191" stroke="#32538b" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(426 191) rotate(-90)" fill="#32538b"/>
+<path d="M426 151 L269 150.99999999999997" stroke="#175747" stroke-width="4.5" />
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(269 150.99999999999997) rotate(180)" fill="#175747"/>
+<path d="M704 415 L704 323" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 323) rotate(-90)" fill="#985320"/>
+<path d="M704 283 L704 191" stroke="#985320" stroke-width="4.5" stroke-dasharray="6 5"/>
+<path d="M0 0 L-13 -7 L-13 7 Z" transform="translate(704 191) rotate(-90)" fill="#985320"/>
+<rect x="306" y="508" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="539" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">冬之里</text>
+<text x="426" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">第一次找渡濑</text>
+<rect x="28" y="508" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="148" y="539" font-size="20" font-weight="720" text-anchor="middle" fill="#175747">冬 01 · 西侧瀑布</text>
+<text x="148" y="567" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">教学后回家过夜</text>
+<rect x="306" y="376" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="407" font-size="20" font-weight="720" text-anchor="middle" fill="#175747">冬 02 · 三处水面</text>
+<text x="426" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">问话后逐个追踪</text>
+<rect x="584" y="376" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="704" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">冬 03 · 断桥</text>
+<text x="704" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">起跳用伞去对岸</text>
+<rect x="28" y="376" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="148" y="407" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">冬 05 · 山岳西</text>
+<text x="148" y="435" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">雪屋里找茅草房</text>
+<rect x="306" y="244" width="240" height="78" rx="12" fill="#e3eaf8" stroke="#32538b" stroke-width="1.5"/>
+<text x="426" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#32538b">冬 04 · 西侧像</text>
+<text x="426" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">听到声音才去登高</text>
+<rect x="306" y="112" width="240" height="78" rx="12" fill="#e1f0e9" stroke="#175747" stroke-width="1.5"/>
+<text x="426" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#175747">上层 · 渡濑</text>
+<text x="426" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">净化后进雪狼岳</text>
+<rect x="584" y="244" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="275" font-size="21" font-weight="720" text-anchor="middle" fill="#985320">冬 06 · 废村</text>
+<text x="704" y="303" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">从断桥一侧绕行</text>
+<rect x="584" y="112" width="240" height="78" rx="12" fill="#f7e9d7" stroke="#985320" stroke-width="1.5"/>
+<text x="704" y="143" font-size="20" font-weight="720" text-anchor="middle" fill="#985320">冬 07 · 东北池塘</text>
+<text x="704" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">找靠祠堂侧的洞</text>
+<rect x="28" y="112" width="240" height="78" rx="12" fill="#f2e3eb" stroke="#773451" stroke-width="1.5"/>
+<text x="148" y="143" font-size="21" font-weight="720" text-anchor="middle" fill="#773451">岳 01 · 山道</text>
+<text x="148" y="171" font-size="18" font-weight="500" text-anchor="middle" fill="#284240">北边广场找白狼</text>
+<text x="426" y="627" font-size="17" font-weight="500" text-anchor="middle" fill="#5e635c">从底部冬村读起。冬 05–07 是回访点，虚线只表示可以另行安排。</text>
+</svg>

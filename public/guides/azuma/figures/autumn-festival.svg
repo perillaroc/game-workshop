@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 622" width="820" height="622" role="img" aria-labelledby="t d" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="t">从神轿交料到秋村二级</title><desc id="d">每行都用当前任务的进度确认，打完首领后仍需回村。</desc>
+<rect width="820" height="622" rx="22" fill="#fcfaf2"/>
+<path d="M0 24 Q0 0 24 0 H796 Q820 0 820 24 V100 H0Z" fill="#153e41"/>
+<text x="32" y="45" text-anchor="start" font-size="31" font-weight="700" fill="#fffdf6">从神轿交料到秋村二级</text>
+<text x="33" y="79" text-anchor="start" font-size="19" font-weight="500" fill="#d7eadf">每行都用当前任务的进度确认，打完首领后仍需回村。</text>
+<rect x="22" y="116" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="130" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">追岚</text>
+<text x="166" y="150" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">木材 20 · 铜 10 · 铁 10</text>
+<text x="166" y="182" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">材料齐可跳过收集，交付仍要找本人。</text>
+<path d="M84 197 h12 l-6 10Z" fill="#1e5944"/>
+<rect x="22" y="214" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="228" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">八千代</text>
+<text x="166" y="248" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">实住 6 人 → 说话 → 睡一晚</text>
+<text x="166" y="280" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">少一人就补一人，先看原村有没有关键岗位。</text>
+<rect x="22" y="312" width="776" height="88" rx="12" fill="#e7edf9"/>
+<rect x="34" y="326" width="112" height="60" rx="9" fill="#324b7a"/>
+<text x="90" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">广场</text>
+<text x="166" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#324b7a">次日 12–18 时 · 秋神神社前</text>
+<text x="166" y="378" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">出村转西，草原见鞍马后再回村。</text>
+<rect x="22" y="410" width="776" height="88" rx="12" fill="#fce9d6"/>
+<rect x="34" y="424" width="112" height="60" rx="9" fill="#87421d"/>
+<text x="90" y="462" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">小太郎</text>
+<text x="166" y="444" text-anchor="start" font-size="23" font-weight="700" fill="#87421d">接教学 → 收水牛 → 回报</text>
+<text x="166" y="476" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">查三张配方与秧苗，切回秋村开拓区。</text>
+<rect x="22" y="508" width="776" height="88" rx="12" fill="#e2f0e8"/>
+<rect x="34" y="522" width="112" height="60" rx="9" fill="#1e5944"/>
+<text x="90" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">鞍马</text>
+<text x="166" y="542" text-anchor="start" font-size="23" font-weight="700" fill="#1e5944">两田四渠，两株苗 → 交差</text>
+<text x="166" y="574" text-anchor="start" font-size="20" font-weight="500" fill="#1d3541">看到秋村 Lv.2，再看出入口的下一段剧情。</text>
+</svg>
