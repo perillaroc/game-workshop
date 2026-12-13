@@ -2,6 +2,7 @@
 import { docUrl } from '../../lib/content';
 import { findChapter } from '../../lib/azuma/chapters';
 import { hub, guide, reading, resume } from '../../lib/azuma/paths';
+import Tools from './Tools.astro';
 import Reader from './Reader.astro';
 const { entry } = Astro.locals.starlightRoute;
 const page = findChapter(docUrl(entry.id));
@@ -40,4 +41,5 @@ const related = trails[page.key] ?? (page.part === 5 ? [['横向比较', 'charac
     {related.filter(([,href]) => guide + href !== page.href).map(([text,href])=><a href={guide + href}>{text}</a>)}
   </nav>
 </div>
+<Tools chapter={page.key} />
 <Reader />

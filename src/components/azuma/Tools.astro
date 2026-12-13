@@ -1,0 +1,38 @@
+---
+import '../../styles/azuma-tools.css';
+const { chapter } = Astro.props as { chapter:string };
+function widget(key:string) {
+  if (/^T\d\d$/.test(key)) return ['party','出村与轮换'];
+  if (/^5\.\d\d$/.test(key)) return ['party','培养顺序'];
+  if (['0.8','5.0'].includes(key)) return ['party','查找同伴'];
+  if (/^(0\.9|6\.[34567])$/.test(key)) return ['party','按条件选队'];
+  return [];
+}
+const [kind,title]=widget(chapter);
+---
+{kind && <>
+  <section class="az-tools" id="az-tool" data-az-tool={kind} data-key={chapter} data-pagefind-ignore hidden aria-labelledby="az-title">
+    <div class="az-row az-toolbar"><h2 id="az-title">{title}</h2><a href="#az-full">跳到正文 ↓</a></div>
+    <div class="az-panel"></div>
+  </section>
+  <span id="az-full" aria-hidden="true"></span>
+</>}
+<script>
+  const section=document.querySelector<HTMLElement>('[data-az-tool]');
+  if(section) {
+    const panel=section.querySelector<HTMLElement>('.az-panel')!;
+    const key=section.dataset.key!;
+    async function load(current:HTMLElement) {
+      if(current.dataset.azTool==='party') await (await import('../../lib/azuma/party')).mountParty(panel,key);
+      current.hidden=false;
+      current.dataset.ready='true';
+      if(location.hash==='#az-tool')current.scrollIntoView();
+      else dispatchEvent(new Event('az:mounted'));
+    }
+    load(section).catch(()=>{
+      panel.textContent='互动工具暂时无法读取。可以刷新重试，或直接查下方正文与表格。';
+      section.hidden=false;
+      dispatchEvent(new Event('az:mounted'));
+    });
+  }
+</script>

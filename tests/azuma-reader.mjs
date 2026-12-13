@@ -48,6 +48,7 @@ await browserTest(async open => {
   await title(p, 'T01');
   await p.locator('.az-related a[href$="/characters/iroha/"]').click();
   await title(p, '5.01');
+  await p.waitForSelector('figure figcaption button');
   await p.locator('figure figcaption button').first().press('Enter');
   await p.waitForSelector('.az-zoom[open] img');
   await p.locator('.az-zoom [data-scale="in"]').click();

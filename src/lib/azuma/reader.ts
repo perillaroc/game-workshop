@@ -110,6 +110,7 @@ export function enhance() {
   const dialog = document.querySelector<HTMLDialogElement>('.az-zoom');
   if (!article || !dialog) return;
   zoomPictures(dialog);
+  article.dataset.readerReady='true';
   adaptTables(article);
   const gate = document.querySelector<HTMLDetailsElement>('#az-choice-gate');
   if (gate) {
@@ -118,6 +119,7 @@ export function enhance() {
     addEventListener('pageshow', e => { if (e.persisted) gate.open = false; });
   }
   addEventListener('hashchange', followAnchor);
+  addEventListener('az:mounted', followAnchor);
   article.addEventListener('click', e => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
     if (a && a.href === location.href) requestAnimationFrame(followAnchor);

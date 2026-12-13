@@ -23,6 +23,7 @@
 .az-article { min-width:0; overflow-wrap:anywhere; }
 .az-article :is([id],tr,[data-choice-target]) { scroll-margin-block-start:1.65rem; }
 .az-article :is([id],tr):not(a):target, .az-article tr:has(:target) { background:light-dark(#fff0cb,#52432b); box-shadow:inset 3px 0 #c57432; }
+.az-article tr:has(:target)>td { background-color:light-dark(#fff0cb,#52432b); }
 .az-article .source { text-decoration-style:dotted; }
 .az-article .other-book { font-weight:650; color:var(--manual-copper); }
 .az-article .tick { vertical-align: middle; width: 1.12rem; height:1.12rem; margin:0 .3rem 0 0; accent-color:light-dark(#1c5c43,#92d5b6); cursor:pointer; }
@@ -30,6 +31,8 @@
 .az-article :where(figure,table,div,figcaption,button,span,input,svg,img) { margin-top:0; }
 .az-article figure { margin:1.5rem 0; border:1px solid var(--manual-line); border-radius:.6rem; overflow:hidden; background:var(--manual-surface); }
 .az-article .art { display:block; border:0; padding:0; cursor:zoom-in; width:100%; background:#faf8ee; }
+.az-article:not([data-reader-ready]) .art { cursor:default; pointer-events:none; }
+.az-article:not([data-reader-ready]) figcaption button { visibility:hidden; }
 .az-article .art img { margin:0 auto; width:100%; height:auto; display:block; }
 .az-article figcaption { display:flex; gap:.65rem; align-items:center; justify-content:space-between; padding:.5rem .78rem; font-size:.86rem; color:var(--manual-muted); }
 .az-article figcaption button,.az-zoom button {

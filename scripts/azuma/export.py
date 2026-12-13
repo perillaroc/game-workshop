@@ -1,5 +1,6 @@
 """Export the local manuscript into a temporary, validated input for the site importer."""
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -140,6 +141,46 @@ def bookmarks(page, original):
     return converted
 
 
+def party_options(root, active, plan, bundle):
+    """Read author recommendations, including stages where a free party is unavailable."""
+    def clean(s):
+        return re.sub(r'\[([^\]]+)\]\((?:<[^>]+>|https?://[^)]+)\)', r'\1', s).replace('**', '').strip()
+
+    def tables(key):
+        rows = clean(active[key]).splitlines()
+        return [line.strip('| ').split(' | ') for line in rows if line.startswith('| ') and not line.startswith('| ---')]
+
+    roles = bundle['roles']
+    for row in tables('5.0'):
+        if row[0] in roles:
+            role = roles[row[0]]
+            role.update(when=row[1], cheap=row[2], purpose=row[3], growth=[],
+                        href=plan[role['key']]['href'], visitHref=plan[role['visit']]['href'])
+    with (root / '工作资料/角色成长对照.tsv').open(encoding='utf-8-sig') as fp:
+        for r in csv.DictReader(fp, delimiter='\t'):
+            role = roles[r['角色']]
+            role['growth'].append([r['条件'], int(r['级数（0 初始）']), r['技能或奖励'], r['类别'], r['效果摘要']])
+    for name, role in roles.items():
+        require(role.get('growth') and role['when'] and role['gear'], name, '缺成长或加入条件')
+
+    for key, team in bundle['teams'].items():
+        src = clean(active[key])
+        def hint(start):
+            return next((line[len(start):].strip() for line in src.splitlines() if line.startswith(start)), '')
+        team.update(unlock=hint('进度'), lead=hint('主角做什么'), href=plan[key]['href'])
+    stages = []
+    for i in range(1, 11):
+        key = '6.2.' + str(i)
+        text = clean(active[key])
+        stages.append(dict(title=plan[key]['title'].split(' · ')[0], href=plan[key]['href'],
+                           lead=text.split('\n\n')[1], teams=sorted(set(re.findall(r'T\d\d', text)))))
+    bundle.update(stages=stages, styles=[r for r in tables('6.4') if r[0] not in ['主角主力', '神器']],
+                  elements=[r for r in tables('6.5') if r[0] != '需要'],
+                  battles=[r for r in tables('6.6') if r[0] not in ['关卡', '入口']])
+    require([len(bundle[k]) for k in ['stages', 'styles', 'elements', 'battles']] == [10, 11, 7, 21],
+            '阶段、流派、属性或关卡行数变化')
+
+
 def export(root):
     # Reuse the game's link and table grammar. No import from the published HTML.
     from markdown_it import MarkdownIt
@@ -182,6 +223,7 @@ def export(root):
         ('names', ['names', 'direct']), ('map', ['points']), ('party', ['roles', 'teams']),
         ('food', ['menu', 'potion', 'mats', 'cost']), ('village', ['build', 'plans', 'mats', 'cost']),
         ('skills', ['sp'])]}
+    party_options(root, active, plan, bundles['party'])
     bundles['checks'] = dict(items=ticks, legacy={k: v['stable'] for k, v in LEGACY.items()})
     bundles['bookmarks'] = migrated
     assets['cover.svg'] = illustration(root / '工具/阅读/四季.svg')

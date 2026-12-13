@@ -1118,7 +1118,7 @@
     "public/guides/azuma/cover.svg": "56bf9a57fd8ea1dbf1c066bdbb3ef7f98f8e86cfbc547d8689ce82351fa9cfac",
     "public/guides/azuma/data/names.json": "cf1ec4b1ef51cb583ab5fdb011ebe0654022542e1012ab5827cb058457d6db9b",
     "public/guides/azuma/data/map.json": "60d49271b411f067db3043eafb954df179e1743369174d2f92f529a6439c11c9",
-    "public/guides/azuma/data/party.json": "13db9a71c6967cbf13a33d0e71466fd5717f5cd57fac63f2d5411d89da5da5da",
+    "public/guides/azuma/data/party.json": "67b058ddd8525ca3f5099d4a15ebb2dc7ae040c4ca4dc60f42692b6e61248257",
     "public/guides/azuma/data/food.json": "a5cf82bbaff2bb2779154ed739c595edf2ae83337faec6e2337e4e462f2cc981",
     "public/guides/azuma/data/village.json": "8f753679c1bc96b2862a38d1a6d471f4a03ce6d09500d602b64c3f005de886cf",
     "public/guides/azuma/data/skills.json": "ae5e29389ea56c5ed9496518f016a153b6111764fad1659396823d483e31c3ee",
@@ -1190,5 +1190,5 @@
     "public/guides/azuma/find/62.json": "e146baf6a67f7e7c43d093ae5c27bfe1e4a42e59416b98fe9dd34d29a7e3004b",
     "public/guides/azuma/find/63.json": "1e61dc6c96e5e87f36a6687665198e4dd162984db1f47fbec872309aed26756d"
   },
-  "integrity": "631f5214a43b7ce2b99d1732b4023892ae2775bf8ce5d7721fb3755d165bf3af"
+  "integrity": "1c661fdc6b2eca9365db547aca91792a28bca161faab9a47a9751a3b87a5bd2f"
 }
