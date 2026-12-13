@@ -102,7 +102,19 @@ for (const [tag, alias, words] of names) {
   for (const word of words) leadsTo(word, tag);
 }
 for (const [word, tag] of direct) leadsTo(word, tag);
-for (const file of readdirSync('dist').filter(x => x.startsWith('sitemap') && x.endsWith('.xml'))) {
-  assert(!read('dist/' + file).includes(hub + 'spoilers/'), '剧透页进入站点地图');
+const sitemaps = readdirSync('dist').filter(x => x.startsWith('sitemap') && x.endsWith('.xml'));
+if (sitemaps.length) {
+  const found = [];
+  for (const file of sitemaps) {
+    const xml = read('dist/' + file);
+    assert(!xml.includes(hub + 'spoilers/'), '剧透页进入站点地图');
+    const $ = load(xml, { xml: true });
+    for (const loc of $('url > loc')) {
+      const pathname = new URL($(loc).text()).pathname;
+      if (pathname.startsWith(hub)) found.push(pathname);
+    }
+  }
+  assert.deepEqual(found.sort(), [hub, ...pages.map(r=>r.href)].sort(), '站点地图中的公开网址需与路由表逐一对应');
+  console.log('龙之天地 · 站点地图与 '+found.length+' 个公开网址一致。');
 }
 console.log('龙之天地 · 逐页正文、目录与索引通过', numbers, byTerm.size, '个检索词');

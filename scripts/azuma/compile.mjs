@@ -149,6 +149,19 @@ function toolRoutes(data, lookup) {
   };
 }
 
+// A middle dot can occupy only half the width of a CJK ideograph. Preserve
+// the manuscript text while assigning one equal cell to each plot position.
+function winterGrid(html) {
+  let rows=0;
+  const result=html.replace(/^(?:[宅药摊·]{12})$/gm, line=>{
+    rows++;
+    const cells=Array.from(line,c=>`<span data-lot="${c}">${c}</span>`).join('');
+    return '<span class="az-lot-row">'+cells+'</span>';
+  });
+  assert.equal(rows,8,'请核对冬村小地块的 12 × 8 布局');
+  return result;
+}
+
 export function compile(data) {
   assert(data.schema === edition.schema && data.chapters.length === routes.length, '导出清单版本或数量不符');
   const out = new Map();
@@ -173,8 +186,9 @@ export function compile(data) {
     const section = game.guideGroups.find(s => s.id === r.file.slice(0, r.file.lastIndexOf('/')))?.label;
     assert(part >= 0 && section, '目录未配置 ' + r.file);
     entries.push({ key: r.key, code: p.code, part, title: r.title, href: r.href, level: r.level, toc: p.toc });
+    const body=r.key==='2.9'?winterGrid(enrich(p)):enrich(p);
     save(docFile(r), frontmatter(r, p, section) +
-      `<div class="az-article" data-az-chapter="${r.key}">\n${enrich(p).replace(/data-check="(goal-[^"]+)"/g, 'id="$1" data-check="$1"')}\n</div>`);
+      `<div class="az-article" data-az-chapter="${r.key}">\n${body.replace(/data-check="(goal-[^"]+)"/g, 'id="$1" data-check="$1"')}\n</div>`);
   }
   save(registration, '# 由原稿生成，分组见 scripts/azuma/game.yaml。\n' + config('game.yaml'));
   save('src/data/azuma/chapters.json', '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]');

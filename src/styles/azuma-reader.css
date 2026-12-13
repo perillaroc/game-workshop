@@ -40,6 +40,17 @@
   border-radius:.38rem; font-size:.85rem; white-space:nowrap; padding:.35rem .75rem; cursor:pointer;
 }
 .az-article .mini-fig { display:none; }
+/* The winter village sketch uses a 12-cell grid. Its longer caption can
+   wrap, but the grid itself must stay aligned even at large text sizes. */
+.az-article pre { max-width:100%; overflow:auto; padding:.72rem; border:1px solid var(--manual-line); border-radius:.44rem; background:var(--manual-tint); }
+.az-article pre > code { display:block; min-width:12.5em; padding:0; background:transparent; color:inherit; font-size:.92rem; line-height:1.6; white-space:pre-wrap; word-break:normal; overflow-wrap:normal; }
+.az-article pre:has(.az-lot-row) code { white-space:normal; font-family:inherit; min-width:0; }
+.az-article .az-lot-row { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); max-width:26rem; gap:2px; margin:2px auto 0; }
+.az-article .az-lot-row:first-child { margin-top:.68rem; }
+.az-article [data-lot] { display:grid; place-items:center; aspect-ratio:1; line-height:1; border-radius:2px; background:var(--manual-surface); }
+.az-article [data-lot="宅"] { background:light-dark(#cbe6d8,#255044); }
+.az-article [data-lot="药"] { background:light-dark(#c6dff0,#26476a); }
+.az-article [data-lot="摊"] { background:light-dark(#f1d4ba,#6e391e); }
 .az-article .table-shell { margin-block:1.3rem; }
 .az-article .scroll-x { max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; margin-top:.24rem; }
 html:has(.az-article) .az-article table { display:table; width:100%; min-width:0; border-collapse:collapse; font-size:.93rem; margin:0; overflow:visible; }

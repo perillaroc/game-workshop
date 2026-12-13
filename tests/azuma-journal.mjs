@@ -87,6 +87,7 @@ await browserTest(async open=>{
   await press(p,'取消导入');
   await attach(p,fromReader);await preview(p).waitFor();
   assert.match(await preview(p).textContent(),/待确认 122/);
+  assert.match(await d.locator('.az-proposal small').nth(1).innerText(),/换成…$/);
   await press(p,'确认合并');
   assert.equal((await shelf(p)).slots[0].checks.length,788);
   await attach(p,fromReader);await preview(p).waitFor();

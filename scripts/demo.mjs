@@ -35,7 +35,11 @@ try {
   await cp(path.join(root, 'tests/fixtures/content'), path.join(project, 'src/content'), { recursive: true });
   await cp(path.join(root, 'tests/fixtures/public'), path.join(project, 'public'), { recursive: true });
   await symlink(path.join(root, 'node_modules'), path.join(project, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
-  await run(process.execPath, [pnpm, 'run', 'build']);
+  // The disposable demo deliberately replaces the entire game catalog. Its
+  // build must validate the fixture, without restoring the published books.
+  await run(process.execPath, ['scripts/validate-content.mjs']);
+  await run(process.execPath, [pnpm, 'exec', 'astro', 'build']);
+  await run(process.execPath, ['scripts/check-output.mjs']);
   if (mode === 'test') {
     await run(process.execPath, [path.join(root, 'tests/smoke.mjs'), project]);
   } else if (mode === 'preview') {

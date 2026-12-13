@@ -43,7 +43,6 @@ const [kind,title]=widget(chapter);
         const start=async()=>{
           panel.textContent='正在读取材料表…';
           try {
-            panel.replaceChildren();
             await (await import('../../lib/azuma/budget')).mountBill(panel,key,tool);
             current.dataset.calculator='ready';
           } catch {

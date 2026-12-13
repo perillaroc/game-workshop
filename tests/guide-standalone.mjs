@@ -3,13 +3,15 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, rmSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
+import { verifyAzumaMirror } from './azuma-mirror.mjs';
 import { isolatedProject } from './guide-copy.mjs';
 import { browserTest } from './guide-browser.mjs';
 import { games, locations, read, digest } from '../scripts/guides/files.mjs';
 import { published } from '../scripts/guides/urls.mjs';
 
 const base = isolatedProject();
-const env = { ...process.env, OCTOPATH_GUIDE_MODE: 'snapshot' };
+const env = { ...process.env, OCTOPATH_GUIDE_MODE: 'snapshot', AZUMA_GUIDE_MODE:'snapshot' };
+delete env.AZUMA_GUIDE_SOURCE;
 try {
   assert(!existsSync(path.join(base,'dist')));
   for (const key of Object.keys(games)) {
@@ -36,6 +38,7 @@ try {
       assert.equal(signature(real), signature(copy), url);
     }
   }
+  await verifyAzumaMirror(base);
   await browserTest(async open => {
     const page = await open();
     for (const [key,term] of [['sky','黄玉之盾'],['houses','弱者之战']]) {

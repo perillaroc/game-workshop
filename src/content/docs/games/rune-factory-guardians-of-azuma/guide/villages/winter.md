@@ -106,14 +106,14 @@ handbook:
 <h2 id="sec-v2-2-9-3">先把三件放下</h2>
 <p id="line-v2-2-9-17">初始地块为 12×24 和 12×8。先在小地块清出一角。房子 6×3、药店 4×4、摊位 2×2。下面是 12 格宽的占地草图，每个字占一格，实地还要看出入口和已有障碍。</p>
 <pre id="line-v2-2-9-18"><code>冬村小地块   住宅六格宽，药店四格宽，摊位两格宽
-宅宅宅宅宅宅药药药药摊摊
-宅宅宅宅宅宅药药药药摊摊
-宅宅宅宅宅宅药药药药··
-······药药药药··
-············
-············
-············
-············
+<span class="az-lot-row"><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="摊">摊</span><span data-lot="摊">摊</span></span>
+<span class="az-lot-row"><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="摊">摊</span><span data-lot="摊">摊</span></span>
+<span class="az-lot-row"><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="宅">宅</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="·">·</span><span data-lot="·">·</span></span>
+<span class="az-lot-row"><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="药">药</span><span data-lot="·">·</span><span data-lot="·">·</span></span>
+<span class="az-lot-row"><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span></span>
+<span class="az-lot-row"><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span></span>
+<span class="az-lot-row"><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span></span>
+<span class="az-lot-row"><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span><span data-lot="·">·</span></span>
 </code></pre>
 <p id="line-v2-2-9-19">三件占 18＋16＋4＝38 格。若上半部有不能移的障碍，就把摊位移到空角或另一块冬村用地。药店和摊位先各留一名店员，住宅检查住户。人不够先停非必要工位，等<a href="/games/rune-factory-guardians-of-azuma/guide/villages/relocation/#v2-2-10">调入前后两村都查过</a>再挪人。<strong>摆齐后回<a href="/games/rune-factory-guardians-of-azuma/guide/story/winter-rebuild/#v2-1-8-5">吹雪处报告</a></strong>。</p>
 <h2 id="sec-v2-2-9-4">升村后先安排什么</h2>

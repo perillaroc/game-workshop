@@ -10,6 +10,12 @@ const summary=(d:Slot)=>`勾选 ${d.checks.length} 项 · 收藏 ${d.pins.length
 const label:Record<string,string>={checks:'勾选',pins:'收藏',recent:'最近',last:'续读'};
 const part:Record<string,string>={ok:'可恢复',candidate:'待确认',repeat:'文件内重复',unknown:'未匹配',invalid:'字段无效'};
 const tabs:Record<string,string>={current:'本页清单',progress:'完成进度',pins:'收藏与最近',transfer:'导入与备份'};
+// Offline V2 check labels are excerpts capped at 60 characters.
+function excerpt(d:Address) {
+  const text=d.detail;
+  if(!text)return d.tag;
+  return Array.from(text).length===60&&!/[。！？…」]$/.test(text)?text+'…':text;
+}
 function checkbox(caption:string) {
   const wrap=node('label','az-agree');
   const input=node('input');input.type='checkbox';
@@ -106,7 +112,7 @@ export function showJournal(ctx:Context) {
           for(const tag of keys){
             const d=index.destination(tag);
             const row=node('div','az-log-item');
-            if(d)row.append(linked(d,dialog),node('small','',d.detail||tag));
+            if(d)row.append(linked(d,dialog),node('small','',excerpt(d)));
             else row.append(node('span','','旧位置暂未匹配　'+tag));
             if(title==='收藏')row.append(button('移除',()=>{
               data.pins=data.pins.filter(k=>k!==tag);log.write();ctx.update();show('pins');
@@ -138,7 +144,7 @@ function progress(content:HTMLElement,index:Index,points:string[][],data:Slot,di
     for(const tag of ids){
       const d=index.destination(tag);
       if(!d)continue;
-      list.append(linked(d,dialog,(seen.has(tag)?'✓ ':'○ ')+d.key+'　'+(d.detail||d.label)));
+      list.append(linked(d,dialog,(seen.has(tag)?'✓ ':'○ ')+d.key+'　'+(d.detail?excerpt(d):d.label)));
     }
     if(!ids.length)list.append(node('p','az-log-hint','还没有勾选记录。选取地区可查看该区全部编号。'));
   }
@@ -227,7 +233,7 @@ function preview(ctx:Context,rows:Row[],body:HTMLElement,done:(message:string)=>
       if(r.target){
         const review=link(r.target.href.replace('#','?review=1#'),r.target.label+' ↗','az-log-link');
         review.target='_blank';review.rel='noopener';
-        line.append(review,node('small','',r.target.detail||r.target.tag));
+        line.append(review,node('small','',excerpt(r.target)));
       }
       list.append(line);
     }

@@ -127,7 +127,7 @@ export async function mountBill(panel:HTMLElement,chapter:string,tool:string) {
   const stockTip=node('p','az-sub',directions);
   stock.append(stockTip,available);
   editor.append(goalHeading,goalList,addForm,control,settings,stock);
-  panel.append(tools,totals,aliases,editor,result,notices);
+  panel.replaceChildren(tools,totals,aliases,editor,result,notices);
   if(building)panel.append(group(link(guide+'villages/layouts/','分阶段布局'),link(guide+'villages/max-level/','满级布局'),link(guide+'reference/buildings/budget/','建设原表')));
   else panel.append(group(link(guide+'story/feast/','回天之宴'),link(guide+'reference/cooking/batch/','料理备料'),link(guide+'production/crafting/medicine/','药学')));
 

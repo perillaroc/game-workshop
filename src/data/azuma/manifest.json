@@ -461,7 +461,7 @@
     "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/spring.md": "9c36272d3855830c128f52a199656cc860df9fc848993bb24d8a8157402b6c36",
     "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/summer.md": "9cfed1e0fff3401950c2d9b375dfcb32717a59fa2d573e574c2a06c0993530d7",
     "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/autumn.md": "2cbf8783e0a361a222615fd21afab222a0291d1f1159dd84286fb4e40c1778f6",
-    "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/winter.md": "50091faeb010a29717d3dae8307cc326ac53ebd0a8c7b5a0e884209940c89a5c",
+    "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/winter.md": "bc5312487e2ee93f28d70ceafced62fc2c2b9eb009dbd79bf8dc5d6aa774d570",
     "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/relocation.md": "238afc67be3f0e8332ab2c296981fb5fac6bd356a810a0608e79cf4b80e99e37",
     "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/daily-costs.md": "ebb25eaf161c59ed92e282050cf311f65434165d0169e7d9a8c6d63db253db81",
     "src/content/docs/games/rune-factory-guardians-of-azuma/guide/villages/layouts.md": "833c11d7a51b501784f76efe56ffaa4b923117a82d371d3dc23fe46b2f20fe8d",
@@ -1190,5 +1190,5 @@
     "public/guides/azuma/find/62.json": "e146baf6a67f7e7c43d093ae5c27bfe1e4a42e59416b98fe9dd34d29a7e3004b",
     "public/guides/azuma/find/63.json": "1e61dc6c96e5e87f36a6687665198e4dd162984db1f47fbec872309aed26756d"
   },
-  "integrity": "269e55b9c8bb72ec524a4d6815c7b866d24014f130f3ba59362273fef6d0b64a"
+  "integrity": "98a7d39b63a0f029693c8061f0d6fd0d0194b91758cae536e252de7d98f2d1ed"
 }

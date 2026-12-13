@@ -88,5 +88,21 @@ await browserTest(async open=>{
   assert(await clean.locator('.az-article').isVisible());
   await fits(clean);
   await clean.close();
+  const local=await open([390,844]);
+  await local.goto(locationOf.get('0.3').href);
+  const first=local.locator('.az-article input[data-check="goal-0-3-sweep-shrine"]');
+  await local.waitForSelector('[data-journal]:not([hidden])');
+  await local.context().setOffline(true);
+  try {
+    assert(await local.locator('.az-article').isVisible());
+    await first.check();
+    assert.match(await local.locator('[data-log-count]').innerText(),/本页已勾 1/);
+  } finally {
+    await local.context().setOffline(false);
+  }
+  await local.reload();
+  await local.waitForSelector('[data-journal]:not([hidden])');
+  assert(await first.isChecked());
+  await local.close();
 });
-console.log('天之宴往返、合并备料、药品、夏村增量、技能前置、正文反查、按需请求和数据失败回退通过。');
+console.log('天之宴往返、合并备料、药品、夏村增量、技能前置、正文反查、按需请求、数据失败回退与已加载页面断网勾选通过。');

@@ -66,6 +66,8 @@ await browserTest(async open=>{
   assert.equal(await point('pt-mt-y1').count(),1);
   await point('pt-mt-f5').click();
   await active('pt-mt-f5');
+  assert(await tool.locator('.az-chart').evaluate(el=>el.scrollHeight<=el.clientHeight+1),
+    '默认桌面视口应完整显示雪狼岳图例');
   assert.match(await desc.textContent(),/风车/);
   await tool.getByLabel('放大点位图').click();
   await active('pt-mt-f5');
