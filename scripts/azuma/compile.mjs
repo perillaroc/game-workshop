@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import { stringify } from 'yaml';
+import { digest } from '../guides/files.mjs';
+import { config, docFile, edition, game, id, pages, routes, sections, v2 } from './catalog.mjs';
+
+export const snapshot = 'src/data/azuma/manifest.json';
+export const registration = 'src/content/games/' + id + '.yaml';
+const assets = 'public/guides/azuma/';
+const bundles = ['names', 'map', 'party', 'food', 'village', 'skills', 'checks', 'bookmarks', 'targets'];
+const dataFile = name => assets + 'data/' + name + '.json';
+const figures = Object.entries(v2.chapters).flatMap(([key, p]) =>
+  p.figures.map(name => (key === 'C1' ? 'choices/' : 'figures/') + name + '.svg'));
+export const managed = new Set([snapshot, registration, 'src/data/azuma/chapters.json', 'src/data/azuma/choices.json',
+  ...pages.map(docFile), ...bundles.map(dataFile), ...[...figures, 'cover.svg'].map(f => assets + f)]);
+
+const encode = obj => JSON.stringify(obj) + '\n';
+const seal = obj => ({ ...obj, integrity: digest(JSON.stringify(obj)) });
+export function verify(manifest) {
+  assert(manifest?.schema === edition.schema && manifest?.gameId === id, '不支持的龙之天地快照版本');
+  const { integrity, ...content } = manifest;
+  assert.equal(seal(content).integrity, integrity, '龙之天地快照摘要错误');
+  const names = Object.keys(manifest.files);
+  assert(names.length === managed.size - 1 && !names.includes(snapshot) && names.every(x => managed.has(x)),
+    '受管清单变化，请核对新旧地址及快照');
+  return manifest;
+}
+
+function frontmatter(r, p, section) {
+  const data = {
+    title: r.title, description: p.summary, gameId: id, draft: false,
+    gameVersion: edition.version, verifiedAt: edition.verifiedAt,
+    sidebar: { order: r.order, label: r.title },
+    handbook: { section, title: r.title, anchor: p.code, descriptionInBody: true },
+  };
+  return '---\n# 由原稿生成，编辑方法见 docs/guides.md。\n' + stringify(data, { lineWidth: 0 }) + '---\n\n';
+}
+
+function sumCounts(chapters) {
+  const totals = {};
+  for (const p of chapters) for (const [key, count] of Object.entries(p.counts)) {
+    totals[key] = (totals[key] ?? 0) + count;
+  }
+  return totals;
+}
+
+function targetsFor(chapters) {
+  const owners = new Map(), lookup = Object.create(null);
+  for (const [i, p] of chapters.entries()) {
+    const r = routes[i];
+    assert(r && p.key === r.key && p.code === v2.chapters[p.key].anchors[0], '导出顺序或章首变化 ' + p.key);
+    const tags = [p.code, ...Array.from(p.html.matchAll(/\bid="([^"]+)"/g), m => m[1])];
+    for (const tag of tags) {
+      assert(!owners.has(tag), '重复目标 ' + tag);
+      owners.set(tag, r.href);
+      if (!r.spoiler && !/^(line-|sec-|fig-)/.test(tag)) lookup[tag] = i;
+    }
+    for (const tag of v2.chapters[p.key].anchors) assert.equal(owners.get(tag), r.href, '旧锚点缺失 ' + tag);
+  }
+  for (const [i, p] of chapters.entries()) {
+    let count = 0;
+    for (const [, href, tag] of p.html.matchAll(/<a href="((?:\/games\/[^"#]+)?)#([^"]+)"/g)) {
+      assert.equal(owners.get(tag), href || routes[i].href, p.key + ' 缺目标 ' + tag);
+      count++;
+    }
+    assert.equal(count, p.counts.links ?? 0, p.key + ' 链接数变化');
+  }
+  return lookup;
+}
+
+export function compile(data) {
+  assert(data.schema === edition.schema && data.chapters.length === routes.length, '导出清单版本或数量不符');
+  const out = new Map();
+  const save = (file, text) => {
+    assert(managed.has(file) && !out.has(file), '未知或重复输出 ' + file);
+    assert(!/(?:file:\/\/|[A-Za-z]:[\\/]+(?:Users|project)|工作资料[\\/]|攻略源文档[\\/])/.test(text), '本机路径泄露 ' + file);
+    out.set(file, text.replace(/\r\n/g, '\n').trimEnd() + '\n');
+  };
+  const lookup = targetsFor(data.chapters);
+  const main = data.chapters.slice(0, -1);
+  const entries = [];
+  const sources = {};
+  for (const [i, p] of data.chapters.entries()) {
+    const r = routes[i];
+    sources[p.key] = p.source;
+    if (r.spoiler) {
+      save('src/data/azuma/choices.json', encode({ code: p.code, html: p.html, bookmarks: data.choicesBookmarks }));
+      continue;
+    }
+    const part = sections.findIndex(s => r.file.startsWith(s.id + '/'));
+    const section = game.guideGroups.find(s => s.id === r.file.slice(0, r.file.lastIndexOf('/')))?.label;
+    assert(part >= 0 && section, '目录未配置 ' + r.file);
+    entries.push({ key: r.key, code: p.code, part, title: r.title, href: r.href, level: r.level, toc: p.toc });
+    save(docFile(r), frontmatter(r, p, section) +
+      `<div class="az-article" data-az-chapter="${r.key}">\n${p.html}\n</div>`);
+  }
+  save(registration, '# 由原稿生成，分组见 scripts/azuma/game.yaml。\n' + config('game.yaml'));
+  save('src/data/azuma/chapters.json', '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]');
+  for (const [file, text] of Object.entries(data.assets)) save(assets + file, text);
+  for (const [key, content] of Object.entries(data.bundles)) save(dataFile(key), encode(content));
+  save(dataFile('targets'), encode({ items: entries.map(e => [e.key, e.href, e.title, e.code]), lookup }));
+  for (const [tag, alias] of data.bundles.names.names) {
+    assert(tag in lookup && alias in lookup, '异名索引缺少目标 ' + tag);
+  }
+  for (const [name, tag] of data.bundles.names.direct) assert(tag in lookup, '直达记录无目标 ' + name);
+  const manifest = seal({
+    schema: edition.schema, gameId: id, edition, main: sumCounts(main), choices: data.chapters.at(-1).counts,
+    sources, files: Object.fromEntries([...out].map(([file, text]) => [file, digest(text)])),
+  });
+  save(snapshot, JSON.stringify(verify(manifest), null, 2));
+  return out;
+}

@@ -2,6 +2,7 @@ title: 符文工房 龙之天地
 summary: 从第一天开始，按一周目进度经营四村、培养同伴和安排队伍。途中可以查地图、算备料和核对技能点。
 published: true
 order: 60
+cover: /guides/azuma/cover.svg
 guideEntry: /games/rune-factory-guardians-of-azuma/guide/start/first-day/
 guideGroups:
   - id: start

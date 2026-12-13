@@ -43,6 +43,8 @@
     "sky:import": "node scripts/guides/sync.mjs sky",
     "houses:import": "node scripts/guides/sync.mjs houses",
     "sentinels:import": "node scripts/guides/sentinels.mjs",
+    "azuma:import": "node scripts/azuma/import.mjs",
+    "test:azuma-import": "node tests/azuma-catalog.mjs && node tests/azuma-import.mjs",
     "test:sentinels": "node tests/sentinels.mjs",
     "handbook:inventory": "node scripts/octopath-inventory.mjs"
   },

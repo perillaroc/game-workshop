@@ -34,7 +34,8 @@ const docs = pages.map(r => ({
   id: r.href.slice(1, -1), filePath: docFile(r),
   data: { title: r.title, gameId: id, draft: false, description: r.title, sidebar: { order: r.order } },
 }));
-validateRelations({ games: [{ id, data: game }], docs, tools: [], links: [] });
+// The public cover is verified against the actual output tree in azuma-import.
+validateRelations({ games: [{ id, data: { ...game, cover: undefined } }], docs, tools: [], links: [] });
 assert.equal(docs.filter(d => isOverview(d.filePath)).length, 15);
 function flatten(key) {
   const items = docs.filter(d => guideDirectory(d) === key);
