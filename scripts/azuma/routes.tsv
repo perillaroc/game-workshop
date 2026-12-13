@@ -1,0 +1,382 @@
+id	file	order	title	level
+0.1	start/versions	10	版本与平台	查阅
+0.2	start/how-to-read	20	使用与剧透	查阅
+0.3	start/first-day	30	开局路线	查阅
+0.4	start/pitfalls	40	易错事项	查阅
+0.5	start/routines	50	每日与季节安排	查阅
+0.6	start/unlocks	60	解锁时间轴	查阅
+0.7	start/save-points	70	存档提醒	查阅
+0.8	start/people	80	角色入口	查阅
+0.9	start/parties	90	阵容入口	查阅
+0.10	start/faq	100	常见问题	查阅
+1.1	story/prologue	110	序章与开档	当前任务
+1.2	story/spring	120	春之里	当前任务
+1.3	story/forest	130	镇守之森 · 主线步骤	当前任务
+1.4	story/summer	140	夏之里	当前任务
+1.5	story/wish-cave	150	宿愿之洞与复兴	当前任务
+1.6	story/autumn	160	秋之里	当前任务
+1.7	story/festival	170	机关迷宫与祭典	当前任务
+1.8	story/winter	180	冬之里续读页	当前任务
+1.8.1	story/winter-fishing	190	瀑布教学	当前任务
+1.8.2	story/winter-clues	200	三处调查	当前任务
+1.8.3	story/winter-bridge	210	断桥与上升风	当前任务
+1.8.4	story/winter-mountain	220	雪狼岳与白狼	当前任务
+1.8.5	story/winter-rebuild	230	冬村复兴 · 主线步骤	当前任务
+1.9	story/kagura	240	四季神乐殿	当前任务
+1.9.1	story/kagura-spring	250	春方神乐殿	当前任务
+1.9.2	story/kagura-summer	260	夏方神乐殿	当前任务
+1.9.3	story/kagura-autumn	270	秋方神乐殿	当前任务
+1.9.4	story/kagura-winter	280	冬方神乐殿	当前任务
+1.10	story/shrines	290	四座星辰祠堂	当前任务
+1.10.1	story/shrine-spring	300	春方祠堂	当前任务
+1.10.2	story/shrine-summer	310	夏方祠堂	当前任务
+1.10.3	story/shrine-autumn	320	秋方祠堂	当前任务
+1.10.4	story/shrine-winter	330	冬方祠堂	当前任务
+1.11	story/oni	340	鬼之岛与鬼面城	当前任务
+1.12	story/roots-and-heaven	350	根之国与天之国	当前任务
+1.13	story/feast	360	天之宴与重要选择	当前任务
+1.14	story/sanctums	370	后续神座	当前任务
+1.15	story/ravine	380	大寒岛与罗刹峡	当前任务
+1.16	story/dragon-tomb	390	里参道与龙墓 · 主线步骤	当前任务
+1.17	story/citadel	400	龙柩城	当前任务
+1.18	story/finale	410	最终决战 · 主线步骤	当前任务
+1.19	story/credits	420	片尾续读	当前任务
+2.1	villages/level-up	430	升级判定	查阅
+2.2	villages/points	440	故乡点与各档奖励	查阅
+2.3	villages/jobs	450	村民与岗位	查阅
+2.4	villages/housing	460	人口、住房与幸福度	查阅
+2.5	villages/buildings	470	建筑与景观	查阅
+2.6	villages/spring	480	春村专册	查阅
+2.7	villages/summer	490	夏村专册	查阅
+2.8	villages/autumn	500	秋村专册	查阅
+2.9	villages/winter	510	冬村专册	查阅
+2.10	villages/relocation	520	跨村迁入迁出	查阅
+2.11	villages/daily-costs	530	每日收支与回本	查阅
+2.12	villages/layouts	540	分阶段布局	查阅
+2.13	villages/max-level	550	满级布局	查阅
+2.14	villages/special-layouts	560	用途型布局	查阅
+3.1	production/farming	570	农田与最初收成	查阅
+3.2	production/seasons	580	四季作物	查阅
+3.3	production/harvest	590	种植收益	查阅
+3.4	production/rice	600	水田与水稻	查阅
+3.5	production/seeds	610	留种与品质	查阅
+3.6	production/ranch	620	牧场	查阅
+3.7	production/gathering	630	采集、伐木与采矿	查阅
+3.8.1	production/fishing/lesson	640	钓鱼教学	查阅
+3.8.2	production/fishing/species	650	按鱼名反查	查阅
+3.8.3	production/fishing/waters	660	按水域查鱼	查阅
+3.8.4	production/fishing/uses	670	按用途查鱼	查阅
+3.8.5	production/fishing/contests	680	钓鱼比赛入口	查阅
+3.9	production/cooking	690	料理与加工	查阅
+3.10.1	production/crafting/forge	700	锻造	查阅
+3.10.2	production/crafting/handmade	710	手工	查阅
+3.10.3	production/crafting/medicine	720	药学	查阅
+3.11	production/shops	730	商店与行商	查阅
+3.12	production/early-income	740	前期周转	查阅
+3.13	production/mid-income	750	中期稳定收入	查阅
+3.14	production/late-income	760	后期高收益	查阅
+3.15	production/rare-materials	770	稀有材料	查阅
+4.1	hero/protagonists	780	昴流与辉夜	查阅
+4.2	hero/stats	790	等级与属性	查阅
+4.3	hero/skills	800	技能点预算	查阅
+4.4	hero/combat	810	战斗提示与属性	查阅
+4.5	hero/styles/short-sword	820	单手剑流派	查阅
+4.6	hero/styles/long-sword	830	双手剑流派	查阅
+4.7	hero/styles/dual	840	双剑流派	查阅
+4.8	hero/styles/bow	850	弓流派	查阅
+4.9	hero/styles/talisman	860	符咒流派	查阅
+4.10.1	hero/treasures/drum	870	鼓	查阅
+4.10.2	hero/treasures/sword	880	剑之神器	查阅
+4.10.3	hero/treasures/fan	890	扇	查阅
+4.10.4	hero/treasures/parasol	900	伞	查阅
+4.10.5	hero/treasures/mask	910	鬼面	查阅
+4.10.6	hero/treasures/staff	920	锡杖	查阅
+4.11	hero/armor	930	防具与饰品	查阅
+4.12	hero/magatama	940	勾玉与扩槽	查阅
+4.13	hero/buildings	950	建筑与属性	查阅
+4.14	hero/food	960	料理与增益	查阅
+4.15	hero/early	970	开荒培养	查阅
+4.16	hero/middle	980	中期培养	查阅
+4.17	hero/late	990	后期培养	查阅
+4.18	hero/solo	1000	单人及高难准备	查阅
+5.0	characters/compare	1010	角色选择与横向对照	查阅
+5.01	characters/iroha	1020	伊吕波 · 同伴培养	查阅
+5.02	characters/ulalaka	1030	丽日 · 同伴培养	查阅
+5.03	characters/murasame	1040	村雨 · 同伴培养	查阅
+5.04	characters/takumi	1050	拓弥 · 同伴培养	查阅
+5.05	characters/sakaki	1060	坂木 · 同伴培养	查阅
+5.06	characters/suzu	1070	铃 · 同伴培养	查阅
+5.07	characters/mauro	1080	玛罗 · 同伴培养	查阅
+5.08	characters/matsuri	1090	祭 · 同伴培养	查阅
+5.09	characters/kusatsu	1100	草津 · 同伴培养	查阅
+5.10	characters/hisui	1110	翡翠 · 同伴培养	查阅
+5.11	characters/tsubame	1120	飞燕 · 同伴培养	查阅
+5.12	characters/kurama	1130	鞍马 · 同伴培养	查阅
+5.13	characters/kai	1140	魁 · 同伴培养	查阅
+5.14	characters/kotaro	1150	小太郎 · 同伴培养	查阅
+5.15	characters/yachiyo	1160	八千代 · 同伴培养	查阅
+5.16	characters/cuilang	1170	追岚 · 同伴培养	查阅
+5.17	characters/fubuki	1180	吹雪 · 同伴培养	查阅
+5.18	characters/pilika	1190	皮莉卡 · 同伴培养	查阅
+5.19	characters/zaza	1200	萨扎 · 同伴培养	查阅
+5.20	characters/watarase	1210	渡濑 · 同伴培养	查阅
+5.21	characters/hina	1220	妃那 · 同伴培养	查阅
+5.22	characters/ikaruga	1230	斑鸠 · 同伴培养	查阅
+5.23	characters/kanata	1240	彼方 · 同伴培养	查阅
+5.24	characters/subaru	1250	昴流 · 同伴培养	查阅
+5.25	characters/kaguya	1260	辉夜 · 同伴培养	查阅
+5.26	characters/clarice	1270	克拉莉斯 · 同伴培养	查阅
+5.27	characters/sora	1280	空 · 同伴培养	查阅
+5.28	characters/umi	1290	海 · 同伴培养	查阅
+5.29	characters/riku	1300	陆 · 同伴培养	查阅
+5.30	characters/hana	1310	花 · 同伴培养	查阅
+5.31	characters/tsuyu	1320	露 · 同伴培养	查阅
+5.32	characters/sayo	1330	夜 · 同伴培养	查阅
+5.33	characters/sakuna	1340	佐久名比命 · 同伴培养	查阅
+5.34	characters/monsters/basics	1350	魔物培养规则	查阅
+5.35	characters/monsters/early	1360	初期魔物	查阅
+5.36	characters/monsters/late	1370	中后期魔物	查阅
+5.37	characters/monsters/bosses	1380	首领魔物	查阅
+5.38	characters/monsters/work	1390	生产与同行取舍	查阅
+6.1	teams/rules	1400	组队与轮换规则	查阅
+6.2.1	teams/stages/spring	1410	春村开荒	查阅
+6.2.2	teams/stages/summer	1420	夏村复兴	查阅
+6.2.3	teams/stages/autumn	1430	秋村阶段	查阅
+6.2.4	teams/stages/winter	1440	冬村复兴 · 阶段配队	查阅
+6.2.5	teams/stages/reserves	1450	候补开放	查阅
+6.2.6	teams/stages/shrines	1460	星辰祠堂	查阅
+6.2.7	teams/stages/roots	1470	鬼面城与根之国	查阅
+6.2.8	teams/stages/after-feast	1480	天之宴后	查阅
+6.2.9	teams/stages/final	1490	最终决战 · 阶段配队	查阅
+6.2.10	teams/stages/postgame	1500	通关后	查阅
+6.3	teams/compare	1510	阵容对照与取舍	查阅
+T01	teams/t01	1520	T01 万用稳推队	查阅
+T02	teams/t02	1530	T02 双回复生存队	查阅
+T03	teams/t03	1540	T03 物理增伤队	查阅
+T04	teams/t04	1550	T04 魔法增伤队	查阅
+T05	teams/t05	1560	T05 暴击输出队	查阅
+T06	teams/t06	1570	T06 主角核心队	查阅
+T07	teams/t07	1580	T07 同伴输出队	查阅
+T08	teams/t08	1590	T08 控制妨害队	查阅
+T09	teams/t09	1600	T09 高防御队	查阅
+T10	teams/t10	1610	T10 异常解除队	查阅
+T11	teams/t11	1620	T11 多属性覆盖队	查阅
+T12	teams/t12	1630	T12 范围清场队	查阅
+T13	teams/t13	1640	T13 首领专攻队	查阅
+T14	teams/t14	1650	T14 材料刷取队	查阅
+T15	teams/t15	1660	T15 快速练级队	查阅
+T16	teams/t16	1670	T16 低成本队	查阅
+T17	teams/t17	1680	T17 魔物伙伴队	查阅
+T18	teams/t18	1690	T18 家庭队	查阅
+T19	teams/t19	1700	T19 免费联动队	查阅
+T20	teams/t20	1710	T20 六神暂离队	查阅
+6.4	teams/by-style	1720	按主角流派查队	查阅
+6.5	teams/by-element	1730	按属性查队	查阅
+6.6	teams/by-encounter	1740	按关卡查队	查阅
+6.7	teams/by-member	1750	按喜欢的人物查队	查阅
+7.1	relationships/friendship	1760	交友与牵绊	查阅
+7.2	relationships/gifts	1770	生日与礼物	查阅
+7.3	relationships/activities	1780	共同活动	查阅
+7.4.1	relationships/events/ulalaka	1790	丽日 · 交往事件	查阅
+7.4.2	relationships/events/iroha	1800	伊吕波 · 交往事件	查阅
+7.4.3	relationships/events/matsuri	1810	祭 · 交往事件	查阅
+7.4.4	relationships/events/hina	1820	妃那 · 交往事件	查阅
+7.4.5	relationships/events/kanata	1830	彼方 · 交往事件	查阅
+7.4.6	relationships/events/clarice	1840	克拉莉斯 · 交往事件	查阅
+7.5.1	relationships/events/murasame	1850	村雨 · 交往事件	查阅
+7.5.2	relationships/events/mauro	1860	玛罗 · 交往事件	查阅
+7.5.3	relationships/events/kurama	1870	鞍马 · 交往事件	查阅
+7.5.4	relationships/events/fubuki	1880	吹雪 · 交往事件	查阅
+7.5.5	relationships/events/kai	1890	魁 · 交往事件	查阅
+7.5.6	relationships/events/ikaruga	1900	斑鸠 · 交往事件	查阅
+7.6.1	relationships/events/subaru	1910	昴流 · 交往事件	查阅
+7.6.2	relationships/events/kaguya	1920	辉夜 · 交往事件	查阅
+7.7.1	relationships/events/pilika	1930	皮莉卡 · 交往事件	查阅
+7.7.2	relationships/events/cuilang	1940	追岚 · 交往事件	查阅
+7.8.1	relationships/events/sakaki	1950	坂木 · 交往事件	查阅
+7.8.2	relationships/events/takumi	1960	拓弥 · 交往事件	查阅
+7.8.3	relationships/events/suzu	1970	铃 · 交往事件	查阅
+7.8.4	relationships/events/tsubame	1980	飞燕 · 交往事件	查阅
+7.8.5	relationships/events/kusatsu	1990	草津 · 交往事件	查阅
+7.8.6	relationships/events/hisui	2000	翡翠 · 交往事件	查阅
+7.8.7	relationships/events/kotaro	2010	小太郎 · 交往事件	查阅
+7.8.8	relationships/events/yachiyo	2020	八千代 · 交往事件	查阅
+7.8.9	relationships/events/zaza	2030	萨扎 · 交往事件	查阅
+7.8.10	relationships/events/watarase	2040	渡濑 · 交往事件	查阅
+7.8.11	relationships/special	2050	特殊人物与联动	查阅
+7.9	relationships/confession	2060	告白与约会	查阅
+7.10	relationships/marriage	2070	求婚与结婚	查阅
+7.11	relationships/married-life	2080	婚后生活	查阅
+7.12	relationships/children	2090	子女与成长	查阅
+7.13	relationships/worlds	2100	跨世界	查阅
+7.14	relationships/calendar/index	2110	四季日历	查阅
+7.14.1	relationships/calendar/festivals	2120	固定节日	查阅
+7.14.1.1	relationships/calendar/new-year	2130	新年参拜	查阅
+7.14.1.2	relationships/calendar/tanabata	2140	七夕	查阅
+7.14.1.3	relationships/calendar/fireworks	2150	烟花大会	查阅
+7.14.1.4	relationships/calendar/lanterns	2160	放河灯	查阅
+7.14.1.5	relationships/calendar/snow	2170	雪屋大会	查阅
+7.14.2	relationships/calendar/contests	2180	生产与料理比赛	查阅
+7.14.2.1	relationships/calendar/vegetables	2190	蔬菜大赛	查阅
+7.14.2.2	relationships/calendar/curry	2200	咖喱大赛	查阅
+7.14.2.3	relationships/calendar/bento	2210	便当大赛	查阅
+7.14.2.4	relationships/calendar/gourmet	2220	美食大赛	查阅
+7.14.3	relationships/calendar/fishing	2230	钓鱼比赛	查阅
+7.14.3.1	relationships/calendar/river	2240	河川丰收垂钓大会	查阅
+7.14.3.2	relationships/calendar/big-fish	2250	大鱼垂钓大会	查阅
+7.14.3.3	relationships/calendar/smelt	2260	西太公鱼垂钓大会	查阅
+7.14.3.4	relationships/calendar/squid	2270	乌贼垂钓大会	查阅
+8.1	maps/legend	2280	地图图例与能力门槛	查阅
+8.2.1	maps/spring	2290	春之台地	查阅
+8.2.1.1	maps/shrine	2300	废弃神社正殿	查阅
+8.2.2	maps/forest	2310	镇守之森 · 地图路线	查阅
+8.3	maps/summer	2320	夏之海边	查阅
+8.3.1	maps/wish-cave	2330	宿愿之洞	查阅
+8.4.1	maps/autumn	2340	秋之草原	查阅
+8.4.2	maps/labyrinth	2350	机关迷宫	查阅
+8.5.1	maps/winter	2360	冬之原野	查阅
+8.5.2	maps/snowy-peak	2370	雪狼岳	查阅
+8.6	maps/sky/index	2380	天空岛	查阅
+8.6.1	maps/sky/inner	2390	内环岛屿与四殿	查阅
+8.6.2	maps/sky/middle	2400	中环岛屿与鸟居	查阅
+8.6.3	maps/sky/outer	2410	外环岛屿与故乡	查阅
+8.7	maps/areas/index	2420	特殊区域	查阅
+8.7.1	maps/areas/bamboo	2430	勿忘竹林	查阅
+8.7.2	maps/areas/cavern	2440	翠风洞	查阅
+8.7.3	maps/areas/prison	2450	宵暗之牢	查阅
+8.7.4	maps/areas/ice	2460	冰牙洞	查阅
+8.7.5	maps/areas/roots	2470	根之国与鬼面城	查阅
+8.7.6	maps/areas/heaven	2480	天之国的透明路	查阅
+8.7.7	maps/areas/cherry	2490	樱幻异乡	查阅
+8.7.8	maps/areas/mine	2500	金华坑道	查阅
+8.7.9	maps/areas/bonds	2510	奇缘殿	查阅
+8.7.10	maps/areas/ravine	2520	罗刹峡	查阅
+8.7.11	maps/areas/tomb	2530	里参道与龙墓 · 地图路线	查阅
+8.7.12	maps/areas/citadel	2540	龙柩城的升降机与四角	查阅
+8.8	maps/statues	2550	龙神像	查阅
+8.9	maps/frogs	2560	青蛙石	查阅
+8.10.1	maps/shrines	2570	祠堂	查阅
+8.10.2	maps/jizo	2580	地藏	查阅
+8.11	maps/chests	2590	宝箱	查阅
+8.12.1	maps/activities/onigiri	2600	饭团滚滚	查阅
+8.12.2	maps/activities/targets	2610	与一的射靶	查阅
+8.12.3	maps/activities/sweets	2620	甜点翁	查阅
+8.12.4	maps/activities/mushrooms	2630	蘑菇与鱼类图鉴	查阅
+8.13	maps/requests/index	2640	绘马架、小游戏与联动	查阅
+8.13.1	maps/requests/sakuna	2650	天穗之咲稻姬联动	查阅
+8.13.2	maps/requests/bazaar	2660	牧场物语联动	查阅
+8.13.3	maps/requests/building	2670	绘马教学与建造委托	查阅
+8.13.4	maps/requests/rotations	2680	轮换委托与景观奖励	查阅
+8.14	maps/checklist	2690	分区补漏与覆盖声明	查阅
+9.1	postgame/after-credits	2700	片尾起步	通关后
+9.2	postgame/people	2710	新人物与未完事件	通关后
+9.3	postgame/fragments	2720	心脏碎片	通关后
+9.4	postgame/forest/index	2730	终末之森楼层索引	通关后
+9.4.1	postgame/forest/f1	2740	终末之森第 1 层	通关后
+9.4.2	postgame/forest/f2	2750	终末之森第 2 层	通关后
+9.4.3	postgame/forest/f3	2760	终末之森第 3 层	通关后
+9.4.4	postgame/forest/f4	2770	终末之森第 4 层	通关后
+9.4.5	postgame/forest/f5	2780	终末之森第 5 层	通关后
+9.4.6	postgame/forest/f6	2790	终末之森第 6 层	通关后
+9.4.7	postgame/forest/f7	2800	终末之森第 7 层	通关后
+9.4.8	postgame/forest/f8	2810	终末之森第 8 层	通关后
+9.4.9	postgame/forest/f9	2820	终末之森第 9 层	通关后
+9.4.10	postgame/forest/depths	2830	最深处与任务结算	通关后
+9.5	postgame/levels	2840	后期练级与资源	通关后
+9.5.1	postgame/materials	2850	按缺料选楼层	通关后
+9.6	postgame/gear	2860	后期装备	通关后
+9.7	postgame/trials/one	2870	一之试炼	通关后
+9.8	postgame/trials/two	2880	二之试炼	通关后
+9.9	postgame/trials/three	2890	三之试炼	通关后
+9.10	postgame/trials/oni	2900	鬼之试炼	通关后
+9.11	postgame/trials/teams	2910	高难度配队对照	通关后
+9.12	postgame/records/index	2920	成就与完成检查	通关后
+9.12.1	postgame/records/steam	2930	Steam 成就清单	通关后
+9.12.2	postgame/records/in-game	2940	游戏内登记与自选目标	通关后
+9.12.3	postgame/records/ps5	2950	PS5 奖杯清单	通关后
+附录A	reference/skills/index	2960	人物与技能	查阅
+附录A.1	reference/skills/costs	2970	主角技能格与点数	查阅
+附录A.2	reference/skills/companions	2980	按同行技能找角色	查阅
+附录B	reference/gear/index	2990	装备与勾玉	查阅
+附录B.1	reference/gear/weapons	3000	五类装备的属性与用料	查阅
+附录B.2	reference/gear/armor	3010	头部、肩甲与饰品	查阅
+附录B.3	reference/gear/magatama	3020	勾玉的效果与去处	查阅
+附录B.4	reference/gear/materials	3030	按材料找装备	查阅
+附录C	reference/monsters/index	3040	魔物与掉落	查阅
+附录C.1	reference/monsters/taming	3050	伙伴交涉与骑乘	查阅
+附录C.2	reference/monsters/abilities	3060	同行能力与属性	查阅
+附录C.3	reference/monsters/products	3070	牧场分档与产物	查阅
+附录C.4	reference/monsters/drops	3080	按地区查掉落	查阅
+附录C.5	reference/monsters/materials	3090	按材料查魔物	查阅
+附录C.6	reference/monsters/levels	3100	等级与数量补查	查阅
+附录C.7	reference/monsters/hunts	3110	按讨伐请求找目标	查阅
+附录C.8	reference/monsters/locations	3120	按地点查魔物等级	查阅
+附录D	reference/cooking/index	3130	作物、鱼类与食谱	查阅
+附录D.1	reference/cooking/crops	3140	作物、花木与种苗	查阅
+附录D.2	reference/cooking/fish	3150	钓获、时段与用途	查阅
+附录D.3	reference/cooking/mushrooms	3160	蘑菇、野草与树上材料	查阅
+附录D.4	reference/cooking/ingredients	3170	按原料查成品和用量	查阅
+附录D.5	reference/cooking/unlocks	3180	按解锁方式找料理	查阅
+附录D.6	reference/cooking/sides	3190	小菜、汤与蛋料理	查阅
+附录D.7	reference/cooking/rice	3200	米饭、咖喱与乌冬面	查阅
+附录D.8	reference/cooking/seafood	3210	烤鱼、生鱼片与海鲜	查阅
+附录D.9	reference/cooking/meat	3220	肉类、锅物与焗烤	查阅
+附录D.10	reference/cooking/bento	3230	便当、面包与调料	查阅
+附录D.11	reference/cooking/sweets	3240	团子、大福与和菓子	查阅
+附录D.12	reference/cooking/desserts	3250	西点、冰品与布丁	查阅
+附录D.13	reference/cooking/drinks	3260	饮品、果汁与酒	查阅
+附录D.14	reference/cooking/batch	3270	多份料理合并备料	查阅
+附录D.15	reference/cooking/differences	3280	用料与回复数值的分歧	查阅
+附录D.16	reference/cooking/effects	3290	按效果选料理	查阅
+附录E	reference/buildings/index	3300	村庄与设施	查阅
+附录E.1	reference/buildings/capacity	3310	扩地、人口与四村容量	查阅
+附录E.2	reference/buildings/shops	3320	住房、店铺和其他设施	查阅
+附录E.3	reference/buildings/seasons	3330	四季摆设与适用村	查阅
+附录E.4	reference/buildings/jobs	3340	按行业挑摆设	查阅
+附录E.5	reference/buildings/scenery	3350	主角属性与景观摆设	查阅
+附录E.6	reference/buildings/terrain	3360	地形板块与试炼奖励	查阅
+附录E.7	reference/buildings/budget	3370	系列、用料与建设预算	查阅
+附录F	reference/supplies/index	3380	商店与材料	查阅
+附录F.1	reference/supplies/prices	3390	按商品查柜台与基价	查阅
+附录F.2	reference/supplies/stock	3400	四村店铺与飞燕的货单	查阅
+附录F.3	reference/supplies/staff	3410	自建店铺与经营岗位	查阅
+附录F.4	reference/supplies/merchants	3420	行商、轮换与补货	查阅
+附录F.5	reference/supplies/discounts	3430	折扣日和价格差异	查阅
+附录F.5.1	reference/supplies/seeds	3440	种苗柜台与十天差额复算	查阅
+附录F.6	reference/supplies/materials	3450	常用材料与缺件补法	查阅
+附录F.6.1	reference/supplies/ores	3460	矿物、木石、结晶和建设部件	查阅
+附录F.6.2	reference/supplies/drops	3470	魔物素材、触媒和饰品	查阅
+附录F.6.3	reference/supplies/seedlings	3480	种子、秧苗与树苗	查阅
+附录F.6.4	reference/supplies/produce	3490	农产、花草和蘑菇	查阅
+附录F.6.5	reference/supplies/ingredients	3500	水产、畜产、面点和调味料	查阅
+附录F.6.6	reference/supplies/dishes	3510	备菜、交付料理和成品	查阅
+附录F.6.7	reference/supplies/medicine	3520	药学配方与逐层用量	查阅
+附录F.6.8	reference/supplies/requests	3530	个人委托报酬反查	查阅
+附录F.7	reference/supplies/rare	3540	稀有材料的替代路线	查阅
+附录G	reference/quests/index	3550	地图与任务	查阅
+附录G.1	reference/quests/resume	3560	主线进度与中途续读	查阅
+附录G.2	reference/quests/requests	3570	按主线节点查个人委托	查阅
+附录G.3	reference/quests/delivery	3580	绘马、比赛和活动交差	查阅
+附录G.3.1	reference/quests/rotations	3590	绘马轮换报酬与同名差异	查阅
+附录G.3.2	reference/quests/fixed	3600	固定委托和两组联动	查阅
+附录G.3.3	reference/quests/calendar	3610	按地点查节庆与报名	查阅
+附录G.4	reference/quests/revisit	3620	按障碍和新能力安排回访	查阅
+附录G.5	reference/quests/spring-summer	3630	春夏地面任务与所得	查阅
+附录G.6	reference/quests/autumn-winter	3640	秋冬地面任务与所得	查阅
+附录G.7	reference/quests/sky	3650	上空各岛任务与所得	查阅
+附录G.8	reference/quests/dungeons	3660	迷宫与后段地区任务索引	查阅
+附录G.9	reference/quests/forest	3670	终末之森逐层缺件反查	查阅
+附录H	reference/names/index	3680	中英日韩法译名	查阅
+附录H.1	reference/names/people	3690	人物与同行检索	查阅
+附录H.2	reference/names/places	3700	四季村庄、上空和迷宫	查阅
+附录H.3	reference/names/quests	3710	任务、神器与赛事用语	查阅
+附录H.4	reference/names/monsters	3720	魔物和首领异名	查阅
+附录H.5	reference/names/materials	3730	委托物品与材料异名	查阅
+附录H.6	reference/names/gear	3740	装备名与获取方式	查阅
+附录H.7	reference/names/buildings	3750	设施、摆设和地形异名	查阅
+附录H.8	reference/names/food	3760	料理名与做法反查	查阅
+附录I	reference/edition/index	3770	版本与核验记录	查阅
+附录I.1	reference/edition/updates	3780	从旧版本回来的改动清单	查阅
+附录I.2	reference/edition/conflicts	3790	资料冲突与现场判断	查阅
+附录I.3	reference/edition/coverage	3800	各篇核对范围和缺口	查阅
+C1	spoilers/choices	0	关键选择与后续影响	选择结果

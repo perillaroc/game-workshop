@@ -1,0 +1,111 @@
+title: 符文工房 龙之天地
+summary: 从第一天开始，按一周目进度经营四村、培养同伴和安排队伍。途中可以查地图、算备料和核对技能点。
+published: true
+order: 60
+guideEntry: /games/rune-factory-guardians-of-azuma/guide/start/first-day/
+guideGroups:
+  - id: start
+    label: 入门与速查
+    order: 10
+  - id: story
+    label: 一周目主线
+    order: 110
+  - id: villages
+    label: 四村经营
+    order: 430
+  - id: production
+    label: 生产与经济
+    order: 570
+  - id: production/fishing
+    label: 钓鱼
+    order: 640
+  - id: production/crafting
+    label: 锻造与制作
+    order: 700
+  - id: hero
+    label: 主角培养与战斗
+    order: 780
+  - id: hero/styles
+    label: 主角流派
+    order: 820
+  - id: hero/treasures
+    label: 神器
+    order: 870
+  - id: characters
+    label: 同伴培养
+    order: 1010
+  - id: characters/monsters
+    label: 魔物伙伴
+    order: 1350
+  - id: teams
+    label: 配队与轮换
+    order: 1400
+  - id: teams/stages
+    label: 按进度选队
+    order: 1410
+  - id: relationships
+    label: 交往与家庭
+    order: 1760
+  - id: relationships/events
+    label: 人物事件
+    order: 1790
+  - id: relationships/calendar
+    label: 四季日历
+    order: 2110
+  - id: maps
+    label: 地图与收集
+    order: 2280
+  - id: maps/sky
+    label: 上空各岛
+    order: 2380
+  - id: maps/areas
+    label: 特殊区域
+    order: 2420
+  - id: maps/activities
+    label: 小游戏与图鉴
+    order: 2600
+  - id: maps/requests
+    label: 绘马与联动
+    order: 2640
+  - id: postgame
+    label: 通关后与挑战
+    order: 2700
+  - id: postgame/forest
+    label: 终末之森
+    order: 2730
+  - id: postgame/trials
+    label: 试炼
+    order: 2870
+  - id: postgame/records
+    label: 成就与完成检查
+    order: 2920
+  - id: reference
+    label: 资料图鉴
+    order: 2960
+  - id: reference/skills
+    label: 人物与技能
+    order: 2960
+  - id: reference/gear
+    label: 装备与勾玉
+    order: 2990
+  - id: reference/monsters
+    label: 魔物与掉落
+    order: 3040
+  - id: reference/cooking
+    label: 作物、鱼类与食谱
+    order: 3130
+  - id: reference/buildings
+    label: 村庄与设施
+    order: 3300
+  - id: reference/supplies
+    label: 商店与材料
+    order: 3380
+  - id: reference/quests
+    label: 地图与任务
+    order: 3550
+  - id: reference/names
+    label: 中英日韩法译名
+    order: 3680
+  - id: reference/edition
+    label: 版本与核验记录
+    order: 3770
