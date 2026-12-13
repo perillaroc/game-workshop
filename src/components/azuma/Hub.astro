@@ -1,0 +1,93 @@
+---
+import type { getGuideNavigation } from '../../lib/navigation';
+import GuideTree from '../GuideTree.astro';
+import Icon from '../Icon.astro';
+import { entry, guide, resume, shortcuts, reading } from '../../lib/azuma/paths';
+import '../../styles/azuma-hub.css';
+interface Props { title: string; navigation: ReturnType<typeof getGuideNavigation> }
+const { title, navigation } = Astro.props;
+const stops = [
+  ['春之里', 'spring', '从开档到第一次出村', '先完成扫叶、存档和村口的引导，再去镇守之森找拓弥。想提前准备同伴装备，可以先看伊吕波。',
+    [['序章与开档', 'story/prologue'], ['镇守之森', 'story/forest'], ['伊吕波怎么练', 'characters/iroha']]],
+  ['夏之里', 'summer', '从宿愿之洞回到村庄', '先确认任务推进，再看夏村缺了哪家店。拿到两面碧海旗后，按已有建筑重新算材料。',
+    [['宿愿之洞与复兴', 'story/wish-cave'], ['夏村建设与人口', 'villages/summer'], ['四村分阶段布局', 'villages/layouts']]],
+  ['秋之里', 'autumn', '村内调查与机关迷宫', '按任务找到入口。卡在机关或祭典时直接查下一节，行动前核对这一阶段能同行的人。',
+    [['机关迷宫与祭典', 'story/festival'], ['秋村阶段的配队', 'teams/stages/autumn'], ['秋村经营', 'villages/autumn']]],
+  ['冬之里', 'winter', '从断桥、风口或雪狼岳续读', '遇到风口先查断桥段。到了山里，按格号找宝箱和大蛙石，再接回主线。',
+    [['断桥与上升风', 'story/winter-bridge'], ['在雪狼岳找岳蛙05', 'maps/snowy-peak/#pt-mt-f5'], ['雪狼岳与白狼', 'story/winter-mountain']]],
+  ['神乐殿', 'kagura', '四方神乐殿与星辰祠堂', '按方位找神乐殿。走完祠堂后，从鬼面城接到根之国与天之国。',
+    [['四座星辰祠堂', 'story/shrines'], ['鬼之岛与鬼面城', 'story/oni'], ['根之国与天之国', 'story/roots-and-heaven']]],
+  ['天之宴', 'feast', '先备酒菜，再核夏之里人数', '先给魁交酒，再给丽日交三道料理。开宴前单独留档，之后按任务栏接着读。',
+    [['宴会备料', 'reference/cooking/batch'], ['夏村住户条件', 'villages/summer'], ['开宴前存档', 'start/save-points']]],
+] as const;
+const covers = ['按进度、问题和目标查', '开档到片尾', '设施、村民与收支', '种植、钓鱼与制作', '流派、神器与装备',
+  '逐人投入与魔物', '按阶段、人物与关卡', '个人事件与节日', '地面、上空与委托', '试炼、成就与奖杯', '配方、材料与五语译名'];
+const to = (path: string) => guide + path + (path.includes('#') ? '' : '/');
+---
+<div class="az-hub" data-az-hub>
+  <div class="az-hero">
+    <img src="/guides/azuma/cover.svg" width="600" height="332" alt="" fetchpriority="high" />
+    <div>
+      <p class="az-kicker">四季村庄与冒险攻略　/　V2</p>
+      <h1>{title}</h1>
+      <p>从第一天开荒，到四季村庄复兴与通关后探索。</p>
+      <div class="az-actions">
+        <a href={entry} class="az-link az-primary">从第一天开始 <Icon name="arrow" size={17} /></a>
+        <a href={resume} class="az-link">按当前任务续读</a>
+      </div>
+    </div>
+  </div>
+  <section aria-labelledby="order-title" id="story-order">
+    <div class="az-line"><h2 id="order-title">一周目游玩顺序</h2><a href={to('start/save-points')}>关键存档提醒</a></div>
+    <nav class="az-stops" aria-label="选择主线阶段">
+      {stops.map(([name, path], i) => <a id={'route-' + path} href={to('story/' + path)}
+          data-step-link={path} aria-controls={'stage-' + path} aria-current={i === 0 ? 'step' : undefined}>
+        <span>0{i+1}</span>{name}</a>)}
+    </nav>
+    {stops.map(([name, path, heading, detail, links], i) =>
+      <div class="az-stop" id={'stage-' + path} data-step={path} hidden={i !== 0}>
+        <div>
+          <h3>{heading}</h3>
+          <p>{detail}</p>
+          <a href={to('story/' + path)} class="az-link">{name}主线 <Icon name="arrow" size={16} /></a>
+        </div>
+        <nav aria-label={name + '顺路查阅'}>
+          {links.map(([label, dest]) => <a href={to(dest)}>{label}<Icon name="arrow" size={16} /></a>)}
+        </nav>
+      </div>)}
+    <div class="az-after">
+      <a href={to('story/sanctums')}>宴后主线</a><span>→</span><a href={to('story/credits')}>片尾续读</a>
+      <span>→</span><a href={to('postgame/after-credits')}>通关后安排</a>
+    </div>
+  </section>
+  <section id="quick-reference" data-pagefind-ignore>
+    <div class="az-line"><h2>边玩边查</h2><a href={to('start/unlocks')}>按已解锁能力查进度</a></div>
+    <nav class="az-quick" aria-label="常用查阅">
+      {shortcuts.map(([label, hint, path, icon]) => <a href={to(path)}>
+        <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icon} /></svg>
+        <span>{label}<small>{hint}</small></span>
+      </a>)}
+    </nav>
+  </section>
+  <section id="guide-index" data-pagefind-ignore>
+    <span id="toc"></span>
+    <div class="az-line"><h2>按篇阅读</h2><span>{navigation.chapters.length} 篇攻略</span></div>
+    <p class="az-caution">展开各篇可查看完整章节名，包含后期任务标题。<a href={to('start/how-to-read')}>剧透范围</a></p>
+    <div class="az-groups">
+      {navigation.tree.map((node, i) => node.type === 'group' && (
+        <details id={'volume-' + i}>
+          <summary><span class="az-index">{String(i).padStart(2, '0')}</span>
+            <span>{node.label}<small>{covers[i]}</small></span>
+            <span>{navigation.chapters.filter(c=>c.id.includes('/guide/' + reading[i]![1] + '/')).length} 篇</span>
+          </summary>
+          <GuideTree nodes={node.children} />
+        </details>
+      ))}
+    </div>
+  </section>
+  <p class="az-foot"><a href={to('start/versions')}>Steam 简中 1.1.4 · 资料核至 2026 年 12 月 13 日，实机未测</a>　·　<a href={to('reference/edition/coverage')}>各篇核对范围</a></p>
+</div>
+<script>
+  import { showHub } from '../../lib/azuma/hub';
+  if (document.querySelector('[data-az-hub]')) showHub();
+</script>

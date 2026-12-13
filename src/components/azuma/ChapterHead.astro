@@ -1,0 +1,43 @@
+---
+import { docUrl } from '../../lib/content';
+import { findChapter } from '../../lib/azuma/chapters';
+import { hub, guide, reading, resume } from '../../lib/azuma/paths';
+import Reader from './Reader.astro';
+const { entry } = Astro.locals.starlightRoute;
+const page = findChapter(docUrl(entry.id));
+const [part] = reading[page.part]!;
+const trails: Record<string, [string,string][]> = {
+  '0.3': [['序章与开档', 'story/prologue/'], ['从春之里出发', 'story/spring/'], ['易错事项', 'start/pitfalls/']],
+  '1.8': [['风口与断桥', 'story/winter-bridge/'], ['雪狼岳收集', 'maps/snowy-peak/']],
+  '1.8.4': [['岳蛙05', 'maps/snowy-peak/#pt-mt-f5'], ['雪狼岳收集', 'maps/snowy-peak/']],
+  '1.13': [['四道料理备料', 'reference/cooking/batch/'], ['夏村实住人数', 'villages/summer/'], ['开宴前存档', 'start/save-points/']],
+  '2.7': [['分阶段布局', 'villages/layouts/'], ['建设预算', 'reference/buildings/budget/'], ['天之宴条件', 'story/feast/']],
+  '4.3': [['逐格查点数', 'reference/skills/costs/'], ['按流派查队', 'teams/by-style/']],
+  '5.01': [['交往事件', 'relationships/events/iroha/'], ['T01 万用稳推队', 'teams/t01/']],
+  '7.4.2': [['伊吕波培养', 'characters/iroha/']],
+  'T01': [['伊吕波培养', 'characters/iroha/'], ['轮换规则', 'teams/rules/'], ['比较其他队伍', 'teams/compare/']],
+  '8.5.2': [['岳蛙05', 'maps/snowy-peak/#pt-mt-f5'], ['回主线查白狼', 'story/winter-mountain/']],
+  '附录D.10': [['鲑鱼饭团', 'reference/cooking/bento/#dish-164'], ['找岳蛙05', 'maps/snowy-peak/#pt-mt-f5']],
+  '附录D.14': [['回天之宴', 'story/feast/'], ['料理与加工', 'production/cooking/']],
+};
+const related = trails[page.key] ?? (page.part === 5 ? [['横向比较', 'characters/compare/'], ['按人查队', 'teams/by-member/']]
+  : page.part === 6 ? [['比较阵容', 'teams/compare/'], ['同伴培养', 'characters/compare/']]
+  : page.part === 1 ? [['按任务续读', 'reference/quests/resume/'], ['存档提醒', 'start/save-points/']]
+  : []);
+---
+<div class="handbook-heading az-title" id={page.code} data-az-page={page.key}>
+  <nav aria-label="攻略位置" data-pagefind-ignore>
+    <a href={hub}>龙之天地</a><span>/</span><a href={hub + '#volume-' + page.part}>{part}</a>
+    <span>/</span><span>{page.key}</span>
+  </nav>
+  <h1 id="_top">{page.title}</h1>
+  <div data-pagefind-ignore class="az-edition">
+    <span>{page.level === '通关后' && '通关后 · '}{entry.data.gameVersion}　·　资料核至 {entry.data.verifiedAt?.toISOString().slice(0,10)}，实机未测</span>
+  </div>
+  <nav data-pagefind-ignore aria-label="当前任务与相关章节" class="az-related">
+    <a href={hub + '#story-order'}>一周目顺序</a>
+    {page.part !== 1 && page.href !== resume && <a href={resume}>按任务续读</a>}
+    {related.filter(([,href]) => guide + href !== page.href).map(([text,href])=><a href={guide + href}>{text}</a>)}
+  </nav>
+</div>
+<Reader />

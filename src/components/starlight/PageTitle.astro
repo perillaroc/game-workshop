@@ -4,6 +4,8 @@ import { getEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import { gameUrl, getCatalog } from '../../lib/content';
 import { sentinelId } from '../../lib/sentinels.mjs';
+import { azumaId } from '../../lib/azuma/paths';
+import ChapterHead from '../azuma/ChapterHead.astro';
 import '../../styles/handbook-reader.css';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -15,7 +17,7 @@ const sectionUrl = hasParent ? '/' + parent + '/' : gameUrl(gameId) + '#guide-in
 const showOrder = gameId === sentinelId && handbook?.anchor !== 'itinerary';
 const oldOrderPage = showOrder && handbook?.anchor === 'people';
 ---
-{handbook && game ? (
+{gameId === azumaId && handbook ? <ChapterHead /> : handbook && game ? (
   <div class="handbook-heading" id={handbook.anchor}>
     <nav aria-label="攻略位置" data-pagefind-ignore>
       <Icon name="book" size={17} /><a href={gameUrl(gameId)}>{game.data.title}</a>

@@ -1,0 +1,18 @@
+---
+import '../../styles/azuma-reader.css';
+---
+<dialog class="az-zoom" aria-labelledby="az-fig-title" data-pagefind-ignore>
+  <div>
+    <strong id="az-fig-title">图表</strong>
+    <button type="button" data-scale="out" aria-label="缩小">−</button>
+    <button type="button" data-scale="fit">适应窗口</button>
+    <button type="button" data-scale="in" aria-label="放大">＋</button>
+    <button type="button" data-close>关闭</button>
+  </div>
+  <div class="az-image" tabindex="0"></div>
+</dialog>
+<script>
+  if (document.querySelector('.az-zoom')) {
+    import('../../lib/azuma/reader').then(m => m.enhance());
+  }
+</script>

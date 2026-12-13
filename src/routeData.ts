@@ -5,6 +5,8 @@ import handbook from './data/octopath-handbook.json';
 import { formationsFor } from './lib/octopath-formation';
 import { editionFor, shortcuts } from './lib/field-guides';
 import { sentinelId } from './lib/sentinels.mjs';
+import { azumaId, entry, resume } from './lib/azuma/paths';
+import { findChapter } from './lib/azuma/chapters';
 
 export const onRequest = defineRouteMiddleware(async (context) => {
   const route = context.locals.starlightRoute;
@@ -38,6 +40,24 @@ export const onRequest = defineRouteMiddleware(async (context) => {
         entries: shortcuts(edition, path).map(([label, target]) => link(label, hub + 'guide/' + target)) },
       link('完整攻略目录', hub + '#guide-index'), ...tree.map(sidebar),
     ];
+  } else if (game && gameId === azumaId) {
+    const current = findChapter(path);
+    const section = tree[current.part];
+    route.sidebar = [
+      link('返回龙之天地专区', gameUrl(gameId)), link('一周目游玩顺序', gameUrl(gameId) + '#story-order'),
+      link('第一天从这里开始', entry), link('按任务续读', resume),
+      link('全部 11 篇目录', gameUrl(gameId) + '#guide-index'),
+      ...(section?.type === 'group' ? [{ type: 'group' as const, label: section.label, collapsed: false, badge: undefined,
+        entries: section.children.map(sidebar) }] : []),
+    ];
+    // The importer preserves the book's heading IDs inside raw HTML. Astro does
+    // not infer a Markdown outline for those headings.
+    const headings = current.toc.map(([depth, slug, text]) => ({ depth, slug, text }));
+    route.headings = headings;
+    route.toc = { minHeadingLevel: 2, maxHeadingLevel: 3, items: [
+      { depth: 1, slug: '_top', text: '本节开头', children: [] },
+      ...headings.map(h => ({ ...h, children: [] })),
+    ] };
   } else if (game && gameId === sentinelId) {
     route.sidebar = [
       link('返回游戏专区', gameUrl(gameId)),

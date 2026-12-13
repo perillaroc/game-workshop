@@ -1,0 +1,36 @@
+---
+import { readFileSync } from 'node:fs';
+import Portal from '../../../../../layouts/Portal.astro';
+import Reader from '../../../../../components/azuma/Reader.astro';
+import { getCatalog } from '../../../../../lib/content';
+import { azumaId, hub, guide } from '../../../../../lib/azuma/paths';
+
+export async function getStaticPaths() {
+  const { games } = await getCatalog();
+  return games.filter(game => game.id === azumaId).map(game => ({ params: { game: game.id } }));
+}
+const record = JSON.parse(readFileSync('src/data/azuma/choices.json', 'utf8')) as { code: string; html: string };
+// Browsers open a details element when navigating to a descendant ID.
+// Keep the exported fragment targets outside until the player actively opens it.
+const destinations: string[] = [];
+const markup = record.html.replace(/<a id="([^"]+)"><\/a>/g, (_, tag) => {
+  destinations.push(tag);
+  return `<span data-choice-target="${tag}"></span>`;
+});
+---
+<Portal title="龙之天地 · 关键选择与后续影响" description="单独阅读重要选择。展开前请先确认已存档。"
+  active="games" gameId={azumaId} noindex>
+  <article class="az-secret" id={record.code} data-az-secret>
+    <nav class="crumbs"><a href={hub}>龙之天地专区</a> / <a href={guide+'story/feast/'}>天之宴与重要选择</a></nav>
+    <h1>关键选择与后续影响</h1>
+    <p>本页会揭示选择结果和后续剧情。只想知道什么时候存档，可以直接返回。</p>
+    <nav class="az-related"><a href={guide+'start/save-points/'}>查看存档提醒</a><a href={guide+'story/feast/'}>回到天之宴</a></nav>
+    {destinations.map(tag => <span id={tag}></span>)}
+    <details id="az-choice-gate">
+      <summary>已确认含有剧透，展开查看选择结果</summary>
+      <div class="az-article" set:html={markup} />
+    </details>
+    <Reader />
+    <p><a href={hub}>返回攻略专区</a></p>
+  </article>
+</Portal>

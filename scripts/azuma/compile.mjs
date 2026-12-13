@@ -67,6 +67,38 @@ function targetsFor(chapters) {
   return lookup;
 }
 
+// The atlas often names a reward as plain text. Add a reverse link only for
+// unambiguous recipe/building names, preserving the book's own links and counts.
+function pointLinks(bundles, lookup, keyByTag) {
+  const candidates = new Map();
+  for (const list of [bundles.food.menu, bundles.food.potion, bundles.village.build]) {
+    for (const [name, { a }] of Object.entries(list)) {
+      if (a in lookup) candidates.set(name, candidates.has(name) ? null : pages[lookup[a]].href + '#' + a);
+    }
+  }
+  const edits = new Map();
+  for (const [, tag, , , , , , reward] of bundles.map.points) {
+    const key = keyByTag(tag);
+    if (!key || !reward || /[<>&]/.test(reward)) continue;
+    const content = reward.split('、').map(name => {
+      const href = candidates.get(name);
+      return href ? `<a data-az-cross href="${href}">${name}</a>` : name;
+    }).join('、');
+    if (content === reward) continue;
+    if (!edits.has(key)) edits.set(key, new Map());
+    edits.get(key).set(tag, { reward, content });
+  }
+  return (p) => {
+    const items = edits.get(p.key);
+    if (!items) return p.html;
+    return p.html.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, tr => {
+      const tag = /<a id="(pt-[^"]+)"><\/a>/.exec(tr)?.[1];
+      const edit = items.get(tag);
+      return edit ? tr.replace('<td>' + edit.reward + '</td>', '<td>' + edit.content + '</td>') : tr;
+    });
+  };
+}
+
 export function compile(data) {
   assert(data.schema === edition.schema && data.chapters.length === routes.length, '导出清单版本或数量不符');
   const out = new Map();
@@ -77,6 +109,7 @@ export function compile(data) {
   };
   const lookup = targetsFor(data.chapters);
   const main = data.chapters.slice(0, -1);
+  const enrich = pointLinks(data.bundles, lookup, tag => pages[lookup[tag]]?.key);
   const entries = [];
   const sources = {};
   for (const [i, p] of data.chapters.entries()) {
@@ -91,7 +124,7 @@ export function compile(data) {
     assert(part >= 0 && section, '目录未配置 ' + r.file);
     entries.push({ key: r.key, code: p.code, part, title: r.title, href: r.href, level: r.level, toc: p.toc });
     save(docFile(r), frontmatter(r, p, section) +
-      `<div class="az-article" data-az-chapter="${r.key}">\n${p.html}\n</div>`);
+      `<div class="az-article" data-az-chapter="${r.key}">\n${enrich(p)}\n</div>`);
   }
   save(registration, '# 由原稿生成，分组见 scripts/azuma/game.yaml。\n' + config('game.yaml'));
   save('src/data/azuma/chapters.json', '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]');
