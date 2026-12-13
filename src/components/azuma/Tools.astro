@@ -1,15 +1,27 @@
 ---
 import '../../styles/azuma-tools.css';
+import { guide } from '../../lib/azuma/paths';
 const { chapter } = Astro.props as { chapter:string };
 function widget(key:string) {
   if (/^T\d\d$/.test(key)) return ['party','出村与轮换'];
   if (/^5\.\d\d$/.test(key)) return ['party','培养顺序'];
   if (['0.8','5.0'].includes(key)) return ['party','查找同伴'];
   if (/^(0\.9|6\.[34567])$/.test(key)) return ['party','按条件选队'];
+  if (/^(?:8\.(?:2\.1(?:\.1)?|3(?:\.1)?|[45]\.[12]|6\.[123]|7\.\d+|8|10\.2|12\.[1-4]|14)|9\.4\.[1-9]|附录G\.4)$/.test(key)) return ['atlas','点位与回访'];
+  if (['4.3','附录A.1'].includes(key))return ['skills','技能点预算'];
+  if (['3.9','3.10.3','附录D.14','附录F.6.7'].includes(key))return ['food',key==='3.10.3'||key==='附录F.6.7'?'药学备料':'料理备料'];
+  if (/^(?:2\.(?:[6-9]|12|13|14)|附录E\.7)$/.test(key))return ['village','建设预算与布局'];
   return [];
 }
 const [kind,title]=widget(chapter);
 ---
+{chapter==='1.13' && <aside class="az-feast" data-pagefind-ignore>
+  <strong>天之宴四道自制料理</strong>
+  <p>斩蛇酒、蛋包饭、汉堡肉、奶汁烤菜各一份。备料时先核对半成品和库存。</p>
+  <a href={guide+'reference/cooking/batch/?batch=feast#az-tool'}>按这四道备料 →</a>
+  <a href={guide+'reference/cooking/batch/#az-tool'}>继续当前清单</a>
+  <a href={guide+'start/save-points/'}>开宴前另存</a>
+</aside>}
 {kind && <>
   <section class="az-tools" id="az-tool" data-az-tool={kind} data-key={chapter} data-pagefind-ignore hidden aria-labelledby="az-title">
     <div class="az-row az-toolbar"><h2 id="az-title">{title}</h2><a href="#az-full">跳到正文 ↓</a></div>
@@ -24,6 +36,31 @@ const [kind,title]=widget(chapter);
     const key=section.dataset.key!;
     async function load(current:HTMLElement) {
       if(current.dataset.azTool==='party') await (await import('../../lib/azuma/party')).mountParty(panel,key);
+      if(current.dataset.azTool==='atlas') await (await import('../../lib/azuma/atlas')).mountAtlas(panel,key);
+      if(current.dataset.azTool==='skills') await (await import('../../lib/azuma/skills')).mountSkills(panel);
+      if(current.dataset.azTool==='food' || current.dataset.azTool==='village') {
+        const tool=current.dataset.azTool;
+        const start=async()=>{
+          panel.textContent='正在读取材料表…';
+          try {
+            panel.replaceChildren();
+            await (await import('../../lib/azuma/budget')).mountBill(panel,key,tool);
+            current.dataset.calculator='ready';
+          } catch {
+            panel.textContent='预算工具暂时无法读取，请查下方原表或刷新重试。';
+          }
+          dispatchEvent(new Event('az:mounted'));
+        };
+        const params=new URLSearchParams(location.search);
+        if(location.hash==='#az-tool'||params.has('batch')||params.has('item')||['2.7','2.12','3.10.3'].includes(key))await start();
+        else {
+          const launch=document.createElement('button');
+          launch.type='button';launch.className='az-dark';
+          launch.textContent=tool==='food'?'打开备料清单，扣除已有材料':'套用四村布局或自选建筑';
+          launch.addEventListener('click',start,{once:true});
+          panel.append(launch);
+        }
+      }
       current.hidden=false;
       current.dataset.ready='true';
       if(location.hash==='#az-tool')current.scrollIntoView();

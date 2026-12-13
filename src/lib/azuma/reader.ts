@@ -1,3 +1,24 @@
+import {guide} from './paths';
+
+function budgetLinks(article:HTMLElement) {
+  const types=[
+    ['dish-', 'reference/cooking/batch/', '加入备料'],
+    ['med-', 'production/crafting/medicine/', '加入药单'],
+    ['build-', 'reference/buildings/budget/', '加入建设'],
+    ['sp-', 'hero/skills/', '单格试算'],
+  ] as const;
+  for(const [prefix,url,label] of types){
+    for(const a of article.querySelectorAll<HTMLAnchorElement>(`td a[id^="${prefix}"]`)){
+      if(!/^(?:(?:dish|med|build)-\d+|sp-\d+-\d+)$/.test(a.id))continue;
+      const link=document.createElement('a');
+      link.className='az-see';
+      link.href=guide+url+(prefix==='sp-'?'?skill=':'?item=')+a.id+'#az-tool';
+      link.textContent=label;
+      a.parentElement?.append(link);
+    }
+  }
+}
+
 function zoomPictures(dialog: HTMLDialogElement) {
   const frame = dialog.querySelector<HTMLElement>('.az-image')!;
   const title = dialog.querySelector('#az-fig-title')!;
@@ -112,6 +133,7 @@ export function enhance() {
   zoomPictures(dialog);
   article.dataset.readerReady='true';
   adaptTables(article);
+  budgetLinks(article);
   const gate = document.querySelector<HTMLDetailsElement>('#az-choice-gate');
   if (gate) {
     gate.open = false;

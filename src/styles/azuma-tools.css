@@ -55,6 +55,57 @@
 .az-tools .az-more-info > * + * { margin-top:.65rem; }
 .az-tools .az-more { justify-self:start; }
 #az-full { display:block; }
+.az-tools :is(.az-skill-list,.az-bill) { display:grid; grid-template-columns:minmax(0,1fr); gap:.7rem; }
+.az-tools :is(.az-skill-list,.az-quantity-list) { max-height:23.5rem; overflow:auto; scrollbar-width:thin;
+  grid-auto-rows:max-content; padding:.35rem; }
+.az-tools :is(.az-gaps,.az-quantity-list) { display:grid; gap:.58rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.az-tools .az-gap { padding:.63rem .72rem; border:1px solid var(--manual-line); border-radius:.44rem; }
+.az-tools .az-quantity { display:grid; grid-template-columns:minmax(0,1fr) minmax(4.4rem,28%) auto; align-items:center; gap:.38rem;
+  min-height:2.9rem; padding-bottom:.38rem; border-bottom:1px dashed var(--manual-line); }
+.az-tools .az-quantity .az-check { grid-column:1/-1; font-size:.84rem; }
+.az-tools .az-quantity button { min-width:2.25rem; }
+.az-tools .az-quantity input[type=number] { padding-inline:.38rem; }
+.az-tools .az-bill-total b { font-size:1.15rem; }
+.az-tools .az-skill-list .az-check { flex:1; }
+.az-tools .az-skill-list .az-check input { flex-shrink:0; }
+.az-tools .az-skill-list .az-gap:has(input:checked) { background:var(--manual-tint); }
+.az-feast { margin-top:1.1rem; padding:1rem; background:var(--manual-tint); border-left:3px solid var(--manual-copper); border-radius:.4rem; font-size:.95rem; }
+.az-feast p { margin:.5rem 0; }
+.az-feast a { color:var(--manual-copper); display:inline-block; margin-right:1rem; padding:.28rem 0; }
+@container (width < 35rem) {
+  .az-tools :is(.az-quantity-list,.az-gaps) { grid-template-columns:minmax(0,1fr); }
+  .az-tools .az-quantity { grid-template-columns:minmax(0,1fr) 5rem auto; }
+}
+.az-tools .az-check { display:inline-flex; align-items:center; gap:.38rem; cursor:pointer; }
+.az-tools .az-check input { width:1.1rem; height:1.1rem; padding:0; }
+.az-tools .az-atlas { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(10rem,1fr); gap:.85rem; }
+.az-tools .az-place,.az-tools .az-directions { display:grid; gap:.48rem; align-content:start; }
+.az-tools .az-directions { border-left:3px solid var(--az-focus); background:var(--manual-tint); padding:.75rem; border-radius:.5rem; }
+.az-tools .az-places { display:grid; grid-auto-rows:max-content; align-content:start; position:relative; max-height:36rem; overflow:auto; gap:.36rem; padding:.32rem; scrollbar-width:thin; }
+.az-tools .az-place-link { min-height:max-content; display:flex; align-items:baseline; flex-wrap:wrap; gap:0 .52rem; text-align:left; background:var(--manual-surface); }
+.az-tools .az-place-link small { flex-basis:100%; }
+.az-tools .az-place-link[aria-pressed=true] small { color:inherit; }
+.az-tools .az-place-link span { font-size:.81rem; }
+.az-tools .az-chart { max-height:min(26rem,60vh); overflow:auto; overscroll-behavior:contain; border:1px solid var(--manual-line); border-radius:.46rem; background:#faf8ee; }
+.az-tools .az-sheet { position:relative; }
+.az-tools .az-sheet img { display:block; width:100%; height:auto; }
+.az-tools .az-sheet .az-pin {
+  position:absolute; transform:translate(-50%,-50%); width:5.6%; height:3.3%; min-height:0;
+  border-radius:.24rem; margin:0; padding:0; background:transparent; border:0;
+}
+.az-tools .az-sheet[data-chart^="sky-"] .az-pin { width:4.6875%; height:1.697%; top:auto; }
+.az-tools .az-sheet[data-chart="sky-2"] .az-pin { height:2.189%; }
+.az-tools .az-pin:disabled { background:#faf8eebb; opacity:1; }
+.az-tools .az-sheet .az-pin:is([aria-pressed=true],:hover,:focus-visible):enabled {
+  outline:2px solid #9d291b; outline-offset:1px; box-shadow:0 0 0 3px white,0 0 0 6px #f8b9459c; z-index:1;
+}
+.az-tools .az-pin.az-taken::after { content:'✓'; position:absolute; top:-7px; right:-6px; color:white; background:#153a2b; font:bold 11px/14px sans-serif; border-radius:50%; width:14px; }
+.az-article .az-see { display:inline-block; font-size:.82rem; margin-inline-start:.55rem; white-space:nowrap; color:var(--manual-copper); }
+@container (width < 36rem) {
+  .az-tools .az-atlas { grid-template-columns:minmax(0,1fr); }
+  .az-tools .az-places { max-height:14rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .az-tools .az-controls:not(:has(>label:nth-child(5))) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 @container (width < 34rem) {
   .az-tools .az-three,.az-tools .az-list { grid-template-columns:minmax(0,1fr); }
   .az-tools .az-card { padding:.56rem .72rem; gap:.13rem; }

@@ -104,6 +104,51 @@ function pointLinks(bundles, lookup, keyByTag) {
   };
 }
 
+// Derive map filters from the manuscript's own revisit tables. Matching words
+// in the description would also include many incidental mentions of a tool.
+function toolRoutes(data, lookup) {
+  const { map, food, village, skills }=data.bundles;
+  const key = tag => {
+    const page = pages[lookup[tag]];
+    assert(page, '工具数据缺少正文位置 ' + tag);
+    return page.key;
+  };
+  const byTag = new Set(map.points.map(row=>row[1]));
+  const revisit = data.chapters.find(p=>p.key==='附录G.4').html;
+  const abilities = {};
+  for (const html of revisit.split('<h2 ').slice(1)) {
+    const name = />(鼓|剑|扇|伞|鬼面|锡杖) · /.exec(html.split('</h2>')[0])?.[1];
+    if (!name) continue;
+    const tags = [...new Set(Array.from(html.matchAll(/#g-(pt-[^"]+)"/g), m=>m[1]))];
+    for(const id of tags) assert(byTag.has(id), name+' 的回访目标已变动 '+id);
+    abilities[name]=tags;
+  }
+  assert.equal(Object.keys(abilities).length,6);
+  const book = new Map([...Object.entries(food.menu),...Object.entries(food.potion),...Object.entries(village.build)]);
+  const rewards = {};
+  for (const row of map.points) for (const name of row[7].split('、')) {
+    const a = book.get(name)?.a;
+    if (a) rewards[name] = [key(a),a];
+  }
+  const pagesFor = keys => Object.fromEntries([...new Set(keys)].map(k => [k, pages.find(p=>p.key===k).file+'/']));
+  const areas = map.points.map(row => key(row[1]));
+  const links = tags => {
+    const owners=Object.fromEntries(tags.map(t=>[t,key(t)]));
+    return { owners, paths:pagesFor(Object.values(owners)) };
+  };
+  const bill = (bundle, items) => ({ ...bundle, ...links([...items.map(r=>r.a),...Object.values(bundle.mats),...Object.values(bundle.cost).map(r=>r[1])]) });
+  const figures = {};
+  for (const p of data.chapters.slice(0,-1)) for (const fig of v2.chapters[p.key].figures) {
+    if (village.plans.some(r=>r.fig===fig)) figures[fig] = pages.find(r=>r.key===p.key).file+'/#fig-'+fig;
+  }
+  return { ...data.bundles,
+    map:{ ...map, areas, abilities, rewards, paths:pagesFor([...areas,...Object.values(rewards).map(r=>r[0])]) },
+    food:bill(food,[...Object.values(food.menu),...Object.values(food.potion)]),
+    village:{ ...bill(village,Object.values(village.build)),figures },
+    skills: { ...skills, ...links(skills.sp.map(r=>r[0])) },
+  };
+}
+
 export function compile(data) {
   assert(data.schema === edition.schema && data.chapters.length === routes.length, '导出清单版本或数量不符');
   const out = new Map();
@@ -134,7 +179,7 @@ export function compile(data) {
   save(registration, '# 由原稿生成，分组见 scripts/azuma/game.yaml。\n' + config('game.yaml'));
   save('src/data/azuma/chapters.json', '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]');
   for (const [file, text] of Object.entries(data.assets)) save(assets + file, text);
-  for (const [key, content] of Object.entries(data.bundles)) save(dataFile(key), encode(content));
+  for (const [key, content] of Object.entries(toolRoutes(data, lookup))) save(dataFile(key), encode(content));
   save(dataFile('targets'), encode({ items: entries.map(e => [e.key, e.href, e.title, e.code]), lookup }));
   for (const [tag, alias] of data.bundles.names.names) {
     assert(tag in lookup && alias in lookup, '异名索引缺少目标 ' + tag);
