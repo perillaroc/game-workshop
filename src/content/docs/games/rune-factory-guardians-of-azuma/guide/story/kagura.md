@@ -33,25 +33,25 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-1-9-4">
-<td><input type="checkbox" class="tick" data-check="goal-1-9-spring" aria-label="完成　春之神乐殿 银和钒铅矿碎片的箱子、赤鬼 鼓之舞 这次三村升级不查春村"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-spring/#v2-1-9-1">春之神乐殿</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-9-spring" data-check="goal-1-9-spring" aria-label="完成　春之神乐殿 银和钒铅矿碎片的箱子、赤鬼 鼓之舞 这次三村升级不查春村"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-spring/#v2-1-9-1">春之神乐殿</a></td>
 <td>银和钒铅矿碎片的箱子、赤鬼</td>
 <td>鼓之舞</td>
 <td>这次三村升级不查春村</td>
 </tr>
 <tr id="line-v2-1-9-5">
-<td><input type="checkbox" class="tick" data-check="goal-1-9-summer" aria-label="完成　夏之神乐殿 河童、蜂，荒土之斧蛙石 剑之舞 夏之里 达到 3 级，找祭"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-summer/#v2-1-9-2">夏之神乐殿</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-9-summer" data-check="goal-1-9-summer" aria-label="完成　夏之神乐殿 河童、蜂，荒土之斧蛙石 剑之舞 夏之里 达到 3 级，找祭"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-summer/#v2-1-9-2">夏之神乐殿</a></td>
 <td>河童、蜂，荒土之斧蛙石</td>
 <td>剑之舞</td>
 <td><a href="/games/rune-factory-guardians-of-azuma/guide/villages/summer/#v2-2-7">夏之里</a>达到 3 级，找祭</td>
 </tr>
 <tr id="line-v2-1-9-6">
-<td><input type="checkbox" class="tick" data-check="goal-1-9-autumn" aria-label="完成　秋之神乐殿 幸运放大镜、抹茶、狸 扇之舞 秋之里 达到 3 级，找鞍马"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-autumn/#v2-1-9-3">秋之神乐殿</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-9-autumn" data-check="goal-1-9-autumn" aria-label="完成　秋之神乐殿 幸运放大镜、抹茶、狸 扇之舞 秋之里 达到 3 级，找鞍马"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-autumn/#v2-1-9-3">秋之神乐殿</a></td>
 <td>幸运放大镜、抹茶、狸</td>
 <td>扇之舞</td>
 <td><a href="/games/rune-factory-guardians-of-azuma/guide/villages/autumn/#v2-2-8">秋之里</a>达到 3 级，找鞍马</td>
 </tr>
 <tr id="line-v2-1-9-7">
-<td><input type="checkbox" class="tick" data-check="goal-1-9-winter" aria-label="完成　冬之神乐殿 耳环祠堂，台上有灯笼的做法 伞之舞 冬之里 达到 3 级，找吹雪"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-winter/#v2-1-9-4">冬之神乐殿</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-9-winter" data-check="goal-1-9-winter" aria-label="完成　冬之神乐殿 耳环祠堂，台上有灯笼的做法 伞之舞 冬之里 达到 3 级，找吹雪"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/kagura-winter/#v2-1-9-4">冬之神乐殿</a></td>
 <td>耳环祠堂，台上有灯笼的做法</td>
 <td>伞之舞</td>
 <td><a href="/games/rune-factory-guardians-of-azuma/guide/villages/winter/#v2-2-9">冬之里</a>达到 3 级，找吹雪</td>

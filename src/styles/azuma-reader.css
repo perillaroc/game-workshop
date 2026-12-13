@@ -19,7 +19,7 @@
 .az-secret .az-article { margin:1.2rem 0 2.5rem; }
 .az-secret>p:last-child { margin-top:1.6rem; }
 .az-secret td, .az-secret th { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; }
-.az-secret .az-article [data-choice-target] { display:block }
+.az-secret .az-article a[data-choice-target] { display:block }
 .az-article { min-width:0; overflow-wrap:anywhere; }
 .az-article :is([id],tr,[data-choice-target]) { scroll-margin-block-start:1.65rem; }
 .az-article :is([id],tr):not(a):target, .az-article tr:has(:target) { background:light-dark(#fff0cb,#52432b); box-shadow:inset 3px 0 #c57432; }

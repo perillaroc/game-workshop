@@ -214,84 +214,84 @@ handbook:
 <tbody>
 <tr id="line-v2-8-12-4-47">
 <td>1</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-1" aria-label="完成　石川鲑鱼"> 石川鲑鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-2" aria-label="完成　伊富鱼"> 伊富鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-3" aria-label="完成　红点鲑"> 红点鲑</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-4" aria-label="完成　珠星三块鱼"> 珠星三块鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-1" data-check="goal-8-12-4-fish-1" aria-label="完成　石川鲑鱼"> 石川鲑鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-2" data-check="goal-8-12-4-fish-2" aria-label="完成　伊富鱼"> 伊富鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-3" data-check="goal-8-12-4-fish-3" aria-label="完成　红点鲑"> 红点鲑</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-4" data-check="goal-8-12-4-fish-4" aria-label="完成　珠星三块鱼"> 珠星三块鱼</td>
 </tr>
 <tr id="line-v2-8-12-4-48">
 <td>2</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-5" aria-label="完成　鲋鱼"> 鲋鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-6" aria-label="完成　虹鳟"> 虹鳟</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-7" aria-label="完成　高身鲫"> 高身鲫</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-8" aria-label="完成　山女鳟"> 山女鳟</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-5" data-check="goal-8-12-4-fish-5" aria-label="完成　鲋鱼"> 鲋鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-6" data-check="goal-8-12-4-fish-6" aria-label="完成　虹鳟"> 虹鳟</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-7" data-check="goal-8-12-4-fish-7" aria-label="完成　高身鲫"> 高身鲫</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-8" data-check="goal-8-12-4-fish-8" aria-label="完成　山女鳟"> 山女鳟</td>
 </tr>
 <tr id="line-v2-8-12-4-49">
 <td>3</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-9" aria-label="完成　西太公鱼"> 西太公鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-10" aria-label="完成　古代鱼"> 古代鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-11" aria-label="完成　沙丁鱼"> 沙丁鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-12" aria-label="完成　旗鱼"> 旗鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-9" data-check="goal-8-12-4-fish-9" aria-label="完成　西太公鱼"> 西太公鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-10" data-check="goal-8-12-4-fish-10" aria-label="完成　古代鱼"> 古代鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-11" data-check="goal-8-12-4-fish-11" aria-label="完成　沙丁鱼"> 沙丁鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-12" data-check="goal-8-12-4-fish-12" aria-label="完成　旗鱼"> 旗鱼</td>
 </tr>
 <tr id="line-v2-8-12-4-50">
 <td>4</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-13" aria-label="完成　鲣鱼"> 鲣鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-14" aria-label="完成　鲽鱼"> 鲽鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-15" aria-label="完成　鲑鱼"> 鲑鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-16" aria-label="完成　金鲑鱼"> 金鲑鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-13" data-check="goal-8-12-4-fish-13" aria-label="完成　鲣鱼"> 鲣鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-14" data-check="goal-8-12-4-fish-14" aria-label="完成　鲽鱼"> 鲽鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-15" data-check="goal-8-12-4-fish-15" aria-label="完成　鲑鱼"> 鲑鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-16" data-check="goal-8-12-4-fish-16" aria-label="完成　金鲑鱼"> 金鲑鱼</td>
 </tr>
 <tr id="line-v2-8-12-4-51">
 <td>5</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-17" aria-label="完成　青花鱼"> 青花鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-18" aria-label="完成　针鱼"> 针鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-19" aria-label="完成　马鲛鱼"> 马鲛鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-20" aria-label="完成　秋刀鱼"> 秋刀鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-17" data-check="goal-8-12-4-fish-17" aria-label="完成　青花鱼"> 青花鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-18" data-check="goal-8-12-4-fish-18" aria-label="完成　针鱼"> 针鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-19" data-check="goal-8-12-4-fish-19" aria-label="完成　马鲛鱼"> 马鲛鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-20" data-check="goal-8-12-4-fish-20" aria-label="完成　秋刀鱼"> 秋刀鱼</td>
 </tr>
 <tr id="line-v2-8-12-4-52">
 <td>6</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-21" aria-label="完成　鲷鱼"> 鲷鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-22" aria-label="完成　闪光鲷鱼"> 闪光鲷鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-23" aria-label="完成　心动鲷鱼"> 心动鲷鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-24" aria-label="完成　红金眼鲷"> 红金眼鲷</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-21" data-check="goal-8-12-4-fish-21" aria-label="完成　鲷鱼"> 鲷鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-22" data-check="goal-8-12-4-fish-22" aria-label="完成　闪光鲷鱼"> 闪光鲷鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-23" data-check="goal-8-12-4-fish-23" aria-label="完成　心动鲷鱼"> 心动鲷鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-24" data-check="goal-8-12-4-fish-24" aria-label="完成　红金眼鲷"> 红金眼鲷</td>
 </tr>
 <tr id="line-v2-8-12-4-53">
 <td>7</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-25" aria-label="完成　带鱼"> 带鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-26" aria-label="完成　比目鱼"> 比目鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-27" aria-label="完成　沙比目鱼"> 沙比目鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-28" aria-label="完成　红叶比目鱼"> 红叶比目鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-25" data-check="goal-8-12-4-fish-25" aria-label="完成　带鱼"> 带鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-26" data-check="goal-8-12-4-fish-26" aria-label="完成　比目鱼"> 比目鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-27" data-check="goal-8-12-4-fish-27" aria-label="完成　沙比目鱼"> 沙比目鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-28" data-check="goal-8-12-4-fish-28" aria-label="完成　红叶比目鱼"> 红叶比目鱼</td>
 </tr>
 <tr id="line-v2-8-12-4-54">
 <td>8</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-29" aria-label="完成　河豚"> 河豚</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-30" aria-label="完成　青甘鱼"> 青甘鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-31" aria-label="完成　金枪鱼"> 金枪鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-32" aria-label="完成　翻车鱼"> 翻车鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-29" data-check="goal-8-12-4-fish-29" aria-label="完成　河豚"> 河豚</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-30" data-check="goal-8-12-4-fish-30" aria-label="完成　青甘鱼"> 青甘鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-31" data-check="goal-8-12-4-fish-31" aria-label="完成　金枪鱼"> 金枪鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-32" data-check="goal-8-12-4-fish-32" aria-label="完成　翻车鱼"> 翻车鱼</td>
 </tr>
 <tr id="line-v2-8-12-4-55">
 <td>9</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-33" aria-label="完成　黑毛鱼"> 黑毛鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-34" aria-label="完成　乌贼"> 乌贼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-35" aria-label="完成　枪乌贼"> 枪乌贼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-36" aria-label="完成　剑尖枪鱿"> 剑尖枪鱿</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-33" data-check="goal-8-12-4-fish-33" aria-label="完成　黑毛鱼"> 黑毛鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-34" data-check="goal-8-12-4-fish-34" aria-label="完成　乌贼"> 乌贼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-35" data-check="goal-8-12-4-fish-35" aria-label="完成　枪乌贼"> 枪乌贼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-36" data-check="goal-8-12-4-fish-36" aria-label="完成　剑尖枪鱿"> 剑尖枪鱿</td>
 </tr>
 <tr id="line-v2-8-12-4-56">
 <td>10</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-37" aria-label="完成　章鱼"> 章鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-38" aria-label="完成　金章鱼"> 金章鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-39" aria-label="完成　鳕场蟹"> 鳕场蟹</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-40" aria-label="完成　虾"> 虾</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-37" data-check="goal-8-12-4-fish-37" aria-label="完成　章鱼"> 章鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-38" data-check="goal-8-12-4-fish-38" aria-label="完成　金章鱼"> 金章鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-39" data-check="goal-8-12-4-fish-39" aria-label="完成　鳕场蟹"> 鳕场蟹</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-40" data-check="goal-8-12-4-fish-40" aria-label="完成　虾"> 虾</td>
 </tr>
 <tr id="line-v2-8-12-4-57">
 <td>11</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-41" aria-label="完成　螯龙虾"> 螯龙虾</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-42" aria-label="完成　鲍鱼"> 鲍鱼</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-43" aria-label="完成　空罐"> 空罐</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-45" aria-label="完成　高筒靴"> 高筒靴</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-41" data-check="goal-8-12-4-fish-41" aria-label="完成　螯龙虾"> 螯龙虾</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-42" data-check="goal-8-12-4-fish-42" aria-label="完成　鲍鱼"> 鲍鱼</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-43" data-check="goal-8-12-4-fish-43" aria-label="完成　空罐"> 空罐</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-45" data-check="goal-8-12-4-fish-45" aria-label="完成　高筒靴"> 高筒靴</td>
 </tr>
 <tr id="line-v2-8-12-4-58">
 <td>12</td>
-<td><input type="checkbox" class="tick" data-check="goal-8-12-4-fish-44" aria-label="完成　稀有的空罐"> 稀有的空罐</td>
+<td><input type="checkbox" class="tick" id="goal-8-12-4-fish-44" data-check="goal-8-12-4-fish-44" aria-label="完成　稀有的空罐"> 稀有的空罐</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>

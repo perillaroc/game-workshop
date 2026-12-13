@@ -1,0 +1,57 @@
+.az-ledger {
+  --j-line:var(--manual-line,var(--line));
+  --j-bg:var(--manual-surface,var(--surface));
+  --j-tint:var(--manual-tint,var(--tint));
+  --j-text:var(--sl-color-white,var(--ink));
+  --j-muted:var(--manual-muted,var(--muted));
+  --j-green:light-dark(#1b5c49,#9ddbbd);
+  --j-light:light-dark(#fff,#143628);
+  --j-rust:light-dark(#883614,#f6b674);
+  color:var(--j-text); font-size:.89rem; line-height:1.6; overflow-wrap:anywhere; margin:.84rem 0 .72rem;
+}
+.az-ledger[hidden], .az-ledger [hidden] { display:none!important; }
+.az-ledger :is(button,select,input,summary) { font:inherit; max-width:100%; color:inherit; cursor:pointer; }
+.az-ledger :is(button,select,input[type=file],.az-log-row a) { padding:.4rem .73rem; min-height:2.4rem; border:1px solid var(--j-line);
+  border-radius:.43rem; background:var(--j-bg); font-weight:550; text-decoration:none; }
+.az-ledger :is(button,.az-log-row a) { color:var(--j-green); }
+.az-ledger button:hover:enabled, .az-ledger .az-log-row a:hover { border-color:var(--j-green); }
+.az-ledger :is(button,a,summary,input,select):focus-visible { outline:2px solid var(--j-green); outline-offset:3px; }
+.az-ledger button[aria-pressed=true],.az-ledger .az-log-row a {
+  background:var(--j-green); color:var(--j-light); border-color:var(--j-green);
+}
+.az-ledger button:disabled { opacity:.5; cursor:default; }
+.az-ledger input[type=checkbox] { accent-color:var(--j-green); width:1.13rem; height:1.13rem; margin:.13rem 0; flex-shrink:0; }
+.az-ledger :is(.az-row,.az-log-row,.az-log-item,.az-log-toolbar,.az-agree) { display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; }
+.az-ledger :is(small,.az-log-hint) { color:var(--j-muted); font-size:.84rem; }
+.az-ledger .az-log-warn { color:var(--j-rust); padding:.62rem .76rem; border-radius:.35rem; background:var(--j-tint); }
+.az-ledger dialog {
+  padding:0; border:1px solid var(--j-line); color:var(--j-text); background:var(--j-bg); margin:auto;
+  width:min(44rem,calc(100vw - 1.25rem)); max-width:100%; max-height:90dvh; border-radius:.84rem; overflow:auto;
+  box-shadow:0 14px 70px #001d1840; overscroll-behavior:contain; font:inherit;
+}
+.az-ledger dialog::backdrop { background:#081915a6; }
+html:has(.az-ledger dialog[open]) { overflow:hidden; }
+.az-ledger dialog :is(div,h2,h3,p,details,summary) { min-width:0; margin:0; }
+.az-ledger .az-log-toolbar { position:sticky; top:0; z-index:1; justify-content:space-between; padding:.86rem 1rem;
+  border-bottom:1px solid var(--j-line); background:var(--j-bg); }
+.az-ledger dialog h2 { font-size:1.22rem; color:var(--j-green); }
+.az-ledger dialog h3 { font-size:1rem; margin-top:.4rem; }
+.az-ledger :is(.az-log-content,.az-log-page,.az-log-list,.az-proposal,.az-field) { display:grid; grid-template-columns:minmax(0,1fr); gap:.73rem; }
+.az-ledger .az-log-content { padding:1rem; }
+.az-ledger .az-log-page:empty,.az-ledger .az-log-hint:empty { display:none; }
+.az-ledger .az-log-item,.az-ledger .az-proposal { border-bottom:1px solid var(--j-line); padding:.5rem .16rem; justify-content:space-between; }
+.az-ledger .az-log-item small { flex:1 1 10rem; }
+.az-ledger .az-log-preview summary { color:var(--j-rust); font-weight:bold; padding:.38rem 0; }
+.az-ledger .az-log-preview>*+* { margin-top:.8rem; }
+.az-ledger .az-log-list { max-height:19rem; overflow:auto; padding:.48rem; border:1px solid var(--j-line); border-radius:.42rem; grid-auto-rows:max-content; scrollbar-width:thin; }
+.az-ledger .az-log-item .az-agree { flex:1 1 12rem; }
+.az-ledger .az-agree { flex-wrap:nowrap; cursor:pointer; align-items:start; }
+.az-ledger .az-field { gap:.36rem; color:var(--j-muted); }
+.az-ledger .az-field select { color:var(--j-text); }
+.az-ledger .az-log-link { color:var(--j-green); text-decoration:underline; text-underline-offset:.2em; }
+.az-ledger .az-log-stats { background:var(--j-tint); padding:.6rem .82rem; border-radius:.48rem; font-variant-numeric:tabular-nums; }
+.az-ledger .az-log-danger { background:#892e24; color:white; }
+@media (max-width:520px) {
+  .az-ledger dialog .az-log-content { padding:.76rem; }
+  .az-ledger :is(button,select) { padding:.44rem .59rem; }
+}

@@ -76,22 +76,22 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-1-17-17">
-<td><input type="checkbox" class="tick" data-check="goal-1-17-northwest" aria-label="完成　西北 吹雪，伞 水系和增攻可能一起缺。只打剩下几群时先照顾回复"> 西北</td>
+<td><input type="checkbox" class="tick" id="goal-1-17-northwest" data-check="goal-1-17-northwest" aria-label="完成　西北 吹雪，伞 水系和增攻可能一起缺。只打剩下几群时先照顾回复"> 西北</td>
 <td>吹雪，伞</td>
 <td>水系和增攻可能一起缺。只打剩下几群时先照顾回复</td>
 </tr>
 <tr id="line-v2-1-17-18">
-<td><input type="checkbox" class="tick" data-check="goal-1-17-southwest" aria-label="完成　西南 鞍马，扇 没了风就用现有招式，不必为补风退回村里"> 西南</td>
+<td><input type="checkbox" class="tick" id="goal-1-17-southwest" data-check="goal-1-17-southwest" aria-label="完成　西南 鞍马，扇 没了风就用现有招式，不必为补风退回村里"> 西南</td>
 <td>鞍马，扇</td>
 <td>没了风就用现有招式，不必为补风退回村里</td>
 </tr>
 <tr id="line-v2-1-17-19">
-<td><input type="checkbox" class="tick" data-check="goal-1-17-southeast" aria-label="完成　东南 祭，剑之神器 若还有普通同伴，检查伊吕波能否引敌，玛罗能否补血。别再给下一组留祭华火"> 东南</td>
+<td><input type="checkbox" class="tick" id="goal-1-17-southeast" data-check="goal-1-17-southeast" aria-label="完成　东南 祭，剑之神器 若还有普通同伴，检查伊吕波能否引敌，玛罗能否补血。别再给下一组留祭华火"> 东南</td>
 <td>祭，剑之神器</td>
 <td>若还有普通同伴，检查伊吕波能否引敌，玛罗能否补血。别再给下一组留祭华火</td>
 </tr>
 <tr id="line-v2-1-17-20">
-<td><input type="checkbox" class="tick" data-check="goal-1-17-northeast" aria-label="完成　东北 丽日，鼓 补血改靠现有回复位和物品。按这个顺序到此四种都暂停"> 东北</td>
+<td><input type="checkbox" class="tick" id="goal-1-17-northeast" data-check="goal-1-17-northeast" aria-label="完成　东北 丽日，鼓 补血改靠现有回复位和物品。按这个顺序到此四种都暂停"> 东北</td>
 <td>丽日，鼓</td>
 <td>补血改靠现有回复位和物品。按这个顺序到此四种都暂停</td>
 </tr>

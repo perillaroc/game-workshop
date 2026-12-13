@@ -58,10 +58,10 @@ handbook:
 </table></div></div>
 <h2 id="sec-v2-8-4-2-2">四颗红钮与重返大厅</h2>
 <ul>
-<li id="line-v2-8-4-2-9"><input type="checkbox" class="tick" data-check="goal-8-4-2-southwest" aria-label="完成　① 西南 从拉杆房往南，通道两边的风车都要转。进南房后沿西侧踏板去按。确认后返回拉杆房。"> <strong>① 西南</strong>　从拉杆房往南，通道两边的风车都要转。进南房后沿西侧踏板去按。确认后返回拉杆房。</li>
-<li id="line-v2-8-4-2-10"><input type="checkbox" class="tick" data-check="goal-8-4-2-west" aria-label="完成　② 西 重新切拉杆，走另一间齿轮房。从东南侧起步，跳过大轮，贴边找到红钮。已经能去西房就别再切一次。"> <strong>② 西</strong>　重新切拉杆，走另一间齿轮房。从东南侧起步，跳过大轮，贴边找到红钮。已经能去西房就别再切一次。</li>
-<li id="line-v2-8-4-2-11"><input type="checkbox" class="tick" data-check="goal-8-4-2-southeast" aria-label="完成　③ 东南 经中央通道换到东边，清场，查南侧挂轴后的路。从西侧台面绕。看东北房是否已能进入。"> <strong>③ 东南</strong>　经中央通道换到东边，清场，查南侧挂轴后的路。从西侧台面绕。看东北房是否已能进入。</li>
-<li id="line-v2-8-4-2-12"><input type="checkbox" class="tick" data-check="goal-8-4-2-northeast" aria-label="完成　④ 东北 从南边踏板绕向红钮。完成后回大厅核大门是否已打开。若没开，重新看两间西房，别把西北宝箱室算作其中之一。"> <strong>④ 东北</strong>　从南边踏板绕向红钮。完成后回大厅核大门是否已打开。若没开，重新看两间西房，别把西北宝箱室算作其中之一。</li>
+<li id="line-v2-8-4-2-9"><input type="checkbox" class="tick" id="goal-8-4-2-southwest" data-check="goal-8-4-2-southwest" aria-label="完成　① 西南 从拉杆房往南，通道两边的风车都要转。进南房后沿西侧踏板去按。确认后返回拉杆房。"> <strong>① 西南</strong>　从拉杆房往南，通道两边的风车都要转。进南房后沿西侧踏板去按。确认后返回拉杆房。</li>
+<li id="line-v2-8-4-2-10"><input type="checkbox" class="tick" id="goal-8-4-2-west" data-check="goal-8-4-2-west" aria-label="完成　② 西 重新切拉杆，走另一间齿轮房。从东南侧起步，跳过大轮，贴边找到红钮。已经能去西房就别再切一次。"> <strong>② 西</strong>　重新切拉杆，走另一间齿轮房。从东南侧起步，跳过大轮，贴边找到红钮。已经能去西房就别再切一次。</li>
+<li id="line-v2-8-4-2-11"><input type="checkbox" class="tick" id="goal-8-4-2-southeast" data-check="goal-8-4-2-southeast" aria-label="完成　③ 东南 经中央通道换到东边，清场，查南侧挂轴后的路。从西侧台面绕。看东北房是否已能进入。"> <strong>③ 东南</strong>　经中央通道换到东边，清场，查南侧挂轴后的路。从西侧台面绕。看东北房是否已能进入。</li>
+<li id="line-v2-8-4-2-12"><input type="checkbox" class="tick" id="goal-8-4-2-northeast" data-check="goal-8-4-2-northeast" aria-label="完成　④ 东北 从南边踏板绕向红钮。完成后回大厅核大门是否已打开。若没开，重新看两间西房，别把西北宝箱室算作其中之一。"> <strong>④ 东北</strong>　从南边踏板绕向红钮。完成后回大厅核大门是否已打开。若没开，重新看两间西房，别把西北宝箱室算作其中之一。</li>
 </ul>
 <p id="line-v2-8-4-2-13">红钮顺序与<a href="/games/rune-factory-guardians-of-azuma/guide/story/festival/#v2-1-7">主线开门页</a>一致。若先按了②，对照所站房间去补①即可。<a href="https://www.gamekimagure.work/entry/runefactory-ryunokuni-mainquest3" rel="noreferrer noopener" target="_blank" class="source">另一条日文路线</a>从西边房间开始。过门前存档，战后先确认神轿任务和追岚的材料，再决定回来拿哪只箱。</p>
 <h2 id="sec-v2-8-4-2-3">机关迷宫逐点对照</h2>

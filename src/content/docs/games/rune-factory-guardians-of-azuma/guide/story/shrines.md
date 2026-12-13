@@ -31,25 +31,25 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-1-10-3">
-<td><input type="checkbox" class="tick" data-check="goal-1-10-murasame" aria-label="完成　春村见村雨 确认他在队里。没有指定交付 春村上空向东，黎明岛北边去勿忘竹林 尸骸之树后回夏村龙神社"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-spring/#v2-1-10-1">春村见村雨</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-10-murasame" data-check="goal-1-10-murasame" aria-label="完成　春村见村雨 确认他在队里。没有指定交付 春村上空向东，黎明岛北边去勿忘竹林 尸骸之树后回夏村龙神社"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-spring/#v2-1-10-1">春村见村雨</a></td>
 <td>确认他在队里。没有指定交付</td>
 <td>春村上空向东，黎明岛北边去勿忘竹林</td>
 <td>尸骸之树后回夏村龙神社</td>
 </tr>
 <tr id="line-v2-1-10-4">
-<td><input type="checkbox" class="tick" data-check="goal-1-10-jade" aria-label="完成　夏村见翡翠 龙神社后 6–18 时 进占卜屋，确认玛罗同行 夏村上空向东南，墓地岛西北去翠风洞 怨灵骑战武者后回秋村龙神"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-summer/#v2-1-10-2">夏村见翡翠</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-10-jade" data-check="goal-1-10-jade" aria-label="完成　夏村见翡翠 龙神社后 6–18 时 进占卜屋，确认玛罗同行 夏村上空向东南，墓地岛西北去翠风洞 怨灵骑战武者后回秋村龙神"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-summer/#v2-1-10-2">夏村见翡翠</a></td>
 <td>龙神社后 <strong>6–18 时</strong> 进占卜屋，确认玛罗同行</td>
 <td>夏村上空向东南，墓地岛西北去翠风洞</td>
 <td>怨灵骑战武者后回秋村龙神社</td>
 </tr>
 <tr id="line-v2-1-10-5">
-<td><input type="checkbox" class="tick" data-check="goal-1-10-kotaro" aria-label="完成　秋村找小太郎 接请求再交 三色团子 1 份 。上岛先小太郎，九尾后查妃那 秋村上空向西北，囚禁岛北边去宵暗之牢 牢中连续"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-autumn/#v2-1-10-3">秋村找小太郎</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-10-kotaro" data-check="goal-1-10-kotaro" aria-label="完成　秋村找小太郎 接请求再交 三色团子 1 份 。上岛先小太郎，九尾后查妃那 秋村上空向西北，囚禁岛北边去宵暗之牢 牢中连续"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-autumn/#v2-1-10-3">秋村找小太郎</a></td>
 <td>接请求再交<strong>三色团子 1 份</strong>。上岛先小太郎，九尾后查妃那</td>
 <td>秋村上空向西北，囚禁岛北边去宵暗之牢</td>
 <td>牢中连续遭遇结束，走到里面，回冬村龙神社</td>
 </tr>
 <tr id="line-v2-1-10-6">
-<td><input type="checkbox" class="tick" data-check="goal-1-10-pilika" aria-label="完成　冬村见皮莉卡 有选项就选皮莉卡，查队伍 冬村上空向东北，冰雪岛西边去冰牙洞 洞底事件后回龙神社休息，下一站秋村居酒屋"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-winter/#v2-1-10-4">冬村见皮莉卡</a></td>
+<td><input type="checkbox" class="tick" id="goal-1-10-pilika" data-check="goal-1-10-pilika" aria-label="完成　冬村见皮莉卡 有选项就选皮莉卡，查队伍 冬村上空向东北，冰雪岛西边去冰牙洞 洞底事件后回龙神社休息，下一站秋村居酒屋"> <a href="/games/rune-factory-guardians-of-azuma/guide/story/shrine-winter/#v2-1-10-4">冬村见皮莉卡</a></td>
 <td>有选项就选皮莉卡，查队伍</td>
 <td>冬村上空向东北，冰雪岛西边去冰牙洞</td>
 <td>洞底事件后回龙神社休息，下一站秋村居酒屋</td>

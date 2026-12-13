@@ -139,14 +139,14 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-9-11-23">
-<td><input type="checkbox" class="tick" data-check="goal-9-11-first" aria-label="完成　首通，日期＿＿ ＿＿ ＿＿ ＿＿ ＿＿"> 首通，日期＿＿</td>
+<td><input type="checkbox" class="tick" id="goal-9-11-first" data-check="goal-9-11-first" aria-label="完成　首通，日期＿＿ ＿＿ ＿＿ ＿＿ ＿＿"> 首通，日期＿＿</td>
 <td>＿＿</td>
 <td>＿＿</td>
 <td>＿＿</td>
 <td>＿＿</td>
 </tr>
 <tr id="line-v2-9-11-24">
-<td><input type="checkbox" class="tick" data-check="goal-9-11-retry" aria-label="完成　重打，只改＿＿ ＿＿ ＿＿ ＿＿ ＿＿"> 重打，只改＿＿</td>
+<td><input type="checkbox" class="tick" id="goal-9-11-retry" data-check="goal-9-11-retry" aria-label="完成　重打，只改＿＿ ＿＿ ＿＿ ＿＿ ＿＿"> 重打，只改＿＿</td>
 <td>＿＿</td>
 <td>＿＿</td>
 <td>＿＿</td>

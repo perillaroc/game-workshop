@@ -1,6 +1,7 @@
 ---
 import type { getGuideNavigation } from '../../lib/navigation';
 import GuideTree from '../GuideTree.astro';
+import Journal from './Journal.astro';
 import Icon from '../Icon.astro';
 import { entry, guide, resume, shortcuts, reading } from '../../lib/azuma/paths';
 import '../../styles/azuma-hub.css';
@@ -37,6 +38,7 @@ const to = (path: string) => guide + path + (path.includes('#') ? '' : '/');
       </div>
     </div>
   </div>
+  <Journal />
   <section aria-labelledby="order-title" id="story-order">
     <div class="az-line"><h2 id="order-title">一周目游玩顺序</h2><a href={to('start/save-points')}>关键存档提醒</a></div>
     <nav class="az-stops" aria-label="选择主线阶段">

@@ -31,19 +31,19 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-1-8-2-4">
-<td><input type="checkbox" class="tick" data-check="goal-1-8-2-first-site" aria-label="完成　A 尚未调查 先去当前一侧能走到的任务点，靠近岸边用调查提示。记下这个点的标记变化 地图还剩两处时再走"> A</td>
+<td><input type="checkbox" class="tick" id="goal-1-8-2-first-site" data-check="goal-1-8-2-first-site" aria-label="完成　A 尚未调查 先去当前一侧能走到的任务点，靠近岸边用调查提示。记下这个点的标记变化 地图还剩两处时再走"> A</td>
 <td>尚未调查</td>
 <td>先去当前一侧能走到的任务点，靠近岸边用调查提示。记下这个点的标记变化</td>
 <td>地图还剩两处时再走</td>
 </tr>
 <tr id="line-v2-1-8-2-5">
-<td><input type="checkbox" class="tick" data-check="goal-1-8-2-second-site" aria-label="完成　B 已查一处 选不同的目标，靠近前看路线是否隔着断桥。若隔开，先 滑过断桥 回地图核只剩一处"> B</td>
+<td><input type="checkbox" class="tick" id="goal-1-8-2-second-site" data-check="goal-1-8-2-second-site" aria-label="完成　B 已查一处 选不同的目标，靠近前看路线是否隔着断桥。若隔开，先 滑过断桥 回地图核只剩一处"> B</td>
 <td>已查一处</td>
 <td>选不同的目标，靠近前看路线是否隔着断桥。若隔开，先<a href="/games/rune-factory-guardians-of-azuma/guide/story/winter-bridge/#v2-1-8-3">滑过断桥</a></td>
 <td>回地图核只剩一处</td>
 </tr>
 <tr id="line-v2-1-8-2-6">
-<td><input type="checkbox" class="tick" data-check="goal-1-8-2-last-site" aria-label="完成　C 已查两处 只追最后仍指示调查的点，核自己在岸边相同高度 任务改为寻找呼声方向"> C</td>
+<td><input type="checkbox" class="tick" id="goal-1-8-2-last-site" data-check="goal-1-8-2-last-site" aria-label="完成　C 已查两处 只追最后仍指示调查的点，核自己在岸边相同高度 任务改为寻找呼声方向"> C</td>
 <td>已查两处</td>
 <td>只追最后仍指示调查的点，核自己在岸边相同高度</td>
 <td>任务改为寻找呼声方向</td>

@@ -72,49 +72,49 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-9-10-15">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-wave-one" aria-label="完成　1 · 争出空地 向空旷一侧移，先处理挡去路的杂兵，用短动作存神气。不要为第一群站桩 首组三人。伊吕波若第一轮就倒，尽早"> 1 · 争出空地</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-wave-one" data-check="goal-9-10-wave-one" aria-label="完成　1 · 争出空地 向空旷一侧移，先处理挡去路的杂兵，用短动作存神气。不要为第一群站桩 首组三人。伊吕波若第一轮就倒，尽早"> 1 · 争出空地</td>
 <td>向空旷一侧移，先处理挡去路的杂兵，用短动作存神气。不要为第一群站桩</td>
 <td>首组三人。伊吕波若第一轮就倒，尽早转追岚</td>
 <td>11／7 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-16">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-fast-horse" aria-label="完成　2 · 约 187 马头鬼 等它冲过再侧身，用 鼓 试地。留意脚下另一道提示，先站稳再追击 保村雨，20 级有地剑。未学"> 2 · 约 187 马头鬼</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-fast-horse" data-check="goal-9-10-fast-horse" aria-label="完成　2 · 约 187 马头鬼 等它冲过再侧身，用 鼓 试地。留意脚下另一道提示，先站稳再追击 保村雨，20 级有地剑。未学"> 2 · 约 187 马头鬼</td>
 <td>等它冲过再侧身，用<a href="/games/rune-factory-guardians-of-azuma/guide/hero/treasures/drum/#v2-4-10-1">鼓</a>试地。留意脚下另一道提示，先站稳再追击</td>
 <td>保村雨，20 级有地剑。未学可以用<a href="/games/rune-factory-guardians-of-azuma/guide/characters/takumi/#v2-5-04">拓弥</a> 10 级地系代三号</td>
 <td>10／6 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-17">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-water" aria-label="完成　3 · 为水留位置 下一批围上时先清一侧。退到能看清地面处换 伞 ，看一眼余量 单人掉血让玛罗继续。两人血线低就转到草津"> 3 · 为水留位置</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-water" data-check="goal-9-10-water" aria-label="完成　3 · 为水留位置 下一批围上时先清一侧。退到能看清地面处换 伞 ，看一眼余量 单人掉血让玛罗继续。两人血线低就转到草津"> 3 · 为水留位置</td>
 <td>下一批围上时先清一侧。退到能看清地面处换<a href="/games/rune-factory-guardians-of-azuma/guide/hero/treasures/parasol/#v2-4-10-4">伞</a>，看一眼余量</td>
 <td>单人掉血让玛罗继续。两人血线低就转到草津，主角暂时接回复</td>
 <td>10／6 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-18">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-ox" aria-label="完成　4 · 约 191 牛头鬼 先避冲撞，把水的试招留给这只。能停在阵里再用一格「丛云」压双攻 主角用水，不用为了找吹雪乱转"> 4 · 约 191 牛头鬼</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-ox" data-check="goal-9-10-ox" aria-label="完成　4 · 约 191 牛头鬼 先避冲撞，把水的试招留给这只。能停在阵里再用一格「丛云」压双攻 主角用水，不用为了找吹雪乱转"> 4 · 约 191 牛头鬼</td>
 <td>先避冲撞，把水的试招留给这只。能停在阵里再用一格「丛云」压双攻</td>
 <td>主角用水，不用为了找吹雪乱转。选水系备选阵容才查六号</td>
 <td>9／5 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-19">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-path" aria-label="完成　5 · 留路给双目标 先把自己从角落引出来。低血先用鼓或 H，退路上清出一个空位再攒量表 看玛罗和草津谁能接下一次，至少"> 5 · 留路给双目标</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-path" data-check="goal-9-10-path" aria-label="完成　5 · 留路给双目标 先把自己从角落引出来。低血先用鼓或 H，退路上清出一个空位再攒量表 看玛罗和草津谁能接下一次，至少"> 5 · 留路给双目标</td>
 <td>先把自己从角落引出来。低血先用鼓或 H，退路上清出一个空位再攒量表</td>
 <td>看玛罗和草津谁能接下一次，至少留一位在场。六号暂不急</td>
 <td>9／5 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-20">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-twins" aria-label="完成　6 · 约 196 两鬼同场 跑到两只都在视野的一侧，错开两道冲线，先锁最容易倒地的一只。马试地，牛试水 转两次这一组有"> 6 · 约 196 两鬼同场</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-twins" data-check="goal-9-10-twins" aria-label="完成　6 · 约 196 两鬼同场 跑到两只都在视野的一侧，错开两道冲线，先锁最容易倒地的一只。马试地，牛试水 转两次这一组有"> 6 · 约 196 两鬼同场</td>
 <td>跑到两只都在视野的一侧，错开两道冲线，先锁最容易倒地的一只。马试地，牛试水</td>
 <td>转两次这一组有村雨、追岚和草津。先倒的是牛就用鼓兼顾地与救人。只剩牛换伞</td>
 <td>5／3 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-21">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-light" aria-label="完成　7 · 重整再换光 先清阻挡移动的小怪，补血和 RP。找出下一段能沿边移动的路线，切 锡杖 能稳住才从已转两次的阵容再转"> 7 · 重整再换光</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-light" data-check="goal-9-10-light" aria-label="完成　7 · 重整再换光 先清阻挡移动的小怪，补血和 RP。找出下一段能沿边移动的路线，切 锡杖 能稳住才从已转两次的阵容再转"> 7 · 重整再换光</td>
 <td>先清阻挡移动的小怪，补血和 RP。找出下一段能沿边移动的路线，切<a href="/games/rune-factory-guardians-of-azuma/guide/hero/treasures/staff/#v2-4-10-6">锡杖</a></td>
 <td>能稳住才从已转两次的阵容再转一格，让克拉莉斯接村雨。需要全体回复尽量保草津</td>
 <td>4／2 · ＿／＿</td>
 </tr>
 <tr id="line-v2-9-10-22">
-<td><input type="checkbox" class="tick" data-check="goal-9-10-last" aria-label="完成　8 · 最终目标 Ultimate Lord Ura 看新目标名，先短试光，移动时用光蝶，停下再看「灿烂」。倒地且周围安"> 8 · 最终目标 Ultimate Lord Ura</td>
+<td><input type="checkbox" class="tick" id="goal-9-10-last" data-check="goal-9-10-last" aria-label="完成　8 · 最终目标 Ultimate Lord Ura 看新目标名，先短试光，移动时用光蝶，停下再看「灿烂」。倒地且周围安"> 8 · 最终目标 Ultimate Lord Ura</td>
 <td>看新目标名，先短试光，移动时用光蝶，停下再看「灿烂」。倒地且周围安全才放长动作</td>
 <td>追岚、草津、克拉莉斯。主角优先活下来。两格用天照能解异常，不能当全体回血</td>
 <td>结算再记 · ＿／＿</td>
@@ -127,9 +127,9 @@ handbook:
 <p id="line-v2-9-10-26"><strong>六号上不了场。</strong> 预先换成<a href="/games/rune-factory-guardians-of-azuma/guide/characters/fubuki/#v2-5-17">吹雪</a>，第四波让他补水，最后由主角用锡杖。若是回复位还没学全体，改成 45 级以上的<a href="/games/rune-factory-guardians-of-azuma/guide/characters/yachiyo/#v2-5-15">八千代</a>。需要的只是光属性时，主角一人就能承担。</p>
 <h2 id="sec-v2-9-10-5">结算后还要查三处</h2>
 <ul>
-<li id="line-v2-9-10-28"><input type="checkbox" class="tick" data-check="goal-9-10-drops" aria-label="完成　战利品 玩家记录有雷之结晶、符文结晶、红光秘石、增伤Ⅳ（＋20%）、减伤Ⅳ（－10%）。按效果认玉，品阶和数量不是每轮固"> <strong>战利品</strong>　玩家记录有雷之结晶、符文结晶、红光秘石、增伤Ⅳ（＋20%）、减伤Ⅳ（－10%）。按效果认玉，品阶和数量不是每轮固定发放。</li>
-<li id="line-v2-9-10-29"><input type="checkbox" class="tick" data-check="goal-9-10-chest" aria-label="完成　场地深处 打完走到尽头开箱，核制作清单里的 真·鬼王 。离开前先把奖励名记下。"> <strong>场地深处</strong>　打完走到尽头开箱，核制作清单里的<strong>真·鬼王</strong>。离开前先把奖励名记下。</li>
-<li id="line-v2-9-10-30"><input type="checkbox" class="tick" data-check="goal-9-10-village" aria-label="完成　村里 龙幻石 50、符文结晶 50、骷髅水晶 10。摆设资料标 无效果 。只看主角属性，到图纸入手便可停。想完成陈列，再"> <strong>村里</strong>　龙幻石 50、符文结晶 50、骷髅水晶 10。摆设资料标<strong>无效果</strong>。只看主角属性，到图纸入手便可停。想完成陈列，再另外造一件放下。</li>
+<li id="line-v2-9-10-28"><input type="checkbox" class="tick" id="goal-9-10-drops" data-check="goal-9-10-drops" aria-label="完成　战利品 玩家记录有雷之结晶、符文结晶、红光秘石、增伤Ⅳ（＋20%）、减伤Ⅳ（－10%）。按效果认玉，品阶和数量不是每轮固"> <strong>战利品</strong>　玩家记录有雷之结晶、符文结晶、红光秘石、增伤Ⅳ（＋20%）、减伤Ⅳ（－10%）。按效果认玉，品阶和数量不是每轮固定发放。</li>
+<li id="line-v2-9-10-29"><input type="checkbox" class="tick" id="goal-9-10-chest" data-check="goal-9-10-chest" aria-label="完成　场地深处 打完走到尽头开箱，核制作清单里的 真·鬼王 。离开前先把奖励名记下。"> <strong>场地深处</strong>　打完走到尽头开箱，核制作清单里的<strong>真·鬼王</strong>。离开前先把奖励名记下。</li>
+<li id="line-v2-9-10-30"><input type="checkbox" class="tick" id="goal-9-10-village" data-check="goal-9-10-village" aria-label="完成　村里 龙幻石 50、符文结晶 50、骷髅水晶 10。摆设资料标 无效果 。只看主角属性，到图纸入手便可停。想完成陈列，再"> <strong>村里</strong>　龙幻石 50、符文结晶 50、骷髅水晶 10。摆设资料标<strong>无效果</strong>。只看主角属性，到图纸入手便可停。想完成陈列，再另外造一件放下。</li>
 </ul>
 <p id="line-v2-9-10-31"><strong>接着看</strong>　<a href="/games/rune-factory-guardians-of-azuma/guide/postgame/trials/teams/#v2-9-11">9.11 高难度配队对照</a> · <a href="/games/rune-factory-guardians-of-azuma/guide/postgame/records/#v2-9-12">9.12 成就与完成检查</a> · <a href="/games/rune-factory-guardians-of-azuma/guide/postgame/materials/#v2-9-5-1">9.5.1 按缺料选楼层</a> · <a href="/games/rune-factory-guardians-of-azuma/guide/teams/t09/#v2-t09">T09 高防御队</a> · <a href="/games/rune-factory-guardians-of-azuma/guide/teams/t13/#v2-t13">T13 首领专攻队</a></p>
 <p id="line-v2-9-10-32"><strong>依据</strong>　<a href="https://jp.runefactory.com/ryu-no-kuni/news/detail/?id=31513&amp;tag=231" rel="noreferrer noopener" target="_blank" class="source">官方更新条件</a> · <a href="https://marvelousgames.com/news/rune-factory-guardians-of-azuma-1-1-0-update" rel="noreferrer noopener" target="_blank" class="source">海外更新说明</a> · <a href="https://www.neoseeker.com/rune-factory-guardians-of-azuma/Boss_Gauntlet" rel="noreferrer noopener" target="_blank" class="source">关卡表（检索正文）</a> · <a href="https://www.reddit.com/r/runefactory/comments/1nw4ayb" rel="noreferrer noopener" target="_blank" class="source">等级、方向和战利品</a> · <a href="https://note.com/wister/n/n66c5a57e4ed7" rel="noreferrer noopener" target="_blank" class="source">高难体验</a> · <a href="https://note.com/bright_iris50/n/n3deb3ba5873e" rel="noreferrer noopener" target="_blank" class="source">清场与掉落观察</a> · <a href="https://game8.jp/ryunokuni-runefactory/695565" rel="noreferrer noopener" target="_blank" class="source">进退顺序</a> · <a href="https://wiki.biligame.com/runefactory/RRFcharactersfight" rel="noreferrer noopener" target="_blank" class="source">技能等级</a> · <a href="https://wiki.biligame.com/runefactory/%E7%A5%9E%E5%99%A8" rel="noreferrer noopener" target="_blank" class="source">神器</a> · <a href="https://wiki.biligame.com/runefactory/RRFbuilding" rel="noreferrer noopener" target="_blank" class="source">简中摆设材料和属性</a> · <a href="https://www.marv.jp/onlinemnl/ryu/jp/switch/02/" rel="noreferrer noopener" target="_blank" class="source">村庄加成</a> · <a href="https://kamigame.jp/ryunokuni-runefactory/page/372598308381674604.html" rel="noreferrer noopener" target="_blank" class="source">森林常规目标对照</a> · <a href="https://jp.runefactory.com/ryu-no-kuni/news/detail/?id=32033" rel="noreferrer noopener" target="_blank" class="source">动作提示</a></p>

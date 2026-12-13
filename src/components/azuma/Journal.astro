@@ -1,0 +1,30 @@
+---
+import '../../styles/azuma-journal.css';
+interface Props { chapter?:string; code?:string; bookmarks?:Record<string,string|null> }
+const {chapter='',code='',bookmarks}=Astro.props;
+const secret=chapter==='C1';
+---
+<div class="az-ledger" data-journal={secret?'choices':'main'} data-chapter={chapter} data-code={code}
+  data-rows={bookmarks?JSON.stringify(bookmarks):undefined} data-pagefind-ignore hidden>
+  <div class="az-log-row">
+    <button type="button" data-log-open>本地手账</button>
+    {chapter && <button type="button" data-log-pin aria-pressed="false">收藏本页</button>}
+    {!chapter && <a data-log-resume hidden>继续阅读</a>}
+    <small data-log-count></small>
+  </div>
+  <p class="az-log-warn" role="alert" hidden></p>
+  <dialog aria-label={secret?'附录本地手账':'主册本地手账'}>
+    <div class="az-log-toolbar">
+      <h2>{secret?'附录':'主册'}手账</h2>
+      <button type="button" data-log-close>关闭</button>
+    </div>
+    <div class="az-log-content"></div>
+  </dialog>
+</div>
+<script>
+  const log=document.querySelector<HTMLElement>('[data-journal]');
+  if(log)import('../../lib/azuma/journal').then(m=>m.mountJournal(log)).catch(()=>{
+    log.hidden=false;
+    log.textContent='手账暂时无法启动。正文可正常阅读，本页勾选暂不保存。';
+  });
+</script>

@@ -37,25 +37,25 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-9-3-7">
-<td><input type="checkbox" class="tick" data-check="goal-9-3-winter-isle" aria-label="完成　22 大寒岛 九尾 水、双手剑 岛面再战结束，片段推进"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-22">22 大寒岛</a></td>
+<td><input type="checkbox" class="tick" id="goal-9-3-winter-isle" data-check="goal-9-3-winter-isle" aria-label="完成　22 大寒岛 九尾 水、双手剑 岛面再战结束，片段推进"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-22">22 大寒岛</a></td>
 <td>九尾</td>
 <td>水、双手剑</td>
 <td>岛面再战结束，片段推进</td>
 </tr>
 <tr id="line-v2-9-3-8">
-<td><input type="checkbox" class="tick" data-check="goal-9-3-turtle-east" aria-label="完成　23 东三龟岛 凶神木 地、弓 树倒后剧情推进。空祠04 另记"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-23">23 东三龟岛</a></td>
+<td><input type="checkbox" class="tick" id="goal-9-3-turtle-east" data-check="goal-9-3-turtle-east" aria-label="完成　23 东三龟岛 凶神木 地、弓 树倒后剧情推进。空祠04 另记"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-23">23 东三龟岛</a></td>
 <td>凶神木</td>
 <td>地、弓</td>
 <td>树倒后剧情推进。空祠04 另记</td>
 </tr>
 <tr id="line-v2-9-3-9">
-<td><input type="checkbox" class="tick" data-check="goal-9-3-straw" aria-label="完成　24 稻草人岛 大狸，也见大狸妖 风、双剑 确认本体战结束。空祠05 另记"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-24">24 稻草人岛</a></td>
+<td><input type="checkbox" class="tick" id="goal-9-3-straw" data-check="goal-9-3-straw" aria-label="完成　24 稻草人岛 大狸，也见大狸妖 风、双剑 确认本体战结束。空祠05 另记"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-24">24 稻草人岛</a></td>
 <td>大狸，也见大狸妖</td>
 <td>风、双剑</td>
 <td>确认本体战结束。空祠05 另记</td>
 </tr>
 <tr id="line-v2-9-3-10">
-<td><input type="checkbox" class="tick" data-check="goal-9-3-turtle-pair" aria-label="完成　25 双龟岛 亡灵骑战武者，也写怨灵骑战武者 火、双手剑 别只处理周围的鬼火，核首领完成"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-25">25 双龟岛</a></td>
+<td><input type="checkbox" class="tick" id="goal-9-3-turtle-pair" data-check="goal-9-3-turtle-pair" aria-label="完成　25 双龟岛 亡灵骑战武者，也写怨灵骑战武者 火、双手剑 别只处理周围的鬼火，核首领完成"> <a href="/games/rune-factory-guardians-of-azuma/guide/maps/sky/outer/#sky-25">25 双龟岛</a></td>
 <td>亡灵骑战武者，也写怨灵骑战武者</td>
 <td>火、双手剑</td>
 <td>别只处理周围的鬼火，核首领完成</td>

@@ -174,7 +174,7 @@ export function compile(data) {
     assert(part >= 0 && section, '目录未配置 ' + r.file);
     entries.push({ key: r.key, code: p.code, part, title: r.title, href: r.href, level: r.level, toc: p.toc });
     save(docFile(r), frontmatter(r, p, section) +
-      `<div class="az-article" data-az-chapter="${r.key}">\n${enrich(p)}\n</div>`);
+      `<div class="az-article" data-az-chapter="${r.key}">\n${enrich(p).replace(/data-check="(goal-[^"]+)"/g, 'id="$1" data-check="$1"')}\n</div>`);
   }
   save(registration, '# 由原稿生成，分组见 scripts/azuma/game.yaml。\n' + config('game.yaml'));
   save('src/data/azuma/chapters.json', '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]');

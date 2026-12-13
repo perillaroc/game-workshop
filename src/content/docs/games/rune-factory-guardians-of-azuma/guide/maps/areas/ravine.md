@@ -30,32 +30,32 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-8-7-10-3">
-<td><input type="checkbox" class="tick" data-check="goal-8-7-10-center" aria-label="完成　入口到中央 查祠，沿路向北按一次，到广场中间再按一次 现在西北门能通。开路两钮和四个房间的按钮分记"> 入口到中央</td>
+<td><input type="checkbox" class="tick" id="goal-8-7-10-center" data-check="goal-8-7-10-center" aria-label="完成　入口到中央 查祠，沿路向北按一次，到广场中间再按一次 现在西北门能通。开路两钮和四个房间的按钮分记"> 入口到中央</td>
 <td>查祠，沿路向北按一次，到广场中间再按一次</td>
 <td>现在西北门能通。开路两钮和四个房间的按钮分记</td>
 </tr>
 <tr id="line-v2-8-7-10-4">
-<td><input type="checkbox" class="tick" data-check="goal-8-7-10-northwest" aria-label="完成　西北门 走廊拿风强化玉，摸电线杆 过马头鬼，摸神轿，按本室按钮。回中央查东北门"> 西北门</td>
+<td><input type="checkbox" class="tick" id="goal-8-7-10-northwest" data-check="goal-8-7-10-northwest" aria-label="完成　西北门 走廊拿风强化玉，摸电线杆 过马头鬼，摸神轿，按本室按钮。回中央查东北门"> 西北门</td>
 <td>走廊拿风强化玉，摸电线杆</td>
 <td>过马头鬼，摸神轿，按本室按钮。回中央查东北门</td>
 </tr>
 <tr id="line-v2-8-7-10-5">
-<td><input type="checkbox" class="tick" data-check="goal-8-7-10-northeast" aria-label="完成　东北门 拿水强化玉 过凶神木，摸混沌之刃，按本室按钮。回中央查西门"> 东北门</td>
+<td><input type="checkbox" class="tick" id="goal-8-7-10-northeast" data-check="goal-8-7-10-northeast" aria-label="完成　东北门 拿水强化玉 过凶神木，摸混沌之刃，按本室按钮。回中央查西门"> 东北门</td>
 <td>拿水强化玉</td>
 <td>过凶神木，摸混沌之刃，按本室按钮。回中央查西门</td>
 </tr>
 <tr id="line-v2-8-7-10-6">
-<td><input type="checkbox" class="tick" data-check="goal-8-7-10-west" aria-label="完成　西门 沿偏西南的通道拿绿宝石 过亡灵骑战武者，摸烈风虎神符，按本室按钮。回中央查东门"> 西门</td>
+<td><input type="checkbox" class="tick" id="goal-8-7-10-west" data-check="goal-8-7-10-west" aria-label="完成　西门 沿偏西南的通道拿绿宝石 过亡灵骑战武者，摸烈风虎神符，按本室按钮。回中央查东门"> 西门</td>
 <td>沿偏西南的通道拿绿宝石</td>
 <td>过亡灵骑战武者，摸烈风虎神符，按本室按钮。回中央查东门</td>
 </tr>
 <tr id="line-v2-8-7-10-7">
-<td><input type="checkbox" class="tick" data-check="goal-8-7-10-east" aria-label="完成　东门 沿偏东南的通道拿绿核 过白狼，摸异国石像，按本室按钮。回中央查正北门"> 东门</td>
+<td><input type="checkbox" class="tick" id="goal-8-7-10-east" data-check="goal-8-7-10-east" aria-label="完成　东门 沿偏东南的通道拿绿核 过白狼，摸异国石像，按本室按钮。回中央查正北门"> 东门</td>
 <td>沿偏东南的通道拿绿核</td>
 <td>过白狼，摸异国石像，按本室按钮。回中央查正北门</td>
 </tr>
 <tr id="line-v2-8-7-10-8">
-<td><input type="checkbox" class="tick" data-check="goal-8-7-10-north" aria-label="完成　正北门 两箱分别是红光秘石与恢复强化玉，继续到全封耳环 进入下一广场前补到能连打的 HP、RP。按 单人最后一战 接下去"> 正北门</td>
+<td><input type="checkbox" class="tick" id="goal-8-7-10-north" data-check="goal-8-7-10-north" aria-label="完成　正北门 两箱分别是红光秘石与恢复强化玉，继续到全封耳环 进入下一广场前补到能连打的 HP、RP。按 单人最后一战 接下去"> 正北门</td>
 <td>两箱分别是红光秘石与恢复强化玉，继续到全封耳环</td>
 <td>进入下一广场前补到能连打的 HP、RP。按<a href="/games/rune-factory-guardians-of-azuma/guide/story/ravine/#v2-1-15">单人最后一战</a>接下去</td>
 </tr>

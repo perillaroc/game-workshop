@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bookId,encodeSlot,fresh,mergeData,openShelf,shelfKey} from '../src/lib/azuma/journal-model.mjs';
+import {acceptedData,makeIndex,parseSlot,previewSlot,maxBytes} from '../src/lib/azuma/journal-transfer.mjs';
+import {hub,locationOf} from '../scripts/azuma/catalog.mjs';
+
+const json=f=>JSON.parse(readFileSync(f,'utf8'));
+const data=k=>json('public/guides/azuma/data/'+k+'.json');
+const main=bookId(false),hidden=bookId(true);
+const checks=data('checks'),targets=data('targets'),old=checks.legacy;
+const index=makeIndex(targets,checks,data('bookmarks'),hub,false);
+const inverted=new Map(Object.entries(old).map(([a,b])=>[b,a]));
+const v2=checks.items.map(r=>inverted.get(r[0])||r[0]);
+const progress=(s={})=>({...fresh(),...s});
+const legacy=(d,book=main)=>JSON.stringify({book,revision:1,data:d});
+const all=legacy(progress({checks:v2,pins:['v2-5-01','pt-mt-f5'],recent:['v2-0-3'],last:{tag:'pt-mt-f5',y:9999,width:1200}}));
+const preview=previewSlot(parseSlot(all,main),index);
+const manual=preview.filter(r=>r.state==='candidate');
+assert.equal(manual.length,122);
+assert(manual.every(r=>r.target.detail && r.target.tag===old[r.source]));
+assert.equal(acceptedData(preview).checks.length,788);
+const accepted=acceptedData(preview,new Set(manual.map(r=>r.number)));
+assert.deepEqual(accepted.checks,checks.items.map(r=>r[0]));
+assert.deepEqual(accepted.last,{tag:'pt-mt-f5'});
+assert.deepEqual(acceptedData(previewSlot(parseSlot(encodeSlot(main,accepted),main),index)),accepted);
+assert.equal(index.destination('pt-mt-f5').href,locationOf.get('8.5.2').href+'#pt-mt-f5');
+assert.equal(index.destination('goal-0-3-sweep-shrine').href,locationOf.get('0.3').href+'#goal-0-3-sweep-shrine');
+assert.equal(index.destination('volume-10').href,hub+'#volume-10');
+assert.equal(index.destination('v2-c1'),null);
+const bad=legacy(progress({checks:['pt-mt-f5','pt-mt-f5','no-such-id',null,12,'__proto__'],
+  pins:['line-v2-0-3-3','sec-v2-0-1-1','file:///x','constructor'],last:{tag:42}}));
+const rows=previewSlot(parseSlot(bad,main),index);
+assert.deepEqual(rows.map(r=>r.state),['ok','repeat','unknown','invalid','invalid','invalid','candidate','candidate','invalid','unknown','invalid']);
+assert.deepEqual(acceptedData(rows),progress({checks:['pt-mt-f5']}));
+assert.equal(acceptedData(rows,new Set([6])).pins[0],'goal-0-3-sweep-shrine');
+assert.throws(()=>parseSlot(legacy(progress(),hidden),main),/不符/);
+assert.throws(()=>parseSlot('NaN',main),/JSON/);
+assert.throws(()=>parseSlot(' '.repeat(maxBytes+1),main),/2 MB/);
+assert.throws(()=>parseSlot(legacy({pins:[]}),main),/列表/);
+assert.throws(()=>parseSlot(JSON.stringify({book:main,revision:4}),main),/版本/);
+const c=json('src/data/azuma/choices.json');
+const isolated=makeIndex({items:[['C1',locationOf.get('C1').href,'选择结果',c.code]],
+  lookup:Object.fromEntries([c.code,...Array.from(c.html.matchAll(/ id="([^"]+)"/g),r=>r[1])].map(t=>[t,0]))},
+  {items:[],legacy:{}},c.bookmarks,hub,true);
+const other=legacy(progress({pins:['c1','v2-c1','pt-mt-f5'],last:{tag:'price-choice',y:72}}),hidden);
+const clean=acceptedData(previewSlot(parseSlot(other,hidden),isolated));
+assert.deepEqual(clean,progress({pins:['c1','v2-c1'],last:{tag:'price-choice'}}));
+assert.deepEqual(acceptedData(previewSlot(parseSlot(encodeSlot(hidden,clean),hidden),isolated)),clean);
+assert.deepEqual(mergeData(accepted,accepted),accepted);
+
+let map=new Map();
+const storage=()=>({getItem:key=>map.get(key)??null,setItem:(key,v)=>map.set(key,v)});
+const one=openShelf(main,storage);
+const two=openShelf(main,storage);
+assert(one.replace(0,accepted));
+assert.equal(one.firstEmpty(),1);
+assert(!two.replace(0,progress({pins:['v2-0-3']})));
+assert.match(two.error,/其他页面/);
+assert.deepEqual(openShelf(main,storage).active,accepted);
+assert(one.replace(1,progress({checks:['pt-mt-f5']})));
+assert(one.replace(1,fresh()));
+assert(openShelf(main,storage).shelf.undo[1].checks.includes('pt-mt-f5'));
+assert(one.undo());
+assert.deepEqual(one.active.checks,['pt-mt-f5']);
+assert(one.switchTo(0));
+assert.deepEqual(one.active,accepted);
+assert.deepEqual(openShelf(hidden,storage).active,fresh());
+const denied=openShelf(hidden,()=>{throw new Error('denied');});
+assert(denied.error && !denied.write());
+const full=openShelf(hidden,()=>({...storage(),setItem(){throw new Error('quota');}}));
+assert(!full.replace(0,clean));
+assert.equal(full.active.last.tag,'price-choice');
+assert(!map.has(shelfKey(hidden)));
+for(const oldValue of ['{broken',JSON.stringify({...one.shelf,revision:3}),JSON.stringify({...one.shelf,slots:[]})]) {
+  map.set(shelfKey(main),oldValue);
+  const blocked=openShelf(main,storage);
+  assert(blocked.error && !blocked.write());
+  assert.equal(map.get(shelfKey(main)),oldValue);
+}
+console.log('主册 910 项旧记录往返、122 个候选、失效项与错册、附录独立、三份记录、冲突与受限存储保护通过。');

@@ -22,10 +22,10 @@ handbook:
 <figure data-fig="propose" id="fig-propose"><button type="button" class="art" data-zoom="propose" aria-label="放大图示　把种植、求婚和婚礼分开记"><img alt="个人线和主线皆过，后院梅树等三天，配酒，发出邀请，约定日会合，翌日举行婚礼。" width="820" height="524" decoding="async" loading="lazy" src="/guides/azuma/figures/propose.svg"></button><div class="mini-fig flow"><div class="mini-top"><b>把种植、求婚和婚礼分开记</b>出现同日约会或庆典，先换邀请日 · 约定地点看对话</div><span class="mini-row"><span>前置</span><span><b>牵绊 10 ＋ 最后一条亲交 ＋ 吹雪委托</b>正常过夜看教学。另留一个未发邀请的手动档。</span></span><span class="mini-row"><span>种植日</span><span><b>后院种指定梅树，三天后查枝</b>等待时拿大米 1、紫藤花 1，做御神酒。</span></span><span class="mini-row"><span>邀请日</span><span><b>随身带酒和梅枝，开口邀请去结缘神社</b>约定日先会合，确认恋人加入，再一起飞往空中。</span></span><span class="mini-row"><span>婚礼日</span><span><b>求婚完成后过一夜，预留整天</b>婚礼实际发生日记为 0。早晨对话从隔日开始记。</span></span></div><figcaption><span>把种植、求婚和婚礼分开记</span><button type="button" data-zoom="propose">放大</button></figcaption></figure>
 <h2 id="sec-v2-7-10-1">开始之前，留一个能回头的档</h2>
 <ul>
-<li id="line-v2-7-10-3"><input type="checkbox" class="tick" data-check="goal-7-10-lover" aria-label="完成　对象在当前世界已经是恋人，牵绊至少 10。打开 这人的最后一站 ，确认附带的寻人、战斗、传话和最后一条亲交都已走完。彼方"> 对象在当前世界已经是恋人，牵绊至少 10。打开<a href="/games/rune-factory-guardians-of-azuma/guide/relationships/confession/#v2-7-9">这人的最后一站</a>，确认附带的寻人、战斗、传话和最后一条亲交都已走完。彼方与皮莉卡查专属后续。</li>
-<li id="line-v2-7-10-4"><input type="checkbox" class="tick" data-check="goal-7-10-story" aria-label="完成　主线推进到 黑龙与骑手 以后，再查 吹雪的委托 。有 伊吕波路线记录 在前一段结束即收到教学， 另一份条件表 写到吹雪的"> 主线推进到<a href="/games/rune-factory-guardians-of-azuma/guide/story/feast/#v2-1-13">黑龙与骑手</a>以后，再查<a href="/games/rune-factory-guardians-of-azuma/guide/story/sanctums/#v2-1-14">吹雪的委托</a>。有<a href="https://www.gamekimagure.work/entry/runefactory-ryunokuni-marriage" rel="noreferrer noopener" target="_blank" class="source">伊吕波路线记录</a>在前一段结束即收到教学，<a href="https://game8.jp/ryunokuni-runefactory/696120" rel="noreferrer noopener" target="_blank" class="source">另一份条件表</a>写到吹雪的委托。满足条件后正常过一夜，留意摩可绒的早晨对话。个别人物还有更晚的门槛。</li>
-<li id="line-v2-7-10-5"><input type="checkbox" class="tick" data-check="goal-7-10-partner" aria-label="完成　目标没有被主线带走。想让更多已认识的人出现在婚前问候里，先等 六神暂离 或独行结束。 结婚会结束本世界与其他人的恋人关系"> 目标没有被主线带走。想让更多已认识的人出现在婚前问候里，先等<a href="/games/rune-factory-guardians-of-azuma/guide/teams/t20/#v2-t20">六神暂离</a>或独行结束。<strong>结婚会结束本世界与其他人的恋人关系</strong>，想看不同路线就在<a href="/games/rune-factory-guardians-of-azuma/guide/start/save-points/#v2-0-7">龙神像另存</a>，记下世界、日期和对象。</li>
-<li id="line-v2-7-10-6"><input type="checkbox" class="tick" data-check="goal-7-10-calendar" aria-label="完成　查看 今明两天和后天 ，把已有的约会、节日和不能错过的工作排开。求婚前留出一个普通日发邀请，再给正式会面和婚礼各留一天。"> 查看<a href="/games/rune-factory-guardians-of-azuma/guide/relationships/calendar/#v2-7-14">今明两天和后天</a>，把已有的约会、节日和不能错过的工作排开。求婚前留出一个普通日发邀请，再给正式会面和婚礼各留一天。</li>
+<li id="line-v2-7-10-3"><input type="checkbox" class="tick" id="goal-7-10-lover" data-check="goal-7-10-lover" aria-label="完成　对象在当前世界已经是恋人，牵绊至少 10。打开 这人的最后一站 ，确认附带的寻人、战斗、传话和最后一条亲交都已走完。彼方"> 对象在当前世界已经是恋人，牵绊至少 10。打开<a href="/games/rune-factory-guardians-of-azuma/guide/relationships/confession/#v2-7-9">这人的最后一站</a>，确认附带的寻人、战斗、传话和最后一条亲交都已走完。彼方与皮莉卡查专属后续。</li>
+<li id="line-v2-7-10-4"><input type="checkbox" class="tick" id="goal-7-10-story" data-check="goal-7-10-story" aria-label="完成　主线推进到 黑龙与骑手 以后，再查 吹雪的委托 。有 伊吕波路线记录 在前一段结束即收到教学， 另一份条件表 写到吹雪的"> 主线推进到<a href="/games/rune-factory-guardians-of-azuma/guide/story/feast/#v2-1-13">黑龙与骑手</a>以后，再查<a href="/games/rune-factory-guardians-of-azuma/guide/story/sanctums/#v2-1-14">吹雪的委托</a>。有<a href="https://www.gamekimagure.work/entry/runefactory-ryunokuni-marriage" rel="noreferrer noopener" target="_blank" class="source">伊吕波路线记录</a>在前一段结束即收到教学，<a href="https://game8.jp/ryunokuni-runefactory/696120" rel="noreferrer noopener" target="_blank" class="source">另一份条件表</a>写到吹雪的委托。满足条件后正常过一夜，留意摩可绒的早晨对话。个别人物还有更晚的门槛。</li>
+<li id="line-v2-7-10-5"><input type="checkbox" class="tick" id="goal-7-10-partner" data-check="goal-7-10-partner" aria-label="完成　目标没有被主线带走。想让更多已认识的人出现在婚前问候里，先等 六神暂离 或独行结束。 结婚会结束本世界与其他人的恋人关系"> 目标没有被主线带走。想让更多已认识的人出现在婚前问候里，先等<a href="/games/rune-factory-guardians-of-azuma/guide/teams/t20/#v2-t20">六神暂离</a>或独行结束。<strong>结婚会结束本世界与其他人的恋人关系</strong>，想看不同路线就在<a href="/games/rune-factory-guardians-of-azuma/guide/start/save-points/#v2-0-7">龙神像另存</a>，记下世界、日期和对象。</li>
+<li id="line-v2-7-10-6"><input type="checkbox" class="tick" id="goal-7-10-calendar" data-check="goal-7-10-calendar" aria-label="完成　查看 今明两天和后天 ，把已有的约会、节日和不能错过的工作排开。求婚前留出一个普通日发邀请，再给正式会面和婚礼各留一天。"> 查看<a href="/games/rune-factory-guardians-of-azuma/guide/relationships/calendar/#v2-7-14">今明两天和后天</a>，把已有的约会、节日和不能错过的工作排开。求婚前留出一个普通日发邀请，再给正式会面和婚礼各留一天。</li>
 </ul>
 <h2 id="sec-v2-7-10-2">两件东西分开准备</h2>
 <div class="table-shell"><div class="scroll-x" tabindex="0"><table>
@@ -38,27 +38,27 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-7-10-8">
-<td><input type="checkbox" class="tick" data-check="goal-7-10-plum-tree" aria-label="完成　梅树苗 看教学给的任务物，在 龙神社后院 找指定种植处，按提示种下，记为种植日 查任务进度有没有确认种下。普通农田、开拓"> 梅树苗</td>
+<td><input type="checkbox" class="tick" id="goal-7-10-plum-tree" data-check="goal-7-10-plum-tree" aria-label="完成　梅树苗 看教学给的任务物，在 龙神社后院 找指定种植处，按提示种下，记为种植日 查任务进度有没有确认种下。普通农田、开拓"> 梅树苗</td>
 <td>看教学给的任务物，在<strong>龙神社后院</strong>找指定种植处，按提示种下，记为种植日</td>
 <td>查任务进度有没有确认种下。普通农田、开拓区和一般树苗不算这一步</td>
 </tr>
 <tr id="line-v2-7-10-9">
-<td><input type="checkbox" class="tick" data-check="goal-7-10-plum-branch" aria-label="完成　梅枝 1 种下约三天后回后院看树，调查、按提示修枝。确认任务物栏有枝、目标已打勾 例，秋 23 种下，秋 26 再查。拿"> 梅枝 1</td>
+<td><input type="checkbox" class="tick" id="goal-7-10-plum-branch" data-check="goal-7-10-plum-branch" aria-label="完成　梅枝 1 种下约三天后回后院看树，调查、按提示修枝。确认任务物栏有枝、目标已打勾 例，秋 23 种下，秋 26 再查。拿"> 梅枝 1</td>
 <td>种下约三天后回后院看树，调查、按提示修枝。确认任务物栏有枝、目标已打勾</td>
 <td>例，秋 23 种下，秋 26 再查。拿到树苗那天还没种就不能起算</td>
 </tr>
 <tr id="line-v2-7-10-10">
-<td><input type="checkbox" class="tick" data-check="goal-7-10-rice" aria-label="完成　大米 1 留一份未经加工的大米， 水田 收获后先别拿去做米饭 米饭、糯米和饭团是别的物品。上次做斩蛇酒消耗的那份要另补"> 大米 1</td>
+<td><input type="checkbox" class="tick" id="goal-7-10-rice" data-check="goal-7-10-rice" aria-label="完成　大米 1 留一份未经加工的大米， 水田 收获后先别拿去做米饭 米饭、糯米和饭团是别的物品。上次做斩蛇酒消耗的那份要另补"> 大米 1</td>
 <td>留一份未经加工的大米，<a href="/games/rune-factory-guardians-of-azuma/guide/production/rice/#v2-3-4">水田</a>收获后先别拿去做米饭</td>
 <td>米饭、糯米和饭团是别的物品。上次做斩蛇酒消耗的那份要另补</td>
 </tr>
 <tr id="line-v2-7-10-11">
-<td><input type="checkbox" class="tick" data-check="goal-7-10-wisteria" aria-label="完成　紫藤花 1 先查春村外 春之台地 山坡往上、崖边的紫藤树，修枝后看背包 没有花换另一棵或隔天回访。也可进 樱幻异乡 从入"> 紫藤花 1</td>
+<td><input type="checkbox" class="tick" id="goal-7-10-wisteria" data-check="goal-7-10-wisteria" aria-label="完成　紫藤花 1 先查春村外 春之台地 山坡往上、崖边的紫藤树，修枝后看背包 没有花换另一棵或隔天回访。也可进 樱幻异乡 从入"> 紫藤花 1</td>
 <td>先查春村外<a href="/games/rune-factory-guardians-of-azuma/guide/maps/spring/#v2-8-2-1">春之台地</a>山坡往上、崖边的紫藤树，修枝后看背包</td>
 <td>没有花换另一棵或隔天回访。也可进<a href="/games/rune-factory-guardians-of-azuma/guide/story/sanctums/#v2-1-14">樱幻异乡</a>从入口往尽头找，空贼岛周围小岛是另一条线索</td>
 </tr>
 <tr id="line-v2-7-10-12">
-<td><input type="checkbox" class="tick" data-check="goal-7-10-sake" aria-label="完成　御神酒 1 学到教学给的做法，用大米 1 ＋ 紫藤花 1 烹饪。拿成品，检查求婚准备任务 紫藤树苗和花不同。斩蛇酒、东国"> 御神酒 1</td>
+<td><input type="checkbox" class="tick" id="goal-7-10-sake" data-check="goal-7-10-sake" aria-label="完成　御神酒 1 学到教学给的做法，用大米 1 ＋ 紫藤花 1 烹饪。拿成品，检查求婚准备任务 紫藤树苗和花不同。斩蛇酒、东国"> 御神酒 1</td>
 <td>学到教学给的做法，用大米 1 ＋ 紫藤花 1 烹饪。拿成品，检查求婚准备任务</td>
 <td>紫藤树苗和花不同。斩蛇酒、东国酒、春色口嚼酒都不能补位</td>
 </tr>

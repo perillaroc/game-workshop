@@ -84,6 +84,10 @@ await browserTest(async open => {
     await fits(m);
     await m.locator('.az-primary').click();
     await title(m, '0.3');
+    // A clickable navigation may already have a title while CSS or the webfont
+    // is still loading. Measure the complete page also in the no-script run.
+    await m.waitForLoadState('load');
+    await m.evaluate(() => document.fonts.ready.then(() => true));
     await fits(m);
     await m.goto(url('附录D.10') + '#dish-164');
     await shows(m, '#dish-164');

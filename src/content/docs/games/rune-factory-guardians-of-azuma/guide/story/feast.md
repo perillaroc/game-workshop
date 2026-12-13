@@ -32,22 +32,22 @@ handbook:
 </thead>
 <tbody>
 <tr id="line-v2-1-13-4">
-<td><input type="checkbox" class="tick" data-check="goal-1-13-orochi" aria-label="完成　斩蛇酒 大米 1、睡眠粉 1 给魁。不要把用来酿酒的生米先煮光"> 斩蛇酒</td>
+<td><input type="checkbox" class="tick" id="goal-1-13-orochi" data-check="goal-1-13-orochi" aria-label="完成　斩蛇酒 大米 1、睡眠粉 1 给魁。不要把用来酿酒的生米先煮光"> 斩蛇酒</td>
 <td>大米 1、睡眠粉 1</td>
 <td>给魁。不要把用来酿酒的生米先煮光</td>
 </tr>
 <tr id="line-v2-1-13-5">
-<td><input type="checkbox" class="tick" data-check="goal-1-13-omelet" aria-label="完成　蛋包饭 米饭 1、蛋 1、番茄酱 1 给丽日。用 米饭 ，不是仓里直接收的大米"> 蛋包饭</td>
+<td><input type="checkbox" class="tick" id="goal-1-13-omelet" data-check="goal-1-13-omelet" aria-label="完成　蛋包饭 米饭 1、蛋 1、番茄酱 1 给丽日。用 米饭 ，不是仓里直接收的大米"> 蛋包饭</td>
 <td>米饭 1、蛋 1、番茄酱 1</td>
 <td>给丽日。用<strong>米饭</strong>，不是仓里直接收的大米</td>
 </tr>
 <tr id="line-v2-1-13-6">
-<td><input type="checkbox" class="tick" data-check="goal-1-13-hamburger" aria-label="完成　汉堡肉 绞肉 1、番茄酱 1 给丽日。别选豆腐汉堡肉、奶酪汉堡肉"> 汉堡肉</td>
+<td><input type="checkbox" class="tick" id="goal-1-13-hamburger" data-check="goal-1-13-hamburger" aria-label="完成　汉堡肉 绞肉 1、番茄酱 1 给丽日。别选豆腐汉堡肉、奶酪汉堡肉"> 汉堡肉</td>
 <td>绞肉 1、番茄酱 1</td>
 <td>给丽日。别选豆腐汉堡肉、奶酪汉堡肉</td>
 </tr>
 <tr id="line-v2-1-13-7">
-<td><input type="checkbox" class="tick" data-check="goal-1-13-gratin" aria-label="完成　奶汁烤菜 牛奶 1、小麦粉 1、奶酪 1 给丽日。三道齐再回报，海鲜和狐狸版本先收起来"> 奶汁烤菜</td>
+<td><input type="checkbox" class="tick" id="goal-1-13-gratin" data-check="goal-1-13-gratin" aria-label="完成　奶汁烤菜 牛奶 1、小麦粉 1、奶酪 1 给丽日。三道齐再回报，海鲜和狐狸版本先收起来"> 奶汁烤菜</td>
 <td>牛奶 1、小麦粉 1、奶酪 1</td>
 <td>给丽日。三道齐再回报，海鲜和狐狸版本先收起来</td>
 </tr>
