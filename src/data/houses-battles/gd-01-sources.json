@@ -104,6 +104,16 @@
       "name": "GameWith · 金鹿普通难度",
       "url": "https://gamewith.jp/fireemblem-fuka/article/show/159881",
       "where": "只采用金鹿的胜败条件、固定出击和掉落栏。敌军斧兵一项与金鹿地图冲突"
+    },
+    "arts": {
+      "name": "Triangle Attack · 战技表",
+      "url": "https://fe16.triangleattack.com/combat_arts",
+      "where": "Curved Shot 的射程与耐久消耗"
+    },
+    "spells": {
+      "name": "Triangle Attack · 魔法表",
+      "url": "https://fe16.triangleattack.com/spells",
+      "where": "Heal、Nosferatu、Sagittae 的射程和效果"
     }
   }
 }

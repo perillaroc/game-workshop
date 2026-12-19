@@ -34,4 +34,27 @@ for (const ref of Object.values(info.references)) {
   assert(evidence.includes(']('+ref.url+')'),ref.name);
   assert(ref.where);
 }
-console.log('金鹿第 1 章普通经典，5 人建议与手册一致，5 区、10 名敌人、2 件掉落和 6 处来源对应通过');
+const chapter=JSON.parse(read('src/data/houses-battles/gd-01.json'));
+const sections=chapter.sections;
+assert.deepEqual(sections.map(s=>s.id),['prepare','opening','grove','reinforcements','finish','collect','after']);
+assert.deepEqual(sections.slice(0,5).map(s=>s.area),info.areas.map(a=>a.id));
+for (const s of sections) {
+  assert(s.label && s.title && s.goal && s.stop && s.fallback && s.blocks.length>=2,s.id);
+  assert(info.squad.includes(s.person));
+  assert(s.blocks.every(b=>b.heading && b.body));
+}
+const refs=new Set([chapter.briefRefs,...sections.map(s=>s.refs)].flat());
+assert([...refs].every(k=>Object.hasOwn(info.references,k)));
+assert(Object.keys(info.references).every(k=>k==='nintendo'||refs.has(k)));
+const body=JSON.stringify(chapter);
+for (const id of enemies) assert(body.includes(roster.get(id).name),id);
+assert.match(chapter.defeat,/主角或库罗德/);
+assert.match(chapter.victory,/10 名敌人/);
+assert.match(sections[3].goal,/没有新增援/);
+assert.match(sections[3].blocks[1].body,/黑鹫.*东北/);
+for (const d of info.drops) {
+  const item=sections[5].blocks.find(b=>b.heading.includes(roster.get(d.id).name));
+  assert(item.heading.startsWith(d.area) && item.body.includes(d.item),d.id);
+}
+assert(!/红花|苍月|翠风|银雪/.test(body));
+console.log('金鹿第 1 章普通经典，5 区、10 名敌人、2 件掉落、8 处来源和 7 段行动与替代方案对应通过');

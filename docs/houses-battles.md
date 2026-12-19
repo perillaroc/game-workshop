@@ -19,6 +19,7 @@
 | 教师与级长 | 若黑鹫尚未全灭便接近东北，帝弥托利可能随队出动。直接引动他也有风险。两位教师按可能移动来防。 | [普通难度说明](https://www.pegasusknight.com/wiki/fe16/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC/%E7%99%BD%E9%9B%B2%E3%81%AE%E7%AB%A0/EP.1%2B%E4%B8%89%E3%81%A4%E3%81%AE%E5%AD%A6%E7%B4%9A/%E8%AA%B2%E9%A1%8C%2B%E9%B7%B2%E3%81%A8%E7%8D%85%E5%AD%90%E3%81%A8%E9%B9%BF%E3%81%AE%E6%88%A6%E3%81%84)称两位教师不动，[逐人条件](https://fireemblemwiki.org/wiki/Three_Houses_%28Three_Houses_chapter%29)另记接近东北后第 3 回合汉尼曼可能移动、玛努艾拉受引动。回合起算与移动条件待实测。 |
 | 宝箱与时限 | 本图无须绕行开箱，无另列的限时宝箱或回合奖励。 | 对照[整图与物品表](https://www.pegasusknight.com/wiki/fe16/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC/%E7%99%BD%E9%9B%B2%E3%81%AE%E7%AB%A0/EP.1%2B%E4%B8%89%E3%81%A4%E3%81%AE%E5%AD%A6%E7%B4%9A/%E8%AA%B2%E9%A1%8C%2B%E9%B7%B2%E3%81%A8%E7%8D%85%E5%AD%90%E3%81%A8%E9%B9%BF%E3%81%AE%E6%88%A6%E3%81%84)和[可得物品表](https://fe16.triangleattack.com/chapters/part1/chapter_1)。两项战斗物品均为击破掉落。修道院任务、联网拾取和周目继承不在本表内。 |
 | 掉落与结束 | 玛努艾拉掉伤药，汉尼曼掉中级准考证。击破最后一名敌人即结束。战后核对两项入手记录。 | [掉落表](https://fe16.triangleattack.com/chapters/part1/chapter_1)、[物品栏](https://fireemblemwiki.org/wiki/Three_Houses_%28Three_Houses_chapter%29)与[取得条件](https://gamewith.jp/fireemblem-fuka/article/show/159881)一致。未找到额外指定击破人要求。 |
+| 战技与回复 | 曲射射程 2～3 格，消耗 3 点耐久。圣疗需相邻，圣吸能回血。 | 查[通用战技表](https://fe16.triangleattack.com/combat_arts)的 Curved Shot 与[魔法表](https://fe16.triangleattack.com/spells)的 Heal、Nosferatu 和 Sagittae。开战前再核对当前武器和已装备战技。 |
 
 ### 方位与标记
 
