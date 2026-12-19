@@ -110,6 +110,10 @@ export function parseBook(raw) {
 export function writeBook(store,raw,book) {
   const next=JSON.stringify(validateBook(book));
   if (store.getItem(journalKey)!==raw) throw Error('手账已在其他页面更改。请重新载入手账再操作。');
+  if (!book.profiles.length) {
+    store.removeItem(journalKey);
+    return null;
+  }
   store.setItem(journalKey,next);
   return next;
 }

@@ -1,7 +1,8 @@
 import { compatible, currentProfile, describePosition, journalKey, parseBook, readingPosition, resume, updateProfile, writeBook } from './houses-journal.mjs';
 import { guide, type Progress } from './houses-reader';
 import { disclosure, link, node } from './houses-tools';
-import { draftEvent, readDraft, writeDraft } from './houses-draft';
+import { discardDraft, draftEvent, readDraft, writeDraft } from './houses-draft';
+import { attachBackup, downloadText } from './houses-backup-view';
 import { attachRecords, type Records, type Intent } from './houses-record-view';
 
 export interface Profile {
@@ -29,22 +30,32 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   function refresh() {
     body.replaceChildren();
     report('');
+    raw=null;
     try {
       raw=localStorage.getItem(journalKey);
       book=parseBook(raw);
       render();
-    } catch(e) { report(failure(e),true); }
+    } catch(e) {
+      report(failure(e),true);
+      const original=raw;
+      if (original!==null) {
+        const download=node('button','导出原始记录以便修复');
+        download.onclick=()=>downloadText(original,'原始记录');
+        body.replaceChildren(download);
+      }
+    }
   }
-  function commit(change:(b:Book)=>Book,success:string) {
+  function commit(change:(b:Book)=>Book,success:string,reset:string[]=[],creating=false) {
     try {
       const next=change(book);
       // A first-time player can arrive with an anonymous tab draft.
       // Never carry a previous profile's choices into a new run.
-      const carry=!book.active && next.active && intent.section==='team' ?
+      const carry=creating && !book.active && next.active && intent.section==='team' ?
         readDraft([...document.querySelectorAll<HTMLElement>('[data-member]')].map(e=>e.dataset.member!)) : null;
       raw=writeBook(localStorage,raw,next);
+      for (const id of reset) discardDraft(id);
       if (carry && !writeDraft(carry)) success+='临时编队仅保留在本页，请及时保存。';
-      if (book.active!==next.active) {
+      if (book.active!==next.active || reset.includes(next.active)) {
         if (book.active) intent={};
         window.dispatchEvent(new Event(draftEvent));
       }
@@ -55,7 +66,7 @@ export function setupJournal(drawer:HTMLDetailsElement) {
     } catch(e) { report(failure(e),true);return false; }
   }
   function update(action:string,success:string,name='',id='') {
-    commit(b=>updateProfile(b,action,{name,id,at:today(),now:new Date().toISOString()}),success);
+    commit(b=>updateProfile(b,action,{name,id,at:today(),now:new Date().toISOString()}),success,[],action==='create');
   }
   function nameForm(profile?:Profile) {
     const form=node('form','','journal-line');
@@ -122,6 +133,7 @@ export function setupJournal(drawer:HTMLDetailsElement) {
       body.append(records,disclosure('管理周目 · 改名或新建',nameForm(p),nameForm()));
       void attachRecords(records,p,at,intent,commit,report);
     } else body.append(node('p','新建一个周目，保存当前进度。不同周目可重名，记录互相独立。'),nameForm());
+    attachBackup(drawer,body,book,commit);
   }
   drawer.hidden=false;
   drawer.querySelector<HTMLButtonElement>('[data-journal-refresh]')!.onclick=refresh;

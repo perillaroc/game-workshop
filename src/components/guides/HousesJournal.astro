@@ -1,8 +1,11 @@
 ---
 import '../../styles/houses-tools.css';
 import '../../styles/houses-journal.css';
+import { school } from '../../lib/field-guides';
 ---
-<details class="tool-drawer" id="journal" hidden>
+<details class="tool-drawer" id="journal" hidden
+  data-people={JSON.stringify(school?.recruitment.profiles.map(p=>p.id) ?? [])}
+  data-events={JSON.stringify(school?.recruitment.calendar.map(e=>e.id) ?? [])}>
   <summary>个人游玩手账 · 记录与继续</summary>
   <section class="planner play-journal" aria-label="个人游玩手账">
     <div class="tool-heading">

@@ -20,6 +20,12 @@ export function draftKey() {
 const volatile=new Map<string,Draft>();
 export const draftEvent='houses-draft-change';
 
+export function discardDraft(owner:string) {
+  const key=prefix+'.'+owner;
+  volatile.delete(key);
+  try { sessionStorage.removeItem(key); } catch { /* Session storage may be disabled. */ }
+}
+
 export function readDraft(ids:string[]):Draft {
   const key=draftKey();
   const memory=volatile.get(key);

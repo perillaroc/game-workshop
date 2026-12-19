@@ -22,6 +22,12 @@
   & .record-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; }
   & .record-grid label { font-size:.93rem; color:var(--manual-muted); }
   & .record-grid select { text-overflow:ellipsis; }
+  & .record-grid input[type=file] { margin-top:.35rem; padding:.35rem; }
+  & .record-grid input::file-selector-button { font:inherit; color:var(--ink); border:1px solid var(--edge); background:var(--manual-tint); padding:.3rem; }
+  & .record-grid:empty { display:none; }
+  & :is([data-import-preview],[data-erase-preview]) { overflow-wrap:anywhere; }
+  & [data-accept=erase], & [data-erase=all] { color:var(--tool-warn); }
+  & [data-accept=import]:disabled { opacity:.55; cursor:not-allowed; }
   & .entry-card { padding:.7rem; background:var(--manual-tint); border-left:.2rem solid var(--manual-copper); }
   & .entry-card h3 { font-size:1.08rem; }
   & .entry-card p { font-size:.94rem; margin:.28rem 0; }
