@@ -1,0 +1,109 @@
+{
+  "id": "gd-01",
+  "title": "鹫与狮子与鹿之争",
+  "house": "gd",
+  "n": 1,
+  "route": "",
+  "difficulty": "普通",
+  "mode": "经典",
+  "version": "1.2.0",
+  "paid": false,
+  "carryover": false,
+  "limit": 5,
+  "required": [
+    "byleth",
+    "claude"
+  ],
+  "squad": [
+    "byleth",
+    "claude",
+    "leonie",
+    "ignatz",
+    "marianne"
+  ],
+  "areas": [
+    {
+      "id": "A",
+      "location": "南侧出发点",
+      "enemies": []
+    },
+    {
+      "id": "B",
+      "location": "正面空地",
+      "enemies": [
+        "ferdinand",
+        "hubert",
+        "ashe"
+      ]
+    },
+    {
+      "id": "C",
+      "location": "西侧密林",
+      "enemies": [
+        "dorothea",
+        "edelgard"
+      ]
+    },
+    {
+      "id": "D",
+      "location": "西北回复地板",
+      "enemies": [
+        "manuela"
+      ]
+    },
+    {
+      "id": "E",
+      "location": "东北营地",
+      "enemies": [
+        "dedue",
+        "mercedes",
+        "dimitri",
+        "hanneman"
+      ]
+    }
+  ],
+  "drops": [
+    {
+      "id": "manuela",
+      "item": "伤药",
+      "area": "D"
+    },
+    {
+      "id": "hanneman",
+      "item": "中级准考证",
+      "area": "E"
+    }
+  ],
+  "references": {
+    "nintendo": {
+      "name": "任天堂 · Switch 更新记录",
+      "url": "https://support.nintendo.com/jp/switch/software_support/anvya/120.html",
+      "where": "Ver. 1.2.0 的发行日期与适用软件"
+    },
+    "script": {
+      "name": "FE Datamine · 简体中文课题",
+      "url": "https://houses.fedatamine.com/zh-cn/battles/1/rivalry-of-the-houses",
+      "where": "第 1 章标题、胜利条件和不同战败文本"
+    },
+    "map": {
+      "name": "天马骑士团 · 学级对抗战",
+      "url": "https://www.pegasusknight.com/wiki/fe16/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC/%E7%99%BD%E9%9B%B2%E3%81%AE%E7%AB%A0/EP.1%2B%E4%B8%89%E3%81%A4%E3%81%AE%E5%AD%A6%E7%B4%9A/%E8%AA%B2%E9%A1%8C%2B%E9%B7%B2%E3%81%A8%E7%8D%85%E5%AD%90%E3%81%A8%E9%B9%BF%E3%81%AE%E6%88%A6%E3%81%84",
+      "where": "基本情報、ノーマル、マップ／金鹿、ドロップ"
+    },
+    "normal": {
+      "name": "Fire Emblem Wiki · 第 1 章",
+      "url": "https://fireemblemwiki.org/wiki/Three_Houses_%28Three_Houses_chapter%29",
+      "where": "Enemy data → Golden Deer → Normal，另见初始物品与掉落表"
+    },
+    "events": {
+      "name": "Triangle Attack · 第 1 章",
+      "url": "https://fe16.triangleattack.com/chapters/part1/chapter_1",
+      "where": "初始人数、增援、掉落和敌人开始移动的条件"
+    },
+    "jp": {
+      "name": "GameWith · 金鹿普通难度",
+      "url": "https://gamewith.jp/fireemblem-fuka/article/show/159881",
+      "where": "只采用金鹿的胜败条件、固定出击和掉落栏。敌军斧兵一项与金鹿地图冲突"
+    }
+  }
+}
