@@ -1,10 +1,12 @@
 ---
 import '../../styles/guide-reader.css';
+import HousesJournal from './HousesJournal.astro';
 interface Props { game: string; line: number; version: string }
 const { game, line, version } = Astro.props;
 ---
 <div class:list={['guide-reader', game]} data-pagefind-ignore>
   <slot />
+  {game === 'houses' && <HousesJournal />}
   <div class="source-strip"><span>{version} · 原稿第 {line} 行起</span>
     <button type="button" hidden data-copy>复制当前链接</button>
     <output aria-live="polite"></output>

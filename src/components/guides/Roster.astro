@@ -23,6 +23,7 @@ const { rows, routes } = Astro.props.data;
   <Compare />
   <RolePicker />
   <TeamPlanner />
+  <button type="button" data-open-journal hidden>个人游玩手账 · 继续上次进度</button>
   <ArcherPair />
   <div class="pair">
     {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>

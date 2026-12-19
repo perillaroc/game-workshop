@@ -1,0 +1,20 @@
+---
+import '../../styles/houses-tools.css';
+import '../../styles/houses-journal.css';
+---
+<details class="tool-drawer" id="journal" hidden>
+  <summary>个人游玩手账 · 记录与继续</summary>
+  <section class="planner play-journal" aria-label="个人游玩手账">
+    <div class="tool-heading">
+      <strong>个人游玩手账</strong>
+      <button data-journal-refresh type="button">重新载入手账</button>
+    </div>
+    <p class="hint">只保存在这个浏览器。打开攻略或分享链接不会自动改动进度。清除网站数据会删除本机手账。</p>
+    <output data-journal-message aria-live="polite"></output>
+    <div data-journal-body></div>
+  </section>
+</details>
+<script>
+  import { setupJournal } from '../../lib/houses-journal-view';
+  for (const box of document.querySelectorAll<HTMLDetailsElement>('#journal')) setupJournal(box);
+</script>
