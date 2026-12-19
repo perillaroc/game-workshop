@@ -1,0 +1,19 @@
+---
+import chapter from '../../data/houses-battles/gd-01.json';
+const labels=Object.fromEntries(chapter.sections.map(s=>[s.id,s.label]));
+---
+<a hidden class="sample-link" data-battle-return={JSON.stringify(labels)}></a>
+<script>
+  import { battleOrigin } from '../../lib/houses-walkthrough';
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-battle-return]')) {
+    const hit=battleOrigin(new URLSearchParams(location.search),JSON.parse(link.dataset.battleReturn!));
+    if (!hit) continue;
+    link.href=hit.href;
+    link.textContent='← 返回金鹿首战 · '+hit.label;
+    link.hidden=false;
+    link.closest('[data-lookup]')?.querySelector('form')?.addEventListener('formdata',event=>{
+      event.formData.set('battle',hit.id);
+      event.formData.set('step',hit.step);
+    });
+  }
+</script>

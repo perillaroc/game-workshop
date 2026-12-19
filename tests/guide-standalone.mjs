@@ -24,9 +24,11 @@ try {
   }
   const result = spawnSync(process.execPath,[process.env.npm_execpath,'run','build'],{ cwd:base, env, stdio:'inherit' });
   assert.equal(result.status,0);
+  let pageCount=0;
   for (const key of Object.keys(games)) {
     const real = locations(key), copy = locations(key,base);
     const actual = published(copy);
+    pageCount+=Object.keys(actual.pages).length;
     assert.deepEqual(actual,published(real));
     for (const url of Object.keys(actual.pages)) {
       const signature = site => {
@@ -58,5 +60,5 @@ try {
       }
     }
   },base);
-  console.log('独立副本无原稿、无 dist、无生成页，恢复 60 篇，86 页路径、书签、正文和链接一致，两作索引通过');
+  console.log('独立副本无原稿、无 dist、无生成页，恢复 60 篇，'+pageCount+' 页路径、书签、正文和链接一致，两作索引通过');
 } finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }

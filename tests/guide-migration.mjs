@@ -3,6 +3,7 @@ import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { read, digest, locations, reviewedGuide } from '../scripts/guides/files.mjs';
 import { published } from '../scripts/guides/urls.mjs';
+import { checkPageSet } from './guide-supplements.mjs';
 
 for (const key of process.argv.slice(2)) {
   const site = locations(key, process.env.GUIDE_PROJECT);
@@ -10,7 +11,7 @@ for (const key of process.argv.slice(2)) {
   const { files } = reviewedGuide(site);
   const before = baseline('url');
   const after = published(site);
-  assert.deepEqual(Object.keys(after.pages).sort(), Object.keys(before.pages).sort());
+  checkPageSet(site,after.pages,before.pages,true);
   assert.deepEqual(after.redirects, before.redirects);
   for (const { managed, from, to, route, sha256LF } of files) {
     const page = path.join(site.pages, to);

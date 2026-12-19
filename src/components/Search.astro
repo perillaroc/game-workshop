@@ -165,7 +165,7 @@ const { gameId } = Astro.props;
             const path = dest.pathname;
             const azuma = path.startsWith(azumaHub);
             const sections = matchingSections(result, input.value.trim());
-            if (azuma || path.startsWith('/games/fire-emblem-three-houses/guide/') || path.startsWith(sentinelGuide)) {
+            if (azuma || /^\/games\/fire-emblem-three-houses\/(guide|battles)\//.test(path) || path.startsWith(sentinelGuide)) {
               const fold = document.createElement('details');
               const title = document.createElement('summary');
               title.textContent = '展开匹配内容（可能含剧情）';

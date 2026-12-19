@@ -36,7 +36,7 @@ html[data-theme="light"]:has(.guide-reader.houses), html[data-theme="light"] .gu
   & article p, & p + p { margin-block: .5rem; }
   & .note { background: var(--manual-tint); padding: .65rem 1rem; font-size: .93rem; border-inline-start: .2rem solid var(--manual-copper); }
   & :is(.choices, .source-strip, .slots) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-  & .choices a, & :is(button, .back, select, input) {
+  & .choices a, & :is(button, .back, .sample-link, select, input) {
     display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem .8rem; font: inherit;
     border: 1px solid var(--edge); color: var(--ink); border-radius: .3rem; text-decoration: none;
     background: var(--manual-surface); cursor: pointer; min-width: 0; max-width: 100%;
@@ -44,6 +44,10 @@ html[data-theme="light"]:has(.guide-reader.houses), html[data-theme="light"] .gu
   & .choices [aria-current], & .back { background: var(--manual-forest); color: white; border-color: transparent; }
   & .choices [aria-current]::before { content: '✓'; margin-right: .4em; }
   & .back { display: flex; width: fit-content; margin-block: .25rem .8rem; }
+  & .sample-link {
+    display:flex; width:fit-content; margin-block:.25rem; background:var(--manual-tint);
+    color:var(--ink); font-weight:650; border-left:.22rem solid var(--manual-copper);
+  }
   & a:hover, & button:hover { text-decoration: underline; }
   & :focus-visible { outline: 3px solid var(--manual-copper); outline-offset: 2px; }
   & .choices button[aria-pressed="true"] { color: white; background: var(--manual-forest); }

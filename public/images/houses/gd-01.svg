@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 600 412" width="600" height="412">
+  <title id="title">金鹿首战建议路线</title>
+  <desc id="desc">从南侧出发点向北接敌，转向西侧密林，然后去西北回复地板，最后看东北营地。这张图只标方位。</desc>
+  <defs>
+    <pattern id="forest" width="40" height="35" patternUnits="userSpaceOnUse">
+      <path fill="#608168" stroke="#446951" stroke-width="1.5" d="m9 2 8 14H1zm20 17 8 14H21z"/>
+    </pattern>
+    <g id="badge"><circle r="25" fill="#233b46" stroke="#fdf0cb" stroke-width="5"/></g>
+    <g id="tent" stroke="#976647" stroke-width="3" stroke-linejoin="round" fill="#e6b87b">
+      <path d="m-18 9 14-24L11-12 24 9Z"/><path fill="#fbe3b2" d="m-18 9 14-24L9 9Z"/>
+      <path d="M-4-15v24m0-24v-11l12 3-12 4" fill="#bb5d41"/>
+    </g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 10 5 0 10 2 5Z" fill="#99482f"/></marker>
+  </defs>
+  <rect width="600" height="412" fill="#f5e8c9"/>
+  <g fill="none" stroke="#d9caab" stroke-width="2">
+    <path d="M0 25Q150 0 244 72T600 45M0 38Q160 12 240 83T600 59M250 412Q200 341 237 281T217 162Q207 80 358 143T600 130"/>
+    <path d="M266 412Q216 345 253 281T232 164Q218 105 358 157T600 144M280 412Q249 362 268 278T247 180Q235 130 358 173T600 160"/>
+    <path d="M415 412Q475 356 500 296T600 255M447 412Q496 350 519 305T600 273M465 412Q510 360 534 312T600 290"/>
+  </g>
+  <path fill="#bdcea0" d="M0 112Q42 148 93 144T171 160Q225 219 165 273T0 313Z"/>
+  <path fill="url(#forest)" d="M0 119Q32 154 92 150T168 170Q192 211 152 254T0 303Z"/>
+  <path fill="url(#forest)" d="M600 307Q490 273 468 319T455 412H600Z"/>
+  <path fill="#abbaa0" opacity=".6" d="m32 30 134-3 20 68-85 16-65-16zM351 16l178 9 17 67-66 44-125-41z"/>
+  <use href="#tent" x="475" y="61"/><use href="#tent" x="505" y="80"/>
+  <g fill="#fbf5de" stroke="#7b986d" stroke-width="3"><rect x="42" y="44" width="39" height="39" rx="4"/><path d="M62 50v27M48 64h27" stroke-width="7"/></g>
+  <g fill="none" stroke="#99482f" stroke-width="6" stroke-dasharray="10 8" marker-end="url(#arrow)">
+    <path d="M373 311 373 269"/><path d="M340 231Q257 228 165 204"/><path d="M116 170Q109 140 111 99"/><path d="M146 64Q254 35 366 66"/>
+  </g>
+  <g font-family="Georgia,serif" font-weight="bold" text-anchor="middle" fill="#fff9dc" font-size="30">
+    <use href="#badge" x="373" y="343"/><text x="373" y="353">A</text>
+    <use href="#badge" x="373" y="235"/><text x="373" y="245">B</text>
+    <use href="#badge" x="130" y="201"/><text x="130" y="211">C</text>
+    <use href="#badge" x="114" y="66"/><text x="114" y="76">D</text>
+    <use href="#badge" x="399" y="75"/><text x="399" y="85">E</text>
+  </g>
+  <g font-family="Microsoft Yahei, sans-serif" font-size="24" font-weight="bold" fill="#263a35" stroke="#f5e8c9" stroke-width="8" paint-order="stroke" stroke-linejoin="round">
+    <text x="207" y="353">南侧出发点</text><text x="413" y="244">正面空地</text>
+    <text x="82" y="260">西侧密林</text><text x="37" y="125">西北回复地板</text><text x="349" y="133">东北营地</text>
+  </g>
+  <g transform="translate(553 183)" fill="#233b46">
+    <path d="M0-23 11 11 0 5-11 11Z"/><text x="0" y="37" font-size="21" text-anchor="middle">北</text>
+  </g>
+  <rect x="9" y="9" width="582" height="394" fill="none" stroke="#936a3d" stroke-opacity=".6" stroke-width="1.5"/>
+</svg>

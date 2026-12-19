@@ -1,6 +1,7 @@
 import { calendarStatus, chapterName, eventLabels, progress, schools, wars } from './houses.mjs';
 import { bindBranch, updateLinks } from './houses-reader';
 import { showBattles } from './houses-battles';
+import { battleLink } from './houses-walkthrough';
 
 export function setupAcademy(panel: HTMLElement) {
   const form = panel.querySelector('form')!;
@@ -42,6 +43,9 @@ export function setupAcademy(panel: HTMLElement) {
     panel.querySelector<HTMLElement>('[data-eleven]')!.hidden = n !== 11;
     panel.querySelector<HTMLElement>('[data-branch-link]')!.hidden = !be || n > 11;
     panel.querySelector<HTMLElement>('[data-opening]')!.hidden = !!house || (n > 2 && n < 11);
+    const battle=panel.querySelector<HTMLAnchorElement>('[data-walkthrough]')!;
+    battle.hidden=house!=='gd' || n!==1;
+    battle.href=battleLink(paid);
     panel.querySelector('[data-pick-label]')!.textContent = n >= 11 ? '选学级查看本班的限时事项与分线准备。' : '选学级查看第一场模拟战的 5 人名单。';
     for (const a of panel.querySelectorAll<HTMLAnchorElement>('[data-pick]')) {
       a.search = '?house=' + a.dataset.pick + '&chapter=' + (n || 1) + (paid ? '&dlc=1' : '');

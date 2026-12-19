@@ -2,6 +2,7 @@
 import type { ComponentProps } from 'astro/types';
 import type { dedueFacts } from '../../../scripts/guides/houses.mjs';
 import SkillList from './SkillList.astro';
+import BattleReturn from './BattleReturn.astro';
 import RecruitTool from './RecruitTool.astro';
 import { school as handbook } from '../../lib/field-guides';
 
@@ -17,6 +18,7 @@ const { id, group, mode, school, guide, states, lessons, status, exception, trai
 const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
 ---
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
+  <BattleReturn />
   <a hidden class="back" data-back></a>
   <small>{group}　/　培养与出击</small>
   {profile && <RecruitTool profiles={[profile]} person guide={guide} />}

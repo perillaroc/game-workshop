@@ -1,11 +1,13 @@
 ---
 import ProgressPicker from './ProgressPicker.astro';
+import BattleReturn from './BattleReturn.astro';
 import { school } from '../../lib/field-guides';
 import { missions } from '../../lib/houses-team.mjs';
 import { guide } from '../../lib/houses-reader';
 ---
 <details class="tool-drawer" id="team">
   <summary>队伍编成 · 出击与候补</summary>
+  <BattleReturn />
   <noscript><a href={guide + 'summary/teams/'}>按章节查手册中的出击人数、必上与到场顺序</a></noscript>
   <template>
     <section class="planner team-plan" aria-label="队伍编成" data-missions={JSON.stringify(missions(school))}>

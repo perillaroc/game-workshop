@@ -11,7 +11,7 @@ interface Props {
   description: string;
   active?: 'home' | 'games' | 'about';
   gameId?: string;
-  index?: { kind: 'game' | 'tool'; games: string[] };
+  index?: { kind: 'game' | 'guide' | 'tool'; games: string[] };
   noindex?: boolean;
 }
 const { title, description, active, gameId, index, noindex = false } = Astro.props;

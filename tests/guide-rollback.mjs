@@ -7,6 +7,7 @@ import { root, locations, digest, normalize, read } from '../scripts/guides/file
 import { published } from '../scripts/guides/urls.mjs';
 import { browserTest, activate } from './guide-browser.mjs';
 import { isolatedProject } from './guide-copy.mjs';
+import { checkPageSet } from './guide-supplements.mjs';
 
 const original = 'c974bec8fa111ce4901f2f83307bafd95605ff6f';
 for (const key of ['sky','houses']) {
@@ -54,9 +55,9 @@ for (const key of ['sky','houses']) {
       const archive = locations(site.key).archive;
       const baseline = JSON.parse(read(path.join(archive,'url-baseline.json')));
       const now = published({ ...site,archive });
-      assert.deepEqual(Object.keys(now.pages).sort(),Object.keys(baseline.pages).sort());
+      checkPageSet(site,now.pages,baseline.pages,site===keep);
       assert.deepEqual(now.redirects,baseline.redirects);
-      for (const f of Object.keys(now.pages)) {
+      for (const f of Object.keys(baseline.pages)) {
         assert.equal(now.pages[f].title,baseline.pages[f].title,f);
         for (const h of baseline.pages[f].headings) assert.deepEqual(now.pages[f].headings.find(x=>x.id === h.id),h,f + '#' + h.id);
         for (const id of baseline.pages[f].content) assert(now.pages[f].content.includes(id), f + '#' + id);

@@ -1,5 +1,6 @@
 ---
 import { school } from '../../lib/field-guides';
+import { battleLink } from '../../lib/houses-walkthrough';
 import { finalChapters, schools, wars } from '../../lib/houses.mjs';
 import { dateData } from '../../lib/houses-reader';
 interface Props { guide:string }
@@ -22,6 +23,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         <li><h3>第一轮分工 <small>{g.name}</small></h3><p>{g.duty}</p></li>
         <li><h3>第 2 章带齐本班</h3><p>{g.next}</p></li>
       </ol>
+      {g.id==='gd' && <a class="resume battle" href={battleLink()}>打第 1 章模拟战 <span>普通经典 →</span></a>}
       <a class="resume" href={teams + '?house=' + g.id + '&chapter=2#academy'}>继续查{g.name}第 2 章 <span>→</span></a>
     </article>)}
   </section>
@@ -46,6 +48,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         <a data-move-result data-term={name + ' ' + en} href={guide + 'reference/learnsets/?skill=' + encodeURIComponent(name) + '#skill-match'}>{name}</a>)}</nav>
     </div>
     <nav class="indexes" aria-label="随手查">
+      <a href={battleLink()}>逐章实战 <span>金鹿第 1 章 →</span></a>
       <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
       <a href={guide + 'reference/recruitment/#events'}>招募与外传 <span>手册 §11 →</span></a>
       <a data-hub-tool href={guide + 'reference/recruitment/#trial'}>招募条件试算 <span>查差额 →</span></a>
@@ -214,6 +217,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     border:1px solid currentColor; color:var(--gold); border-radius:50%; display:grid; place-items:center; font:bold .85rem Georgia,serif; }
   p { margin-top:.2rem; font-size:.96rem; line-height:1.7; }
   .school .resume { border:none; background:var(--tint); padding:.65rem 1rem; }
+  .school .resume.battle { background:light-dark(#f9e9bf,#403924); }
   .indexes { display:grid; grid-template-columns:1fr; margin-top:.85rem; }
   .indexes a { padding:.9rem; }
   .suggestions { margin:.75rem 0; max-height:24rem; overflow:auto; border:1px solid var(--line); padding:.75rem; border-radius:.3rem; }

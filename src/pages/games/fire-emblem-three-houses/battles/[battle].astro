@@ -1,0 +1,185 @@
+---
+import Portal from '../../../../layouts/Portal.astro';
+import { school } from '../../../../lib/field-guides';
+import { chapterQuery } from '../../../../lib/houses.mjs';
+import { guide } from '../../../../lib/houses-reader';
+import { gameId } from '../../../../lib/houses-walkthrough';
+import sample from '../../../../data/houses-battles/gd-01-sources.json';
+import chapter from '../../../../data/houses-battles/gd-01.json';
+import '../../../../styles/houses-walkthrough.css';
+
+export function getStaticPaths() {
+  return school ? [{params:{battle:sample.id}}] : [];
+}
+const roster=new Map(school!.recruitment.profiles.map(p=>[p.id,p]));
+const refs:Record<string,{name:string;url:string;where:string}>=sample.references;
+const toAcademy=(n:number)=>guide+'summary/teams/?'+chapterQuery({...sample,n})+'#academy';
+function reference(path:string,step:string,extra:Record<string,string>={}) {
+  const [page,anchor]=path.split('#');
+  const query=chapterQuery(sample,true);
+  query.set('battle',sample.id);
+  query.set('step',step);
+  for (const [key,value] of Object.entries(extra)) query.set(key,value);
+  return page+'?'+query+'#'+anchor;
+}
+const map='/images/houses/gd-01.svg';
+const steps=chapter.sections;
+const areaName=(code:string)=>sample.areas.find(a=>a.id===code)?.location;
+const citations=(list:string[])=>list.map(key=>refs[key]);
+---
+<Portal title={'金鹿第 1 章 · '+sample.title+' · 风花雪月实战攻略'} description="普通经典模式的金鹿首战。五人如何部署、从哪一侧接敌、何时退回林边、战后核对哪些物品。"
+  gameId={gameId} active="games" index={{kind:'guide',games:[gameId]}}>
+  <meta slot="head" data-pagefind-meta="title[content]" content={'金鹿第 1 章 · '+sample.title+' · 实战攻略'} />
+  <article class="field-battle" data-pagefind-body>
+    <nav class="crumbs" aria-label="面包屑" data-pagefind-ignore>
+      <a href={'/games/'+gameId+'/'}>风花雪月专区</a><span>›</span>
+      <a href={toAcademy(1)} data-handbook>第 1 章行动页</a><span>›</span><span aria-current="page">实战攻略</span>
+    </nav>
+    <header class="battle-opening">
+      <div>
+        <h1><small>金鹿第 1 章　·　模拟战</small> {sample.title}</h1>
+        <p class="battle-scope">{sample.difficulty}难度 · {sample.mode}模式 · 一周目　<span>无继承 · 无扩展票</span></p>
+        <p class="battle-lead">{chapter.lead}</p>
+      </div>
+      <div class="battle-alert">
+        <h2>先保住两个人</h2>
+        <p>{chapter.defeat}</p>
+        <p><strong>胜利</strong>　{chapter.victory}</p>
+      </div>
+    </header>
+    <div class="battle-edition" data-pagefind-ignore>
+      <span>Switch {sample.version} · 资料核对，未实机验证</span>
+      <a href="#sources">核对依据 ↓</a>
+      <span hidden data-expansion>已保留手册的扩展票选择。下文按无扩展票编写。</span>
+    </div>
+    <nav class="battle-index" aria-label="实战目录" data-pagefind-ignore>
+      <a href="#map">方位</a>
+      {steps.map(s=><a href={'#'+s.id}>{s.label}</a>)}
+    </nav>
+    <div class="battle-grid">
+      <aside>
+        <section id="map" class="battle-map" aria-label="战场方位" tabindex="-1">
+          <div class="map-title">
+            <h2>战场方位</h2>
+            <button type="button" hidden data-map-zoom aria-pressed="false" aria-controls="field-map">放大</button>
+            <a href={map} target="_blank" rel="noopener">原图 ↗</a>
+          </div>
+          <figure>
+            <div class="map-window" tabindex="0" id="field-map" role="region" aria-label="路线示意图，放大后可左右滚动">
+              <img src={map} width="600" height="412" alt="由南向北接敌，左转进密林，再到西北，最后看东北。"/>
+            </div>
+            <figcaption>上北下南，箭头表示行动顺序。这里只标方位，射程看游戏预报。</figcaption>
+          </figure>
+          <ol class="map-list">
+            {sample.areas.map((area,i)=><li>
+              <a href={'#'+steps[i].id}><b>{area.id}</b>
+                <span><strong>{area.location}</strong>
+                <small>{area.enemies.length?area.enemies.map(id=>roster.get(id)!.name).join('、'):'集结与回撤'}</small></span>
+              </a>
+            </li>)}
+          </ol>
+          <p class="map-retreat">东北敌人提前移动时，先向南侧 A 收拢，别分队追击。</p>
+        </section>
+      </aside>
+      <div class="battle-steps">
+        {steps.map((s,i)=>{
+          const person=roster.get(s.person)!;
+          return <section id={s.id} data-action={s.id} class="field-step" tabindex="-1">
+            <div class="battle-tools" data-pagefind-ignore>
+              <strong>0{i+1}　{s.label}{s.area && '　/　'+s.area+' '+areaName(s.area)}</strong>
+              <button type="button" hidden data-copy-step={s.id}>复制本段</button>
+              <output aria-live="polite"></output>
+            </div>
+            <h2>{s.title}</h2>
+            <p class="field-goal">{s.goal}</p>
+            <nav class="field-help" aria-label={'查阅'+s.label+'所需资料'} data-pagefind-ignore>
+              <a data-handbook data-study-link="person" href={reference(person.url,s.id)}>{person.name}培养</a>
+              <a data-handbook data-study-link="skill" href={reference(guide+'reference/learnsets/#skill-match',s.id,{skill:'圣疗',category:'信仰',learner:'marianne'})}>查圣疗</a>
+              <a data-handbook data-study-link="team" href={reference(guide+'characters/#team',s.id)}>核对编队</a>
+            </nav>
+            {s.blocks.map(b=><div class="field-instruction"><h3>{b.heading}</h3><p>{b.body}</p></div>)}
+            <p class="field-stop"><strong>{i===steps.length-1?'继续前':'推进前'}</strong>　{s.stop}</p>
+            <p class="field-alternative"><strong>{s.id==='collect'?'漏看时怎么办':s.id==='after'?'下次整备':'换个办法'}</strong>　{s.fallback}</p>
+            <div class="field-foot" data-pagefind-ignore>
+              <details>
+                <summary>本段依据</summary>
+                {citations(s.refs).map(r=><a href={r.url}>{r.name} ↗</a>)}
+              </details>
+              <a href="#map">回看方位 ↑</a>
+            </div>
+          </section>;
+        })}
+        <nav class="field-next" aria-label="回到培养手册" data-pagefind-ignore>
+          <a data-handbook href={toAcademy(1)}>← 金鹿第 1 章行动页</a>
+          <a data-handbook href={toAcademy(2)}>准备金鹿第 2 章 →</a>
+        </nav>
+        <section id="sources" class="field-evidence" tabindex="-1" data-pagefind-ignore>
+          <h2>资料与核对范围</h2>
+          <p>{chapter.uncertainty}</p>
+          <details>
+            <summary>其他模式、难度与学级差异</summary>
+            <p>{chapter.otherModes}</p>
+          </details>
+          <p>关卡名、胜败条件和敌军配置分别对读简中课题、金鹿专图和普通难度敌军表。网页中的方位图为本站绘制。</p>
+          <ul>{Object.values(refs).map(r=><li><a href={r.url}>{r.name} ↗</a><span>{r.where}</span></li>)}</ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</Portal>
+<script>
+  import { battleLink } from '../../../../lib/houses-walkthrough';
+  const root=document.querySelector<HTMLElement>('.field-battle')!;
+  const paid=new URLSearchParams(location.search).get('dlc')==='1';
+  if (paid) {
+    root.querySelector<HTMLElement>('[data-expansion]')!.hidden=false;
+    for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-handbook]')) {
+      const url=new URL(link.href);
+      url.searchParams.set('dlc','1');
+      link.href=url.href;
+    }
+  }
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-study-link]')) {
+    link.addEventListener('click',e=>{
+      if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+      const id=link.closest('section')!.id;
+      history.replaceState(history.state,'',battleLink(paid,id));
+    });
+  }
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy-step]')) {
+    button.hidden=false;
+    button.onclick=async ()=>{
+      const url=new URL(battleLink(paid,button.dataset.copyStep),location.origin);
+      const status=button.parentElement!.querySelector('output')!;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        status.textContent='已复制';
+      } catch {
+        const field=document.createElement('input');
+        field.readOnly=true;
+        field.setAttribute('aria-label','本段链接');
+        field.value=url.href;
+        status.replaceChildren(field);
+        field.select();
+      }
+    };
+  }
+  const zoom=root.querySelector<HTMLButtonElement>('[data-map-zoom]')!;
+  const frame=root.querySelector<HTMLElement>('#field-map')!;
+  zoom.hidden=false;
+  zoom.onclick=()=>{
+    const full=frame.classList.toggle('enlarged');
+    zoom.setAttribute('aria-pressed',String(full));
+    zoom.textContent=full?'缩小':'放大';
+    frame.scrollLeft=full?(frame.scrollWidth-frame.clientWidth)*.55:0;
+  };
+  function highlight() {
+    for (const link of root.querySelectorAll<HTMLAnchorElement>('.battle-index a')) {
+      if (link.hash===location.hash) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  highlight();
+  window.addEventListener('hashchange',highlight);
+  window.addEventListener('pageshow',highlight);
+</script>

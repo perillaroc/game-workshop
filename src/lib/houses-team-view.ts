@@ -99,13 +99,14 @@ export function setupTeam(drawer:HTMLDetailsElement) {
         list.replaceChildren();
         const fixed=!!waves.length;
         let headline = '先拟一份队伍名单';
-        let note = '战争篇可核对本战名额。学院篇可先排人，暂不推算部署上限。';
+        let note = '本章可先排人，暂不推算部署上限。金鹿第 1 章和战争篇可核对名额。';
         if (fixed) {
           headline = '固定到场 · 齐员时 '+active.length+' 人';
           note = '不能自由补位。按超难地图列出批次，实际到场以存活情况为准。';
         } else if (limit!==null) {
           headline = '首发 '+active.length+' / '+limit+' 人 · 还可选 '+free+' 人';
           note = '必上 '+required.length+' 人已计入。'+(overflow.length ? '另有 '+overflow.length+' 人超额，列入候补。' : '待确认入队者暂占预留名额。');
+          if (state.n===1) note='主角和库罗德已计入。可选雷欧妮、伊古纳兹、玛莉安奴。'+(overflow.length?'超出名额的队员列入候补。':'');
         }
         counts.replaceChildren(node('h3',headline),node('p',note));
         form.hidden=fixed;

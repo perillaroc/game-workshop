@@ -17,7 +17,14 @@ const limits={
   vw:[0,11,10,10,10,11,11,11,12,12],
 };
 const roster={order:ids,reserve:[]};
-assert.equal(Object.values(book).filter(m=>m.limit>0).length,32);
+assert.equal(Object.entries(book).filter(([key,m])=>/^(am|cf|ss|vw)/.test(key) && m.limit>0).length,32);
+const opening=house=>arrange(people,book,progress(new URLSearchParams({house,chapter:'1'})),
+  {order:['leonie','ignatz','marianne','hilda'],reserve:[]});
+assert.deepEqual(opening('gd').active,['byleth','claude','leonie','ignatz','marianne']);
+assert.deepEqual(opening('gd').overflow,['hilda']);
+assert.equal(opening('gd').limit,5);
+assert.equal(opening('be').limit,null);
+assert.equal(opening('bl').limit,null);
 for (const [route,counts] of Object.entries(limits)) {
   for (const [i,limit] of counts.entries()) for (const paid of [0,1]) {
     const t=plan(route,13+i,roster,paid);
@@ -51,4 +58,4 @@ assert.deepEqual(plan('am',16,editLineup(draft,'ashe','remove')).starters,['leon
 assert.deepEqual(plan('am',13,draft).unavailable,['leonie','shamir']);
 assert.equal(plan('am',16,{order:['dedue'],reserve:[]}).free,8);
 assert(!plan('am',16,draft).gaps.includes('bow'));
-console.log('32 个部署上限、3 组固定到场、四线双版本、必上、候补、离队与战中归队通过');
+console.log('金鹿首战 5 人、战争篇 32 个部署上限、3 组固定到场、四线双版本、必上、候补、离队与战中归队通过');

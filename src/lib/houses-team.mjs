@@ -1,6 +1,7 @@
 import { deployment } from './houses-enlist.mjs';
 import { validChapter } from './houses.mjs';
 import { roles } from './houses-roles.mjs';
+import sample from '../data/houses-battles/gd-01-sources.json' with {type:'json'};
 
 export function missions(panels) {
   const profiles = panels.recruitment.profiles;
@@ -21,6 +22,7 @@ export function missions(panels) {
       result[route.id+'13'] = {required:[],limit:0,waves};
     }
   }
+  result[sample.house+sample.n]={limit:sample.limit,required:sample.required,waves:[]};
   return result;
 }
 
@@ -49,7 +51,7 @@ export function editLineup(plan,id,action) {
 }
 
 export function arrange(people,book,state,plan) {
-  const mission = validChapter(state) && state.n>12 ? book[state.route+state.n] : null;
+  const mission = validChapter(state) ? book[(state.n>12 ? state.route : state.house)+state.n] : null;
   const required = mission?.required ?? [];
   const waves = mission?.waves ?? [];
   const fixed = waves.flatMap(w=>w.ids);

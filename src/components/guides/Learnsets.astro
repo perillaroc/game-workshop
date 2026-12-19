@@ -1,5 +1,6 @@
 ---
 import SkillList from './SkillList.astro';
+import BattleReturn from './BattleReturn.astro';
 import ProgressPicker from './ProgressPicker.astro';
 import { school } from '../../lib/field-guides';
 import type { ComponentProps } from 'astro/types';
@@ -9,6 +10,7 @@ const { people, scope, system, names } = Astro.props.data;
 const profiles = school!.recruitment.profiles.map(({id,paid,windows,fixed,side})=>({id,paid,windows,fixed,side}));
 ---
 <section class="folio" id="skill-match" data-lookup data-rosters={JSON.stringify(profiles)}>
+  <BattleReturn />
   <a hidden class="back" data-back></a>
   <a hidden data-role-return>← 返回同岗位推荐</a>
   <form action="#skill-match">

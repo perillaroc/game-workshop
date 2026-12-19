@@ -50,6 +50,12 @@
 
 构建后用 `pnpm exec node tests/houses-journal-access.mjs` 核对跨页分享、旧数据、双标签写入、键盘与触屏操作。用 `pnpm exec node tests/houses-backup-view.mjs` 验证下载、在新浏览器恢复、取消与清空。复现问题和截图请使用[虚构周目](../tests/houses-journal-fixtures.mjs)。
 
+#### 逐章实战攻略
+
+[金鹿第 1 章](houses-battles.md)有独立的[关卡资料](../src/data/houses-battles/gd-01-sources.json)和[分段正文](../src/data/houses-battles/gd-01.json)。编辑实战攻略时保留培养手册的原稿与迁移清单。页面路径为 `/games/fire-emblem-three-houses/battles/gd-01/`，入口在专区与金鹿第 1 章的行动页。手册可以单独回退，回退时不生成这份实战页。
+
+从样章跳转到培养手册时，`battle` 标识关卡，`step` 标识出发段。回程只接受已知章节、学级和段落。编队使用关卡资料中的部署上限与必上名单。运行 `pnpm exec node tests/houses-battle-data.mjs` 核对正文和来源，构建后运行 `pnpm exec node tests/houses-battle-view.mjs` 核对互链、搜索、书签以及无脚本和无图阅读。
+
 #### 验证培养攻略
 
 先跑 `pnpm test:houses`、`pnpm check` 和 `pnpm build`，再跑 `pnpm test:houses-publication`、`pnpm test:houses-browser`、`pnpm test:houses-layout` 和 `pnpm test:houses-change`。布局测试覆盖 24 个阅读场景、4 种宽度、深浅色和两档字号。可将 `GUIDE_SCREENSHOTS` 设为输出目录，以便保留截图与测量结果。改稿测试在临时副本中改变招募门槛、外传时段和一人习得的招式，核对生成页和反查链接。
