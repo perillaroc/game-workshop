@@ -17,7 +17,7 @@ import Reader from '../../../../../../components/guides/Reader.astro';
 import Panel from '../../../../../../components/guides/Recruitment.astro';
 import book from '../../../../../../data/houses-guide.json';
 
-<Reader game="houses" line={2282} version={book.version}>
+<Reader game="houses" line={2300} version={book.version}>
   <Panel data={book.panels['recruitment']} />
 </Reader>
 
@@ -84,7 +84,7 @@ import book from '../../../../../../data/houses-guide.json';
 | [芙莲](/games/fire-emblem-three-houses/guide/church/flayn/#flayn) | 7 自动，11 章末离队 | 7 自动 | 7 自动 | 7 自动 | 完成第 6 章课题。走红花时想长期保留舞者，应另外报名。 |
 | [卡多莉奴](/games/fire-emblem-three-houses/guide/church/catherine/#catherine) | — | 12 自动 | 4～12 挖 | 4～12 挖 | 苍月、翠风主角等级 15。银雪按剧情加入。 |
 | [萨米亚](/games/fire-emblem-three-houses/guide/church/shamir/#shamir) | 6～11 挖 | 6 起挖或 12 自动 | 6～12 挖 | 6～12 挖 | 主角等级 15。红花可正常留队。 |
-| [阿罗伊斯](/games/fire-emblem-three-houses/guide/church/alois/#alois) | 仅 11 挖 | 仅 11 挖 | 仅 11 挖 | 仅 11 挖 | 主角等级 15。先在第 11 章散步邀请，招到即可跟去红花。[红花第 13 章游戏文本](https://houses.fedatamine.com/zh-cn/monastery/14) |
+| [阿罗伊斯](/games/fire-emblem-three-houses/guide/church/alois/#alois) | 仅 11 挖 | 仅 11 挖 | 仅 11 挖 | 仅 11 挖 | 主角基础等级要求为 15，支援可降低门槛。先在第 11 章散步邀请，招到即可跟去红花。[红花第 13 章游戏文本](https://houses.fedatamine.com/zh-cn/monastery/14) |
 | [吉尔伯特](/games/fire-emblem-three-houses/guide/church/gilbert/#gilbert) | — | — | 13 战中自动 | — | 苍月第 13 章以援军身份加入。学院期第 5 章的友军参战不算入队。 |
 | [汉尼曼](/games/fire-emblem-three-houses/guide/church/hanneman/#hanneman) | 8～11 挖 | 8～12 挖 | 8～12 挖 | 8～12 挖 | 主角等级 15，散步主动邀请。 |
 | [玛努艾拉](/games/fire-emblem-three-houses/guide/church/manuela/#manuela) | 8～11 挖 | 8～12 挖 | 8～12 挖 | 8～12 挖 | 主角等级 15，散步主动邀请。 |
@@ -124,32 +124,39 @@ import book from '../../../../../../data/houses-guide.json';
 
 ## 11.3　按章节查一次性事件与外传
 
-章数区间含首尾两章。在截止章的**最后一个可出击自由日**前完成，最后一周通常是主线课题。打算领附加奖励时，先招对应人物，再从「出击」进入绿色叹号关卡。经典模式下，保护与外传相关的队员和协助出击的学生。外传占出击次数，目标多时至少提前一个月排期开打。[外传规则](https://www.fe3h.com/paralogues) · [游戏简中外传目录](https://houses.fedatamine.com/zh-cn/paralogues/)
+章数区间含首尾两章。最迟在截止章的**最后一个可出击自由日**完成，最后一周通常是主线课题。打算领附加奖励时，先招对应人物，再从「出击」进入绿色叹号关卡。经典模式下，保护与外传相关的队员和协助出击的学生。银雪、苍月、翠风第 13 章没有自由出击日。外传占出击次数，目标多时至少提前一个月排期开打。[外传规则](https://www.fe3h.com/paralogues) · [游戏简中外传目录](https://houses.fedatamine.com/zh-cn/paralogues/)
 
 ### 11.3.1　学院篇共通
 
 | 何时 | 本月该做什么 | 达成后的收益与错过后的处理 |
 |---|---|---|
-| 第 5 章课题前 | 若想提前使用破裂之枪，先让希尔凡入队。课题后向蕾雅选择保留武器。 | 此次归还仍可补拿。第 7～11 章让希尔凡参加「不被眷顾的人们」，通关给戈迪耶骑士团，若先前没拿枪也会得到枪。[希尔凡外传](https://www.fe3h.com/paralogues/the_forgotten) |
-| 第 6～11 章，苍月 | 优先通关杜笃的「弱者之战」。赶在友军前由我方击败敌将。 | 杜笃存活且外传通关，即满足战争篇归队条件。想拿达斯卡重装兵团，要先由我军击退足够多的达斯卡兵使其撤退，再击破敌将。若直取敌将，结算可能只有金块。错过后以第 13 章加入的吉尔伯特补前排，杜笃不会在 16 章返回。[战场与胜利条件](https://www.fe3h.com/paralogues/war_for_the_weak) · [奖励档位与归队实测](https://www.pegasusknight.com/wiki/fe16/外伝/弱き者の戦い) · [苍月 16 章](https://www.fe3h.com/chapters/azure_moon/chapter_16) |
+| 第 5 章 · 破裂之枪 | 想提前拿枪，课题前先让希尔凡入队，课题后向蕾雅选择保留武器。 | 归还过也能在第 7～11 章打希尔凡外传补拿。[取枪与补领](https://www.fe3h.com/paralogues/the_forgotten) |
+| 第 5～9 章 · 蕾雅 C 支援 | 想保留后期外传机会，最迟在第 9 章内看完主角与蕾雅的 C 支援对话。 | 只攒好感还不够。错过 C 对话就无法开启「不朽之守护者」。[蕾雅对话时间](https://fireemblemwiki.org/wiki/Rhea/Supports) · [后期外传](https://www.fe3h.com/paralogues/eternal_guardian) |
+| 第 5～12 章 · 玛莉安奴 C 支援 | 想打玛莉安奴的外传，在学院篇结束前确认她已在队，并看完主角与她的 C 支援。 | 第 5 章起提醒。跨班招募要趁早，黑鹫最好在分线前邀好，选红花后第 12 章不能补邀。进入战争篇才补会错过「被抹杀的英雄」。[学院期前置](https://www.pegasusknight.com/wiki/fe16/外伝/抹消された英雄) |
+| 苍月 6～11 | 优先通关杜笃的「弱者之战」，让他存活。我方赶在友军前击败敌将。若未出现，先检查主角与杜笃的 C 支援。日文资料列为前置，英文资料仅列入队和存活。 | 想拿达斯卡重装兵团，要先由我军击退足够多的达斯卡兵使其撤退，再击破敌将。若直取敌将，结算可能只有金块。杜笃存活且通关即可满足归队条件。错过后以第 13 章加入的吉尔伯特补前排，杜笃不会在 16 章返回。[战场与胜利条件](https://www.fe3h.com/paralogues/war_for_the_weak) · [奖励档位与归队实测](https://www.pegasusknight.com/wiki/fe16/外伝/弱き者の戦い) · [苍月 16 章](https://www.fe3h.com/chapters/azure_moon/chapter_16) |
+| 第 7～11 章 | 希尔凡在队且存活即可打「不被眷顾的人们」。第 5 章拿过枪仍可出击。 | 通关给戈迪耶骑士团。若先前没拿破裂之枪，这里还可补拿。错过后可用常规枪配连击。[希尔凡外传](https://www.fe3h.com/paralogues/the_forgotten) |
 | 第 7～11 章 | 为法师增加射程，招洛廉兹，打「金鹿的守护之地」。莉丝缇亚无需在场。 | 通关得魔杖提尔狩斯和古罗斯塔尔骑兵。杖可转给队内法师。错过可从芙莲的学院外传取得卡度凯乌斯之杖，改用其较短的射程加成。[奖励表](https://www.fe3h.com/paralogues/land_of_the_golden_deer) · [简中战后对话](https://houses.fedatamine.com/zh-cn/scenarios/313) |
-| 第 7～11 章 | 「王国贵族结婚余闻」中，英谷莉特、多洛缇雅至少一人入队即可开战。想拿全奖励，等两人正式入队再打。 | 英谷莉特在队给卢恩、贾拉提雅天马队，多洛缇雅在队给女神戒指。只有多洛缇雅时，过关后再招英谷莉特不会补发骑士团和枪。过期后可先用银枪，飞行单位另雇能装备的飞行团。[分人结算奖励](https://www.fe3h.com/paralogues/rumored_nuptials) |
-| 第 7～11 章 | 「赛罗司的剑与盾」从萨米亚较早开放。要两个骑士团，可先招萨米亚，再留出第 11 章一天招阿罗伊斯、另一天出击。 | 萨米亚在队给赛罗司弓兵队，阿罗伊斯在队给赛罗司圣战骑士团。若当月还要做黑鹫分歧，提前安排散步和出击。[两团与额外奖励](https://www.fe3h.com/paralogues/sword_and_shield_of_seiros) |
+| 第 7～11 章 | 「王国贵族结婚余闻」中，英谷莉特、多洛缇雅都存活，至少一人入队即可开战。想拿全奖励，等两人正式入队再打。 | 英谷莉特在队给卢恩、贾拉提雅天马队，多洛缇雅在队给女神戒指。只有多洛缇雅时，过关后再招英谷莉特不会补发骑士团和枪。过期后可先用银枪，飞行单位另雇能装备的飞行团。[分人结算奖励](https://www.fe3h.com/paralogues/rumored_nuptials) |
+| 第 7～11 章 | 「赛罗司的剑与盾」要求萨米亚与阿罗伊斯都存活，至少一人在队。要两个骑士团，可先招萨米亚，再留出第 11 章一天招阿罗伊斯、另一天出击。 | 萨米亚在队给赛罗司弓兵队，阿罗伊斯在队给赛罗司圣战骑士团。若当月还要做黑鹫分歧，提前安排散步和出击。[两团与额外奖励](https://www.fe3h.com/paralogues/sword_and_shield_of_seiros) |
 | 第 8～10 章 | 「赤红谷冒险故事」的截止早于大部分学院外传。带能开锁的人或钥匙取宝箱。 | 一颗知识宝珠在宝箱内，通关增加每场天刻次数，普通、困难加 3，超难加 1。若漏拿宝珠，第 11 章圣墓战保护全部纹章石还有一次获得机会。[知识宝珠与地图](https://www.fe3h.com/paralogues/tales_of_the_red_canyon) · [各难度天刻次数](https://www.pegasusknight.com/wiki/fe16/外伝/赤き谷の冒険譚) · [圣墓奖励](https://www.fe3h.com/chapters/part1/chapter_11) |
-| 第 8～11 章 | 想拿埃癸斯之盾，在菲力克斯的「真正的骑士道」护住**全部村民**。 | 村民全存活才有盾。少救一人时奖励会降档，后续可用常规盾补物防。[护送与奖励档位](https://www.fe3h.com/paralogues/true_chivalry) |
+| 第 8～11 章 | 让菲力克斯入队且存活，打「真正的骑士道」。想拿埃癸斯之盾，护住**全部村民**。 | 村民全存活才有盾。少救一人时奖励会降档，后续可用常规盾补物防。[护送与奖励档位](https://www.fe3h.com/paralogues/true_chivalry) |
 | 第 8～11 章 | 「令人不安的死之连锁」需拉斐尔、伊古纳兹都存活，至少一人在队。想救全商人，尽快放下吊桥，清开通路。 | 拉斐尔在队给雷斯塔佣兵团，伊古纳兹在队给维克特私兵团。五名商人全活可兼得必杀弓、短枪、短斧与巨大金块。[战利品及吊桥](https://www.fe3h.com/paralogues/death_toll) |
 | 第 8～11 章 | 「水火不容」需汉尼曼、玛努艾拉都存活，至少一人在队。玛努艾拉孤立开场，先让机动队接应。 | 想拿经验宝珠和刺剑，要先击倒持有者再打敌将。两名教师都招到再进场，可兼得印迪哈剑戟队和玛库伊尔破邪队。[敌人掉落与骑士团](https://fireemblemwiki.org/wiki/Oil_and_Water) |
 | 第 9～11 章 | 亚修、卡多莉奴都存活，至少一人在队，可开「不共戴天」。黑鹫想在分线前完成就要先挖亚修。 | 想拿增加 1 移动的唤风之靴，把蕾雅护在接战范围外，守满十回合或全灭敌人。亚修在队还给盖斯巴尔骑士团。[保护目标与奖励](https://www.fe3h.com/paralogues/falling_short_of_heaven) |
-| 第 9 章白鹭杯 | 找蕾雅接任务，**第二周结束前**在散步中指定一名自己班里的学生，可再找本人练舞一次提升魅力。三学级学生、已加入的芙莲和灰狼可参赛，每个存档当届仅一名己方代表。 | 胜者取得舞者资格，可通过兵种变更使用。担任评审的玛努艾拉无法报名。若想长期用多洛缇雅跳舞，先让她正式入班。黑鹫选芙莲前先考虑分线。错过或落败后，可用神速态势、传送和救援辅助走位。[任务原文](https://houses.fedatamine.com/zh-cn/quests/24/the-white-heron-cup) · [比赛原文](https://houses.fedatamine.com/zh-cn/scenarios/143) |
-| 第 9～11 章 | 芙莲存活时打「看到海的地方」。即使打算走红花，也能在分歧前完成。 | 阿萨勒之枪、卡度凯乌斯之杖、奇霍尔龙骑兵团与希思琳神官队在此取得。需要永久保留的装备，可在分线前转交仓库。[奖励表](https://www.fe3h.com/paralogues/an_ocean_view) |
-| 苍月、翠风第 10 章起，银雪第 12 章起，三线均在第 18 章截止 | 「分隔世界的墙壁」可跨越五年。第一部要求希尔妲已加入，锥里尔可暂未招。第二部要求两人都已加入且存活。红花无法触发。 | 通关获弗莱克葛尔与哥纳利尔战姬队。保住全部友军还能拿封魔盾。想兼得帕迈拉佣兵团，先招锥里尔再打。银雪要先抓住 12 章招希尔妲，错过后无法靠锥里尔单独开启。[跨期条件与奖励](https://www.fe3h.com/paralogues/dividing_the_world) · [分线日历与护送条件](https://www.pegasusknight.com/wiki/fe16/外伝/世界を分かつ壁) |
+| 第 9 章 · 白鹭杯 | 找蕾雅接任务，**第二周结束前**在散步中指定一名自己班里的学生，可再找本人练舞一次提升魅力。三学级学生、已加入的芙莲和灰狼可参赛，每个存档当届仅一名己方代表。 | 胜者取得舞者资格，可通过兵种变更使用。担任评审的玛努艾拉无法报名。若想长期用多洛缇雅跳舞，先让她正式入班。黑鹫选芙莲前先考虑分线。错过或落败后，可用神速态势、传送和救援辅助走位。[任务原文](https://houses.fedatamine.com/zh-cn/quests/24/the-white-heron-cup) · [比赛原文](https://houses.fedatamine.com/zh-cn/scenarios/143) |
+| 第 9～11 章 | 芙莲存活时打「看到海的地方」。想把装备交给别人使用，分线前先整理物品栏。 | 阿萨勒之枪、卡度凯乌斯之杖、奇霍尔龙骑兵团与希思琳神官队在此取得。需要永久保留的装备，可在分线前转交仓库。[奖励表](https://www.fe3h.com/paralogues/an_ocean_view) |
+| 苍月 10～18／翠风 10～18／银雪 12～17（18 待核） | 「分隔世界的墙壁」要求希尔妲已入队且两人都存活。学院篇锥里尔可暂未招，战争篇须两人都在队。 | 通关获弗莱克葛尔与哥纳利尔战姬队。保住全部友军还能拿封魔盾。想兼得帕迈拉佣兵团，先招锥里尔再打。银雪建议第 17 章内完成。资料对末章有分歧，第 18 章先看出击菜单是否仍有此关。红花无法触发。[跨期条件与奖励](https://www.fe3h.com/paralogues/dividing_the_world) · [分线日历与护送条件](https://www.pegasusknight.com/wiki/fe16/外伝/世界を分かつ壁) · [银雪章节范围](https://fireemblemwiki.org/wiki/Dividing_the_World) |
+| 黑鹫 10 · 分线准备 | 想保留两种走向，建议本章先看完主角与艾黛尔贾特的 C 支援。 | 第 11 章与她交谈前还需确认 C+，提前给散步和邀请留时间。[支援时间表](https://www.pegasusknight.com/wiki/fe16/会話集/支援会話/解放条件) |
+| 第 11 章 · 邀请阿罗伊斯 | 仅本章散步可邀。无支援时主角需 15 级，支援可降低门槛。 | 想拿「赛罗司的剑与盾」的两支骑士团，先招齐他和萨米亚，另留一个自由日出击。[招募门槛](https://www.fe3h.com/recruitment) |
+| 黑鹫 11 · 同行前 | 先看完艾黛尔贾特的 C+ 支援。办好邀请、用完活动点，再找她决定是否同行。 | 答应同行会结束当天散步，次日若有个别指导也会跳过。[流程](https://fireemblemwiki.org/wiki/Throne_of_Knowledge) |
+| 银雪 12 · 邀请希尔妲 | 银雪只有本章能邀希尔妲，先找她，再排外传和课题。 | 错过后无法只靠锥里尔开启「分隔世界的墙壁」。[希尔妲招募](https://www.fe3h.com/characters/hilda) |
 
 ### 11.3.2　黑鹫第 11 章与战争篇归队
 
 以下涉及分歧和战后敌方身份。只看当前月准备时可先返回[学院篇](/games/fire-emblem-three-houses/guide/summary/teams/#academy)。
 
-1. **黑鹫分线。** 要给红花留下选择，先看艾黛尔贾特与主角的 C+ 支援。第 11 章选择一次散步，在做完本日的邀请、训练后找她，接受同行前往帝都。同行会结束本次散步。课题战后选择保护她即进入[红花](/games/fire-emblem-three-houses/guide/summary/teams/#cf)，她和修伯特留下，芙莲离队。选择教会一方或未完成同行则进入[银雪](/games/fire-emblem-three-houses/guide/summary/teams/#ss)，艾黛尔贾特和修伯特离队。分线前可单独留档。阿罗伊斯只在本章可招，想用时可在同一天先找他。[日历及分歧事件](https://houses.fedatamine.com/zh-cn/chapters/crimson-flower/11/throne-of-knowledge) · [支援与队伍去留](https://fireemblemwiki.org/wiki/Edelgard)
-2. **第 12～13 章。** 银雪第 12 章赶上最后一次希尔妲招募，提前给本班保留武器和补给。银雪、[苍月](/games/fire-emblem-three-houses/guide/summary/teams/#am)、[翠风](/games/fire-emblem-three-houses/guide/summary/teams/#vw)的次章由本班固定人员陆续入场，跨班新援无法替代他们。苍月的杜笃在 13～15 章缺席，把防具和可用的前排人选提前安排好。红花转由伊艾里扎在第 13 章接手一个战斗位置。[银雪第 13 章](https://www.fe3h.com/chapters/silver_snow/chapter_13) · [苍月第 13 章](https://www.fe3h.com/chapters/azure_moon/chapter_13) · [翠风第 13 章](https://www.fe3h.com/chapters/verdant_wind/chapter_13)
+1. **黑鹫分线。** 要给红花留下选择，建议第 10 章先看艾黛尔贾特与主角的 C，第 11 章交谈前确认 C+ 支援。第 11 章选择一次散步，在做完本日的邀请、训练后找她，接受同行前往帝都。同行会结束本次散步，次日若有个别指导也会跳过。课题战后选择保护她即进入[红花](/games/fire-emblem-three-houses/guide/summary/teams/#cf)，她和修伯特留下，芙莲离队。选择教会一方或未完成同行则进入[银雪](/games/fire-emblem-three-houses/guide/summary/teams/#ss)，艾黛尔贾特和修伯特离队。分线前可单独留档。阿罗伊斯只在本章可招，想用时可在同一天先找他。[日历及分歧事件](https://houses.fedatamine.com/zh-cn/chapters/crimson-flower/11/throne-of-knowledge) · [支援与队伍去留](https://fireemblemwiki.org/wiki/Edelgard)
+2. **第 12～13 章。** 银雪只有第 12 章能邀希尔妲，提前给本班保留武器和补给。银雪、[苍月](/games/fire-emblem-three-houses/guide/summary/teams/#am)、[翠风](/games/fire-emblem-three-houses/guide/summary/teams/#vw)的次章由固定人员陆续入场，开战前没有自由出击日，跨班新援无法替代他们。苍月的杜笃在 13～15 章缺席，把防具和可用的前排人选提前安排好。红花转由伊艾里扎在第 13 章接手一个战斗位置。[银雪第 13 章](https://www.fe3h.com/chapters/silver_snow/chapter_13) · [苍月第 13 章](https://www.fe3h.com/chapters/azure_moon/chapter_13) · [翠风第 13 章](https://www.fe3h.com/chapters/verdant_wind/chapter_13)
 3. **战场上选说服。** 红花第 14 章可首次说服莉丝缇亚。银雪、翠风第 15 章回收亚修，银雪、苍月第 16 章回收洛廉兹，后两人都要求学院篇已正式招入且存活。让任一我方队员击败对应敌方单位，再选择说服，主角可留在别处。[亚修的击破条件](https://fireemblemwiki.org/wiki/Ashe) · [洛廉兹的玩家验证](https://www.reddit.com/r/FireEmblemThreeHouses/comments/jk02ya/)
 
    苍月杜笃走另一套规则，已完成学院外传就在 16 章第 2 回合自动返回，一回合过关则战后返回。[红花 14](https://www.fe3h.com/chapters/crimson_flower/chapter_14) · [翠风 15](https://www.fe3h.com/chapters/verdant_wind/chapter_15) · [银雪 16](https://www.fe3h.com/chapters/silver_snow/chapter_16) · [苍月 16](https://www.fe3h.com/chapters/azure_moon/chapter_16)
@@ -167,8 +174,10 @@ import book from '../../../../../../data/houses-guide.json';
 | 「被抹杀的英雄」，15 起，截止红 17／银 21／苍 21／翠 22 | 玛莉安奴在队，且已在学院篇看完与主角的 C 支援。 | 得遗产剑「布鲁托刚格」和艾德蒙边境兵。独自开场的玛莉安奴先保持安全，队伍再前进接应。[条件与战场](https://www.fe3h.com/paralogues/forgotten_hero) · [C 支援期限](https://www.pegasusknight.com/wiki/fe16/外伝/抹消された英雄) |
 | 「不朽之守护者」，16 起，截止银 18／苍 21／翠 19 | 在学院第 5～9 章看完主角与蕾雅的 C 支援。红花不开放。 | 通关得赛罗司之盾。错过时可把同职能单位的常备盾和防守型骑士团交给承伤者。[蕾雅 C 支援事件](https://houses.fedatamine.com/zh-cn/supports/Byleth/Rhea/C) · [外传前置](https://www.fe3h.com/paralogues/eternal_guardian) |
 | 「因果报应」，17 起，截止银 20／苍 21／翠 21 | 菲尔迪南特和莉丝缇亚均在队。红花不开放。 | 艾吉尔星骑士团和科迪利亚魔道队随通关获得。救下所有村庄另给佐尔坦之枪、欧汉之盾。先击倒威胁东西两侧村庄的敌将。[村庄结算](https://www.fe3h.com/paralogues/retribution) |
-| 红花两场 15～17 | 艾黛尔贾特「仍未跨越天山」、修伯特「于地底扩散的黑暗」。 | 前者获荷尔斯特勇士队。后者须至少 3 名友军生还，才给魔法枪「因陀罗之箭」。[艾黛尔贾特外传](https://www.fe3h.com/paralogues/insurmountable) · [修伯特外传](https://www.fe3h.com/paralogues/darkness_beneath_the_earth) |
-| 苍月 19～21、翠风 17～21 | 苍月带帝弥托利打「白银的少女」，翠风带库罗德打「沉睡于沙砾的神话」。 | 前者取青狮子骑兵队，后者取贝加鲁达之剑。[苍月关卡](https://www.fe3h.com/paralogues/the_silver_maiden) · [翠风关卡](https://www.fe3h.com/paralogues/the_sleeping_sand_legend) |
+| 「仍未跨越天山」，红花 15～17 | 艾黛尔贾特在队，留出自由日。 | 通关获荷尔斯特勇士队。[艾黛尔贾特外传](https://www.fe3h.com/paralogues/insurmountable) |
+| 「于地底扩散的黑暗」，红花 15～17 | 修伯特在队且存活，留意友军。 | 至少 3 名友军生还，才给魔法枪「因陀罗之箭」。[修伯特外传](https://www.fe3h.com/paralogues/darkness_beneath_the_earth) |
+| 「白银的少女」，苍月 19～21 | 带帝弥托利出击。 | 通关取得青狮子骑兵队。[苍月关卡](https://www.fe3h.com/paralogues/the_silver_maiden) |
+| 「沉睡于沙砾的神话」，翠风 17～21 | 带库罗德出击。 | 通关取得贝加鲁达之剑。[翠风关卡](https://www.fe3h.com/paralogues/the_sleeping_sand_legend) |
 
 ### 11.3.4　扩展票外传
 
@@ -176,7 +185,7 @@ import book from '../../../../../../data/houses-guide.json';
 |---|---|---|
 | 第 7～11 章 | 哈琵、巴鲁塔札尔存活，至少一人入队，即可挑战「不可原谅的行为」。 | 通关获拳套「降魔杵」。巴鲁塔札尔在队给雷斯塔侠客队，哈琵在队给提默特魔人部队，想拿齐先招两人。[战利品](https://www.fe3h.com/paralogues/black_market_scheme) |
 | 第 8～11 章 | 尤里斯、康丝坦洁存活，至少一人入队，即可挑战「被诅咒的遗产」。 | 通关获多罗米的锁环。要取得飞行法师可用的努维尔天魔队，在打之前先招康丝坦洁。尤里斯在队另得私兵团「狼牙」。[战利品](https://www.fe3h.com/paralogues/a_cursed_relic) |
-| 苍月／翠风第 9～11 章。红花第 13～17 章 | 安娜已招募并存活。红花中伊艾里扎若存活会强制出击。银雪全程可招安娜，但该线没有「秘密商人」。 | 通关得秘密运输部队。若想要机动辅助却错过此团，可看现有可用的神速态势骑士团，例如希尔凡外传的戈迪耶骑士团。[四线窗口与胜利条件](https://www.fe3h.com/paralogues/the_secret_merchant) |
+| 「秘密商人」，苍月 9～11／翠风 9～11／红花 13～17 | 安娜已招募并存活。 | 通关得秘密运输部队。红花中伊艾里扎若存活会强制出击。银雪可招安娜，但该线没有此关。若想要机动辅助却错过此团，可看现有可用的神速态势骑士团，例如希尔凡外传的戈迪耶骑士团。[四线窗口与胜利条件](https://www.fe3h.com/paralogues/the_secret_merchant) |
 
 [回四线招募表](#recruit) · [回学院进度](/games/fire-emblem-three-houses/guide/summary/teams/#academy) · [回攻略首页](/games/fire-emblem-three-houses/guide/introduction/#home)
 

@@ -2,13 +2,13 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { load } from 'cheerio';
-import { locations, read, digest } from '../scripts/guides/files.mjs';
+import { locations, read, digest, reviewedGuide } from '../scripts/guides/files.mjs';
 
 const key = process.argv[2];
 const site = locations(key, process.env.GUIDE_PROJECT);
 const source = read(process.env[key.toUpperCase() + '_GUIDE_SOURCE'] || locations(key).source);
 const lines = source.trimEnd().split('\n');
-const baseline = JSON.parse(read(path.join(site.archive, 'content-inventory.json')));
+const baseline = reviewedGuide(site);
 const counts = { headings:0, tables:0, cells:0, lines:0, anchors:0, links:0, sources:0, folds:0 };
 const compact = text => text.replace(/\s+/g,'').replaceAll('**','').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 const markdown = /\[([^\]]*)\]\(((?:https?:\/\/|#|\/)(?:[^()\s]|\([^()\s]*\))+)\)/g;
@@ -90,8 +90,14 @@ for (const page of baseline.pages) {
       continue;
     }
     for (const [,label,target] of line.matchAll(markdown)) {
-      const destination = target.startsWith('#') ? baseline.anchors[target.slice(1)] : target;
+      let destination = target.startsWith('#') ? baseline.anchors[target.slice(1)] : target;
       assert(destination, at);
+      // The single-file introduction links to one table. The web introduction
+      // additionally selects the relevant chapter, leaving the class unset.
+      if (key === 'houses' && page.entry === 'home' && target === '#academy') {
+        if (label === '排第一场模拟战') destination = destination.replace('#academy','?chapter=1#academy');
+        if (label === '第 11～12 章分线与备装') destination = destination.replace('#academy','?chapter=11#academy');
+      }
       links.push({ text:compact(label), target:canonical(destination), at });
       if (target.startsWith('#')) counts.links++;
       else if (target.startsWith('http')) counts.sources++;
@@ -136,7 +142,7 @@ for (const page of baseline.pages) {
   compare(compact(content.text()), wanted.join(''), url + ' 段落顺序');
 }
 for (const field of ['headings','anchors','tables','links','sources','folds']) {
-  assert.equal(counts[field], baseline.totals[field], field + ' 与迁移前有差异');
+  assert.equal(counts[field], baseline.totals[field], field + ' 与核定清单有差异');
 }
 const c = panelCounts;
 if (key === 'sky') assert.deepEqual([c.quick, c.options, panelTargets.size, c.steps], [30,76,66,72]);

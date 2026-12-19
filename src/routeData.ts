@@ -1,6 +1,6 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { docUrl, gameUrl, getCatalog } from './lib/content';
-import { getGuideNavigation, type GuideNode } from './lib/navigation';
+import { getGuideNavigation, guideLabel, type GuideNode } from './lib/navigation';
 import handbook from './data/octopath-handbook.json';
 import { formationsFor } from './lib/octopath-formation';
 import { editionFor, shortcuts } from './lib/field-guides';
@@ -28,10 +28,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const index = chapters.findIndex(doc => doc.id === route.entry.id);
   function pageAt(offset: number) {
     const doc = index >= 0 && chapters[index + offset];
-    return doc ? link(doc.data.sidebar.label ?? doc.data.title, docUrl(doc.id)) : undefined;
+    return doc ? link(guideLabel(doc.data.gameId, doc.data.sidebar.label ?? doc.data.title), docUrl(doc.id)) : undefined;
   }
 
   const edition = editionFor(gameId);
+  if (edition === 'houses') {
+    for (const tag of route.head) {
+      if (tag.tag === 'title' && tag.content) tag.content = guideLabel(gameId, tag.content);
+    }
+  }
   if (game && edition && route.entry.data.handbook) {
     const hub = gameUrl(gameId);
     route.sidebar = [

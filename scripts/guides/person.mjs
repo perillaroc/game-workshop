@@ -1,5 +1,5 @@
 import { slug } from 'github-slugger';
-import { brief } from './house-text.mjs';
+import { brief, extractLinks } from './house-text.mjs';
 import { labels, war } from './academy.mjs';
 import { pageModel } from './pages.mjs';
 
@@ -18,10 +18,12 @@ export function personPages(book, actors, skills, dedue) {
     const lessons = sections.map(s => ({ line: s.line, title:s.title, href:'#' + slug(s.title) }));
     const states = Object.entries(war).map(([route, label], i) => ({ route, label, value:recruit.cells[i + 1] }));
     const school = Object.entries(labels).find(([, label]) => group.startsWith(label))?.[0];
+    const refs = profile.map(l => extractLinks(book, l.raw));
+    const links = [...new Map(refs.flatMap(p => p.links).map(l => [l.url,l])).values()];
     const data = {
       id, name, group, paid, mode, school, states, lessons, guide:book.site.guide, direction:actor.direction,
-      status:brief(profile[0].raw), exception:brief(recruit.cells[5]), trait:brief(personal.raw),
-      notes:profile.slice(1).filter(l => l !== personal).map(l => brief(l.raw)),
+      status:refs[0].text, exception:brief(recruit.cells[5]), trait:refs[profile.indexOf(personal)].text, links,
+      notes:refs.filter((p,i) => i && p.text && profile[i] !== personal).map(p => p.text),
       train:{ line:train.line, header:train.header, rows:train.rows.map(r => r.cells.map(brief)) },
       stats:stats.header.slice(1).map((label, i) => ({
         label, initial:stats.rows[0].cells[i + 1], growth:stats.rows[1].cells[i + 1] + '%',

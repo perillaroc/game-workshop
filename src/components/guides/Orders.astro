@@ -1,14 +1,21 @@
 ---
 import Academy from './Academy.astro';
+import BattleDates from './BattleDates.astro';
+import type { CalendarItem } from '../../lib/houses-reader';
+import '../../styles/houses-reader.css';
 import type { ComponentProps } from 'astro/types';
 interface Route {
-  id:string; name:string; end:number; notes:string[]; resource:string; line:number;
+  id:string; name:string; end:number; notes:string[]; prep:string; resource:string; line:number;
   rows:{line:number; text:string; range:string; limits:{chapter:number; limit:number}[]}[];
   fixed:{trigger:string; members:string[]; line:number; text:string}[];
   links:{id:string; name:string; url:string}[];
+  deployment:{required:string; substitutes:string; rest:string; line:number};
+  core:string[];
+  references:{url:string; label:string}[];
 }
-interface Props { data: { academy:ComponentProps<typeof Academy>['data']; routes:Route[]; guide:string } }
+interface Props { calendar:CalendarItem[]; data: { academy:ComponentProps<typeof Academy>['data']; routes:Route[]; guide:string } }
 const { routes, academy, guide } = Astro.props.data;
+const { calendar } = Astro.props;
 ---
 <section class="folio" data-orders>
   <nav aria-label="选择篇章（战争篇含剧情）" class="choices">
@@ -16,26 +23,41 @@ const { routes, academy, guide } = Astro.props.data;
     {routes.map(r => <a data-war-link={r.id} href={'?chapter=13#' + r.id}>{r.name}</a>)}
   </nav>
   <p data-range-alert role="status" class="note" hidden></p>
-  <Academy data={academy} />
-  {routes.map(r => <section class="folio" data-deployment={r.id} data-end={r.end} data-focus={r.id}>
-    <small>战争篇剧情　/　{r.name}之章 · 第 13–{r.end} 章</small>
-    <nav class="choices" aria-label="选择出击章数">
+  <Academy data={academy} routes={routes} calendar={calendar} />
+  <BattleDates calendar={calendar} guide={guide} />
+  {routes.map(r => <section hidden class="folio" data-deployment={r.id} data-end={r.end} data-focus={r.id}>
+    <header class="war-head">
+      <small>{r.name}　/　战争篇 · 第 13–{r.end} 章</small>
+      <a data-paid-war href={'?chapter=13&dlc=1#' + r.id}>含扩展票</a>
+    </header>
+    <nav class="choices battle-chapters" aria-label="选择出击章数">
       {Array.from({length:r.end - 12}, (_, i) => <a data-chapter={i + 13} href={'?chapter=' + (i + 13) + '#' + r.id}>{i + 13}</a>)}
     </nav>
-    <details><summary>出击准备与分线前检查</summary><p>{r.notes[0]}</p></details>
     {r.fixed.length > 0 && <section class="folio" data-fixed>
-      <h2>第 13 章 · 超难固定到场</h2>
+      <h2>第 13 章 · 固定到场顺序</h2>
       <p class="note">齐员时共 {r.fixed.flatMap(f => f.members).length} 人
-        {r.id === 'am' && <> · 杜笃缺席，<a href={guide + 'blue-lions/dedue/?from=teams&route=am&chapter=13#dedue'}>查杜笃归队条件 →</a></>}
+        {r.id === 'am' && <> · 杜笃缺席，<a data-related href={guide + 'blue-lions/dedue/#dedue'}>查杜笃归队条件 →</a></>}
+        <br />按超难地图列出。没有自由出击日，跨班成员不能替换下列人选。
       </p>
       {r.fixed.map(f => <article data-arrival={f.members.length} data-line={f.line}>
-        <small>{f.trigger}{!f.trigger.endsWith('人') && ' · ' + f.members.length + ' 人'}</small><h3>{f.members.join('、')}</h3><p>{f.text}</p>
+        <small>{f.trigger}{!f.trigger.endsWith('人') && ' · ' + f.members.length + ' 人'}</small>
+        <h3>{f.members.map((name,i) => <span>{name}{i < f.members.length - 1 ? '、' : ''}</span>)}</h3><p>{f.text}</p>
       </article>)}
     </section>}
     {r.rows.map(row => <article data-line={row.line} data-army>
       {row.limits.map(c => <h2 data-limit={c.chapter}>第 {c.chapter} 章 · 可部署 {c.limit} 人</h2>)}
-      <small>核心与替换　/　{row.range}</small><p>{row.text}</p>
+      <dl class="deployment" data-line={r.deployment.line}>
+        <dt>必上</dt><dd>{r.deployment.required}</dd>
+        <dt>建议核心</dt><dd>{r.core.join('、')}</dd>
+        <dt>候补</dt><dd>{r.deployment.substitutes}</dd>
+        <dt>轮休</dt><dd>{r.deployment.rest}</dd>
+      </dl>
+      <small>阵容建议　/　{row.range}</small><p>{row.text}</p>
     </article>)}
+    <div data-battle-slot></div>
+    <details><summary>出击准备与分线前检查</summary><p>{r.notes[0]}</p>
+      {r.references.map(link => <a data-related href={link.url}>{link.label} →</a>)}
+    </details>
     <details><summary>本线舞者、治疗与物资分配</summary><p data-line={r.line}>{r.resource}</p></details>
     <nav class="choices"><a href={'#case-' + r.id}>{r.name}实战与行动顺序</a>
       <a data-related href={guide + 'reference/recruitment/'}>招募与外传</a><a data-related href={guide + 'characters/'}>名册</a></nav>
@@ -45,32 +67,52 @@ const { routes, academy, guide } = Astro.props.data;
   </section>)}
 </section>
 <script>
+  import { chapterQuery, finalChapters, progress } from '../../lib/houses.mjs';
+  import { updateLinks } from '../../lib/houses-reader';
+  import { setupAcademy } from '../../lib/houses-academy';
+  import { showBattles } from '../../lib/houses-battles';
   for (const root of document.querySelectorAll<HTMLElement>('[data-orders]')) {
     const routes = [...root.querySelectorAll<HTMLElement>('[data-deployment]')];
     const buttons = [...root.querySelectorAll<HTMLAnchorElement>('[data-war-link]')];
+    const academy = root.querySelector<HTMLElement>('[data-academy]')!;
+    const renderAcademy = setupAcademy(academy);
+    const list = root.querySelector<HTMLElement>('[data-battle-list]')!;
     function show() {
       const id = location.hash.slice(1).replace(/^case-/, '');
       const current = routes.find(r => r.dataset.deployment === id);
       const q = new URLSearchParams(location.search);
-      const raw = q.get('chapter');
-      const n = raw && /^\d+$/.test(raw) ? Number(raw) : 13;
+      const state = progress(q, location.hash);
+      const paid = state.paid ? '&dlc=1' : '';
+      const n = q.has('chapter') ? state.n ?? -1 : 13;
       const end = Number(current?.dataset.end);
-      const invalid = !!current && (n < 13 || n > end || (!!raw && !/^\d+$/.test(raw)));
+      const invalid = !!current && (n < 13 || n > end);
       const alert = root.querySelector<HTMLElement>('[data-range-alert]')!;
       alert.hidden = !invalid;
       if (current) current.prepend(alert);
       alert.textContent = invalid ? '本线只有第 13–' + end + ' 章。请重新选择章数。' : '';
-      root.querySelector<HTMLElement>('[data-academy]')!.hidden = !!current;
+      academy.hidden = !!current;
+      if (!current) renderAcademy(list);
       for (const a of buttons) {
         const value = a.dataset.warLink!;
         if (value === (current ? id : 'academy')) a.setAttribute('aria-current','true');
         else a.removeAttribute('aria-current');
-        if (value !== 'academy') a.href = '?chapter=' + (current ? n : 13) + '#' + value;
+        if (value !== 'academy') {
+          const limit = finalChapters[value as keyof typeof finalChapters];
+          a.href = '?chapter=' + (current && !invalid && n <= limit ? n : 13) + paid + '#' + value;
+        }
+        else if (current) a.href = '?house=' + (id === 'am' ? 'bl' : id === 'vw' ? 'gd' : 'be')
+          + (id === 'ss' || id === 'cf' ? '&route=' + id : '') + '&chapter=12' + paid + '#academy';
+        else a.href = '?' + chapterQuery({ ...state, n:state.n !== null && state.n <= 12 ? state.n : 0 }) + '#academy';
       }
       for (const r of routes) {
         r.hidden = r !== current;
         if (r.hidden) continue;
-        for (const el of r.querySelectorAll<HTMLElement>('[data-chapter]')) {
+        const toggle = r.querySelector<HTMLAnchorElement>('[data-paid-war]')!;
+        toggle.hidden = invalid;
+        toggle.textContent = state.paid ? '隐藏扩展票' : '含扩展票';
+        toggle.href = '?chapter=' + (invalid ? 13 : n) + (state.paid ? '' : '&dlc=1') + '#' + id;
+        for (const el of r.querySelectorAll<HTMLAnchorElement>('[data-chapter]')) {
+          el.search = '?chapter=' + el.dataset.chapter + paid;
           if (Number(el.dataset.chapter) === n) el.setAttribute('aria-current','true');
           else el.removeAttribute('aria-current');
         }
@@ -82,8 +124,12 @@ const { routes, academy, guide } = Astro.props.data;
           }
         }
         for (const e of r.querySelectorAll<HTMLElement>('[data-fixed]')) e.hidden = n !== 13;
-        for (const a of r.querySelectorAll<HTMLAnchorElement>('[data-related]')) {
-          a.search = invalid ? '' : new URLSearchParams({ from: 'teams', route: id, chapter: String(n) }).toString();
+        r.querySelector('[data-battle-slot]')!.append(list);
+        list.hidden = true;
+        if (!invalid) {
+          const active = { ...state, n };
+          showBattles(list, active);
+          updateLinks(r, active);
         }
       }
     }

@@ -1,73 +1,85 @@
 ---
-interface EventRow { line:number; category:string; action:string; period:string; result:string; roles?:string; ranges:Record<string,number[]> }
+import { dateData, type CalendarItem } from '../../lib/houses-reader';
+import { schools } from '../../lib/houses.mjs';
+import '../../styles/houses-reader.css';
 interface Props { data: {
   rows:{id:string; name:string; url:string; line:number; exception:string; states:{route:string;label:string;value:string}[]}[];
   war:Record<string,string>; support:{header:string[];rows:{cells:string[]}[]};
-  calendar:EventRow[]; extra:{line:number;text:string}[]; rule:string;
+  calendar:CalendarItem[]; extra:{line:number;text:string}[]; rule:string; guide:string;
 } }
-const { rows, war, calendar, support, extra, rule } = Astro.props.data;
+const { rows, war, calendar, support, extra, guide } = Astro.props.data;
 ---
-<section class="folio" data-recruitment>
-  <small>招募与外传　/　路线资料含剧情</small>
-  <form class="choices" action="#recruit">
-    <select name="route" aria-label="招募路线"><option value="">不限路线</option>{Object.entries(war).map(([id,name]) => <option value={id}>{name}</option>)}</select>
-    <select name="chapter" aria-label="事件章节"><option value="">所有章节</option>{Array.from({length:22}, (_, i) => <option value={i+1}>第 {i+1} 章</option>)}</select>
-    <input name="person" placeholder="人名或外传名" aria-label="人名或外传名" />
-    <button>查询</button><a href="?">清除</a>
-  </form>
-  <nav class="choices"><a href="#events">外传与期限</a><a href="#support">支援折算</a></nav>
-  <details data-focus="events" data-event-list>
-    <summary>日历与截止时间（含战争篇剧透）</summary>
-    <p class="note">{rule}</p>
-    <div class="folio">{calendar.map(e => <article data-event={JSON.stringify(e.ranges)} data-line={e.line}>
-      <small>{e.category} · {e.period}</small>
-      <h3>{e.action}</h3>
-      {e.roles && <p class="note">{e.roles}</p>}
-      <p>{e.result}</p>
-    </article>)}</div>
-    <details><summary>11.3.2　黑鹫分线与战场归队</summary>{extra.map(e => <p data-line={e.line}>{e.text}</p>)}</details>
+<section class="folio" data-recruitment data-focus="events">
+  <section class="folio" data-focus="recruit">
+    <a hidden class="back" data-back></a>
+    <header class="day-head">
+      <small>手册 §11　/　招募与外传</small>
+      <h2 data-dates-label>查本章条件</h2>
+    </header>
+    <form class="choices event-form" action="#events">
+      <input name="person" type="search" placeholder="人名、外传或奖励" aria-label="人名或外传名" />
+      <select name="chapter" aria-label="事件章节">
+        <option value="">所有章节</option><option value="0">序章</option>
+        {Array.from({length:22}, (_, i) => <option value={i+1}>第 {i+1} 章</option>)}
+      </select>
+      <select name="house" aria-label="招募学级"><option value="">共通</option>
+        {Object.entries(schools).map(([id,name]) => <option value={id}>{name}</option>)}
+      </select>
+      <select name="route" aria-label="招募路线"><option value="">暂不选路线</option>
+        {Object.entries(war).map(([id,name]) => <option value={id}>{name}</option>)}
+      </select>
+      <select name="time" aria-label="日期范围">
+        <option value="">当前进度</option><option value="expired">已经错过</option><option value="all">含前后章节</option>
+      </select>
+      <label class="dlc"><input name="dlc" type="checkbox" value="1"/>含扩展票</label>
+      <label class="dlc"><input type="checkbox" name="scope" value="all"/>查全部路线</label>
+      <div class="choices">
+        <button>查外传</button><button formaction="#recruit">查人物</button><a data-clear href="?">清除</a>
+      </div>
+    </form>
+    <output data-people-count aria-live="polite"></output>
+  </section>
+  <details data-event-list>
+    <summary>外传与期限 <span data-calendar-count></span></summary>
+    <p data-dates-help class="note">满足人员、存活与支援条件才可出击。最迟在截止章的最后一个可出击自由日完成。</p>
+    <p data-no-events hidden>当前范围内没有匹配事项。可调整学级、路线或日期范围，也可勾选扩展票。</p>
+    <div class="folio calendar-results">
+      {calendar.map(e => <article hidden data-event={e.id} data-kind={e.kind} data-line={e.line}
+        data-title={e.title} data-actors={e.actors} data-date={dateData(e)}>
+        <small data-time-label></small>
+        <h3>{e.title}{e.paid && <small>　扩展票</small>}</h3>
+        <p>{e.action}</p>
+        {e.roles && <p class="note">{e.roles}</p>}
+        {e.silver && <p hidden class="note" data-silver>{e.silver}</p>}
+        {e.id === 'visit' || e.id === 'alois' ? <p>{e.result}</p> : <details>
+          <summary>{e.kind === '外传' ? '奖励与补救' : '后续影响与补救'}</summary><p>{e.result}</p>
+        </details>}
+        {e.story && <details data-story><summary>查看战后去留（含剧情）</summary><p>{e.story}</p></details>}
+        {e.id === 'visit' && <a data-related href={guide + 'summary/teams/#black-eagles'}>黑鹫分线提示（含剧情） →</a>}
+        {e.related && <a data-calendar-link data-related-title={calendar.find(t => t.id === e.related)?.title}
+          href="#events">关联事项 · {calendar.find(t => t.id === e.related)?.title} →</a>}
+        <nav class="calendar-people">{rows.filter(r => e.actors.split('、').includes(r.name) || e.title.includes(r.name))
+          .map(r => <a data-related href={r.url}>{r.name} →</a>)}</nav>
+      </article>)}
+    </div>
+    <details data-extra hidden><summary>手册 §11.3.2　分线与战场归队（含剧情）</summary>{extra.map(e => <p data-line={e.line}>{e.text}</p>)}</details>
   </details>
   <details data-focus="support"><summary>支援如何降低招募门槛</summary>
     <table><thead><tr>{support.header.map(c => <th>{c}</th>)}</tr></thead>
       <tbody>{support.rows.map(r => <tr>{r.cells.map(c => <td>{c}</td>)}</tr>)}</tbody></table>
   </details>
-  <section class="folio" data-focus="recruit">
-    <output data-people-count aria-live="polite"></output>
+  <section class="folio">
     {rows.map(p => <article data-person={p.name} data-line={p.line}>
-      <h3><a href={p.url}>{p.name}</a></h3>
+      <h3><a data-related href={p.url}>{p.name}</a></h3>
       {p.states.map(s => <strong hidden data-current-state={s.route}>{s.label} · {s.value}</strong>)}
       <details data-exception><summary>条件与例外（含去留）</summary><p>{p.exception}</p></details>
-      <details><summary>查看四线对照</summary>
+      <details><summary>查看四线对照（含剧情）</summary>
         {p.states.map(s => <p data-state={s.route}>{s.label} · {s.value}</p>)}
       </details>
     </article>)}
   </section>
 </section>
 <script>
-  for (const root of document.querySelectorAll<HTMLElement>('[data-recruitment]')) {
-    const q = new URLSearchParams(location.search);
-    const name = q.get('person')?.trim() ?? '';
-    const route = q.get('route') ?? '';
-    const n = Number(q.get('chapter'));
-    const valid = ['cf','ss','am','vw'].includes(route);
-    for (const field of root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')) field.value = q.get(field.name) ?? '';
-    let hits = 0, events = 0;
-    for (const person of root.querySelectorAll<HTMLElement>('[data-person]')) {
-      person.hidden = !person.dataset.person!.includes(name);
-      if (!person.hidden) hits++;
-      if (!valid) continue;
-      person.querySelector<HTMLElement>('[data-current-state="' + route + '"]')!.hidden = false;
-      person.querySelector<HTMLDetailsElement>('[data-exception]')!.open = true;
-      const a = person.querySelector('a')!;
-      a.search = q.toString();
-    }
-    for (const e of root.querySelectorAll<HTMLElement>('[data-event]')) {
-      const windows: Record<string, number[]> = JSON.parse(e.dataset.event!);
-      const periods = valid ? [windows.all ?? windows[route]] : Object.values(windows);
-      e.hidden = !e.textContent?.includes(name) || !periods.some(r => r && (!n || n >= r[0] && n <= r[1]));
-      if (!e.hidden) events++;
-    }
-    if ((name && !hits || n) && events) root.querySelector<HTMLDetailsElement>('[data-event-list]')!.open = true;
-    root.querySelector('[data-people-count]')!.textContent = hits + ' 名角色 · ' + events + ' 个日历事项';
-  }
+  import { setupCalendar } from '../../lib/houses-calendar';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-recruitment]')) setupCalendar(root);
 </script>

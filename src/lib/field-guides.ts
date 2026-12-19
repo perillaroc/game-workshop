@@ -11,9 +11,16 @@ interface SkyHub {
   actors: { name: string; url: string }[];
   stops: { name: string; title: string; question: string; key: string; url: string; timing?: string; quick: {name:string; href:string}[] }[];
 }
+interface HousesPanels {
+  routes: { academy: { groups: { id:string; name:string; team:string[]; duty:string; next:string }[] } };
+  characters: { rows:{ name:string; url:string; paid:boolean }[] };
+  recruitment: { calendar:import('./houses-reader').CalendarItem[] };
+  learnsets: { people:{ groups:{ skills:{ name:string; english:string }[] }[] }[] };
+}
 // These server-only imports are optional so either game can return to its handwritten directory.
-const snapshots = import.meta.glob<{ default: { hub: SkyHub } }>('../data/*-guide.json', { eager: true });
+const snapshots = import.meta.glob<{ default: { hub: SkyHub; panels: HousesPanels } }>('../data/*-guide.json', { eager: true });
 export const itinerary = snapshots['../data/sky-guide.json']?.default.hub;
+export const school = snapshots['../data/houses-guide.json']?.default.panels;
 
 export function shortcuts(edition: Edition, path = ''): [string, string][] {
   if (edition === 'sky' && itinerary) {
@@ -37,6 +44,6 @@ export function shortcuts(edition: Edition, path = ''): [string, string][] {
     ['学院日历', 'summary/teams/#academy'], ['人物名册', 'characters/'],
     ['红花出击', 'summary/teams/?chapter=13#cf'], ['银雪出击', 'summary/teams/?chapter=13#ss'],
     ['苍月出击', 'summary/teams/?chapter=13#am'], ['翠风出击', 'summary/teams/?chapter=13#vw'],
-    ['招募与外传', 'reference/recruitment/'], ['个人习得', 'reference/learnsets/'],
+    ['手册 §11　招募与外传', 'reference/recruitment/'], ['手册 §12　个人习得', 'reference/learnsets/'],
   ];
 }

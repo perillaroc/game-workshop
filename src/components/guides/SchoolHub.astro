@@ -1,57 +1,231 @@
 ---
+import { school } from '../../lib/field-guides';
+import { finalChapters, schools, wars } from '../../lib/houses.mjs';
+import { dateData } from '../../lib/houses-reader';
 interface Props { guide:string }
 const { guide } = Astro.props;
 const teams = guide + 'summary/teams/';
-const houses = [['be','黑鹫'],['bl','青狮子'],['gd','金鹿']];
-const wars = [['cf','红花'],['ss','银雪'],['am','苍月'],['vw','翠风']];
+const groups = school?.routes.academy.groups ?? [];
+const people = school?.characters.rows ?? [];
+const events = school?.recruitment.calendar ?? [];
+const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g => g.skills.map(s => [s.name,s.english] as const))));
 ---
 <section class="school" data-pagefind-ignore>
-  <div>
-    <h2>学院日历</h2>
-    <p>按当前章节查截止事项、指导重点和主线出击。</p>
-    <form action={teams + '#academy'}>
-      <select name="house" aria-label="选择学级"><option value="">不限学级</option>
-        {houses.map(([id,name]) => <option value={id}>{name}</option>)}
+  <section class="starting">
+    <header><h2>一周目起步</h2><small>无继承 · 无付费扩展票</small></header>
+    <div class="tabs" role="group" aria-label="第一战学级">
+      {groups.map((g,i) => <button type="button" data-start={g.id} aria-pressed={i === 0}>{g.name}</button>)}
+    </div>
+    {groups.map((g,i) => <article data-starter={g.id} hidden={i !== 0}>
+      <ol>
+        <li><h3>第 1 章模拟战 <small>建议 5 人</small></h3><p>{g.team.join('、')}</p></li>
+        <li><h3>第一轮分工 <small>{g.name}</small></h3><p>{g.duty}</p></li>
+        <li><h3>第 2 章带齐本班</h3><p>{g.next}</p></li>
+      </ol>
+      <a class="resume" href={teams + '?house=' + g.id + '&chapter=2#academy'}>继续查{g.name}第 2 章 <span>→</span></a>
+    </article>)}
+  </section>
+  <aside id="school-search">
+    <header><h2>查人物与外传</h2><small>也可输入战技或魔法</small></header>
+    <form data-quick action={guide + 'reference/recruitment/#events'}>
+      <input name="person" type="search" aria-label="查人物、外传或招式" placeholder="希尔凡、破裂之枪、传送…" />
+      <button>查询</button>
+      <div class="toggles" hidden>
+        <label><input type="checkbox" name="scope" value="all" />查全部路线</label>
+        <label><input type="checkbox" name="dlc" value="1" />含扩展票</label>
+      </div>
+    </form>
+    <div class="suggestions" hidden>
+      <p role="status"></p>
+      <nav aria-label="人物结果"><h3>人物</h3>{people.map(p =>
+        <a data-term={p.name} data-paid={p.paid ? '1' : '0'} href={p.url}>{p.name}</a>)}</nav>
+      <nav aria-label="外传结果"><h3>外传与行动</h3>{events.map(e =>
+        <a data-term={e.title + ' ' + e.actors} data-date={dateData(e)}
+          href={guide + 'reference/recruitment/?person=' + encodeURIComponent(e.title) + '#events'}>{e.title}</a>)}</nav>
+      <nav aria-label="招式结果"><h3>战技与魔法</h3>{[...skills].map(([name,en]) =>
+        <a data-term={name + ' ' + en} href={guide + 'reference/learnsets/?skill=' + encodeURIComponent(name)}>{name}</a>)}</nav>
+    </div>
+    <nav class="indexes" aria-label="随手查">
+      <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
+      <a href={guide + 'reference/recruitment/#events'}>招募与外传 <span>手册 §11 →</span></a>
+      <a href={guide + 'reference/learnsets/'}>战技与魔法 <span>手册 §12 →</span></a>
+      <a href={guide + 'reference/scenarios/'}>存档走读 <span>手册 §14 →</span></a>
+    </nav>
+  </aside>
+  <section class="continue" id="school-dates">
+    <header><h2>学院日历</h2><small>序章至第 12 章</small></header>
+    <form action={teams + '#academy'} data-school-form>
+      <select name="house" aria-label="选择学级"><option value="">共通</option>
+        {Object.entries(schools).map(([id,name]) => <option value={id}>{name}</option>)}
       </select>
       <select name="chapter" aria-label="学院章节">{Array.from({length:13}, (_, n) =>
         <option value={n}>{n === 0 ? '序章' : '第 ' + n + ' 章'}</option>)}</select>
+      <select name="route" aria-label="黑鹫第 12 章走向" disabled hidden>
+        <option value="">暂不选走向</option><option value="cf">红花</option><option value="ss">银雪</option>
+      </select>
       <button>查本章 →</button>
     </form>
-    <h2>战争篇出击</h2>
-    <p>含路线剧情。先选章节，再进入本线名单和战例。</p>
-    <select data-battle aria-label="战争章节">{Array.from({length:10}, (_, n) => <option value={n+13}>第 {n+13} 章</option>)}</select>
-    <nav aria-label="战争路线">
-      {wars.map(([id,name]) => <a data-war={id} href={teams + '?chapter=13#' + id}>{name} <span>→</span></a>)}
+    <p>查招募、支援和限时外传。黑鹫第 12 章可按走向查备装。</p>
+  </section>
+  <section class="war">
+    <header><h2>战争篇出击</h2><small>含本线剧情</small></header>
+    <form action={teams + '#cf'} data-battle-form>
+      <select data-war-route aria-label="战争路线">
+        {Object.entries(wars).map(([id,name]) => <option value={id}>{name}</option>)}
+      </select>
+      <select name="chapter" data-battle aria-label="战争章节">{Array.from({length:finalChapters.cf - 12}, (_, n) =>
+        <option value={n+13}>第 {n+13} 章</option>)}</select>
+      <button>查出击 →</button>
+    </form>
+    <nav aria-label="直接查看第 13 章">
+      <small>第 13 章</small>
+      {Object.entries(wars).map(([id,name]) => <a data-war={id} href={teams + '?chapter=13#' + id}>{name}</a>)}
     </nav>
-  </div>
-  <aside>
-    <h2>查人和查表</h2>
-    <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
-    <a href={guide + 'reference/recruitment/'}>招募与外传 <span>第 11 章 →</span></a>
-    <a href={guide + 'reference/learnsets/'}>个人战技与魔法 <span>第 12 章 →</span></a>
-    <a href={guide + 'reference/scenarios/'}>存档走读 <span>第 14 章 →</span></a>
-  </aside>
+  </section>
 </section>
+
 <script>
-  const picker = document.querySelector<HTMLSelectElement>('[data-battle]');
-  if (picker) picker.onchange = () => {
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('.school [data-war]')) a.search = '?chapter=' + picker.value;
-  };
+  import { calendarStatus, finalChapters, progress } from '../../lib/houses.mjs';
+  import { bindBranch, setChapterLink } from '../../lib/houses-reader';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.school')) {
+    const academy = root.querySelector<HTMLFormElement>('[data-school-form]')!;
+    const house = academy.querySelector<HTMLSelectElement>('[name=house]')!;
+    const refresh = bindBranch(academy);
+    const starters = [...root.querySelectorAll<HTMLButtonElement>('[data-start]')];
+    function show(id:string) {
+      for (const button of starters) button.setAttribute('aria-pressed', String(button.dataset.start === id));
+      for (const card of root.querySelectorAll<HTMLElement>('[data-starter]')) card.hidden = card.dataset.starter !== id;
+    }
+    for (const button of starters) button.onclick = () => {
+      house.value = button.dataset.start!;
+      show(house.value);
+      refresh();
+      search();
+    };
+    const battle = root.querySelector<HTMLFormElement>('[data-battle-form]')!;
+    const side = battle.querySelector<HTMLSelectElement>('[data-war-route]')!;
+    const chapters = battle.querySelector<HTMLSelectElement>('[data-battle]')!;
+    function routeChange() {
+      const current = Number(chapters.value);
+      const end = finalChapters[side.value as keyof typeof finalChapters];
+      battle.action = battle.action.split('#')[0] + '#' + side.value;
+      chapters.replaceChildren(...Array.from({ length:end - 12 }, (_,i) => new Option('第 ' + (i+13) + ' 章', String(i+13))));
+      chapters.value = String(current >= 13 && current <= end ? current : 13);
+    }
+    side.onchange = routeChange;
+    routeChange();
+
+    const quick = root.querySelector<HTMLFormElement>('[data-quick]')!;
+    const input = quick.querySelector<HTMLInputElement>('[type=search]')!;
+    const results = root.querySelector<HTMLElement>('.suggestions')!;
+    const toggles = quick.querySelector<HTMLElement>('.toggles')!;
+    function search() {
+      const term = input.value.toLowerCase().trim();
+      const all = quick.querySelector<HTMLInputElement>('[name=scope]')!.checked;
+      const paid = quick.querySelector<HTMLInputElement>('[name=dlc]')!.checked;
+      results.hidden = toggles.hidden = !term;
+      if (!term) return;
+      const state = progress(new URLSearchParams({ house:house.value, chapter:academy.querySelector<HTMLSelectElement>('[name=chapter]')!.value,
+        route:academy.querySelector<HTMLSelectElement>('[name=route]')!.value, dlc:paid ? '1' : '' }));
+      let total = 0;
+      for (const section of results.querySelectorAll('nav')) {
+        let count = 0;
+        for (const a of section.querySelectorAll<HTMLAnchorElement>('[data-term]')) {
+          const date = a.dataset.date;
+          a.hidden = !a.dataset.term!.toLowerCase().includes(term) || (!paid && a.dataset.paid === '1') ||
+            (!!date && !calendarStatus(JSON.parse(date), state, all));
+          if (a.hidden) continue;
+          const url = new URL(a.dataset.originalLink ??= a.href);
+          if (house.value) setChapterLink(a, state);
+          else a.href = url.href;
+          if (date) {
+            const q = new URLSearchParams(a.search);
+            if (all) q.set('scope','all');
+            if (paid) q.set('dlc','1');
+            a.search = q.toString();
+          }
+          count++;
+        }
+        section.hidden = !count;
+        total += count;
+      }
+      results.querySelector('p')!.textContent = (total ? total + ' 项结果' : '没有结果，可缩短名称或放宽范围')
+        + ' · ' + (all ? '全部路线' : house.selectedOptions[0]?.textContent || '共通');
+    }
+    academy.addEventListener('change', () => { if (house.value) show(house.value); search(); });
+    quick.oninput = search;
+    quick.onsubmit = e => {
+      if (!input.value.trim()) return;
+      e.preventDefault();
+      search();
+      results.querySelector<HTMLAnchorElement>('a:not([hidden])')?.focus();
+    };
+    if (house.value) show(house.value);
+    search();
+  }
 </script>
+
 <style>
-  .school { display:grid; grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr); gap:2.2rem; margin-top:2rem; color:var(--ink); }
-  .school h2 { font-size:1.45rem; margin:0 0 .65rem; }
-  form,nav { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 1.55rem; }
-  .school :is(select, button, a) { border:1px solid var(--line); background:var(--surface); color:inherit; border-radius:.2rem; min-height:2.8rem; padding:.45rem .9rem; font:inherit; cursor:pointer; }
-  .school button { color:white; background:light-dark(var(--deep), #345b84); border-color:transparent; font-weight:650; }
-  .school a { display:flex; justify-content:space-between; align-items:center; text-decoration:none; gap:.65rem; font-weight:650; }
-  .school a:hover { text-decoration:underline; }
-  .school [data-battle] { margin-top:.65rem; }
-  nav a { flex:auto; border-bottom:3px solid #855055 !important; }
-  [data-war="ss"] { border-bottom-color:#888 !important; }
-  [data-war="am"] { border-bottom-color:#326a9b !important; }
-  [data-war="vw"] { border-bottom-color:#ab8525 !important; }
-  aside a { margin-bottom:.5rem; padding-block:1rem !important; }
-  aside span { color:light-dark(#785023, #e6c388); font-size:.85rem; }
-  @media(max-width:47rem) { .school { grid-template-columns:1fr; gap:.6rem; } nav {display:grid; grid-template-columns:1fr 1fr;} }
+  .school {
+    display: grid; grid-template-columns: minmax(0,1.24fr) minmax(18rem,1fr); gap: 1.6rem 2rem;
+    margin-top: 1.65rem; color: var(--ink); --gold: light-dark(#805022,#f2ca8d);
+  }
+  .school [hidden] { display:none !important; }
+  .school > * { min-width:0; scroll-margin-top:5rem; }
+  header { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1rem; justify-content:space-between; margin-bottom:.7rem; }
+  h2 { font-size:1.38rem; line-height:1.4; }
+  h3 { font-size:1.06rem; line-height:1.5; }
+  small, a span { color:var(--gold); font-size:.86rem; font-weight:600; }
+  li small { margin-inline-start:.36rem; }
+  form, .tabs, nav { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .school :is(select,button,a,input[type=search]) {
+    display:flex; align-items:center; border:1px solid var(--line); color:inherit; background:var(--surface); border-radius:.26rem;
+    min-height:2.8rem; max-width:100%; min-width:0; padding:.43rem .8rem; font:inherit; cursor:pointer; text-decoration:none; flex:1 1 auto;
+  }
+  .school input[type=search] { flex-basis:10rem; cursor:text; }
+  .school input::placeholder { color:inherit; opacity:.8; }
+  .school a { justify-content:space-between; gap:.5rem; font-weight:650; }
+  .school :is(a,button):hover { text-decoration:underline; text-underline-offset:.25em; }
+  .school :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .school button { background:light-dark(var(--deep),#365a83); color:white; font-weight:650; justify-content:center; border-color:transparent; }
+  .school .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:.28rem; padding:.22rem; border:1px solid var(--line); border-radius:.35rem; }
+  .school .tabs button { background:transparent; color:inherit; }
+  .school button[data-start=be][aria-pressed=true] { background:#773b42; color:white; }
+  .school button[data-start=bl][aria-pressed=true] { background:#285884; color:white; }
+  .school button[data-start=gd][aria-pressed=true] { background:#f2d48f; color:#302719; }
+  article { margin-top:.76rem; border:1px solid var(--line); background:var(--surface); border-radius:.35rem; overflow:hidden; }
+  ol { list-style:none; padding:0; margin:0; counter-reset:step; }
+  li { padding:.72rem .9rem .72rem 3.4rem; position:relative; counter-increment:step; border-bottom:1px solid var(--line); }
+  li::before { content:counter(step,decimal-leading-zero); position:absolute; left:.82rem; top:.75rem; width:1.8rem; height:1.8rem;
+    border:1px solid currentColor; color:var(--gold); border-radius:50%; display:grid; place-items:center; font:bold .85rem Georgia,serif; }
+  p { margin-top:.2rem; font-size:.96rem; line-height:1.7; }
+  .school .resume { border:none; background:var(--tint); padding:.65rem 1rem; }
+  .indexes { display:grid; grid-template-columns:1fr; margin-top:.85rem; }
+  .indexes a { padding:.9rem; }
+  .suggestions { margin:.75rem 0; max-height:24rem; overflow:auto; border:1px solid var(--line); padding:.75rem; border-radius:.3rem; }
+  .suggestions nav { align-items:center; margin-top:.5rem; }
+  .suggestions h3 { width:100%; }
+  .suggestions a { flex:none; }
+  .toggles { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; width:100%; }
+  .toggles label { display:inline-flex; align-items:center; gap:.38rem; font-size:.9rem; cursor:pointer; padding:.35rem 0; }
+  .toggles input { width:1rem; height:1rem; }
+  .war, .continue { border-top:3px solid var(--gold); padding-top:.9rem; }
+  .continue p { margin-top:.75rem; }
+  .war nav { align-items:center; margin-top:.65rem; }
+  .war nav a { min-height:2.6rem; padding:.3rem .48rem; justify-content:center; font-size:.94rem; }
+  @media (max-width:51rem) {
+    .school { grid-template-columns:minmax(0,1fr); gap:1.45rem; margin-top:1.1rem; }
+    .continue { grid-row:2; }
+    .war { grid-row:3; }
+    .school :is(button,select) { padding-inline:.58rem; }
+    .school .tabs button { padding:.35rem .3rem; }
+    li { padding-left:2.95rem; }
+    li::before { left:.56rem; }
+    .indexes a { padding-block:.65rem; }
+  }
+  @media (scripting:none) {
+    .school .tabs, .school [data-battle-form] { display:none; }
+    .school article[data-starter][hidden] { display:block !important; }
+  }
 </style>

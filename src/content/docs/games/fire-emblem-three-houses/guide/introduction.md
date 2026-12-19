@@ -11,14 +11,16 @@ sidebar:
 <a id="home"></a>
 
 
-适用 Nintendo Switch 本篇，一周目、无继承、无付费 DLC 为默认。普通和困难可以沿人物的首选练法通关。超难、晚招、继承与扩展票改变选择时，正文另作说明。男女主角共用一篇。查看招募表、战争篇、人物的路线变动及末尾勘误前，请留意分线与后期剧情提示。
+**一周目顺序**　[选学级](/games/fire-emblem-three-houses/guide/summary/topics/#first-run) → [排第一场模拟战](/games/fire-emblem-three-houses/guide/summary/teams/?chapter=1#academy) → [按月查招募、支援和外传](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) → [第 11～12 章分线与备装](/games/fire-emblem-three-houses/guide/summary/teams/?chapter=11#academy) → 进入所选路线。初玩先跟本班走，遇到期限再查当月条件。
 
-**章节目录**
+适用 Nintendo Switch 本篇 Ver. 1.2.0，一周目、无继承、无付费 DLC 为默认。普通和困难可以沿人物的首选练法通关。超难、晚招、继承与扩展票改变选择时，正文另作说明。免费更新角色不需要扩展票。男女主角共用一篇。查看招募表、战争篇、人物的路线变动及末尾勘误前，请留意分线与后期剧情提示。
 
-- 入门与整备　[第 1 章　40 人目录](/games/fire-emblem-three-houses/guide/characters/#characters) · [第 2 章　培养系统](/games/fire-emblem-three-houses/guide/systems/#growth) · [第 3 章　职业、战技与出击整备](/games/fire-emblem-three-houses/guide/certification/#certification)
-- 人物详解　[第 4 章　黑鹫](/games/fire-emblem-three-houses/guide/black-eagles/#house-be) · [第 5 章　青狮子](/games/fire-emblem-three-houses/guide/blue-lions/#house-bl) · [第 6 章　金鹿](/games/fire-emblem-three-houses/guide/golden-deer/#house-gd) · [第 7 章　主角与教会](/games/fire-emblem-three-houses/guide/church/#house-church) · [第 8 章　追加角色](/games/fire-emblem-three-houses/guide/ashen-wolves/#house-extra)
-- 路线与选人　[第 9 章　学院篇与四条战争路线](/games/fire-emblem-three-houses/guide/summary/teams/#routes) · [第 10 章　跨角色选人专题](/games/fire-emblem-three-houses/guide/summary/topics/#topics)
-- 查表与实战　[第 11 章　招募与外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruitment) · [第 12 章　个人战技与法术](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets) · [第 13 章　社区实战与培养争议](/games/fire-emblem-three-houses/guide/reference/community-cases/#cases) · [第 14 章　按自己的存档走读](/games/fire-emblem-three-houses/guide/reference/scenarios/#scenarios) · [第 15 章　修订与核验说明](/games/fire-emblem-three-houses/guide/reference/revision-notes/#audit)
+**手册目录**
+
+- 入门与整备　[§1　40 人目录](/games/fire-emblem-three-houses/guide/characters/#characters) · [§2　培养系统](/games/fire-emblem-three-houses/guide/systems/#growth) · [§3　职业、战技与出击整备](/games/fire-emblem-three-houses/guide/certification/#certification)
+- 人物详解　[§4　黑鹫](/games/fire-emblem-three-houses/guide/black-eagles/#house-be) · [§5　青狮子](/games/fire-emblem-three-houses/guide/blue-lions/#house-bl) · [§6　金鹿](/games/fire-emblem-three-houses/guide/golden-deer/#house-gd) · [§7　主角与教会](/games/fire-emblem-three-houses/guide/church/#house-church) · [§8　追加角色](/games/fire-emblem-three-houses/guide/ashen-wolves/#house-extra)
+- 路线与选人　[§9　学院篇与四条战争路线](/games/fire-emblem-three-houses/guide/summary/teams/#routes) · [§10　跨角色选人专题](/games/fire-emblem-three-houses/guide/summary/topics/#topics)
+- 查表与实战　[§11　招募与外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruitment) · [§12　个人战技与法术](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets) · [§13　社区实战与培养争议](/games/fire-emblem-three-houses/guide/reference/community-cases/#cases) · [§14　按自己的存档走读](/games/fire-emblem-three-houses/guide/reference/scenarios/#scenarios) · [§15　修订与核验说明](/games/fire-emblem-three-houses/guide/reference/revision-notes/#audit)
 
 | 你正在做什么 | 从这里开始 |
 |---|---|

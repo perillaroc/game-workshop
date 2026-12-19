@@ -3,14 +3,14 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { importSky, importHouses } from '../scripts/guides/source.mjs';
-import { read } from '../scripts/guides/files.mjs';
+import { read, reviewedGuide } from '../scripts/guides/files.mjs';
 
 const dir = mkdtempSync(path.join(tmpdir(), 'guide-import-'));
 try {
   for (const load of [importSky, importHouses]) {
     const book = load();
     const source = read(book.site.source);
-    const { totals } = JSON.parse(read(path.join(book.site.archive, 'content-inventory.json')));
+    const { totals } = reviewedGuide(book.site);
     const parts = Object.values(book.pages).flatMap(p => p.sections);
     assert.equal(Object.keys(book.index).length, totals.anchors);
     for (const key of ['tables', 'links', 'sources']) {

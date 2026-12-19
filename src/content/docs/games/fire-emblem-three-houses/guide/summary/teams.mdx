@@ -17,8 +17,8 @@ import Reader from '../../../../../../components/guides/Reader.astro';
 import Panel from '../../../../../../components/guides/Orders.astro';
 import book from '../../../../../../data/houses-guide.json';
 
-<Reader game="houses" line={1969} version={book.version}>
-  <Panel data={book.panels['routes']} />
+<Reader game="houses" line={1971} version={book.version}>
+  <Panel data={book.panels['routes']} calendar={book.panels.recruitment.calendar} />
 </Reader>
 
 <details class="guide-original">
@@ -34,13 +34,19 @@ import book from '../../../../../../data/houses-guide.json';
 
 | 当前进度 | 这一阶段先做什么 | 准备画面怎样摆人 |
 |---|---|---|
-| 序章、第 1 章 | 序章 4 人，先用主角和三位级长认识伤害预报。第 1 章 5 人模拟战，优先给会远程削血的人一把弓，治疗带伤药 | 黑鹫可用主角、艾黛尔贾特、修伯特、贝尔娜提塔、林哈尔特。青狮子用主角、帝弥托利、杜笃、菲力克斯、梅尔赛德司。金鹿用主角、库罗德、雷欧妮、伊古纳兹、玛莉安奴 |
+| 序章、第 1 章 | 序章 4 人，先用主角和三位级长认识伤害预报。第 1 章 5 人模拟战，优先给会远程削血的人一把弓，治疗带伤药 | 黑鹫用主角、艾黛尔贾特、修伯特、贝尔娜提塔、林哈尔特。青狮子用主角、帝弥托利、杜笃、菲力克斯、梅尔赛德司。金鹿用主角、库罗德、雷欧妮、伊古纳兹、玛莉安奴 |
 | 第 2–4 章 | 第 2 章 9 人，老师带本班全员。攒第一批中级证所需科目。弓手练曲射，法师先开攻击魔法和治疗的每场次数。超难先用弓和计策削弱，再让安全的一人收尾 | 第 3–4 章各 10 位。第十位可借外班学生协助。第 4 章目标是击败指定将领，绕开死神骑士仍能过关。想拿暗魔法考试准考证才另外准备伤害或偷窃，避免全班围着这一个敌人练科目。[第 4 章条件](https://www.fe3h.com/chapters/part1/chapter_4) |
 | 第 5–8 章 | 每章 10 位。10 级按职责考中级职业，物理主攻可学鬼神一击，弓手先补命中，法师选术师或牧师。先练一项能马上用的能力，再考虑第二张证。散步补主力干劲，逢限时外传改选出击 | 第 6 章课题级长缺席，把其前线或远射任务临时交给主角或本班第二主攻。第 6 章可考虑萨米亚补弓位，第 7 章起可用芙莲补治疗。已有两位弓手时，优先借一个治疗或前排。拿到第一次外传奖励后直接交给下一战能装备它的人。[逐月招募](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruit) |
-| 第 9–10 章 | 各 10 位。第 9 章接白鹭杯，在第二周结束前选定已加入的合资格学生。与候选人练舞，再参加比赛。想走红花可优先选多洛缇雅。舞者养成从获胜、在整备中切换职业后生效 | 队中留一个能单独治疗的人。舞者当回合跳舞后，救急治疗要交给别人。学院外传开始积压时，先打影响去留的外传，再办关系到主力武器和骑士团的外传。[白鹭杯任务](https://houses.fedatamine.com/zh-cn/quests/24/the-white-heron-cup) · [外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) |
-| 第 11–12 章 | 第 11 章 9 位，黑鹫先按下面的分线页行动。阿罗伊斯仅第 11 章可主动招募。其余三线在第 12 章出击前，把好武器、药和骑士团分给下章固定出场者。角色个人物品栏的武器在这战结束后恢复耐久，稀有武器只在本战确实需要时修。[第 12 章武器恢复规则](https://www.fe3h.com/chapters/part1/chapter_12b) | 第 12 章红花、银雪各 10 位，苍月、翠风各 11 位。第 13 章的规则因路线而变，勿把下章要用的好装备全放在跨班主力身上。[第 11 章](https://www.fe3h.com/chapters/part1/chapter_11) · [12 章红花上限](https://fireemblemwiki.org/wiki/Outset_of_a_Power_Struggle/The_Battle_of_Garreg_Mach) · [其余三线上限](https://fireemblemwiki.org/wiki/To_War/The_Battle_of_Garreg_Mach) · [黑鹫分线提示](#black-eagles) |
+| 第 9–10 章 | 各 10 位。第 9 章接白鹭杯，在第二周结束前选定已加入的合资格学生。与候选人练舞，再参加比赛。想保留后期外传机会，别忘在第 9 章内看完主角与蕾雅的 C 支援。舞者养成从获胜、在整备中切换职业后生效 | 队中留一个能单独治疗的人。舞者当回合跳舞后，救急治疗要交给别人。学院外传开始积压时，先打影响去留的外传，再办关系到主力武器和骑士团的外传。[白鹭杯任务](https://houses.fedatamine.com/zh-cn/quests/24/the-white-heron-cup) · [外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) |
+| 第 11–12 章 | 第 11 章 9 位，阿罗伊斯仅本章可主动招募，黑鹫先按下面的分线提示行动。第 12 章若走银雪，只有本章能邀希尔妲。银雪、苍月、翠风在本章课题前，把好武器、药和骑士团分给下章固定出场者。角色个人物品栏的武器在这战结束后恢复耐久，稀有武器只在本战确实需要时修。[第 12 章武器恢复规则](https://www.fe3h.com/chapters/part1/chapter_12b) | 第 12 章红花、银雪各 10 位，苍月、翠风各 11 位。红花第 13 章正常整备。另三线直接进入重逢战，没有自由出击日，勿把下章要用的好装备全放在跨班主力身上。[第 11 章](https://www.fe3h.com/chapters/part1/chapter_11) · [12 章红花上限](https://fireemblemwiki.org/wiki/Outset_of_a_Power_Struggle/The_Battle_of_Garreg_Mach) · [其余三线上限](https://fireemblemwiki.org/wiki/To_War/The_Battle_of_Garreg_Mach) · [黑鹫分线提示](#black-eagles) |
 
 ### 9.1.1　三学级的日常指导与轮换
+
+**黑鹫第一战。** 主角与艾黛尔贾特接敌，贝尔娜提塔削血，修伯特打高防，林哈尔特治疗。第 2 章带齐本班，贝尔娜提塔练弓，林哈尔特练信仰，先让治疗跟上前排。
+
+**青狮子第一战。** 主角与杜笃挡下第一击，帝弥托利和菲力克斯收尾，梅尔赛德司治疗。第 2 章带齐本班，亚修练弓，希尔凡练枪，梅尔赛德司练信仰。
+
+**金鹿第一战。** 主角与雷欧妮守前排，库罗德和伊古纳兹远射，玛莉安奴治疗。第 2 章带齐本班，伊古纳兹练弓，莉丝缇亚练理学，玛莉安奴练信仰。
 
 | 学级 | 8 人核心与学院阶段的实际分工 | 第 9、10 位和外援 |
 |---|---|---|
@@ -52,12 +58,14 @@ import book from '../../../../../../data/houses-guide.json';
 
 ### 9.1.2　黑鹫分线前准备
 
-想保留两个走向，可以在第 11 章散步前留一份存档。第 9 章先决定舞者和治疗分工，第 10 章检查林哈尔特与多洛缇雅的信仰进度，第 11 章把阿罗伊斯等目标招好。若希望战后继续使用艾黛尔贾特，前期就开始规划飞行或专属重装。另一走向优先给佩托拉、贝尔娜提塔、菲尔迪南特和主角配武器与骑士团。没有额外飞行团时，两名飞行候选人可有一人暂留地面职业。[艾黛尔贾特](/games/fire-emblem-three-houses/guide/black-eagles/edelgard/#edelgard) · [贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/#bernadetta) · [多洛缇雅](/games/fire-emblem-three-houses/guide/black-eagles/dorothea/#dorothea)
+黑鹫第 11 章散步前，另留一份存档。第 9 章先定舞者和治疗分工，第 10 章建议先看完主角与艾黛尔贾特的 C 支援，再检查林哈尔特与多洛缇雅的信仰进度。第 11 章找艾黛尔贾特前，确认已看完 C+ 支援。先邀阿罗伊斯、用完活动点，再决定是否同行。答应同行会结束当天散步，次日若有个别指导也会跳过。[支援时间表](https://www.pegasusknight.com/wiki/fe16/会話集/支援会話/解放条件)
+
+若希望战后继续使用艾黛尔贾特，前期就开始规划飞行或专属重装。另一走向优先给佩托拉、贝尔娜提塔、菲尔迪南特和主角配武器与骑士团。没有额外飞行团时，两名飞行候选人可有一人暂留地面职业。[艾黛尔贾特](/games/fire-emblem-three-houses/guide/black-eagles/edelgard/#edelgard) · [贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/#bernadetta) · [多洛缇雅](/games/fire-emblem-three-houses/guide/black-eagles/dorothea/#dorothea)
 
 <details>
 <summary>展开第 11 章分歧条件与成员变动（剧情剧透）</summary>
 
-要进入红花，第 11 章在散步中与已达 C+ 支援的艾黛尔贾特对话，接受邀请并同行前往帝都。**先办完当天的招募与散步活动，再答应同行**，当天探索会结束。圣墓战后选择保护她。走红花时芙莲离开，安排林哈尔特或已经加入的第二治疗。选择教会一侧或错过同行条件会进入银雪，艾黛尔贾特和修伯特离开。走银雪想给其他人留下好武器或饰品，务必在第 11 章进入圣墓课题前就在修道院交接，两人不在这场战斗的可操作名单。卡多莉奴和锥里尔在银雪第 12 章入队，西提司也会加入。[第 11 章流程](https://fireemblemwiki.org/wiki/Throne_of_Knowledge) · [成员去留](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruit)
+要进入红花，第 11 章在散步中与已达 C+ 支援的艾黛尔贾特对话，接受邀请并同行前往帝都。**先办完当天的招募与散步活动，再答应同行**，当天探索会结束，次日若有个别指导也会跳过。圣墓战后选择保护她。走红花时芙莲离开，安排林哈尔特或已经加入的第二治疗。选择教会一侧或错过同行条件会进入银雪，艾黛尔贾特和修伯特离开。走银雪想给其他人留下好武器或饰品，务必在第 11 章进入圣墓课题前就在修道院交接，两人不在这场战斗的可操作名单。卡多莉奴和锥里尔在银雪第 12 章入队，西提司也会加入。[第 11 章流程](https://fireemblemwiki.org/wiki/Throne_of_Knowledge) · [成员去留](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruit)
 
 </details>
 
@@ -67,7 +75,9 @@ import book from '../../../../../../data/houses-guide.json';
 
 [直接看本路线的选人与行动顺序](#case-cf)
 
-**分线前检查**　林哈尔特接治疗，准备一名舞者和一名地面物理手。有意用阿罗伊斯须第 11 章招募。芙莲的补位可给已学远程治疗的多洛缇雅，或外班已招的梅尔赛德司。第 13 章用免费更新加入的伊艾里扎接过近战突击，红花从桥战开始。[伊艾里扎](/games/fire-emblem-three-houses/guide/ashen-wolves/jeritza/#jeritza) · [红花第 13 章](https://www.fe3h.com/chapters/crimson_flower/chapter_13)
+**分线前检查**　有意用阿罗伊斯须第 11 章招募。芙莲的补位可给已学远程治疗的多洛缇雅，或外班已招的梅尔赛德司。**第 12 章出击前**在临时营地整备，本章不能再招外班学生，也没有每周自由活动和资格考试。安排林哈尔特治疗，备好舞者和地面物理手的装备。[临时营地](https://www.pegasusknight.com/wiki/fe16/ストーリー/白雲の章/EP.12+争覇の幕開け) **下章变化**　第 13 章用免费更新加入的伊艾里扎接过近战突击，红花从桥战开始。[伊艾里扎](/games/fire-emblem-three-houses/guide/ashen-wolves/jeritza/#jeritza) · [红花第 13 章](https://www.fe3h.com/chapters/crimson_flower/chapter_13)
+
+常规战必上：主角、艾黛尔贾特。候补：萨米亚补射程，阿罗伊斯补拳斧，未招可换已练的外班学生。轮休：狙击手与拳手争最后一席时，按本战的对空与命中需求选一个。[逐关出击表](https://www.pegasusknight.com/wiki/fe16/ストーリー)
 
 | 章节、人数 | 本线怎样出队 |
 |---|---|
@@ -83,7 +93,9 @@ import book from '../../../../../../data/houses-guide.json';
 
 [直接看本路线的选人与行动顺序](#case-ss)
 
-**第 12 章出击前**给主角与西提司补充骑士团战力，各配够本战使用的枪、剑及远程手段，给佩托拉治疗药与轻武器。多洛缇雅带可施法职业或舞者，卡斯帕尔带铁拳套或轻斧。若二人练度低，优先给药与能安全削血的弓。不要为了添练一名外援挪走这组的装备。第 13 章没有常规战前整备，跨班主力和芙莲都不在固定到场名单。[银雪地图与触发条件](https://www.fe3h.com/chapters/silver_snow/chapter_13) · [无继承超难的战前装备实例](https://coffeebooklife.com/fethree-ep13luna-snow/)
+**第 12 章出击前**给主角与西提司补充骑士团战力，各配够本战使用的枪、剑及远程手段，给佩托拉治疗药与轻武器。多洛缇雅带可施法职业或舞者，卡斯帕尔带铁拳套或轻斧。若二人练度低，优先给药与能安全削血的弓。不要为了添练一名外援挪走这组的装备。**下章变化**　第 13 章没有常规战前整备，跨班主力和芙莲都不在固定到场名单。[银雪地图与触发条件](https://www.fe3h.com/chapters/silver_snow/chapter_13) · [无继承超难的战前装备实例](https://coffeebooklife.com/fethree-ep13luna-snow/)
+
+常规战必上：主角。候补：芙莲救援，萨米亚远射，锥里尔补机动。轮休：仅剩一格时，救援与第二弓手按需要轮换。飞行团不足可让一人转地面。[逐关出击表](https://www.pegasusknight.com/wiki/fe16/ストーリー)
 
 | 第 13 章超难 | 位置与行动 |
 |---|---|
@@ -104,7 +116,9 @@ import book from '../../../../../../data/houses-guide.json';
 
 [直接看本路线的选人与行动顺序](#case-am)
 
-**第 11 章最后一个出击日前**通关杜笃外传「弱者之战」，并让杜笃存活，才有第 16 章归队。**第 12 章出击前**给主角准备能接物理敌人的配置，杜笃空出的前排先留给一名替补。给亚修弓与药，梅尔赛德司、雅妮特穿能施法的职业。帝弥托利在第 13 章剧情换职配团，事先给他一把可靠的枪，检查主角的骑士团能否控住围敌。[杜笃条件与外传](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) · [苍月第 13 章](https://www.fe3h.com/chapters/azure_moon/chapter_13)
+**第 11 章**最迟在最后一个可出击日通关杜笃外传「弱者之战」，并让杜笃存活，才有第 16 章归队。**第 12 章出击前**给主角准备能接物理敌人的配置和控场骑士团，帝弥托利带可靠的枪。给亚修弓与药，梅尔赛德司、雅妮特穿能施法的职业。**下章变化**　帝弥托利在第 13 章剧情换职配团。杜笃空出的前排先留给一名替补。[杜笃条件与外传](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) · [苍月第 13 章](https://www.fe3h.com/chapters/azure_moon/chapter_13)
+
+常规战必上：主角、帝弥托利。候补：吉尔伯特守窄口，芙莲补救援，萨米亚对空。轮休：前排够用时让重甲休息。缺治疗就先撤下第二弓手。[逐关出击表](https://www.pegasusknight.com/wiki/fe16/ストーリー)
 
 | 第 13 章超难 | 位置与行动 |
 |---|---|
@@ -125,7 +139,9 @@ import book from '../../../../../../data/houses-guide.json';
 
 [直接看本路线的选人与行动顺序](#case-vw)
 
-**第 12 章出击前**给洛廉兹与伊古纳兹配药、轻武器，希尔妲与雷欧妮至少一人能在本方回合解决威胁。莉丝缇亚没拿到魔杖提尔狩斯仍可从队友身后施法，预先让舞者跟进，或由前排堵住敌方通道，保住施法后的落点。库罗德剧情换上飞行职业，留一把高命中弓。[翠风第 13 章](https://www.fe3h.com/chapters/verdant_wind/chapter_13) · [洛廉兹与外传奖励](/games/fire-emblem-three-houses/guide/reference/recruitment/#events)
+**第 12 章出击前**给洛廉兹与伊古纳兹配药、轻武器，希尔妲与雷欧妮至少一人能在本方回合解决威胁。莉丝缇亚没拿到魔杖提尔狩斯仍可从队友身后施法，预先让舞者跟进，或由前排堵住敌方通道，保住施法后的落点。给库罗德留一把高命中弓。**下章变化**　库罗德会换上飞行职业。[翠风第 13 章](https://www.fe3h.com/chapters/verdant_wind/chapter_13) · [洛廉兹与外传奖励](/games/fire-emblem-three-houses/guide/reference/recruitment/#events)
+
+常规战必上：主角、库罗德。候补：西提司机动突击，芙莲救援，拉斐尔挡物理攻击。轮休：只剩两格就从三人中选两人。玛莉安奴跳舞时优先留芙莲。[逐关出击表](https://www.pegasusknight.com/wiki/fe16/ストーリー)
 
 | 第 13 章超难 | 位置与行动 |
 |---|---|

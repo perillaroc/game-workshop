@@ -70,7 +70,7 @@ for (const key of ['sky','houses']) {
       await page.goto(keep.hub);
       await page.locator('.field').waitFor();
       await activate(page.locator('workshop-search .trigger'));
-      await page.getByRole('searchbox').fill(other === 'sky' ? '黄玉之盾' : '弱者之战');
+      await page.getByRole('dialog').getByRole('searchbox').fill(other === 'sky' ? '黄玉之盾' : '弱者之战');
       await page.locator('workshop-search .result-sections a').first().waitFor();
       const hits = await page.locator('.page-result').evaluateAll(els => els.map(a => a.pathname));
       assert(hits.length && hits.every(h => h.startsWith(keep.guide)));

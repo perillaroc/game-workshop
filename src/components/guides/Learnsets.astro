@@ -6,6 +6,7 @@ interface Props { data:{ people:Person[]; scope:string; system:string; names:{ce
 const { people, scope, system, names } = Astro.props.data;
 ---
 <section class="folio" data-lookup>
+  <a hidden class="back" data-back></a>
   <small>个人习得　/　按人名、战技或魔法查找</small>
   <form class="choices">
     <input name="skill" type="search" aria-label="人物或招式" placeholder="近距离连射、传送、Physic" />
@@ -14,12 +15,12 @@ const { people, scope, system, names } = Astro.props.data;
     </select>
     <button>查询</button><a href="?">清除</a>
   </form>
-  <nav class="choices"><a href="?skill=近距离连射">近距离连射</a><a href="?skill=传送">传送</a>
+  <nav class="choices"><a data-related href="?skill=近距离连射">近距离连射</a><a data-related href="?skill=传送">传送</a>
     <a href={system}>职业与整备</a><a href="#names">中英索引</a></nav>
   <p class="note">{scope}</p>
   <output aria-live="polite" data-hits></output>
   {people.map(p => <article data-learn={p.id} data-name={p.name} data-line={p.line}>
-    <h3><a href={p.url}>{p.name}</a></h3>
+    <h3><a data-related href={p.url}>{p.name}</a></h3>
     <SkillList actor={p} />
   </article>)}
   <details data-focus="names"><summary>中英名称索引</summary>
@@ -27,7 +28,10 @@ const { people, scope, system, names } = Astro.props.data;
   </details>
 </section>
 <script>
+  import { fromChapter, keepChapter } from '../../lib/houses-reader';
   for (const root of document.querySelectorAll<HTMLElement>('[data-lookup]')) {
+    const state = fromChapter(root);
+    if (state) keepChapter(root.querySelector('form')!, state);
     const search = root.querySelector<HTMLInputElement>('[name=skill]')!;
     const category = root.querySelector<HTMLSelectElement>('[name=category]')!;
     const q = new URLSearchParams(location.search);

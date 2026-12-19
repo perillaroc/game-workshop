@@ -32,6 +32,27 @@ export function locations(key, base = root) {
 export const normalize = text => text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 export const read = file => normalize(readFileSync(file, 'utf8'));
 export const digest = text => createHash('sha256').update(text).digest('hex');
+
+// Keep the migration manifests intact for rollback. A reviewed new edition
+// pins only changed counts and the two independent hashes of a retained page.
+export function reviewedGuide(site) {
+  const load = name => JSON.parse(read(path.join(site.archive, name + '.json')));
+  const book = load('content-inventory');
+  const { files } = load('file-baseline');
+  if (site.key === 'houses') {
+    const edition = load('edition');
+    book.sha256LF = edition.sha256LF;
+    Object.assign(book.totals, edition.totals);
+    for (const [route, revision] of Object.entries(edition.retained)) {
+      const page = book.pages.find(p => p.route === route);
+      const file = files.find(f => f.route === route && !f.managed);
+      if (!page || !file) throw new Error('修订清单中有未知保留页 ' + route);
+      page.bodyHash = revision.bodyHash;
+      file.sha256LF = revision.sha256LF;
+    }
+  }
+  return { ...book, files };
+}
 export const pageName = file => file.replaceAll('\\', '/').replace(/(\/index)?\.mdx?$/, '/');
 export const anchorPattern = /^<a id="([a-z0-9-]+)"><\/a>$/;
 export const cells = line => line.trim().slice(1, -1).split(/(?<!\\)\|/).map(c => c.trim());

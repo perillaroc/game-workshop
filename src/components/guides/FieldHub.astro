@@ -12,9 +12,14 @@ const sky = edition === 'sky';
   <section class="field-banner">
     <img alt="" src={`/images/${edition}-guide.svg`} fetchpriority="high" />
     <div>
-      <small>{sky ? '利贝尔旅行手册　/　第 10 版' : '士官学校教务簿　/　完整版'}</small>
+      <small>{sky ? '利贝尔旅行手册　/　第 10 版' : '士官学校教务簿　/　Switch · Ver. 1.2.0'}</small>
       <h1>{title}</h1>
-      <nav><a href={navigation.startHref}>从头读</a><a href="#guide-index">完整目录 ↓</a></nav>
+      {!sky && <p class="sequence"><strong>一周目顺序</strong>　选学级 → 排第一场模拟战 → 按月查招募、支援和外传 → 第 11～12 章分线与备装 → 进入所选路线</p>}
+      <nav>
+        {!sky && <a href="#school-search">查人物与外传</a>}
+        {!sky && <a href="#school-dates">按章查</a>}
+        <a href={navigation.startHref}>从头读</a><a href="#guide-index">{sky ? '完整目录 ↓' : '目录 ↓'}</a>
+      </nav>
     </div>
   </section>
   {sky && itinerary ? <div class="atlas">
@@ -59,6 +64,11 @@ const sky = edition === 'sky';
   nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
   .field-banner a { border: 1px solid #ffffff77; }
   .field-banner a:first-child { color: var(--deep); background: var(--glow); }
+  .houses .field-banner div { padding: clamp(1rem,2.25vw,2.1rem); }
+  .houses .field-banner h1 { margin: .26rem 0 .45rem; font-size: clamp(1.55rem,3.2vw,2.85rem); }
+  .houses .sequence { max-width: 38em; line-height: 1.75; margin: 0 0 .95rem; text-wrap: pretty; }
+  .sequence strong { color: var(--glow); }
+  .houses .field-banner::before { background: linear-gradient(90deg,var(--deep) 36%,#182e4bd9 55%,transparent 100%); }
   .destinations { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); }
   .destinations a { color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 1rem; justify-content: space-between; }
   .atlas { display:grid; grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr); gap: 2rem; margin-top: 2rem; }
@@ -76,5 +86,12 @@ const sky = edition === 'sky';
     .field-banner img { width: 100%; height: 50%; }
     .field-banner div { padding-top: 7rem; }
     .field-banner::before { background: linear-gradient(0deg,var(--deep) 51%,transparent 85%); }
+    .houses .field-banner img { width: 100%; height: 6.8rem; object-fit: cover; opacity: .8; }
+    .houses .field-banner::before { background: linear-gradient(0deg,var(--deep) 0%,var(--deep) calc(100% - 6.6rem),transparent),linear-gradient(90deg,var(--deep) 15%,transparent); }
+    .houses .field-banner small { font-size: .72rem; letter-spacing: .045em; }
+    .houses .field-banner div { padding: .85rem; }
+    .houses .sequence { font-size: .89rem; line-height: 1.55; margin-bottom: .65rem; }
+    .houses .field-banner nav { gap: .36rem; }
+    .houses .field-banner nav a { font-size: .87rem; padding: .36rem .46rem; min-height: 2.62rem; }
   }
 </style>

@@ -24,7 +24,7 @@ const oldOrderPage = showOrder && handbook?.anchor === 'people';
       <Icon name="chevron" size={12} /><a href={sectionUrl}>{hasParent ? handbook.section : '攻略目录'}</a>
       {showOrder && game && <><Icon name="chevron" size={12} /><a id={oldOrderPage ? 'itinerary' : undefined} href={game.data.guideEntry}>推荐游玩顺序</a></>}
     </nav>
-    <h1 id="_top">{handbook.title}</h1>
+    <h1 id="_top" data-handbook-number={gameId === 'fire-emblem-three-houses' && /^第 \d+ 章/.test(handbook.title) ? '手册' : undefined}>{handbook.title}</h1>
     {!handbook.descriptionInBody && <p>{description}</p>}
   </div>
 ) : <DefaultTitle />}

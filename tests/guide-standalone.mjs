@@ -45,10 +45,17 @@ try {
       const site = locations(key);
       await page.goto(site.hub);
       await page.locator('workshop-search .trigger').click();
-      await page.getByRole('searchbox').fill(term);
+      await page.getByRole('dialog').getByRole('searchbox').fill(term);
       await page.locator('workshop-search .result-sections a').first().waitFor();
       const hits = await page.locator('.page-result').evaluateAll(els=>els.map(a=>a.pathname));
       assert(hits.length && hits.every(h => h.startsWith(site.guide)));
+      if (key === 'houses') {
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state:'hidden' });
+        await page.getByRole('searchbox',{name:'查人物、外传或招式'}).fill('希尔凡');
+        await page.locator('[aria-label=外传结果] a:visible').filter({hasText:'不被眷顾的人们'}).click();
+        await page.locator('[data-event=sylvain]:visible').waitFor();
+      }
     }
   },base);
   console.log('独立副本无原稿、无 dist、无生成页，恢复 60 篇，86 页路径、书签、正文和链接一致，两作索引通过');

@@ -1,65 +1,101 @@
 ---
-interface Props { data: {
-  periods:{line:number; start:number; end:number; cells:string[]}[];
-  groups:{id:string; name:string; members:{url:string;name:string}[]; suggestion:string[]}[];
-  chapters:{n:number; title:string; period:number; events:{line:number;last:number;type:string;title:string;text:string;house:string;url?:string}[]}[];
-  save:string; condition:string; events:string; guide:string;
-} }
-const { groups, chapters, periods, save, condition, events, guide } = Astro.props.data;
+import { dateData, type CalendarItem } from '../../lib/houses-reader';
+type Link = { label:string; url:string };
+interface Props {
+  calendar:CalendarItem[];
+  routes:{ id:string; name:string; prep:string; fixed:{members:string[]}[] }[];
+  data:{
+    periods:{line:number; start:number; end:number; cells:string[]; links:Link[]}[];
+    groups:{id:string; name:string; members:{url:string;name:string}[]; suggestion:string[]; team:string[]; duty:string; next:string; links:Link[]}[];
+    chapters:{n:number; title:string; period:number}[];
+    save:string; condition:string; links:Link[]; events:string; guide:string;
+  };
+}
+const { data, calendar, routes } = Astro.props;
+const { groups, chapters, periods, save, condition, events, guide } = data;
+const tasks = ['visit','alois','cup','rhea-c','edelgard-c','invite-hilda','lance','marianne-c'].map(id => calendar.find(e => e.id === id)!);
+const invite = new Map([['alois', 'church/alois/#alois'], ['invite-hilda','golden-deer/hilda/#hilda']]);
+const branch = periods.find(p => p.start === 11)!.links.find(l => l.url.endsWith('#black-eagles'))!;
 ---
 <section class="folio" data-academy data-focus="academy">
-  <small>学院篇　/　月度安排</small>
-  <form class="choices" action={guide + 'summary/teams/#academy'}>
-    <select name="house" aria-label="学级"><option value="">不限学级</option>{groups.map(g => <option value={g.id}>{g.name}</option>)}</select>
+  <form class="choices school-form" action={guide + 'summary/teams/#academy'}>
+    <select name="house" aria-label="学级"><option value="">共通</option>{groups.map(g => <option value={g.id}>{g.name}</option>)}</select>
     <select name="chapter" aria-label="学院章节">{chapters.map(c => <option value={c.n}>{c.title}</option>)}</select>
+    <select name="route" aria-label="黑鹫第 12 章走向" disabled hidden>
+      <option value="">暂不选走向</option><option value="cf">红花</option><option value="ss">银雪</option>
+    </select>
     <button>查本章</button>
+    <div class="label-strip">
+      <small data-chapter-label><span data-class-label></span><span class="part">　/　学院篇</span> · <span data-chapter-name></span></small>
+      <label class="dlc"><input type="checkbox" name="dlc" value="1" />含扩展票</label>
+    </div>
   </form>
-  {chapters.map(c => <section class="folio" data-school-chapter={c.n}>
-    <h2>{c.title} · 先办什么</h2>
-    {c.n === 11 && <p class="note" data-class="be">{save}</p>}
-    {c.events.map(e => <article data-class={e.house || undefined} data-line={e.line}>
-      <small>{e.type}　/　{e.last === c.n ? '本章截止' : e.title}</small>
-      <p>{e.text}</p>
-      {e.url && <a href={e.url}>查看阿罗伊斯的培养 →</a>}
-    </article>)}
-    {c.events.length > 1 && <p>外传请在最后一个可出击的自由日之前安排。<a href={events.replace('#', '?chapter=' + c.n + '#')}>查看详细条件</a></p>}
-  </section>)}
-  {periods.map(p => <section class="folio" data-period={p.start + '-' + p.end}>
-    <small>{p.cells[0]}　/　指导与主线出击</small>
-    <p>{p.cells[1]}</p><p class="note">{p.cells[2]}</p>
-  </section>)}
-  {groups.map(g => <article data-class={g.id}>
-    <h3>{g.name} · 指导核心与轮换</h3>
-    <p>{g.suggestion[0]}</p><p>{g.suggestion[1]}</p>
-    <nav class="choices">{g.members.map(m => <a data-student href={m.url}>{m.name}</a>)}</nav>
+  <header class="day-head">
+    <h2 data-plan-title></h2>
+    <h2 data-save hidden>{save.replace(/^黑鹫第 11 章/, '').replace(/。$/, '')}</h2>
+    <p data-undecided hidden>只看共通事项。选定走向后，可查本线邀请和下一战备装。</p>
+  </header>
+  <section class="folio" data-opening hidden>
+    <p data-pick-label>选学级查看第一场模拟战的 5 人名单。</p>
+    <nav class="choices" aria-label="按学级查看本章">
+      {groups.map(g => <a data-pick={g.id} href={'?house=' + g.id + '&chapter=1#academy'}>{g.name} →</a>)}
+    </nav>
+  </section>
+  {groups.map(g => <article data-opening-team={g.id} hidden>
+    <h3>{g.name} · 模拟战建议 5 人</h3>
+    <p>{g.team.join('、')}</p><p>{g.duty}</p><p>第 2 章　{g.next}</p>
   </article>)}
-  <details data-focus="black-eagles" data-branch-story>
-    <summary>黑鹫分线条件与成员去留（含剧情）</summary><p>{condition}</p>
-  </details>
+  <section class="agenda" data-priorities hidden>
+    {tasks.map(e => <div data-task={e.id} data-line={e.line} data-date={dateData(e)} hidden>
+      <h3>
+        {invite.has(e.id) ? <a data-related href={guide + invite.get(e.id)}>{e.title}</a> : e.id === 'visit' ? '核对支援' : e.title}
+        <small data-time-label></small>
+      </h3>
+      <p>{e.action}</p>
+      {e.id === 'visit' ? <>
+        <p>{e.result}</p>
+        <details data-focus="black-eagles" data-branch-story>
+          <summary>分线与去留（含剧情）</summary>
+          <p>{condition}</p>
+          {data.links.map(l => <a data-related href={l.url}>{l.label} →</a>)}
+        </details>
+      </> : e.id === 'alois' ? <p>{e.result}</p> :
+        <a data-related class="task-detail" href={events.replace('#', '?person=' + encodeURIComponent(e.title) + '#')}>查看条件与错过后的处理 →</a>}
+    </div>)}
+  </section>
+  <section data-chapter-twelve hidden class="folio">
+    {routes.map(r => <article data-prep={r.id} hidden>
+      <h3>课题前备装 <small>{r.name} · 可部署 {['cf','ss'].includes(r.id) ? 10 : 11} 人</small></h3>
+      <p>{r.prep}</p>
+      {r.fixed.length ? <>
+        <p>下章没有自由出击日。别把药、武器和骑士团都留给跨班主力。</p>
+        <details><summary>下一战固定到场 {r.fixed.flatMap(f => f.members).length} 人（含剧情）</summary>
+          {r.fixed.map((f,i) => <p class="arrival-wave"><strong>{['开场','第 3 回合','第 3 回合后且抵达第 9 列'][i]}</strong>{f.members.join('、')}</p>)}
+        </details>
+      </> : <p>下章正常整备，可部署 11 人。</p>}
+      <a data-next-war={r.id} href={'?chapter=13#' + r.id}>进入{r.name}第 13 章 →</a>
+    </article>)}
+  </section>
+  <div data-day-slot></div>
+  <nav class="choices day-links" aria-label="继续查阅">
+    <a data-related href={guide + 'characters/'}>人物名册</a>
+    <a data-related href={guide + 'reference/recruitment/#recruit'}>逐月招募</a>
+    <a data-related href={guide + 'reference/learnsets/'}>个人习得</a>
+    <a data-related data-branch-link hidden href={branch.url}>{branch.label}</a>
+  </nav>
+  {periods.filter(p => p.start < 11).map(p => <article data-period={p.start + '-' + p.end} hidden>
+    <small>{p.cells[0]}　/　指导与主线出击</small>
+    {p.start !== 9 && <p>{p.cells[1]}</p>}
+    {p.start === 9 && <p>本章可部署 10 人。已赢得白鹭杯时，在整备中切换舞者职业。</p>}
+    {p.start !== 0 && <p>{p.cells[2]}</p>}
+    {p.links.filter(l => l.label !== '逐月招募').map(l => <a data-related href={l.url}>{l.label} →</a>)}
+  </article>)}
+  <p class="note" data-eleven hidden>本章课题可部署 9 人。想拿知识宝珠，战斗时留意全部纹章石。</p>
+  {groups.map(g => <article data-class={g.id} hidden>
+    <h3>{g.name} · 指导与轮换</h3>
+    <p>{g.suggestion[0]}</p>
+    <details><summary>轮换与后续准备（含剧情）</summary><p>{g.suggestion[1]}</p></details>
+    <nav class="choices">{g.members.map(m => <a data-related data-student href={m.url}>{m.name}</a>)}</nav>
+    {g.links.map(l => <a data-related href={l.url}>{l.label} →</a>)}
+  </article>)}
 </section>
-<script>
-  for (const root of document.querySelectorAll<HTMLElement>('[data-academy]')) {
-    const q = new URLSearchParams(location.search);
-    const branch = () => location.hash === '#black-eagles';
-    function show() {
-      const house = branch() ? 'be' : q.get('house') ?? '';
-      const n = branch() ? 11 : /^(?:[0-9]|1[0-2])$/.test(q.get('chapter') ?? '') ? Number(q.get('chapter')) : 0;
-      const select = root.querySelector<HTMLSelectElement>('[name=house]')!;
-      select.value = house;
-      if (!select.value) select.value = '';
-      root.querySelector<HTMLSelectElement>('[name=chapter]')!.value = String(n);
-      for (const el of root.querySelectorAll<HTMLElement>('[data-school-chapter]')) el.hidden = Number(el.dataset.schoolChapter) !== n;
-      for (const el of root.querySelectorAll<HTMLElement>('[data-period]')) {
-        const [a, b] = el.dataset.period!.split('-').map(Number);
-        el.hidden = n < a || n > b;
-      }
-      for (const el of root.querySelectorAll<HTMLElement>('[data-class]')) el.hidden = el.dataset.class !== house;
-      for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-student]')) {
-        link.search = new URLSearchParams({ from: 'academy', house, chapter: String(n) }).toString();
-      }
-      if (branch()) root.querySelector<HTMLDetailsElement>('[data-branch-story]')!.open = true;
-    }
-    show();
-    root.closest('.guide-reader')?.addEventListener('locate', show);
-  }
-</script>

@@ -46,8 +46,12 @@ const { game, line, version } = Astro.props;
     const locate = watchHandbookFragment(control.signal, target => {
       root.dispatchEvent(new CustomEvent('locate', { detail: target }));
       if (!target) return;
-      return Array.from(root.querySelectorAll<HTMLElement>('[data-focus]'))
+      const panel = Array.from(root.querySelectorAll<HTMLElement>('[data-focus]'))
         .find(el => el.dataset.focus?.split(' ').includes(target.id));
+      // Keep the route tabs together with the selected school or battle, even
+      // when the tabs wrap at larger font sizes.
+      return panel?.closest<HTMLElement>('[data-orders]') && panel.matches('[data-academy],[data-deployment]')
+        ? panel.closest<HTMLElement>('[data-orders]')! : panel;
     });
     window.addEventListener('load', () => locate(), { once: true });
   }

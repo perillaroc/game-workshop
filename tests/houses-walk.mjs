@@ -40,8 +40,14 @@ await browserTest(async open => {
   }
   await go('summary/teams/?chapter=22#vw');
   await activate(page.locator('[data-war-link=cf]'));
-  await page.locator('[data-range-alert]:visible').waitFor();
-  assert.equal(await page.locator('[data-limit]:visible').count(),0);
+  assert.equal(new URL(page.url()).searchParams.get('chapter'),'13');
+  assert.equal(await page.locator('[data-limit]:visible').getAttribute('data-limit'),'13');
+  for (const query of ['chapter=22','chapter=invalid','chapter=13&chapter=17']) {
+    await go('summary/teams/?' + query + '#cf');
+    await page.locator('[data-range-alert]:visible').waitFor();
+    assert.equal(await page.locator('[data-limit]:visible').count(),0);
+    assert.equal(await page.locator('[data-chapter]:visible').count(),6);
+  }
   await go('summary/teams/?house=be&chapter=11#academy');
   const academy = page.locator('[data-academy]');
   assert.match(await academy.innerText(), /存档[\s\S]*阿罗伊斯/);

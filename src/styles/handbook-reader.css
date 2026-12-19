@@ -22,6 +22,8 @@
 .handbook-heading nav a { color: inherit; text-decoration: none; }
 .handbook-heading nav a:hover { text-decoration: underline; }
 .handbook-heading h1 { margin: .65rem 0 .4rem; color: var(--sl-color-white); font-size: clamp(2.2rem, 3.4vw, 3.45rem); line-height: 1.2; }
+.handbook-heading h1[data-handbook-number] { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
+.handbook-heading h1[data-handbook-number]::before { content: attr(data-handbook-number) ' '; }
 .handbook-heading p { max-width: 42em; color: var(--manual-muted); line-height: 1.7; }
 html:has(.handbook-heading) {
   .site-title { gap: .55rem; color: var(--sl-color-white); }

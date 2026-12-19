@@ -1,0 +1,13 @@
+{
+  "sha256LF": "e7f0c33486a15444b8fb8c0141d9cb3666b84662d7e34c4261eeaadff5810775",
+  "totals": {
+    "links": 671,
+    "sources": 898
+  },
+  "retained": {
+    "introduction/": {
+      "bodyHash": "7b85111cb2863aaaf3a5529f296e061adf44a9752328ce5cad0d01135793e01f",
+      "sha256LF": "9c6316c2d7e3de450ad549aa9e6e6160b0f9fdc8947c65b3833d0a04b6a981c2"
+    }
+  }
+}

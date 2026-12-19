@@ -10,6 +10,12 @@ export type GuideNode =
 type Item = { order: number; doc: Doc } | { order: number; group: string; label: string };
 type Directory = { overview?: Doc; items: Item[] };
 
+// A handbook section number does not identify a playable chapter.
+export function guideLabel(id:string, text:string) {
+  return id === 'fire-emblem-three-houses'
+    ? text.replace(/^第 (\d+) 章[　 ]*/, '手册 §$1　') : text;
+}
+
 export function getGuideNavigation(game: CollectionEntry<'games'>, docs: Doc[]) {
   const directories = new Map<string, Directory>();
   const groups = new Map(game.data.guideGroups.map(group => [group.id, group]));
@@ -22,7 +28,7 @@ export function getGuideNavigation(game: CollectionEntry<'games'>, docs: Doc[]) 
       const group = groups.get(id);
       if (!group) throw new Error(`${game.id}: 未配置攻略目录 ${id}`);
       const parent = id.split('/').slice(0, -1).join('/');
-      directory(parent).items.push({ order: group.order, group: id, label: group.label });
+      directory(parent).items.push({ order: group.order, group: id, label: guideLabel(game.id, group.label) });
     }
     return current;
   }
@@ -37,7 +43,7 @@ export function getGuideNavigation(game: CollectionEntry<'games'>, docs: Doc[]) 
   const chapters: Doc[] = [];
   function link(doc: Doc): GuideNode {
     chapters.push(doc);
-    return { type: 'link', label: doc.data.sidebar.label ?? doc.data.title, href: docUrl(doc.id) };
+    return { type: 'link', label: guideLabel(game.id, doc.data.sidebar.label ?? doc.data.title), href: docUrl(doc.id) };
   }
   function children(dir: Directory): GuideNode[] {
     const nodes: GuideNode[] = dir.overview ? [link(dir.overview)] : [];

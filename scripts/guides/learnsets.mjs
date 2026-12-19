@@ -11,7 +11,8 @@ export function learnsets(book, actors) {
     }
   }
   const caveat = book.index.extra.lines.find(l => l.raw.startsWith('**几处容易混读'));
-  if (!caveat?.raw.includes('巴鲁塔札尔')) book.fail(book.index.extra.line, '请复核信仰等级分歧');
+  const levels = caveat && brief(caveat.raw).match(/巴鲁塔札尔的天使、休息[^。]+。Triangle Attack[^。]+。若当章[^。]+。/)?.[0];
+  if (!levels) book.fail(book.index.extra.line, '请复核信仰等级分歧');
   const people = actors.map(({ id, name, url, learn }) => {
     const groups = ['个人战技','理学','信仰'].map((category, i) => {
       const cell = learn.cells[i + 1];
@@ -24,7 +25,7 @@ export function learnsets(book, actors) {
       });
       return { category, empty:empty ? cell : '', skills };
     });
-    return { id, name, url, line:learn.line, source:learn.url, groups, caveat:id === 'balthus' ? brief(caveat.raw) : '' };
+    return { id, name, url, line:learn.line, source:learn.url, groups, caveat:id === 'balthus' ? levels : '' };
   });
   return { people, names, scope: brief(book.index.learnsets.lines.find(l => l.raw.startsWith('**怎么查')).raw),
     system:book.anchors.certification };

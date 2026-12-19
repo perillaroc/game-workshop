@@ -1,5 +1,10 @@
-export const brief = text => text.replace(/\[[^\]]*\]\(https?:\/\/[^)]+\)/g, '').replace(/[\s·]+$/, '')
-  .replace(/\[([^\]]+)\]\(#[^)]+\)/g, '$1').replaceAll('**', '');
+export const brief = text => text.replace(/\[[^\]]*\]\(https?:\/\/(?:[^()\s]|\([^()\s]*\))+\)/g, '')
+  .replace(/\[([^\]]+)\]\(#[^)]+\)/g, '$1').replaceAll('**', '')
+  .replace(/(?:\s*·\s*){2,}/g, ' · ').replace(/[\s·]+$/, '').replace(/([。！？])\s*·\s*/g, '$1');
 export const tablesFor = (book, route) => book.pages[route].sections.flatMap(s => s.tables);
 
-/** @returns {{ trigger:string, members:string[], text:string, line:number }[]} */
+// Store handbook references as real links alongside the short reading text.
+export function extractLinks(book, raw) {
+  const links = [...raw.matchAll(/\[([^\]]+)\]\(#([^)]+)\)/g)].map(([, label, id]) => ({ label, url: book.anchors[id] }));
+  return { text: brief(raw.replace(/\[[^\]]+\]\(#[^)]+\)/g, '')), links };
+}

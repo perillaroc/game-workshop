@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { browserTest, houses } from './guide-browser.mjs';
+
+const dir = process.env.GUIDE_SCREENSHOTS;
+if (dir) mkdirSync(dir, { recursive:true });
+const teams = houses.guide + 'summary/teams/';
+const pages = {
+  专区:houses.hub,
+  黑鹫11:teams + '?house=be&chapter=11#academy',
+  银雪12:teams + '?house=be&route=ss&chapter=12#academy',
+  苍月13:teams + '?chapter=13#am',
+  青狮9:teams + '?house=bl&chapter=9#academy',
+  金鹿10:teams + '?house=gd&chapter=10#academy',
+  红花12:teams + '?house=be&route=cf&chapter=12#academy',
+  红花17:teams + '?chapter=17#cf',
+  外传查询:houses.guide + 'reference/recruitment/?house=be&chapter=9&person=不被眷顾的人们#events',
+  阿罗伊斯:houses.guide + 'church/alois/?from=academy&house=be&chapter=11#alois',
+  手册开头:houses.guide + 'introduction/',
+  人物名册:houses.guide + 'characters/?from=academy&house=be&chapter=11&name=阿罗伊斯',
+};
+
+function measure() {
+  const box = selector => {
+    const rect = document.querySelector(selector)?.getBoundingClientRect();
+    if (rect?.height) return [Math.round(rect.y), Math.round(rect.bottom)];
+  };
+  // Tables and the chapter rail are allowed to scroll inside their own boxes.
+  const area = document.querySelector('.guide-reader') ?? document.querySelector('.field') ?? document.querySelector('.sl-markdown-content');
+  const elements = area.querySelectorAll('article,button,summary,select,form,nav,h2,h3,.agenda,header,p');
+  const clipped = Array.from(elements)
+    .filter(el => el.getBoundingClientRect().height && el.clientWidth > 10 && el.scrollWidth > el.clientWidth + 3)
+    .map(el => [el.tagName, el.className, el.textContent.trim().slice(0, 14), el.clientWidth, el.scrollWidth]);
+  return {
+    theme:document.documentElement.dataset.theme, px:getComputedStyle(document.documentElement).fontSize,
+    overflow:document.documentElement.scrollWidth - innerWidth, clipped,
+    save:box('[data-save]'), invitation:box('[data-task=alois] h3 a'), story:box('[data-branch-story] summary'),
+    search:box('.field-banner a[href="#school-search"]'), back:box('[data-back]'),
+  };
+}
+
+function capture(label, width, theme, font) {
+  if (!dir) return false;
+  if (theme === 'light') return font === 100 && [375,1440].includes(width);
+  if (font === 100) return width === 375 && ['专区','黑鹫11','苍月13'].includes(label);
+  return [320,375].includes(width) && ['黑鹫11','外传查询'].includes(label);
+}
+
+const results = [];
+await browserTest(async open => {
+  for (const [w,h] of [[320,740],[375,812],[768,1024],[1440,900]]) {
+    for (const colorScheme of ['light','dark']) {
+      for (const font of [100,125]) {
+        const page = await open([w,h], { colorScheme });
+        if (font !== 100) await page.addInitScript(value => {
+          document.addEventListener('DOMContentLoaded', () => {
+            document.documentElement.style.setProperty('font-size', value + '%', 'important');
+          });
+        }, font);
+        for (const [label,url] of Object.entries(pages)) {
+          const response = await page.goto(url);
+          assert.equal(response.status(), 200, url);
+          await page.evaluate(() => document.fonts.ready);
+          const result = await page.evaluate(measure);
+          assert.equal(result.theme, colorScheme, label);
+          assert.equal(result.px, 16 * font / 100 + 'px', label);
+          results.push({ label, w, h, font, ...result });
+          if (!capture(label,w,colorScheme,font)) continue;
+          if (label === '外传查询') await page.locator('[data-event=sylvain] summary').click();
+          const suffix = colorScheme === 'dark' ? '-深色-' + font : '';
+          await page.screenshot({ path:path.join(dir, label + '-' + w + suffix + '.png') });
+        }
+        await page.close();
+      }
+    }
+  }
+});
+if (dir) writeFileSync(path.join(dir, '布局结果.json'), JSON.stringify(results, null, 2) + '\n');
+const issues = results.filter(r => r.overflow > 0 || r.clipped.length);
+assert.deepEqual(issues.slice(0, 3), [], '版面存在溢出或裁切，共 ' + issues.length + ' 组');
+const branch = results.filter(r => r.label === '黑鹫11');
+for (const row of branch) {
+  for (const key of ['save','story','invitation']) {
+    const rect = row[key];
+    assert(rect && rect[0] >= 0 && rect[1] <= row.h, key + ' 超出首屏 ' + JSON.stringify(row));
+  }
+}
+console.table(branch.filter(r => r.theme === 'light').map(({w,font,save,story,invitation}) => ({ w,font,save,story,invitation })));
+console.log(results.length + ' 组布局、深浅两色与两档字号通过，黑鹫第 11 章首屏可见留档、分线和邀请');

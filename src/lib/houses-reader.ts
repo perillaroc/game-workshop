@@ -1,0 +1,97 @@
+import { chapterBack, chapterQuery, progress, validChapter } from './houses.mjs';
+
+export type Progress = ReturnType<typeof progress>;
+export interface CalendarItem {
+  id:string; line:number; title:string; category:string; kind:string; group:string; paid:boolean;
+  actors:string; related:string; period:string; action:string; result:string; roles?:string; story?:string; silver?:string;
+  ranges:Record<string,number[] | undefined>; verify:Record<string,number | undefined>;
+}
+type Dates = Pick<CalendarItem,'kind' | 'paid' | 'ranges' | 'verify'>;
+export function dateData({ kind, paid, ranges, verify }:Dates) {
+  return JSON.stringify({ kind, paid, ranges, verify });
+}
+export const guide = '/games/fire-emblem-three-houses/guide/';
+const teams = guide + 'summary/teams/';
+
+export function setChapterLink(a: HTMLAnchorElement, state: Progress) {
+  const url = new URL(a.dataset.originalLink ??= a.href);
+  if (url.origin !== location.origin || !url.pathname.startsWith(guide)) return;
+  if (url.pathname === teams) {
+    if (url.hash === '#black-eagles') {
+      url.search = chapterQuery({ ...state, n:11, house:'be', route:'' }).toString();
+    } else if (url.hash === '#academy' && state.n !== null) {
+      const school = state.route === 'am' ? 'bl' : state.route === 'vw' ? 'gd' : 'be';
+      url.search = chapterQuery(state.n <= 12 ? state : { ...state, n:12, house:school }).toString();
+    } else if (!url.hash || (state.n !== null && state.n > 12 && url.hash === '#' + state.route)) {
+      const back = chapterBack(teams, state);
+      a.href = back.href;
+      return;
+    } else if (state.paid) url.searchParams.set('dlc','1');
+  } else {
+    const detail = !url.pathname.endsWith('/reference/recruitment/');
+    const q = chapterQuery(state, detail);
+    if (!detail && state.n !== null && state.n > 12) q.set('route', state.route);
+    for (const [key,value] of url.searchParams) if (!q.has(key)) q.set(key,value);
+    url.search = q.toString();
+  }
+  a.href = url.href;
+}
+
+export function updateLinks(root: ParentNode, state: Progress) {
+  for (const a of root.querySelectorAll<HTMLAnchorElement>('a[data-related]')) setChapterLink(a, state);
+  // Only touch handbook shortcuts and directory links, never the article,
+  // canonical URLs, external destinations or another game's navigation.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.sidebar-content a, .pagination-links a')) {
+    if (!a.pathname.startsWith(guide)) continue;
+    if (a.pathname === teams || /\/(?:characters|reference\/(?:learnsets|recruitment))\/$/.test(a.pathname)
+      || /\/(?:blue-lions|black-eagles|golden-deer|ashen-wolves|church)\/[^/]+\/$/.test(a.pathname)) {
+      setChapterLink(a, state);
+    }
+  }
+}
+
+export function fromChapter(panel: HTMLElement) {
+  const q = new URLSearchParams(location.search);
+  const state = progress(q);
+  const { n, house, route } = state;
+  if (n === null || !validChapter(state)) return;
+  const academy = n <= 12;
+  if (q.has('from') && (q.getAll('from').length !== 1 || q.get('from') !== (academy ? 'academy' : 'teams'))) return;
+  if (q.has('house') && q.get('house') && !house) return;
+  if (panel.matches('[data-officer]')) {
+    if (!q.has('from')) return;
+    if (!academy && !panel.querySelector('[data-route-state="' + route + '"][data-available=yes]')) return;
+  }
+  const back = panel.querySelector<HTMLAnchorElement>('[data-back]')!;
+  const link = chapterBack(teams, state);
+  back.href = link.href;
+  back.textContent = link.text;
+  back.hidden = false;
+  updateLinks(panel, state);
+  return state;
+}
+
+// A query form edits its own filters while preserving chapter context. Do not
+// re-add a route when the user has chosen to clear it.
+export function keepChapter(form: HTMLFormElement, state: Progress) {
+  const context = chapterQuery(state, true);
+  form.addEventListener('formdata', event => {
+    for (const [key,value] of context) if (!event.formData.has(key)) event.formData.set(key,value);
+  });
+  for (const a of form.querySelectorAll<HTMLAnchorElement>('a[href="?"]')) a.search = context.toString();
+}
+
+export function bindBranch(form: HTMLFormElement) {
+  const house = form.querySelector<HTMLSelectElement>('[name=house]')!;
+  const chapter = form.querySelector<HTMLSelectElement>('[name=chapter]')!;
+  const route = form.querySelector<HTMLSelectElement>('[name=route]')!;
+  const refresh = () => {
+    const show = house.value === 'be' && chapter.value === '12';
+    route.hidden = route.disabled = !show;
+    if (!show) route.value = '';
+  };
+  house.addEventListener('change', refresh);
+  chapter.addEventListener('change', refresh);
+  refresh();
+  return refresh;
+}

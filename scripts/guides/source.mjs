@@ -1,10 +1,8 @@
-import path from 'node:path';
-import { anchorPattern, cells, digest, locations, read } from './files.mjs';
+import { anchorPattern, cells, digest, locations, read, reviewedGuide } from './files.mjs';
 
 // The reviewed catalogue identifies boundaries and supported table formats, never line offsets.
 export function importBook(site, file = site.source) {
-  const { pages: catalogue, anchors } = JSON.parse(read(path.join(site.archive, 'content-inventory.json')));
-  const { files } = JSON.parse(read(path.join(site.archive, 'file-baseline.json')));
+  const { pages: catalogue, anchors, files } = reviewedGuide(site);
   const source = read(file);
   const fail = (line, message) => { throw new Error(`${file}:${line} ${message}`); };
   const lines = source.trimEnd().split('\n');

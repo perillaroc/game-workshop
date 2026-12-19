@@ -6,24 +6,25 @@ import SkillList from './SkillList.astro';
 interface Props { data:{
   id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
   states:{route:string;label:string;value:string}[]; lessons:{title:string;line:number;href:string}[];
-  status:string; exception:string; trait:string; notes:string[];
+  status:string; exception:string; trait:string; notes:string[]; links:{label:string;url:string}[];
   train:{line:number;header:string[];rows:string[][]}; stats:{label:string;initial:string;growth:string}[];
   learned:ComponentProps<typeof SkillList>['actor'] & { source:string; line:number };
   dedue:ReturnType<typeof dedueFacts> | null;
 } }
-const { id, group, mode, school, guide, states, lessons, status, exception, trait, notes, train, stats, learned, dedue } = Astro.props.data;
+const { id, group, mode, school, guide, states, lessons, status, exception, trait, notes, train, stats, learned, dedue, links } = Astro.props.data;
 ---
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <a hidden class="back" data-back></a>
   <small>{group}　/　培养与出击</small>
   {states.map(s => <p hidden data-route-state={s.route} data-available={s.value !== '—' ? 'yes' : 'no'} class="note">{s.label} · {s.value}　{exception}
-    {dedue && s.route === 'am' && <a data-moon hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
+    {dedue && s.route === 'am' && <a data-moon data-related hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
   </p>)}
   <details>
     <summary>{dedue ? '查看归队与外传条件' : '入队与路线去留'}（含剧情）</summary>
     <p>{status}</p><p>{exception}</p>
-    {dedue && <p data-line={dedue.event.line}>{dedue.event.cells[0]} · {dedue.event.cells[1]} <a href={dedue.anchors.events}>外传日历</a></p>}
-    <p><a href={guide + 'reference/recruitment/?person=' + encodeURIComponent(Astro.props.data.name) + '#recruit'}>四线招募与支援折算 →</a></p>
+    {dedue && <p data-line={dedue.event.line}>{dedue.event.cells[0]} · {dedue.event.cells[1]} <a data-related href={dedue.anchors.events}>外传日历</a></p>}
+    <p><a data-related href={guide + 'reference/recruitment/?person=' + encodeURIComponent(Astro.props.data.name) + '#recruit'}>四线招募与支援折算 →</a></p>
+    {links.length > 0 && <nav class="choices" aria-label="相关章节">{links.map(l => <a data-related href={l.url}>{l.label}</a>)}</nav>}
   </details>
   <p>{trait}</p>
   <h2>{mode === 'paths' ? '按培养目标对照' : mode === 'pair' ? '按存档看训练和成型配置' : '训练安排'}</h2>
@@ -44,7 +45,7 @@ const { id, group, mode, school, guide, states, lessons, status, exception, trai
     <h3>个人习得</h3>
     <SkillList actor={learned} />
     {dedue && <p><a href={lessons[1].href}>复仇与治疗时机 →</a></p>}
-    <p><a href={learned.source}>第 12 章 · 同组完整习得表</a></p>
+    <p><a data-related href={learned.source}>手册 §12 · 同组完整习得表</a></p>
   </article>
   <details>
     <summary>Lv.1 基准与个人成长率</summary>
@@ -56,27 +57,12 @@ const { id, group, mode, school, guide, states, lessons, status, exception, trai
   </details>
 </section>
 <script>
+  import { fromChapter } from '../../lib/houses-reader';
   for (const panel of document.querySelectorAll<HTMLElement>('[data-officer]')) {
-    const query = new URLSearchParams(location.search);
-    const route = query.get('route');
-    const house = query.get('house');
-    const chapter = query.get('chapter') ?? '';
-    const n = Number(chapter);
-    const back = panel.querySelector<HTMLAnchorElement>('[data-back]')!;
-    const data = panel.dataset;
-    const state = Array.from(panel.querySelectorAll<HTMLElement>('[data-route-state]')).find(el => el.dataset.routeState === route);
-    if (state && state.dataset.available === 'yes' && route && /^1[3-9]$|^2[0-2]$/.test(chapter) && n <= (route === 'cf' ? 18 : route === 'ss' ? 21 : 22)) {
-      state.hidden = false;
-      if (data.officer === 'dedue' && n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
-      if (query.get('from') === 'teams') {
-        back.href = data.teams + '?chapter=' + n + '#' + route;
-        back.textContent = '← 返回' + state.textContent!.split(' · ')[0] + ' · 第 ' + n + ' 章';
-        back.hidden = false;
-      }
-    } else if (query.get('from') === 'academy' && house && house === data.school && /^(?:[0-9]|1[0-2])$/.test(chapter)) {
-      back.href = data.teams + '?house=' + house + '&chapter=' + n + '#academy';
-      back.textContent = '← 返回学院 · ' + (n ? '第 ' + n + ' 章' : '序章');
-      back.hidden = false;
+    const state = fromChapter(panel);
+    if (state && state.n !== null && state.n > 12) {
+      panel.querySelector<HTMLElement>('[data-route-state="' + state.route + '"]')!.hidden = false;
+      if (panel.dataset.officer === 'dedue' && state.n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
     }
     const goals = panel.querySelectorAll<HTMLButtonElement>('[data-goal]');
     for (const button of goals) button.onclick = () => {

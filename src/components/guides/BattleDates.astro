@@ -1,0 +1,29 @@
+---
+import { dateData, type CalendarItem } from '../../lib/houses-reader';
+interface Props { calendar: CalendarItem[]; guide:string }
+const { calendar, guide } = Astro.props;
+const events = guide + 'reference/recruitment/';
+const sections = [
+  ['优先','先保留后续选择'], ['跨期','跨期条件'], ['搭档','搭档与分人奖励'], ['装备','装备与骑士团'],
+];
+---
+<section class="folio battle-dates" data-battle-list hidden>
+  <header>
+    <h3>外传排期 <span data-battle-total></span></h3>
+    <a data-related href={events + '#events'}>查看详细条件 →</a>
+  </header>
+  <p data-free-day>满足条件才可出击。最迟在本章最后一个可出击的自由日完成限时关卡。</p>
+  {sections.map(([group,label]) => <details data-battle-group={group}>
+    <summary>{label} <span data-group-count></span></summary>
+    {calendar.filter(e => e.kind === '外传' && e.group === group).map(e => (
+      <div data-battle-id={e.id} data-line={e.line} data-date={dateData(e)} hidden>
+        <small data-time-label></small>
+        <a data-related href={events + '?person=' + encodeURIComponent(e.title) + '#events'}>{e.title}</a>
+        {e.paid && <strong> · 扩展票</strong>}
+        <p>{e.action}</p>
+        {e.silver && <p hidden data-silver>{e.silver}</p>}
+      </div>
+    ))}
+  </details>)}
+  <button type="button" data-expand>展开全部外传</button>
+</section>

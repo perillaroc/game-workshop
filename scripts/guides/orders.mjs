@@ -1,6 +1,7 @@
-import { brief } from './house-text.mjs';
+import { brief, extractLinks } from './house-text.mjs';
 import { academy, war } from './academy.mjs';
 import { pageModel } from './pages.mjs';
+import { finalChapters } from '../../src/lib/houses.mjs';
 
 function limits(book, row) {
   // A row can mix several single chapters, ranges with a common limit,
@@ -26,16 +27,33 @@ export function ordersPage(book, people, arrivals) {
       line: row.line, range: row.cells[0], text: brief(row.cells[1]), limits: limits(book, row),
     }));
     const chapters = rows.flatMap(r => r.limits);
+    // Later rows refer to the same eight regulars. Resolve the names once
+    // so a deep link to the finale never starts with an unexplained “上述”.
+    const firstLine = rows[0].text.split('。')[0];
+    const core = firstLine.replace(/^8 人(?:核心为|以)/, '').replace(/为(?: 8 人)?(?:核心|底盘)$/, '').split('、');
+    if (new Set(core).size !== 8 || core.length !== 8 || core.some(name => name !== '主角' && !people.some(p => p.name === name))) {
+      book.fail(rows[0].line, '请核对本线八人核心 ' + name);
+    }
+    rows[0].text = rows[0].text.slice(firstLine.length + 1);
     const first = fixed.length ? 14 : 13;
-    if (!end || chapters.length !== end - first + 1 || chapters.some((c, i) => c.chapter !== first + i)) {
+    if (end !== finalChapters[id] || chapters.length !== end - first + 1 || chapters.some((c, i) => c.chapter !== first + i)) {
       book.fail(source.line, '章节覆盖不完整 ' + name);
     }
     const resource = resources.rows.find(r => r.cells[0] === name);
     if (!resource || !book.index['case-' + id]) book.fail(source.line, '缺少路线物资或战例 ' + name);
-    const notes = source.lines.filter(l => l.raw.startsWith('**')).map(l => brief(l.raw));
+    const noteParts = source.lines.filter(l => l.raw.startsWith('**')).map(l => extractLinks(book, l.raw));
+    const notes = noteParts.map(p => p.text);
+    const setup = source.lines.find(l => l.raw.includes('**第 12 章出击前**'));
+    const prep = setup?.raw.match(/\*\*第 12 章出击前\*\*(.+?)\*\*下章变化\*\*/)?.[1];
+    if (!prep || !brief(prep).endsWith('。')) book.fail(source.line, '请单列第 12 章备装 ' + name);
+    const guide = source.lines.find(l => l.raw.startsWith('常规战必上：'));
+    const [, required, substitutes, rest] = guide?.raw.match(/^常规战必上：([^。]+)。候补：(.+?)。轮休：(.+?)\[/) ?? [];
+    if (!required || !substitutes || !rest) book.fail(source.line, '缺少常规战出击分工 ' + name);
+    const deployment = { required, substitutes, rest, line:guide.line };
     const links = people.filter(a => a.recruit.cells[Object.keys(war).indexOf(id) + 1] !== '—' &&
       (a.id === 'byleth' || source.lines.some(l => l.raw.includes(a.name)))).map(a => ({ name: a.name, url: a.url, id: a.id }));
-    return { id, name, end, rows, fixed, notes, links, resource: brief(resource.cells[1]), line: resource.line };
+    return { id, name, end, rows, fixed, notes, prep:brief(prep), references:noteParts[0].links, links, deployment, core,
+      resource:brief(resource.cells[1]), line:resource.line };
   });
   return pageModel(book, 'routes', 'Orders', '整备与出击', { academy: academy(book, people), routes, guide: book.site.guide });
 }

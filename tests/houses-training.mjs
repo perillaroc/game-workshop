@@ -14,4 +14,6 @@ assert.match(d.status, /存活.+第 16 章.+第 2 回合.+错过/);
 assert.match(d.dedue.status.cells[5], /13～15 章缺席/);
 assert.match(d.trait, /主君之盾.+待命.+防守.+不能.+魔法/);
 assert.equal(d.lessons[1].href, '#522复仇拳击和治疗的先后');
+assert(panels.alois.links.some(l => l.label === '红花队伍' && l.url.endsWith('#cf')));
+assert(actors.every(a => a.notes.every(note => note && !/·\s*·/.test(note))));
 console.log('40 人、36+4 训练表、360 组属性、116 实战入口与杜笃去留通过');

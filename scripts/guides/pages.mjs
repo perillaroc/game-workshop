@@ -8,13 +8,14 @@ export function pageModel(book, entry, component, group, data) {
   const { meta, line } = page;
   const src = '../'.repeat(4 + route.split('/').length - 1);
   const header = { ...meta, handbook: { title: meta.title, section: group, anchor: entry, descriptionInBody: true } };
+  const shared = component === 'Orders' ? ' calendar={book.panels.recruitment.calendar}' : '';
   const text = [
     '---', '# 由原稿生成，编辑方法见 README。', stringify(header).trimEnd(), '---', '',
     `import Reader from '${src}components/guides/Reader.astro';`,
     `import Panel from '${src}components/guides/${component}.astro';`,
     `import book from '${src}data/${book.site.key}-guide.json';`, '',
     `<Reader game="${book.site.key}" line={${line}} version={book.version}>`,
-    `  <Panel data={book.panels['${entry}']} />`, '</Reader>', '',
+    `  <Panel data={book.panels['${entry}']}${shared} />`, '</Reader>', '',
     '<details class="guide-original">', '<summary>完整原文、数据表与出处</summary>', '',
     // GFM treats an unseparated source paragraph as a new table row.
     page.body.replace(/^(\|[^\n]*\|)\n(?=[^\n|])/gm, '$1\n\n'), '', '</details>', '',

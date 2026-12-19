@@ -1,0 +1,141 @@
+/* The day plan and the reference calendar share the same reading column. */
+.sl-markdown-content .guide-reader.houses {
+  --rule: color-mix(in srgb, var(--edge) 85%, transparent);
+  --alert: light-dark(#89363c, #ffaaa7);
+  & :is([data-focus], [data-back]) { scroll-margin-top: 0; }
+  & :is(.day-head, .war-head, .battle-dates header) { margin-block: 0; }
+  & :is([data-academy], [data-deployment], [data-recruitment], [data-focus="recruit"], [data-fixed]) {
+    gap: .8rem; margin: 0;
+  }
+  & :is(.school-form, .event-form) {
+    padding: .55rem 0 .75rem; border-bottom: 1px solid var(--edge); gap: .45rem;
+  }
+  & :is(.school-form, .event-form) :is(button, select, input:where([type=search])) {
+    font-size: .95rem; line-height: 1.35; padding: .4rem .65rem; flex: 1 1 auto;
+  }
+  & :is(.school-form, .event-form) button:first-of-type, & .battle-chapters [aria-current] {
+    color: white; background: var(--manual-forest); border-color: transparent; font-weight: 650;
+  }
+  & .school-form { padding-bottom: 0; border-bottom: none; }
+  & .school-form button, & .event-form button { justify-content: center; }
+  & .label-strip {
+    flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+    gap: .15rem .5rem; border-block-start: 1px solid var(--rule); margin-top: .25rem; padding-top: .32rem;
+  }
+  & .label-strip small { letter-spacing: .04em; }
+  & .dlc { display: inline-flex; gap: .4rem; align-items: center; color: var(--manual-muted); cursor: pointer; font-size: .91rem; min-height: 2.5rem; }
+  & .dlc input[type=checkbox] {
+    display: inline-block; appearance: auto; min-height: 1.1rem; width: 1.1rem; height: 1.1rem; padding: 0; accent-color: var(--manual-copper);
+  }
+  & .event-form input[name=person] { flex-basis: 15em; }
+  & .event-form > div { flex-grow: 1; }
+  & .day-head h2 { font-size: clamp(1.38rem, 3vw, 1.85rem); margin-block: .25rem; line-height: 1.4; }
+  & .day-head p { color: var(--manual-muted); }
+  & [data-academy]:has([data-save]:not([hidden])) [data-chapter-label] { color: var(--alert); }
+  & [data-academy] .day-head h2 { margin: 0; }
+  & .arrival-wave strong { display: block; overflow-wrap: anywhere; }
+  & .agenda {
+    display: flex; flex-direction: column; counter-reset: step; background: var(--manual-surface);
+    border-radius: .35rem; border: 1px solid var(--edge); overflow: clip;
+  }
+  & .agenda > div {
+    position: relative; counter-increment: step; padding: .8rem 1rem .8rem 3.7rem;
+    border-block-end: 1px solid var(--rule);
+  }
+  & .agenda > div::before {
+    content: counter(step, decimal-leading-zero); color: var(--manual-copper); position: absolute; top: .85rem; left: .9rem;
+    width: 1.95rem; height: 1.95rem; border: 1px solid currentColor; border-radius: 50%;
+    font: bold .88rem Georgia, serif; display: grid; place-items: center;
+  }
+  & .agenda h3, & [data-prep] h3 { font-size: clamp(1.1rem, 2.1vw, 1.35rem); margin-bottom: .28rem; }
+  & .agenda h3 a { color: inherit; }
+  & .agenda h3 small, & [data-prep] h3 small { display: inline-block; margin-left: .5rem; letter-spacing: .03em; font: 650 .83rem/1.5 system-ui, sans-serif; }
+  & .agenda p + p { margin: .18rem 0 0; }
+  & .agenda [data-task=visit] p + p, & .agenda :is([data-task=visit],[data-task=alois],[data-task=invite-hilda]) small {
+    color: var(--alert);
+  }
+  & .agenda details, & .calendar-results details, & [data-prep] details {
+    padding: 0; margin: .15rem 0 0; border: none; background: none;
+  }
+  & .agenda summary, & .calendar-results summary, & [data-prep] summary {
+    font-weight: 650; color: var(--manual-copper); padding: .45rem 0; font-size: .96rem;
+  }
+  & .agenda details[open] { padding-bottom: .5rem; }
+  & .task-detail { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .92rem; }
+  & .battle-dates { gap: .5rem; margin-bottom: .15rem; }
+  & :is(.battle-dates > header, .war-head, .calendar-people) {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem;
+  }
+  & .calendar-people { justify-content: start; }
+  & .calendar-people a { padding-block: .4rem; }
+  & [data-battle-total] { font: 600 .94rem/1.4 system-ui,sans-serif; color: var(--alert); }
+  & .battle-dates > p { font-size: .93rem; color: var(--manual-muted); }
+  & [data-battle-group] { background: var(--manual-surface); border: 1px solid var(--rule); border-radius: .24rem; padding: 0 .85rem; }
+  & [data-battle-group]::details-content { display: flex; flex-direction: column; }
+  & [data-battle-group] summary { font-weight: 650; color: var(--ink); padding: .7rem 0; }
+  & [data-group-count] { color: var(--manual-copper); font-size: .87rem; margin-left: .45rem; }
+  & [data-battle-id] { padding: .65rem 0; border-top: 1px solid var(--rule); }
+  & [data-battle-id] a { font-size: 1.03rem; font-weight: 650; color: var(--ink); }
+  & [data-battle-id] p { margin: .2rem 0; }
+  & [data-battle-id] small { display: inline-block; }
+  & [data-status="deadline"] small { color: var(--alert); }
+  & .calendar-results { margin: .85rem 0; }
+  & .calendar-results article { padding-block: .7rem; }
+  & .calendar-results [data-status="expired"], & .calendar-results [data-status="upcoming"] { border-top-color: var(--manual-muted); }
+  & .calendar-results :is([data-status="expired"], [data-status="upcoming"]) small { color: var(--manual-muted); }
+  & [data-event-list] { padding: .1rem .85rem; }
+  & [data-event-list] > summary { font-weight: 650; color: var(--ink); }
+  & [data-event-list] > .note { margin: .6rem 0; }
+  & [data-event-list] details[data-extra] { margin-bottom: 1rem; }
+  & .battle-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(2.8rem,1fr)); gap: .28rem; }
+  & .battle-chapters a { justify-content: center; padding: .2rem; font-variant-numeric: tabular-nums; }
+  & .battle-chapters [aria-current]::before { content: none; }
+  & .deployment { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .3rem 1rem; margin: .8rem 0; }
+  & .deployment dt { color: var(--manual-copper); font-weight: 650; }
+  & .deployment :is(dt, dd) { margin: 0; padding: 0; }
+  & .deployment dd { padding-bottom: .4rem; border-bottom: 1px solid var(--rule); }
+  & [data-fixed] article { padding: .72rem .9rem; }
+  & [data-arrival] h3 span { display: inline-block; }
+  & [data-fixed] article p { margin: .28rem 0 0; }
+  & [data-day-slot]:has([data-battle-list][hidden]), & [data-battle-slot]:has([data-battle-list][hidden]) { display: none; }
+  @media (max-width: 40rem) {
+    & [data-orders] > nav a { padding-inline: .33rem; }
+    & [data-orders] > nav a[aria-current]::before { margin-inline-end: .18em; }
+    & .school-form { gap: .35rem; padding: .15rem 0 0; }
+    & .school-form :is(button,select) { padding-inline: .32rem; font-size: .9rem; }
+    & .school-form .dlc { min-height: 2rem; font-size: .86rem; }
+    & .agenda > div { padding: .74rem .75rem .58rem 2.85rem; }
+    & .agenda > div::before { left: .58rem; width: 1.65rem; height: 1.65rem; top: .73rem; font-size: .78rem; }
+    & .agenda { font-size: .97rem; line-height: 1.62; }
+    & .day-head h2 { font-size: 1.3rem; }
+    & .battle-chapters { grid-template-columns: repeat(5,minmax(0,1fr)); }
+    & [data-event-list] { padding-inline: .55rem; }
+    & [data-event-list] article { padding-inline: .65rem; }
+    & [data-academy] { gap: .6rem; }
+    & [data-orders] { container-name: chapter; container-type: inline-size; }
+    & .battle-chapters:has(:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0,1fr)); }
+    @container chapter (width < 18rem) {
+      & [data-orders] > nav { display: grid; grid-template-columns: 1.38fr repeat(4,1fr); gap: .18rem; }
+      & [data-orders] > nav a { padding-inline: 0; font-size: .83rem; }
+      & [data-orders] > nav a[aria-current]::before { content: none; }
+      & .agenda > div { padding: .6rem .57rem .37rem; }
+      & .agenda > div::before { float: left; position: static; margin-right: .45rem; }
+      & .agenda h3 { font-size: 1rem; }
+      & .agenda p { clear: both; }
+      & .agenda summary { font-size: .9rem; }
+      & .school-form :is(button,select) { padding-inline: .21rem; }
+      & .label-strip small { letter-spacing: 0; }
+    }
+    @container chapter (width < 15.5rem) {
+      & .school-form:not(:has([name=route]:enabled)) {
+        display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.84fr);
+        column-gap: .25rem;
+      }
+      & .school-form .label-strip { grid-column: 1 / -1; padding-top: .1rem; margin-top: .1rem; }
+      & .label-strip .part { display: none; }
+      & .school-form :is(select,button) { padding-inline: .1rem; font-size: .85rem; }
+      & .school-form button { white-space: nowrap; }
+      & [data-academy] { gap: .4rem; }
+    }
+  }
+}
