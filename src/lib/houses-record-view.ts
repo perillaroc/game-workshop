@@ -87,6 +87,7 @@ export async function attachRecords(target:HTMLElement,p:Profile,here:Progress|n
     const explanation=node('p','攻略判断 · '+(p.at ? rule.title+'。'+rule.note : '记录进度后可查本章出击。'),'note');
     const form=node('form','','journal-line');
     const mark=node('button','保存状态');
+    mark.dataset.journalFocus='membership';
     form.append(status.label,mark);
     form.onsubmit=e=>{
       e.preventDefault();
@@ -109,9 +110,12 @@ export async function attachRecords(target:HTMLElement,p:Profile,here:Progress|n
     text.value=old?.text || intent.goal || '';
     label.append(text);
     const actions=node('div','','choices');
-    actions.append(node('button',old?'更新目标':'保存目标','tool-primary'));
+    const saveGoal=node('button',old?'更新目标':'保存目标','tool-primary');
+    saveGoal.dataset.journalFocus='goal';
+    actions.append(saveGoal);
     if (old) {
       const toggle=node('button',old.done?'重新开启':'已完成');
+      toggle.dataset.journalFocus='goal-status';
       toggle.type='button';
       toggle.onclick=()=>{
         intent.section='people';intent.person=id;
@@ -162,6 +166,7 @@ export async function attachRecords(target:HTMLElement,p:Profile,here:Progress|n
       const c=node('input');
       c.type='checkbox';c.checked=!!record?.[key];
       c.dataset.eventFlag=key;
+        c.dataset.journalFocus=e.id+':'+key;
       c.onchange=()=>{
         intent.event=e.id;
         intent.section='events';
@@ -201,6 +206,7 @@ export async function attachRecords(target:HTMLElement,p:Profile,here:Progress|n
     const summary=plan.active.map(name).join('、') || '尚未选择队员';
     const saveTeam=node('button',teams[key]?'更新本章已存名单':'保存本章编队与资源','tool-primary');
     saveTeam.dataset.saveTeam='';
+    saveTeam.dataset.journalFocus='team';
     saveTeam.onclick=()=>{
       intent.section='team';
       change(r=>{r.teams[key]={lineup:draft.lineup,stock,at:p.at!};},'已保存本章的队伍和资源安排。');

@@ -23,9 +23,10 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   let book:Book, raw:string|null;
   let intent:Intent={};
   const today=()=>readingPosition(location.search,location.hash,!!document.querySelector('[data-orders]'));
-  const report=(s:string,bad=false)=>{
+  const report=(s:string,bad=false,focus=bad)=>{
     message.textContent=s;
     message.dataset.problem=String(bad);
+    if (focus) message.focus();
   };
   function refresh() {
     body.replaceChildren();
@@ -59,9 +60,11 @@ export function setupJournal(drawer:HTMLDetailsElement) {
         if (book.active) intent={};
         window.dispatchEvent(new Event(draftEvent));
       }
+      const trigger=document.activeElement;
+      const focus=trigger instanceof HTMLElement ? trigger.dataset.journalFocus : undefined;
       book=next;
-      render();
-      report(success);
+      render(focus);
+      report(success,false,!focus);
       return true;
     } catch(e) { report(failure(e),true);return false; }
   }
@@ -89,7 +92,7 @@ export function setupJournal(drawer:HTMLDetailsElement) {
     };
     return form;
   }
-  function render() {
+  function render(focus?:string) {
     const p:Profile|undefined=currentProfile(book);
     const at=today();
     body.replaceChildren();
@@ -131,7 +134,14 @@ export function setupJournal(drawer:HTMLDetailsElement) {
       }
       const records=node('div','','record-grid');
       body.append(records,disclosure('管理周目 · 改名或新建',nameForm(p),nameForm()));
-      void attachRecords(records,p,at,intent,commit,report);
+      void attachRecords(records,p,at,intent,commit,report).then(()=>{
+        // Completing a calendar item can move it into the archive. Keep its
+        // checkbox reachable after rebuilding, without overriding a later Tab.
+        if (!records.isConnected || !focus || document.activeElement!==document.body) return;
+        const target=[...records.querySelectorAll<HTMLElement>('[data-journal-focus]')]
+          .find(el=>el.dataset.journalFocus===focus);
+        (target ?? message).focus();
+      });
     } else body.append(node('p','新建一个周目，保存当前进度。不同周目可重名，记录互相独立。'),nameForm());
     attachBackup(drawer,body,book,commit);
   }
@@ -146,6 +156,7 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   function openJournal() {
     if (drawer.open) refresh();
     else drawer.open=true;
+    drawer.querySelector('summary')?.focus({preventScroll:true});
     drawer.scrollIntoView({block:'start'});
   }
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-open-journal]')) {
@@ -162,6 +173,6 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   window.addEventListener('hashchange',()=>{if (drawer.open) refresh();});
   window.addEventListener('pageshow',e=>{if (e.persisted && drawer.open) refresh();});
   window.addEventListener('storage',e=>{
-    if (drawer.open && (e.key===journalKey || e.key===null)) report('其他页面已更新手账，请重新载入后再操作。',true);
+    if (drawer.open && (e.key===journalKey || e.key===null)) report('其他页面已更新手账，请重新载入后再操作。',true,false);
   });
 }

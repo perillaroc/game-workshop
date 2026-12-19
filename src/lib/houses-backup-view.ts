@@ -14,13 +14,16 @@ export function downloadText(text:string,scope:string) {
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function confirmBox(caption:string,scope:string,review:HTMLElement,onAccept:()=>void) {
+function confirmBox(caption:string,scope:string,review:HTMLElement,opener:HTMLElement,onAccept:()=>void) {
   const actions=node('div','','choices');
   const accept=node('button',caption);
   accept.dataset.accept=scope;
   const cancel=node('button','取消');
   cancel.dataset.cancel=scope;
-  cancel.onclick=()=>review.replaceChildren();
+  cancel.onclick=()=>{
+    review.replaceChildren();
+    opener.focus();
+  };
   actions.append(cancel,accept);
   accept.onclick=onAccept;
   review.append(actions);
@@ -71,10 +74,13 @@ export function attachBackup(drawer:HTMLElement,body:HTMLElement,book:Book,commi
       const toggle=node('label','冲突处理');
       const mode=node('select');
       mode.dataset.conflictMode='';
-      mode.add(new Option('另存副本，保留原周目','copy'));
-      mode.add(new Option('替换标识相同的周目','replace'));
+      mode.add(new Option('另存副本','copy'));
+      mode.add(new Option('替换同标识周目','replace'));
       mode.value=replace?'replace':'copy';
-      mode.onchange=()=>review(incoming,mode.value==='replace');
+      mode.onchange=()=>{
+        review(incoming,mode.value==='replace');
+        preview.querySelector('select')?.focus();
+      };
       toggle.append(mode);
       preview.append(toggle);
     }
@@ -93,7 +99,7 @@ export function attachBackup(drawer:HTMLElement,body:HTMLElement,book:Book,commi
       wrap.append(warning,document.createTextNode('确认替换上述周目的进度、人物、日历、编队和临时草稿。'));
       preview.append(wrap);
     }
-    const accept=confirmBox('确认导入','import',preview,()=>{
+    const accept=confirmBox('确认导入','import',preview,input,()=>{
       if (!replaced.length || warning.checked) commit(()=>next,'导入成功。'+scope+'。',replaced);
     });
     accept.disabled=replaced.length>0;
@@ -132,9 +138,11 @@ export function attachBackup(drawer:HTMLElement,body:HTMLElement,book:Book,commi
       const download=node('button',all?'先导出全部':'先导出当前周目');
       download.onclick=()=>exportNow(!all);
       confirm.replaceChildren(note,...affected.map(p=>node('p',p.name+' · '+describePosition(p.at)+' · '+p.id.slice(-6)+'。'+recordCount(p))),download);
-      confirmBox(all?'确认清空全部':'确认删除当前周目','erase',confirm,()=>{
+      confirmBox(all?'确认清空全部':'确认删除当前周目','erase',confirm,button,()=>{
         commit(b=>withoutProfiles(b,all),all?'已清空本机手账。':'已删除当前周目。',affected.map(p=>p.id));
       });
+      note.tabIndex=-1;
+      note.focus();
     };
     choices.append(button);
   }

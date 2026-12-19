@@ -1,6 +1,15 @@
 .sl-markdown-content .guide-reader.houses {
   & #journal { margin-bottom:.8rem; }
   & .play-journal { padding-bottom:.85rem; }
+  & .play-journal :is(button,select,input,summary,[tabindex]) { scroll-margin-block:1.2rem; }
+  & .play-journal :is(.journal-current,.record-grid,.note,output) { overflow-wrap:anywhere; }
+  & .play-journal .record-grid label { min-width:0; }
+  & .play-journal .record-grid .tool-check { white-space:normal; }
+  & .play-journal [data-profile] h3 { word-break:break-word; }
+  @container plan (width < 16rem) {
+    & .play-journal details { padding-inline:.4rem; }
+    & .play-journal .entry-card { padding:.45rem; }
+  }
   & .play-journal > .hint { padding-bottom:0; }
   & [data-journal-message]:empty { display:none; }
   & [data-journal-message] { font-size:.95rem; color:var(--tool-ok); }
