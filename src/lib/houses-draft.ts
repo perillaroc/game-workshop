@@ -1,6 +1,7 @@
 import type { Progress } from './houses-reader';
 import { cleanLineup } from './houses-team.mjs';
 import { cleanResources } from './houses-resources.mjs';
+import { journalKey } from './houses-journal.mjs';
 
 export interface Lineup {order:string[]; reserve:string[]}
 export interface Resources {
@@ -9,11 +10,20 @@ export interface Resources {
   weeks:Record<string,{count:number;spend:Record<string,number>}>;
 }
 export type Draft = { lineup:Lineup; at?:Progress; stock:Resources };
-const key = 'houses.lineup.v1';
-let volatile:Draft | undefined;
+const prefix = 'houses.lineup.v1';
+export function draftKey() {
+  try {
+    const owner=JSON.parse(localStorage.getItem(journalKey) ?? 'null')?.active;
+    return owner ? prefix+'.'+owner : prefix;
+  } catch {return prefix;}
+}
+const volatile=new Map<string,Draft>();
+export const draftEvent='houses-draft-change';
 
 export function readDraft(ids:string[]):Draft {
-  if (volatile) return volatile;
+  const key=draftKey();
+  const memory=volatile.get(key);
+  if (memory) return structuredClone(memory);
   let saved;
   try { saved=JSON.parse(sessionStorage.getItem(key) ?? 'null'); }
   catch { /* The editor remains usable without storage. */ }
@@ -21,10 +31,11 @@ export function readDraft(ids:string[]):Draft {
 }
 
 export function writeDraft(draft:Draft) {
-  volatile = draft;
+  const key=draftKey();
+  volatile.set(key,structuredClone(draft));
   try {
     sessionStorage.setItem(key,JSON.stringify(draft));
-    volatile = undefined;
+    volatile.delete(key);
     return true;
   } catch { return false; }
 }

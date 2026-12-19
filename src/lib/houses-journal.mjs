@@ -1,10 +1,11 @@
 import { chapterBack, progress, schools, validChapter, wars } from './houses.mjs';
 import { progressLabel } from './houses-enlist.mjs';
+import { blankRecords,validRecords } from './houses-records.mjs';
 
 export const journalKey='workshop.houses.journal';
 export const format='workshop.houses';
 const houseFor={am:'bl',vw:'gd',cf:'be',ss:'be'};
-export const emptyBook=()=>({format,version:1,active:'',profiles:[]});
+export const emptyBook=()=>({format,version:2,active:'',profiles:[]});
 export const validName=s=>typeof s==='string' && s.trim().length>0 && s.length<=64;
 export const validID=id=>typeof id==='string' && /^[a-zA-Z0-9-]{1,64}$/.test(id);
 export const validDate=s=>typeof s==='string' && Number.isFinite(Date.parse(s)) && new Date(s).toISOString()===s;
@@ -61,7 +62,7 @@ export function updateProfile(book,action,{id,name,at,now}) {
   if (action==='create') {
     if (!validID(id) || book.profiles.some(p=>p.id===id)) throw Error('周目标识冲突，请重试。');
     if (at && !position(at)) throw Error('请先选定有效的学级与章节。');
-    const profile={id,name,school:at?.house||'',branch:at?.route||'',at:at??null,updated:now};
+    const profile={id,name,school:at?.house||'',branch:at?.route||'',at:at??null,updated:now,records:blankRecords()};
     return {...book,active:id,profiles:[...book.profiles,profile]};
   }
   if (!current) throw Error('请先创建或切换周目。');
@@ -78,7 +79,7 @@ export function updateProfile(book,action,{id,name,at,now}) {
 }
 
 export function validProfile(p) {
-  if (!p || !validID(p.id) || !validName(p.name) || !validDate(p.updated)) return false;
+  if (!p || !validID(p.id) || !validName(p.name) || !validDate(p.updated) || !validRecords(p,position)) return false;
   if (!(p.school==='' || Object.hasOwn(schools,p.school)) ||
       !(p.branch==='' || (Object.hasOwn(wars,p.branch) && houseFor[p.branch]===p.school))) return false;
   if (p.at===null) return !p.school && !p.branch;
@@ -88,7 +89,7 @@ export function validProfile(p) {
 }
 
 export function validateBook(book) {
-  if (book?.format!==format || book.version!==1 || !Array.isArray(book.profiles) ||
+  if (book?.format!==format || book.version!==2 || !Array.isArray(book.profiles) ||
     !book.profiles.every(validProfile) || new Set(book.profiles.map(p=>p.id)).size!==book.profiles.length ||
     (book.profiles.length ? !currentProfile(book) : book.active!=='')) {
     throw Error('手账格式或版本无法识别，原记录已保留。');
@@ -99,6 +100,9 @@ export function parseBook(raw) {
   if (raw===null) return emptyBook();
   let value;
   try { value=JSON.parse(raw); } catch { throw Error('手账文件损坏，原记录已保留。'); }
+  if (value?.version===1 && Array.isArray(value.profiles)) {
+    value={...value,version:2,profiles:value.profiles.map(p=>({records:blankRecords(),...p}))};
+  }
   return validateBook(value);
 }
 

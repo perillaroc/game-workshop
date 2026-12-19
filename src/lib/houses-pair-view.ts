@@ -195,7 +195,10 @@ export function setupCompare(root:HTMLElement) {
       const a = link('查看培养 →',toolURL(p.url,state,params));
       a.dataset.study = p.url;
       const actions=node('div','','tool-actions');
-      actions.append(a,teamButton(p));
+      const record=node('button','记培养目标');
+      record.dataset.openJournal='';
+      record.dataset.logPerson=p.id;
+      actions.append(a,teamButton(p),record);
       cell.append(node('p',protect && routeDetail.test(p.direction) ?
         sharedDirection[p.id] ?? '请按当前进度查看下方训练建议。' : p.direction),actions);
     });

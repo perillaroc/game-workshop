@@ -55,6 +55,7 @@ const paid = new Set(profiles.filter(p=>p.paid).map(p=>p.id));
         <small data-time-label></small>
         <h3>{e.title}{e.paid && <small>　扩展票</small>}</h3>
         <p>{e.action}</p>
+        <button type="button" hidden data-open-journal data-log-event={e.id}>在手账中记录</button>
         {e.roles && <p class="note">{e.roles}</p>}
         {e.silver && <p hidden class="note" data-silver>{e.silver}</p>}
         {e.id === 'visit' || e.id === 'alois' ? <p>{e.result}</p> : <details>

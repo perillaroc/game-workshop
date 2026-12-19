@@ -19,4 +19,16 @@
   & .play-journal details[open] { padding-bottom:.75rem; }
   & .play-journal summary { font-weight:650; color:var(--manual-copper); }
   & .play-journal .choices button { justify-content:center; }
+  & .record-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; }
+  & .record-grid label { font-size:.93rem; color:var(--manual-muted); }
+  & .record-grid select { text-overflow:ellipsis; }
+  & .entry-card { padding:.7rem; background:var(--manual-tint); border-left:.2rem solid var(--manual-copper); }
+  & .entry-card h3 { font-size:1.08rem; }
+  & .entry-card p { font-size:.94rem; margin:.28rem 0; }
+  & .record-checks { display:flex; flex-wrap:wrap; gap:.12rem .85rem; }
+  & .record-grid button { text-align:start; overflow-wrap:anywhere; }
+  & .record-grid .tool-check { color:var(--ink); }
+  & .record-grid .tool-check input[type=checkbox] { flex-shrink:0; }
+  & .record-grid > details:first-child { margin-top:0; }
+  & :is([data-record-event],[data-log-section]) { scroll-margin-top:.4rem; }
 }

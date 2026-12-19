@@ -1,9 +1,11 @@
 import { compatible, currentProfile, describePosition, journalKey, parseBook, readingPosition, resume, updateProfile, writeBook } from './houses-journal.mjs';
 import { guide, type Progress } from './houses-reader';
 import { disclosure, link, node } from './houses-tools';
+import { draftEvent, readDraft, writeDraft } from './houses-draft';
+import { attachRecords, type Records, type Intent } from './houses-record-view';
 
 export interface Profile {
-  id:string; name:string; school:string; branch:string; at:Progress|null; updated:string;
+  id:string; name:string; school:string; branch:string; at:Progress|null; updated:string; records:Records;
 }
 export interface Book {format:string;version:number;active:string;profiles:Profile[]}
 
@@ -18,6 +20,7 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   const body=drawer.querySelector<HTMLElement>('[data-journal-body]')!;
   const message=drawer.querySelector<HTMLOutputElement>('[data-journal-message]')!;
   let book:Book, raw:string|null;
+  let intent:Intent={};
   const today=()=>readingPosition(location.search,location.hash,!!document.querySelector('[data-orders]'));
   const report=(s:string,bad=false)=>{
     message.textContent=s;
@@ -35,7 +38,16 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   function commit(change:(b:Book)=>Book,success:string) {
     try {
       const next=change(book);
+      // A first-time player can arrive with an anonymous tab draft.
+      // Never carry a previous profile's choices into a new run.
+      const carry=!book.active && next.active && intent.section==='team' ?
+        readDraft([...document.querySelectorAll<HTMLElement>('[data-member]')].map(e=>e.dataset.member!)) : null;
       raw=writeBook(localStorage,raw,next);
+      if (carry && !writeDraft(carry)) success+='临时编队仅保留在本页，请及时保存。';
+      if (book.active!==next.active) {
+        if (book.active) intent={};
+        window.dispatchEvent(new Event(draftEvent));
+      }
       book=next;
       render();
       report(success);
@@ -106,7 +118,9 @@ export function setupJournal(drawer:HTMLDetailsElement) {
         switcher.onsubmit=e=>{e.preventDefault(); update('switch','已切换周目，查阅的章节没有改变。','',select.value);};
         body.append(switcher);
       }
-      body.append(disclosure('管理周目 · 改名或新建',nameForm(p),nameForm()));
+      const records=node('div','','record-grid');
+      body.append(records,disclosure('管理周目 · 改名或新建',nameForm(p),nameForm()));
+      void attachRecords(records,p,at,intent,commit,report);
     } else body.append(node('p','新建一个周目，保存当前进度。不同周目可重名，记录互相独立。'),nameForm());
   }
   drawer.hidden=false;
@@ -115,7 +129,7 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   // when the delayed toggle event finally arrives.
   drawer.ontoggle=()=>{
     if (drawer.open) refresh();
-    else body.replaceChildren();
+    else {body.replaceChildren();intent={};}
   };
   function openJournal() {
     if (drawer.open) refresh();
@@ -124,8 +138,14 @@ export function setupJournal(drawer:HTMLDetailsElement) {
   }
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-open-journal]')) {
     button.hidden=false;
-    button.onclick=openJournal;
   }
+  drawer.closest('.guide-reader')!.addEventListener('click',event=>{
+    const el=event.target instanceof Element && event.target.closest<HTMLElement>('[data-open-journal]');
+    if (!el) return;
+    const {logPerson:person,logEvent:activity,logTeam}=el.dataset;
+    intent=person ? {person,section:'people'} : activity ? {event:activity,section:'events'} : logTeam!==undefined ? {section:'team'} : {};
+    openJournal();
+  });
   if (location.hash==='#journal') openJournal();
   window.addEventListener('hashchange',()=>{if (drawer.open) refresh();});
   window.addEventListener('pageshow',e=>{if (e.persisted && drawer.open) refresh();});

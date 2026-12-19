@@ -22,6 +22,7 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
   {profile && <RecruitTool profiles={[profile]} person guide={guide} />}
   <a data-compare-person href={guide + 'characters/?left=' + id + '#compare'}>选择另一人对比 →</a>
   <a data-role-return hidden>← 返回同岗位推荐</a>
+  <button hidden type="button" data-open-journal data-log-person={id}>记录入队和培养目标</button>
   {['ashe','shamir'].includes(id) && <a data-related class="bow-link" href={guide + 'characters/#bow-pair'}>只留一个弓手位 · 对比亚修与萨米亚 →</a>}
   {dedue && <a data-moon data-related hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
   <details>
