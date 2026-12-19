@@ -1,5 +1,6 @@
 ---
 import ArcherPair from './ArcherPair.astro';
+import Compare from './Compare.astro';
 interface Row { id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
 interface Props { data: { rows:Row[]; routes:[string,string][] } }
 const { rows, routes } = Astro.props.data;
@@ -17,6 +18,7 @@ const { rows, routes } = Astro.props.data;
     <button>查询</button><a href="?">清除筛选</a>
   </form>
   <output data-hits aria-live="polite"></output>
+  <Compare />
   <ArcherPair />
   <div class="pair">
     {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
@@ -25,6 +27,7 @@ const { rows, routes } = Astro.props.data;
       {routes.map(([key, label],i) => <p hidden data-enlist={key} class="note">{label} · {r.states[i]}</p>)}
       <details><summary>招募例外与去留（含剧情）</summary><p>{r.note}</p></details>
       <p>{r.direction}</p>
+      <a data-related href={'?left=' + r.id + '#compare'}>与其他人对比 →</a>
     </article>)}
   </div>
 </section>

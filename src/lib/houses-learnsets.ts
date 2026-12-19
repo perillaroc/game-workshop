@@ -1,5 +1,6 @@
 import { deployment, skillRanks } from './houses-enlist.mjs';
-import { bindProgress } from './houses-picker';
+import { bindProgress, planState } from './houses-picker';
+import { pairURL } from './houses-tools';
 import { fromChapter, keepChapter, updateLinks, type RecruitProfile } from './houses-reader';
 
 type Profile = Pick<RecruitProfile,'id'|'fixed'|'paid'|'side'|'windows'>;
@@ -123,6 +124,19 @@ export function setupLearnsets(root:HTMLElement) {
     }
     list.classList.toggle('comparison',!!exact);
     if (exact) ordered.sort((a,b) => a.rank-b.rank);
+    const first = (starting && profiles.some(p=>p.id===starting) ? starting : '') ||
+      ordered.find(item=>!item.card.hidden)?.p.id;
+    for (const {card,p} of ordered) {
+      const compare = card.querySelector<HTMLAnchorElement>('[data-compare-learner]')!;
+      compare.hidden = !exact || p.id === first || !first;
+      if (compare.hidden) continue;
+      const params = filters();
+      params.set('left',first!);
+      params.set('right',p.id);
+      params.set('skill',move!);
+      compare.href = pairURL({ ...(state ?? planState()),paid:paid.checked },params);
+      compare.textContent = '和' + people.find(item=>item.p.id===first)!.card.dataset.name + '对比 →';
+    }
     // Keep DOM and keyboard traversal in the same order as the visual list.
     if (ordered.some(({card},i)=>list.children[i]!==card)) list.append(...ordered.map(item=>item.card));
     title.hidden = !exact;

@@ -54,7 +54,7 @@ await browserTest(async open => {
     assert.equal(await back.getAttribute('href'),black);
     await page.locator('[data-roster] input[name=name]').fill('阿罗伊斯');
     await Promise.all([page.waitForURL(url => url.searchParams.get('name') === '阿罗伊斯'), page.locator('[data-roster] > form button').click()]);
-    await activate(page.locator('[data-member=alois] a'));
+    await activate(page.locator('[data-member=alois] h3 a'));
     await activate(page.locator('[data-back]'));
     assert(page.url().endsWith(black));
     await activate(academy.locator('.day-links a').filter({hasText:'个人习得'}));

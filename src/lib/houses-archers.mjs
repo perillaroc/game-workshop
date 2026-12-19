@@ -2,7 +2,7 @@ import { finalChapters, validChapter } from './houses.mjs';
 import { deployment, enlistment } from './houses-enlist.mjs';
 
 // A future chapter may be known without knowing the Black Eagles branch.
-function nextMission(state) {
+export function nextMission(state) {
   const { n, route } = state;
   if (!validChapter(state) || (route && n === finalChapters[route])) return null;
   if (n === 12 && !route) return null;

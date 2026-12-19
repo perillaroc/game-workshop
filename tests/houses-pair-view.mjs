@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { activate, browserTest, fits, houses } from './guide-browser.mjs';
+import { capture,views } from './houses-planner-utils.mjs';
+import { dossier } from '../src/lib/houses-compare.mjs';
+
+const guide=houses.guide;
+const {panels}=JSON.parse(readFileSync('src/data/houses-guide.json'));
+for (const p of panels.recruitment.profiles) {
+  const saved=JSON.parse(readFileSync('dist'+guide+'../records/'+p.id+'.json'));
+  assert.deepEqual(saved,JSON.parse(JSON.stringify(dossier(panels,p))));
+}
+await browserTest(async open=>{
+  for (const size of views) {
+    const page = await open(size);
+    const L = s=>page.locator(s);
+    const C = s=>L('#compare '+s);
+    const pair = C('[data-pair-results]');
+    const ready = async (n=2)=>{
+      await page.waitForFunction(n=>document.querySelectorAll('#compare [data-study]').length===n,n);
+      await fits(page);
+    };
+    const compare = async (params,n=2)=>{
+      await page.goto(guide+'characters/?'+params+'#compare');
+      await ready(n);
+    };
+    const urls=[];
+    page.on('request',r=>{if(r.url().includes('/records/')) urls.push(r.url().split('/').at(-1))});
+    await page.goto(guide+'golden-deer/leonie/?from=academy&house=gd&chapter=7#personal-skills');
+    await activate(L('#personal-skills [data-move="近距离连射"]'));
+    assert.deepEqual(urls,[]);
+    await activate(L('[data-learn=cyril] [data-compare-learner]'));
+    await ready();
+    assert.deepEqual(urls.sort(),['cyril.json','leonie.json']);
+    assert.match(await pair.innerText(),/可出击[\s\S]+不能上场[\s\S]+弓 A[\s\S]+弓 C\+/);
+    await capture(page,'连射对比','#compare');
+    const line = await C('[data-candidate=cyril] b').nth(1).boundingBox();
+    assert(line.y>0 && line.y+line.height<=size[1],JSON.stringify(line));
+    await activate(C('[data-edit-progress]'));
+    await C('[data-pick-chapter]').selectOption('8');
+    await Promise.all([page.waitForURL(u=>u.searchParams.get('chapter')==='8'),C('[data-pick-progress] button').click()]);
+    await ready();
+    assert.match(await pair.innerText(),/需已在队/);
+    await C('[data-candidate=leonie] select').first().selectOption('2');
+    await activate(C('[data-swap]'));
+    await page.waitForFunction(()=>document.querySelector('#compare [data-candidate]')?.dataset.candidate==='cyril');
+    await page.reload();
+    await ready();
+    assert.equal(await C('[data-candidate=leonie] select').first().inputValue(),'2');
+    await activate(C('[data-study]').first());
+    await activate(L('[data-compare-person]'));
+    await ready();
+    assert.equal(await C('[data-side=left]').inputValue(),'cyril');
+    await activate(pair.getByText('← 回到招式反查'));
+    assert.equal(new URL(page.url()).searchParams.get('learner'),'leonie');
+    assert.equal(await L('[data-learn]:visible').count(),2);
+    await compare('left=lysithea&right=linhardt&skill=传送&house=gd&chapter=8');
+    assert.match(await pair.innerText(),/信仰 B[\s\S]+信仰 A[\s\S]+远程圣疗/);
+    await capture(page,'传送对比','#compare');
+    await compare('left=hilda&right=claude&route=vw&chapter=14');
+    assert.match(await pair.innerText(),/指挥等级[\s\S]+§10.2/);
+    await compare('left=ashe&right=shamir&house=bl&chapter=12');
+    assert.match(await pair.innerText(),/留好弓和药/);
+    await activate(C('a[href$="#bow-pair"]'));
+    assert.match(await L('[data-advice-title]').innerText(),/留好弓/);
+    for (const [n,rule] of [[13,'不能上场'],[15,'不能上场'],[16,'战中到场']]) {
+      await compare('left=dedue&right=gilbert&route=am&chapter='+n);
+      assert.equal(await C('[data-candidate=dedue] [data-availability] b').innerText(),rule);
+    }
+    await compare('left=jeritza&right=hapi&route=cf&chapter=18');
+    assert.match(await pair.innerText(),/可出击[\s\S]*需要扩展票[\s\S]*本线终章/);
+    await compare('left=edelgard&right=bernadetta&chapter=11&house=be');
+    assert.equal(await C('[data-candidate=edelgard] select').count(),2);
+    assert.equal(await C('[data-candidate=bernadetta] select').count(),1);
+    assert.doesNotMatch(await pair.innerText(),/红花|银雪/);
+    await compare('left=petra&right=flayn&chapter=11&house=be&leftStage=2&rightStage=2');
+    assert.doesNotMatch(await pair.innerText(),/红花|银雪/);
+    await compare('left=anna&right=anna&house=be&chapter=11&dlc=1',1);
+    assert.match(await C('output').innerText(),/重新选择/);
+    await C('[data-side=right]').selectOption('jeritza');
+    await ready();
+    await activate(C('[data-clear-pair]'));
+    const params=new URL(page.url()).searchParams;
+    assert(!params.has('left')&&!params.has('right')&&params.get('chapter')==='11'&&params.get('dlc')==='1');
+    await compare('left=constructor&right=cyril',1);
+    assert.match(await C('output').innerText(),/链接失效/);
+    await page.goto(guide+'characters/');
+    await activate(L('#compare > summary'));
+    await C('[data-side=left]').selectOption('ashe');
+    await C('[data-side=right]').selectOption('shamir');
+    await ready();
+    assert.equal(await C('[data-availability]').count(),0);
+    await page.close();
+    console.log(size.join('×'),'对比 A～F、名册、交换与回程通过');
+  }
+  const narrow = await open([320,740],{colorScheme:'dark'});
+  const url = guide+'characters/?house=be&chapter=11&left=edelgard&right=constance&dlc=1#compare';
+  await narrow.route('**/records/constance.json',route=>route.abort(),{times:1});
+  await narrow.goto(url);
+  await activate(narrow.locator('#compare').getByRole('button',{name:'重试'}));
+  await narrow.locator('#compare [data-study]').last().waitFor();
+  await narrow.evaluate(()=>document.documentElement.style.setProperty('font-size','125%','important'));
+  const panels=narrow.locator('#compare [data-candidate=edelgard] select');
+  await panels.last().selectOption('2');
+  assert.equal(await narrow.locator('#compare [data-candidate=constance] select').last().inputValue(),'1');
+  await narrow.reload();
+  assert.equal(await panels.last().inputValue(),'2');
+  await narrow.evaluate(()=>document.documentElement.style.setProperty('font-size','125%','important'));
+  await capture(narrow,'双分支深色大字','#compare');
+  await narrow.close();
+  const plain=await open([375,812],{javaScriptEnabled:false});
+  await plain.goto(url);
+  assert.equal(await plain.locator('[data-member]').count(),40);
+  assert.match(await plain.locator('#compare').innerText(),/互动对比需要启用脚本/);
+  await plain.close();
+  console.log('分支独立、320 深色大字、加载重试与无脚本名册通过');
+});

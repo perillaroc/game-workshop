@@ -39,6 +39,7 @@ const profiles = school!.recruitment.profiles.map(({id,paid,windows,fixed,side})
       <h3><a data-related href={p.url}>{p.name}</a><small data-origin hidden>当前人物</small></h3>
       <span data-field hidden></span>
       <SkillList actor={p} />
+      <a hidden data-compare-learner></a>
     </article>)}
   </div>
   <details><summary>个人习得表的范围和使用条件</summary><p>{scope}</p></details>

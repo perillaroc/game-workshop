@@ -1,0 +1,29 @@
+.sl-markdown-content .guide-reader.houses {
+  & .pair-picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  & .compare-plan label { display:grid; gap:.18rem; min-width:0; color:var(--manual-muted); font-size:.88rem; }
+  & .compare-plan select { text-overflow:ellipsis; }
+  & .pair-options { display:flex; gap:.6rem; flex-wrap:wrap; }
+  & .pair-options button { flex:1 0 auto; font-size:.92rem; justify-content:center; padding:.28rem .62rem; }
+  & .pair-options :disabled { opacity:.6; cursor:default; }
+  & [data-pair-status]:empty, & [data-pair-results]:empty { display:none; }
+  & [data-pair-results] { display:grid; grid-template-columns:minmax(0,1fr); gap:.6rem; }
+  & [data-pair-results] .compare-row { padding:.6rem 0 0; }
+  & [data-candidate] > div { min-width:0; }
+  & [data-candidate] > div p { margin:.22rem 0; }
+  & .compare-plan .compare-cells [data-candidate]:only-child { grid-column:1 / -1; }
+  & .compare-plan .compare-cells [data-candidate] strong { font-size:.96rem; }
+  & [data-availability=out] b { color:var(--tool-warn); }
+  & [data-availability=ready] b { color:var(--tool-ok); }
+  & .compare-plan .compare-cells details { padding:0; border:0; background:none; }
+  & [data-pair-results] a { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.95rem; }
+  & .pair-skills { display:flex; flex-wrap:wrap; gap:0 .75rem; }
+  & [data-pair-results] th, & [data-pair-results] td { white-space:normal; font-variant-numeric:tabular-nums; }
+  @container plan (width < 31rem) {
+    & .compare-plan .compare-cells > [data-candidate] { grid-template-columns: minmax(0,1fr); gap:.1rem; }
+    & .compare-plan .compare-cells > [data-candidate] [data-availability] { display:flex; gap:.1rem .6rem; align-items:baseline; flex-wrap:wrap; }
+    & .compare-plan .compare-cells > [data-candidate] [data-availability] p { margin:0; }
+  }
+  @container plan (width < 16rem) {
+    & .pair-picks { grid-template-columns:minmax(0,1fr); }
+  }
+}

@@ -122,6 +122,9 @@
   & .comparison .slots { margin:0; }
   & .comparison .slots a { padding:0; border:0; background:none; color:var(--ink); text-decoration:none; }
   & .comparison .note { grid-column:1 / -1; }
+  & .comparison [data-compare-learner] {
+    grid-column:1 / -1; font-size:.9rem; display:flex; align-items:center; min-height:2.75rem;
+  }
   @container learn (width >= 32rem) {
     & .comparison [data-learn] { grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) auto; gap:.6rem; }
     & .comparison [data-category] { grid-column:2; grid-row:1; }
