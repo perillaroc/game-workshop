@@ -2,7 +2,7 @@ import { comparePeople, pairSelection } from './houses-compare.mjs';
 import { chapterName, finalChapters, validChapter } from './houses.mjs';
 import { bindProgress } from './houses-picker';
 import { guide, type RecruitProfile } from './houses-reader';
-import { disclosure, link, lookup, lookupKeys, node, pairKeys, pickParams, roster, toolURL } from './houses-tools';
+import { disclosure, link, lookup, lookupKeys, node, pairKeys, pickParams, roleKeys, roster, toolURL } from './houses-tools';
 
 type Profile = Pick<RecruitProfile,'id'|'name'|'url'|'paid'|'windows'|'side'|'fixed'>;
 interface Fighter extends Profile {
@@ -126,6 +126,7 @@ export function setupCompare(root:HTMLElement) {
     swap.disabled = !chosen.length;
     clear.disabled = !chosen.length && !params.size && !invalid;
     results.replaceChildren();
+    if (params.has('job')) results.append(link('← 返回同岗位推荐',toolURL(roster+'#roles',state,pickParams(params,roleKeys))));
     if (!initial) update();
     const warning = invalid ? '人选重复或链接失效，请重新选择。' : '';
     status.textContent = warning || (chosen.length ? '正在读取培养资料…' : '选两个人，按同一章比较出击与培养。');

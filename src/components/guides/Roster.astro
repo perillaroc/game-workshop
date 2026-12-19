@@ -1,6 +1,7 @@
 ---
 import ArcherPair from './ArcherPair.astro';
 import Compare from './Compare.astro';
+import RolePicker from './RolePicker.astro';
 interface Row { id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
 interface Props { data: { rows:Row[]; routes:[string,string][] } }
 const { rows, routes } = Astro.props.data;
@@ -19,6 +20,7 @@ const { rows, routes } = Astro.props.data;
   </form>
   <output data-hits aria-live="polite"></output>
   <Compare />
+  <RolePicker />
   <ArcherPair />
   <div class="pair">
     {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>

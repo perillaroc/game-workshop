@@ -1,0 +1,30 @@
+---
+import { roles } from '../../lib/houses-roles.mjs';
+import { guide } from '../../lib/houses-reader';
+import ProgressPicker from './ProgressPicker.astro';
+---
+<details class="tool-drawer" id="roles">
+  <summary>同岗位推荐 · 按队伍缺口选人</summary>
+  <noscript><a href={guide + 'summary/topics/#topics'}>按岗位查手册 §10 的阵容取舍</a></noscript>
+  <template>
+    <section class="planner role-plan" aria-label="同岗位推荐">
+      <ProgressPicker />
+      <div class="tool-fields">
+        <label>想补哪个位置？
+          <select data-job>{Object.entries(roles).map(([key,[name]])=><option value={key}>{name}</option>)}</select>
+        </label>
+        <label>要做什么？
+          <select data-facet></select>
+        </label>
+      </div>
+      <div class="decision" data-role-intro></div>
+      <div class="tool-actions" data-shortlist aria-live="polite"></div>
+      <div data-role-results><p>正在读取岗位建议…</p></div>
+    </section>
+  </template>
+</details>
+<script>
+  import { mountDrawer } from '../../lib/houses-tools';
+  import { setupRoles } from '../../lib/houses-role-view';
+  for (const box of document.querySelectorAll<HTMLDetailsElement>('#roles')) mountDrawer(box,setupRoles);
+</script>

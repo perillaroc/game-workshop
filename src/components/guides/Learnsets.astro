@@ -10,6 +10,7 @@ const profiles = school!.recruitment.profiles.map(({id,paid,windows,fixed,side})
 ---
 <section class="folio" id="skill-match" data-lookup data-rosters={JSON.stringify(profiles)}>
   <a hidden class="back" data-back></a>
+  <a hidden data-role-return>← 返回同岗位推荐</a>
   <form action="#skill-match">
     <details class="lookup-search" open>
       <summary>查询人物、战技或魔法</summary>

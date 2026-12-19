@@ -1,6 +1,6 @@
 import { deployment, skillRanks } from './houses-enlist.mjs';
 import { bindProgress, planState } from './houses-picker';
-import { pairURL } from './houses-tools';
+import { pairURL, pickParams, roleKeys, roster, toolURL } from './houses-tools';
 import { fromChapter, keepChapter, updateLinks, type RecruitProfile } from './houses-reader';
 
 type Profile = Pick<RecruitProfile,'id'|'fixed'|'paid'|'side'|'windows'>;
@@ -46,7 +46,7 @@ export function setupLearnsets(root:HTMLElement) {
   available.checked = !!state && q.get('available') === '1';
   const learner = () => search.value === q.get('skill') ? q.get('learner') : null;
   const filters = () => {
-    const params = new URLSearchParams();
+    const params = pickParams(q,roleKeys);
     if (search.value) params.set('skill',search.value);
     if (category.value) params.set('category',category.value);
     if (available.checked) params.set('available','1');
@@ -65,6 +65,11 @@ export function setupLearnsets(root:HTMLElement) {
   });
 
   function syncLinks(initial = false) {
+    if (q.has('job')) {
+      const back = root.querySelector<HTMLAnchorElement>('[data-role-return]')!;
+      back.hidden = false;
+      back.href = toolURL(roster+'#roles',{ ...(state ?? planState()), paid:paid.checked },pickParams(q,roleKeys));
+    }
     // Keep the chapter and expansion setting when switching skill or opening
     // a learner. The same check drives the two archers and the character page.
     if (state) {

@@ -1,4 +1,22 @@
 .sl-markdown-content .guide-reader.houses {
+  & .role-plan .tool-fields { margin:0; }
+  & .role-plan .decision a { font-size:.91rem; }
+  & [data-shortlist] {
+    position:sticky; top:calc(var(--sl-nav-height,4rem) + var(--sl-mobile-toc-height,0rem));
+    z-index:2; background:var(--manual-surface); border-block:1px solid var(--edge);
+    font-size:.94rem; padding-block:.2rem; min-height:2.85rem;
+  }
+  & [data-role-results], & .role-cards { display:grid; gap:.8rem; grid-template-columns:minmax(0,1fr); }
+  & [data-role-results] h3 { font-size:1.07rem; margin-bottom:.35rem; }
+  & .role-cards article { display:flex; flex-direction:column; padding:.7rem .8rem .12rem; min-width:0; }
+  & .role-cards article p { font-size:.94rem; margin:.28rem 0; }
+  & .role-cards .role-field { color:var(--manual-muted); }
+  & .role-cards .tool-actions { margin-top:auto; }
+  & .role-cards button:disabled { opacity:.55; cursor:default; }
+  & .role-cards article:has([aria-pressed=true]) { border-color:var(--manual-copper); background:var(--manual-tint); }
+  & [data-role-group=out] { padding:.25rem .4rem; }
+  @container plan (width >= 37rem) { & .role-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @container plan (width < 18rem) { & [data-shortlist] { position:static; } }
   & .pair-picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
   & .compare-plan label { display:grid; gap:.18rem; min-width:0; color:var(--manual-muted); font-size:.88rem; }
   & .compare-plan select { text-overflow:ellipsis; }

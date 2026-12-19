@@ -21,6 +21,7 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
   <small>{group}　/　培养与出击</small>
   {profile && <RecruitTool profiles={[profile]} person guide={guide} />}
   <a data-compare-person href={guide + 'characters/?left=' + id + '#compare'}>选择另一人对比 →</a>
+  <a data-role-return hidden>← 返回同岗位推荐</a>
   {['ashe','shamir'].includes(id) && <a data-related class="bow-link" href={guide + 'characters/#bow-pair'}>只留一个弓手位 · 对比亚修与萨米亚 →</a>}
   {dedue && <a data-moon data-related hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
   <details>
@@ -74,7 +75,7 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
   import { fromChapter } from '../../lib/houses-reader';
   import { validChapter, wars } from '../../lib/houses.mjs';
   import { planState } from '../../lib/houses-picker';
-  import { pairURL } from '../../lib/houses-tools';
+  import { pairURL, pickParams, roleKeys, roster, toolURL } from '../../lib/houses-tools';
   for (const panel of document.querySelectorAll<HTMLElement>('[data-officer]')) {
     const state = fromChapter(panel);
     if (state && state.n !== null && state.n > 12) {
@@ -99,6 +100,11 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
     const returning = ['left','right'].some(key => params.get(key) === panel.dataset.officer);
     if (returning) toPair.textContent = '← 返回人物对比';
     toPair.href = pairURL(context,returning ? params : new URLSearchParams({ left:panel.dataset.officer! }));
+    if (params.has('job')) {
+      const roles = panel.querySelector<HTMLAnchorElement>('[data-role-return]')!;
+      roles.hidden = false;
+      roles.href = toolURL(roster + '#roles',context,pickParams(params,roleKeys));
+    }
     const initial = params.get('stage') ?? (exact ? exact.dataset.training : '') ?? '';
     const render = () => {
       for (const el of stages) el.hidden = !!training.value && el.dataset.training !== training.value;
