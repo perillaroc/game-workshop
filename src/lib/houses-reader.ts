@@ -1,6 +1,12 @@
 import { chapterBack, chapterQuery, progress, validChapter } from './houses.mjs';
 
 export type Progress = ReturnType<typeof progress>;
+export interface RecruitProfile {
+  id:string; name:string; url:string; line:number; school:string; paid:boolean;
+  windows:Record<string,{kind:string;first?:number;last?:number;recall?:number;persuade?:number;auto?:number;leave?:number;conditional?:boolean;reinforcement?:boolean}>;
+  fixed:Record<string,string>; attribute:string; subject:string; side:number; female:boolean; inheritedB:boolean;
+  limits:{grade:string;need:number;rank:string}[];
+}
 export interface CalendarItem {
   id:string; line:number; title:string; category:string; kind:string; group:string; paid:boolean;
   actors:string; related:string; period:string; action:string; result:string; roles?:string; story?:string; silver?:string;

@@ -2,6 +2,7 @@ import { pageModel, snapshot } from './pages.mjs';
 import { people } from './roster.mjs';
 import { ordersPage } from './orders.mjs';
 import { recruitmentPage } from './calendar.mjs';
+import { recruitmentProfiles } from './recruits.mjs';
 import { learnsets, learnsetsPage } from './learnsets.mjs';
 import { personPages } from './person.mjs';
 import { war } from './academy.mjs';
@@ -49,7 +50,10 @@ export function housesSnapshot(book) {
   const roster = rows.map(({ id, name, group, paid, url, direction, recruit }) => ({
     id, name, group, paid, url, direction, states: recruit.cells.slice(1, 5), note: brief(recruit.cells[5]),
   }));
-  return snapshot(book, [houseOrders(book, rows), recruitmentPage(book, rows), learnsetsPage(book, skills),
+  const orders = houseOrders(book, rows);
+  const enlist = recruitmentPage(book, rows);
+  enlist.data.profiles = recruitmentProfiles(book, rows, orders.data.routes);
+  return snapshot(book, [orders, enlist, learnsetsPage(book, skills),
     pageModel(book, 'characters', 'Roster', '人物名册', { rows:roster, routes:Object.entries(war) }),
     ...personPages(book, rows, skills, dedueFacts(book))]);
 }

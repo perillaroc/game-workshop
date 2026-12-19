@@ -1,0 +1,94 @@
+---
+import ProgressPicker from './ProgressPicker.astro';
+import { school } from '../../lib/field-guides';
+import { guide } from '../../lib/houses-reader';
+
+const profiles = ['ashe','shamir'].map(id=>school!.recruitment.profiles.find(p=>p.id === id)!);
+const criteria = [
+  ['now','本章主线'],
+  ['power','现在的战力','用曲射远程削血，开锁不必带钥匙。弓 C+ 学狙击，距离更远，先看命中。','以狙击手加入，自带射程加成。铁弓＋普攻或用强弓收尾，主动击破后短时提升属性。'],
+  ['cost','精通代价','先练弓 A 考狙击手，再积累职业经验。已接近弓箭手精通时可先拿命中＋20。','省下狙击手考试，仍要精通才能用猎箭齐发。回弓箭手补命中＋20 会占用出击机会。'],
+  ['next','下一战'],
+  ['equipment','装备交接'],
+];
+---
+<details class="tool-drawer" id="bow-pair">
+  <summary>弓手对比 · 亚修与萨米亚</summary>
+  <section class="planner archer-pair" data-archers data-pair={JSON.stringify(profiles)}>
+    <ProgressPicker />
+    <div class="decision" data-judgement>
+      <h3 data-advice-title>同一张图，谁更适合这个弓手位？</h3>
+      <p data-advice-note></p>
+    </div>
+    <nav class="archer-head" aria-label="查两人的培养与招募">
+      {profiles.map(p=><a data-related href={p.url}>{p.name} · 查培养 →</a>)}
+    </nav>
+    {criteria.map(([key,title,...copy])=><section data-criterion={key} class="compare-row">
+      <h3>{title}</h3>
+      <div class="compare-cells">
+        {profiles.map((p,i)=><div data-archer={p.id}>
+          <strong>{p.name}</strong>
+          <p>{copy[i]}</p>
+        </div>)}
+      </div>
+      {key === 'power' && <details class="forecast">
+        <summary>用同一目标的战斗预报试算</summary>
+        <p class="hint">按游戏中的单击伤害和攻击次数比较。只算普通命中，不计必杀与额外效果。实际出击前先确认两人都已在队。</p>
+        <label class="hp">敌人剩余体力<input data-hp type="text" inputmode="numeric" maxlength="3" placeholder="体力" /></label>
+        {profiles.map(p=><fieldset data-forecast={p.id}>
+          <legend>{p.name}</legend>
+          <div class="tool-fields">
+            <label>每击伤害<input data-damage type="text" inputmode="numeric" maxlength="3" /></label>
+            <label>攻击次数<select data-strikes>{[1,2,3,4].map(n=><option value={n}>× {n}</option>)}</select></label>
+            <label>命中 %<input data-hit type="text" inputmode="numeric" maxlength="3" /></label>
+          </div>
+          <output aria-live="polite"></output>
+        </fieldset>)}
+      </details>}
+    </section>)}
+    <p class="hint">猎箭齐发是狙击手的职业战技。转弓骑士后不可用，普通攻击能否追击要另看速度。</p>
+    <nav class="tool-actions" aria-label="继续比较">
+      <a href={guide + 'summary/topics/#archers'}>手册 §10.3 · 弓手取舍</a>
+      <a data-related href={guide + 'reference/learnsets/?skill=近距离连射'}>谁能学近距离连射 →</a>
+    </nav>
+  </section>
+</details>
+
+<script>
+  import { archers, forecast } from '../../lib/houses-archers.mjs';
+  import { bindProgress } from '../../lib/houses-picker';
+  import { chapterName, validChapter } from '../../lib/houses.mjs';
+  import { setChapterLink, type RecruitProfile } from '../../lib/houses-reader';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-archers]')) {
+    const state = bindProgress(root,'bow-pair');
+    const profiles:RecruitProfile[] = JSON.parse(root.dataset.pair!);
+    const {pair,title,note} = archers(profiles,state);
+    root.querySelector('[data-advice-title]')!.textContent = title;
+    root.querySelector('[data-advice-note]')!.textContent = note;
+    if (validChapter(state)) {
+      for (const link of root.querySelectorAll<HTMLAnchorElement>('a[data-related]')) setChapterLink(link,state);
+    }
+    const box = root.querySelector<HTMLDetailsElement>('.forecast')!;
+    box.hidden = !pair.some((item:{enabled:boolean})=>item.enabled);
+    const hp = box.querySelector<HTMLInputElement>('[data-hp]')!;
+    const estimates: (()=>void)[] = [];
+    for (const row of pair) {
+      function show(key:string,value:string) {
+        root.querySelector('[data-criterion=' + key + '] [data-archer=' + row.id + '] p')!.textContent = value;
+      }
+      show('now',row.current.title + ' · ' + row.gate);
+      show('next',row.later ? chapterName((state.n ?? 0)+1) + ' · ' + row.later.title + '。' + row.later.note
+        : state.route && validChapter(state) ? '已到本线终章。' : '选定学级、章节与走向后核对。');
+      show('equipment',row.equipment);
+      const group = box.querySelector<HTMLFieldSetElement>('[data-forecast=' + row.id + ']')!;
+      group.disabled = !row.enabled;
+      group.hidden = !row.enabled;
+      const get = (key:string) => group.querySelector<HTMLInputElement | HTMLSelectElement>('[data-' + key + ']')!.value;
+      estimates.push(()=>{ group.querySelector('output')!.textContent = forecast(hp.value,get('damage'),get('strikes'),get('hit')); });
+    }
+    const update = () => estimates.forEach(fn=>fn());
+    box.oninput = update;
+    update();
+    if (location.hash === '#bow-pair') root.closest('details')!.open = true;
+  }
+</script>

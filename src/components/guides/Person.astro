@@ -2,6 +2,8 @@
 import type { ComponentProps } from 'astro/types';
 import type { dedueFacts } from '../../../scripts/guides/houses.mjs';
 import SkillList from './SkillList.astro';
+import RecruitTool from './RecruitTool.astro';
+import { school as handbook } from '../../lib/field-guides';
 
 interface Props { data:{
   id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
@@ -12,28 +14,38 @@ interface Props { data:{
   dedue:ReturnType<typeof dedueFacts> | null;
 } }
 const { id, group, mode, school, guide, states, lessons, status, exception, trait, notes, train, stats, learned, dedue, links } = Astro.props.data;
+const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
 ---
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <a hidden class="back" data-back></a>
   <small>{group}　/　培养与出击</small>
-  {states.map(s => <p hidden data-route-state={s.route} data-available={s.value !== '—' ? 'yes' : 'no'} class="note">{s.label} · {s.value}　{exception}
-    {dedue && s.route === 'am' && <a data-moon data-related hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
-  </p>)}
+  {profile && <RecruitTool profiles={[profile]} person guide={guide} />}
+  {['ashe','shamir'].includes(id) && <a data-related class="bow-link" href={guide + 'characters/#bow-pair'}>只留一个弓手位 · 对比亚修与萨米亚 →</a>}
+  {dedue && <a data-moon data-related hidden href={dedue.anchors.gilbert}>查看替补吉尔伯特 →</a>}
   <details>
     <summary>{dedue ? '查看归队与外传条件' : '入队与路线去留'}（含剧情）</summary>
+    {states.map(s => <p hidden data-route-state={s.route} data-available={s.value !== '—' ? 'yes' : 'no'} class="note">{s.label} · {s.value}　</p>)}
     <p>{status}</p><p>{exception}</p>
     {dedue && <p data-line={dedue.event.line}>{dedue.event.cells[0]} · {dedue.event.cells[1]} <a data-related href={dedue.anchors.events}>外传日历</a></p>}
     <p><a data-related href={guide + 'reference/recruitment/?person=' + encodeURIComponent(Astro.props.data.name) + '#recruit'}>四线招募与支援折算 →</a></p>
     {links.length > 0 && <nav class="choices" aria-label="相关章节">{links.map(l => <a data-related href={l.url}>{l.label}</a>)}</nav>}
   </details>
   <p>{trait}</p>
-  <h2>{mode === 'paths' ? '按培养目标对照' : mode === 'pair' ? '按存档看训练和成型配置' : '训练安排'}</h2>
+  <div class="training-plan" id="training-goal">
+    <h2>{mode === 'paths' ? '按培养目标对照' : mode === 'pair' ? '按存档看训练和成型配置' : '下一步练什么'}</h2>
+    <label>按实际{mode === 'pair' ? '目标' : '进度'}查看
+      <select data-training-stage>
+        <option value="">全部{mode === 'pair' ? '方案' : '阶段'}</option>
+        {train.rows.map(([label],i) => <option value={i+1}>{label}</option>)}
+      </select>
+    </label>
+  </div>
   {mode === 'paths' && <div class="choices" data-branches>
     {train.header.slice(1).map((label,i) => <button data-goal={i + 1}>{label}</button>)}
     <button data-goal="all" aria-pressed="true">对照</button>
   </div>}
   <div data-line={train.line} class="folio">
-    {train.rows.map(([label, ...cells]) => <article>
+    {train.rows.map(([label, ...cells],i) => <article data-training={i+1} data-stage-label={label}>
       <h3>{label}</h3>
       <div class:list={{ pair: mode === 'paths' }}>
         {cells.map((cell,i) => <div data-column={i + 1}>{cells.length > 1 && <small>{train.header[i + 1]}</small>}<p>{cell}</p></div>)}
@@ -41,9 +53,10 @@ const { id, group, mode, school, guide, states, lessons, status, exception, trai
     </article>)}
   </div>
   {notes.map(n => <p>{n}</p>)}
-  <article data-line={learned.line}>
+  <article data-line={learned.line} id="personal-skills">
     <h3>个人习得</h3>
-    <SkillList actor={learned} />
+    <p>点招式查看其他习得者、所需等级和本章出击条件。</p>
+    <SkillList actor={learned} learner={id} />
     {dedue && <p><a href={lessons[1].href}>复仇与治疗时机 →</a></p>}
     <p><a data-related href={learned.source}>手册 §12 · 同组完整习得表</a></p>
   </article>
@@ -58,12 +71,44 @@ const { id, group, mode, school, guide, states, lessons, status, exception, trai
 </section>
 <script>
   import { fromChapter } from '../../lib/houses-reader';
+  import { validChapter, wars } from '../../lib/houses.mjs';
+  import { planState } from '../../lib/houses-picker';
   for (const panel of document.querySelectorAll<HTMLElement>('[data-officer]')) {
     const state = fromChapter(panel);
     if (state && state.n !== null && state.n > 12) {
       panel.querySelector<HTMLElement>('[data-route-state="' + state.route + '"]')!.hidden = false;
       if (panel.dataset.officer === 'dedue' && state.n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
     }
+    const training = panel.querySelector<HTMLSelectElement>('[data-training-stage]')!;
+    const stages = [...panel.querySelectorAll<HTMLElement>('[data-training]')];
+    // Only select stages named in the manuscript. Never infer a level, a
+    // late recruitment, or a build from the reader's chapter.
+    const context = state ?? planState();
+    const exact = validChapter(context) && stages.find(el => {
+      const { n, route } = context;
+      const label = el.dataset.stageLabel!;
+      if (label.match(/^第 (\d+) 章(?:整备)?$/)?.[1] === String(n)) return true;
+      if (n === null || n < 13) return false;
+      const line = wars[route as keyof typeof wars];
+      return label === '战争篇' || label === line || label === line + '战争篇';
+    });
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('stage') ?? (exact ? exact.dataset.training : '') ?? '';
+    const render = () => {
+      for (const el of stages) el.hidden = !!training.value && el.dataset.training !== training.value;
+      const label = training.value && training.selectedOptions[0]?.textContent;
+      for (const link of panel.querySelectorAll('a[href="#training-goal"]')) {
+        link.textContent = (label && label.length <= 10 ? label + '培养' : '培养目标') + ' ↓';
+      }
+    };
+    training.value = Array.from(training.options).some(opt=>opt.value===initial) ? initial : '';
+    training.onchange = () => {
+      render();
+      const url = new URL(location.href);
+      url.searchParams.set('stage',training.value);
+      history.replaceState(history.state,'',url);
+    };
+    render();
     const goals = panel.querySelectorAll<HTMLButtonElement>('[data-goal]');
     for (const button of goals) button.onclick = () => {
       for (const option of goals) option.setAttribute('aria-pressed', String(option === button));

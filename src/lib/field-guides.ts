@@ -14,7 +14,7 @@ interface SkyHub {
 interface HousesPanels {
   routes: { academy: { groups: { id:string; name:string; team:string[]; duty:string; next:string }[] } };
   characters: { rows:{ name:string; url:string; paid:boolean }[] };
-  recruitment: { calendar:import('./houses-reader').CalendarItem[] };
+  recruitment: { calendar:import('./houses-reader').CalendarItem[]; profiles:import('./houses-reader').RecruitProfile[] };
   learnsets: { people:{ groups:{ skills:{ name:string; english:string }[] }[] }[] };
 }
 // These server-only imports are optional so either game can return to its handwritten directory.
@@ -44,6 +44,8 @@ export function shortcuts(edition: Edition, path = ''): [string, string][] {
     ['学院日历', 'summary/teams/#academy'], ['人物名册', 'characters/'],
     ['红花出击', 'summary/teams/?chapter=13#cf'], ['银雪出击', 'summary/teams/?chapter=13#ss'],
     ['苍月出击', 'summary/teams/?chapter=13#am'], ['翠风出击', 'summary/teams/?chapter=13#vw'],
+    ['招募条件试算', 'reference/recruitment/#trial'],
+    ['弓手对比', 'characters/#bow-pair'],
     ['手册 §11　招募与外传', 'reference/recruitment/'], ['手册 §12　个人习得', 'reference/learnsets/'],
   ];
 }

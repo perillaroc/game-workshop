@@ -1,0 +1,33 @@
+---
+import { schools, wars, chapterName } from '../../lib/houses.mjs';
+import '../../styles/houses-tools.css';
+interface Props { separatePass?:boolean }
+---
+<section class="progress-picker" data-progress-picker>
+  <div class="tool-heading">
+    <strong data-progress-label>按进度查</strong>
+    <button type="button" data-edit-progress aria-expanded="false">改进度</button>
+  </div>
+  <form class="tool-fields" data-pick-progress hidden>
+    <label>游戏章节
+      <select data-pick-chapter required>
+        <option value="">选择章节</option>
+        {Array.from({ length:23 }, (_,n) => <option value={n}>{chapterName(n)}</option>)}
+      </select>
+    </label>
+    <label>学级
+      <select data-pick-house>
+        <option value="">选择学级</option>
+        {Object.entries(schools).map(([id,label]) => <option value={id}>{label}</option>)}
+      </select>
+    </label>
+    <label hidden>路线
+      <select data-pick-route>
+        <option value="">选择路线</option>
+        {Object.entries(wars).map(([id,label]) => <option value={id}>{label}</option>)}
+      </select>
+    </label>
+    {!Astro.props.separatePass && <label class="tool-check"><input data-pick-paid type="checkbox"/>含扩展票</label>}
+    <button type="submit" class="tool-primary">应用进度</button>
+  </form>
+</section>

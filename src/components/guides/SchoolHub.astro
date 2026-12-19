@@ -43,11 +43,13 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         <a data-term={e.title + ' ' + e.actors} data-date={dateData(e)}
           href={guide + 'reference/recruitment/?person=' + encodeURIComponent(e.title) + '#events'}>{e.title}</a>)}</nav>
       <nav aria-label="招式结果"><h3>战技与魔法</h3>{[...skills].map(([name,en]) =>
-        <a data-term={name + ' ' + en} href={guide + 'reference/learnsets/?skill=' + encodeURIComponent(name)}>{name}</a>)}</nav>
+        <a data-move-result data-term={name + ' ' + en} href={guide + 'reference/learnsets/?skill=' + encodeURIComponent(name) + '#skill-match'}>{name}</a>)}</nav>
     </div>
     <nav class="indexes" aria-label="随手查">
       <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
       <a href={guide + 'reference/recruitment/#events'}>招募与外传 <span>手册 §11 →</span></a>
+      <a data-hub-tool href={guide + 'reference/recruitment/#trial'}>招募条件试算 <span>查差额 →</span></a>
+      <a data-hub-tool href={guide + 'characters/#bow-pair'}>弓手对比 <span>亚修与萨米亚 →</span></a>
       <a href={guide + 'reference/learnsets/'}>战技与魔法 <span>手册 §12 →</span></a>
       <a href={guide + 'reference/scenarios/'}>存档走读 <span>手册 §14 →</span></a>
     </nav>
@@ -124,10 +126,14 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       const term = input.value.toLowerCase().trim();
       const all = quick.querySelector<HTMLInputElement>('[name=scope]')!.checked;
       const paid = quick.querySelector<HTMLInputElement>('[name=dlc]')!.checked;
-      results.hidden = toggles.hidden = !term;
-      if (!term) return;
       const state = progress(new URLSearchParams({ house:house.value, chapter:academy.querySelector<HTMLSelectElement>('[name=chapter]')!.value,
         route:academy.querySelector<HTMLSelectElement>('[name=route]')!.value, dlc:paid ? '1' : '' }));
+      for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-hub-tool]')) {
+        if (house.value) setChapterLink(link,state);
+        else if (link.dataset.originalLink) link.href = link.dataset.originalLink;
+      }
+      results.hidden = toggles.hidden = !term;
+      if (!term) return;
       let total = 0;
       for (const section of results.querySelectorAll('nav')) {
         let count = 0;
@@ -139,6 +145,10 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
           const url = new URL(a.dataset.originalLink ??= a.href);
           if (house.value) setChapterLink(a, state);
           else a.href = url.href;
+          if (!house.value && a.hasAttribute('data-move-result')) {
+            url.searchParams.set('dlc', paid ? '1' : '0');
+            a.href = url.href;
+          }
           if (date) {
             const q = new URLSearchParams(a.search);
             if (all) q.set('scope','all');

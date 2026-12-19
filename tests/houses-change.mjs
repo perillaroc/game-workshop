@@ -11,7 +11,8 @@ try {
   const source = read(locations('houses').source);
   const marker = '复仇【仅杜笃核对】';
   const changed = source.replace(/^(\| \[杜笃\]\(#dedue\) \| 枪 C\+ )复仇/m, '$1' + marker)
-    .replace('| 第 7～11 章 | 希尔凡在队且存活即可打', '| 第 8～11 章 | 【日历试改】希尔凡在队且存活即可打');
+    .replace('| 第 7～11 章 | 希尔凡在队且存活即可打', '| 第 8～11 章 | 【日历试改】希尔凡在队且存活即可打')
+    .replace('主角基础等级要求为 15，支援可降低门槛','主角基础等级要求为 20，支援可降低门槛');
   assert.equal(changed.split(marker).length, 2);
   assert.equal(changed.split('【日历试改】').length, 2);
   const file = path.join(base, 'houses-copy.md');
@@ -23,6 +24,11 @@ try {
   const site = locations('houses', base);
   const html = route => load(read(path.join(site.dist, 'guide', route, 'index.html')));
   const lookup = html('reference/learnsets');
+  for (const route of ['church/alois','reference/recruitment']) {
+    const $ = html(route);
+    const alois = JSON.parse($('[data-advisor]').attr('data-profiles')).find(p=>p.id==='alois');
+    assert.deepEqual(alois.limits.map(l=>l.need),[20,16,12,8,4,0],route);
+  }
   for (const [route, selector] of [['summary/teams','[data-battle-id]'], ['reference/recruitment','[data-event]']]) {
     const $ = html(route);
     const changedRow = $(selector).filter((_,el) => $(el).text().includes('【日历试改】'));
@@ -33,11 +39,14 @@ try {
   for (const route of ['blue-lions/dedue','black-eagles/bernadetta','church/cyril']) {
     const id = route.split('/')[1];
     const page = html(route);
+    const move = page('[data-officer] [data-skill]').filter((_,el)=>page(el).text().includes('复仇'));
+    const href = new URL(move.attr('href'),'http://localhost');
+    assert.equal(href.searchParams.get('skill'),id==='dedue' ? marker : '复仇');
     for (const text of [lookup('[data-learn="' + id + '"]').text(), page('[data-officer] [data-category]').text()]) {
       assert(text.includes('复仇'), route);
       assert.equal(text.includes(marker), id === 'dedue', route);
     }
   }
   assert.equal(read(locations('houses').source), source);
-  console.log('临时改稿同步更新两页的希尔凡窗口与说明。杜笃习得试改未影响另外两人。');
+  console.log('临时改稿同步更新希尔凡窗口、阿罗伊斯六档招募试算及杜笃复仇反查，未影响其他习得者。');
 } finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }

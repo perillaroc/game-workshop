@@ -1,13 +1,15 @@
 ---
-import { dateData, type CalendarItem } from '../../lib/houses-reader';
+import { dateData, type CalendarItem, type RecruitProfile } from '../../lib/houses-reader';
+import RecruitTool from './RecruitTool.astro';
 import { schools } from '../../lib/houses.mjs';
 import '../../styles/houses-reader.css';
 interface Props { data: {
   rows:{id:string; name:string; url:string; line:number; exception:string; states:{route:string;label:string;value:string}[]}[];
-  war:Record<string,string>; support:{header:string[];rows:{cells:string[]}[]};
+  profiles:RecruitProfile[]; war:Record<string,string>; support:{header:string[];rows:{cells:string[]}[]};
   calendar:CalendarItem[]; extra:{line:number;text:string}[]; rule:string; guide:string;
 } }
-const { rows, war, calendar, support, extra, guide } = Astro.props.data;
+const { rows, war, calendar, support, extra, guide, profiles } = Astro.props.data;
+const paid = new Set(profiles.filter(p=>p.paid).map(p=>p.id));
 ---
 <section class="folio" data-recruitment data-focus="events">
   <section class="folio" data-focus="recruit">
@@ -34,11 +36,15 @@ const { rows, war, calendar, support, extra, guide } = Astro.props.data;
       <label class="dlc"><input name="dlc" type="checkbox" value="1"/>含扩展票</label>
       <label class="dlc"><input type="checkbox" name="scope" value="all"/>查全部路线</label>
       <div class="choices">
-        <button>查外传</button><button formaction="#recruit">查人物</button><a data-clear href="?">清除</a>
+        <button>查外传</button><button formaction="#recruit">查人物</button><button formaction="#trial">试算招募</button><a data-clear href="?">清除</a>
       </div>
     </form>
     <output data-people-count aria-live="polite"></output>
   </section>
+  <details id="trial" class="tool-drawer">
+    <summary>招募条件试算</summary>
+    <RecruitTool profiles={profiles} guide={guide} />
+  </details>
   <details data-event-list>
     <summary>外传与期限 <span data-calendar-count></span></summary>
     <p data-dates-help class="note">满足人员、存活与支援条件才可出击。最迟在截止章的最后一个可出击自由日完成。</p>
@@ -69,8 +75,11 @@ const { rows, war, calendar, support, extra, guide } = Astro.props.data;
       <tbody>{support.rows.map(r => <tr>{r.cells.map(c => <td>{c}</td>)}</tr>)}</tbody></table>
   </details>
   <section class="folio">
-    {rows.map(p => <article data-person={p.name} data-line={p.line}>
-      <h3><a data-related href={p.url}>{p.name}</a></h3>
+    {rows.map(p => <article data-person={p.name} data-line={p.line} data-paid={paid.has(p.id) || undefined}>
+      <div class="tool-heading">
+        <h3><a data-related href={p.url}>{p.name}</a></h3>
+        <button type="button" data-try={p.id}>查入队条件</button>
+      </div>
       {p.states.map(s => <strong hidden data-current-state={s.route}>{s.label} · {s.value}</strong>)}
       <details data-exception><summary>条件与例外（含去留）</summary><p>{p.exception}</p></details>
       <details><summary>查看四线对照（含剧情）</summary>

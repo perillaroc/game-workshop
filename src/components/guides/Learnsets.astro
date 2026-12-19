@@ -1,63 +1,52 @@
 ---
 import SkillList from './SkillList.astro';
+import ProgressPicker from './ProgressPicker.astro';
+import { school } from '../../lib/field-guides';
 import type { ComponentProps } from 'astro/types';
 type Person = ComponentProps<typeof SkillList>['actor'] & { id:string; url:string; name:string; line:number };
 interface Props { data:{ people:Person[]; scope:string; system:string; names:{cells:string[]}[] } }
 const { people, scope, system, names } = Astro.props.data;
+const profiles = school!.recruitment.profiles.map(({id,paid,windows,fixed,side})=>({id,paid,windows,fixed,side}));
 ---
-<section class="folio" data-lookup>
+<section class="folio" id="skill-match" data-lookup data-rosters={JSON.stringify(profiles)}>
   <a hidden class="back" data-back></a>
-  <small>个人习得　/　按人名、战技或魔法查找</small>
-  <form class="choices">
-    <input name="skill" type="search" aria-label="人物或招式" placeholder="近距离连射、传送、Physic" />
-    <select name="category" aria-label="类别"><option value="">全部类别</option>
-      <option>个人战技</option><option>理学</option><option>信仰</option>
-    </select>
-    <button>查询</button><a href="?">清除</a>
+  <form action="#skill-match">
+    <details class="lookup-search" open>
+      <summary>查询人物、战技或魔法</summary>
+      <div class="choices">
+        <input name="skill" type="search" aria-label="人物或招式" placeholder="近距离连射、传送、Physic" />
+        <select name="category" aria-label="类别"><option value="">全部类别</option>
+          <option>个人战技</option><option>理学</option><option>信仰</option>
+        </select>
+        <button>查询</button><a href="?">清除</a>
+      </div>
+      <nav class="choices"><a data-related href="?skill=近距离连射#skill-match">近距离连射</a><a data-related href="?skill=传送#skill-match">传送</a>
+        <a href={system}>职业与整备</a><a href="#names">中英索引</a></nav>
+    </details>
+    <div class="lookup-options">
+      <label class="tool-check"><input data-pick-paid type="checkbox" name="dlc" value="1" />含扩展票</label>
+      <label class="tool-check" hidden><input type="checkbox" name="available" value="1" />隐藏本章不能上场的人</label>
+    </div>
   </form>
-  <nav class="choices"><a data-related href="?skill=近距离连射">近距离连射</a><a data-related href="?skill=传送">传送</a>
-    <a href={system}>职业与整备</a><a href="#names">中英索引</a></nav>
-  <p class="note">{scope}</p>
-  <output aria-live="polite" data-hits></output>
-  {people.map(p => <article data-learn={p.id} data-name={p.name} data-line={p.line}>
-    <h3><a data-related href={p.url}>{p.name}</a></h3>
-    <SkillList actor={p} />
-  </article>)}
+  <section class="planner lookup-context" hidden><ProgressPicker separatePass /></section>
+  <div class="match-summary" aria-live="polite">
+    <h2 data-match-title hidden></h2>
+    <output data-hits></output>
+    <p data-match-note></p>
+  </div>
+  <div class="learners">
+    {people.map(p => <article data-learn={p.id} data-name={p.name} data-line={p.line}>
+      <h3><a data-related href={p.url}>{p.name}</a><small data-origin hidden>当前人物</small></h3>
+      <span data-field hidden></span>
+      <SkillList actor={p} />
+    </article>)}
+  </div>
+  <details><summary>个人习得表的范围和使用条件</summary><p>{scope}</p></details>
   <details data-focus="names"><summary>中英名称索引</summary>
     {names.map(r => <p><strong>{r.cells[0]}</strong>　{r.cells[1]}</p>)}
   </details>
 </section>
 <script>
-  import { fromChapter, keepChapter } from '../../lib/houses-reader';
-  for (const root of document.querySelectorAll<HTMLElement>('[data-lookup]')) {
-    const state = fromChapter(root);
-    if (state) keepChapter(root.querySelector('form')!, state);
-    const search = root.querySelector<HTMLInputElement>('[name=skill]')!;
-    const category = root.querySelector<HTMLSelectElement>('[name=category]')!;
-    const q = new URLSearchParams(location.search);
-    search.value = q.get('skill') ?? '';
-    category.value = q.get('category') ?? '';
-    const filter = () => {
-      let count = 0;
-      const query = search.value.trim().toLowerCase();
-      for (const p of root.querySelectorAll<HTMLElement>('[data-learn]')) {
-        const person = p.dataset.name!.includes(query);
-        let matches = false;
-        for (const g of p.querySelectorAll<HTMLElement>('[data-category]')) {
-          let found = false;
-          for (const skill of g.querySelectorAll<HTMLElement>('[data-skill]')) {
-            skill.hidden = !person && !(skill.textContent + ' ' + skill.dataset.skill).toLowerCase().includes(query);
-            if (!skill.hidden) found = true;
-          }
-          g.hidden = (!!category.value && category.value !== g.dataset.category) || !(found || person);
-          if (!g.hidden) matches = true;
-        }
-        p.hidden = !matches;
-        if (matches) count++;
-      }
-      root.querySelector('[data-hits]')!.textContent = count ? '符合条件 · ' + count + ' 人' : '未找到，试试清除类别或缩短名称。';
-    };
-    search.oninput = category.onchange = filter;
-    filter();
-  }
+  import { setupLearnsets } from '../../lib/houses-learnsets';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lookup]')) setupLearnsets(root);
 </script>

@@ -16,7 +16,7 @@ const { game, line, version } = Astro.props;
   for (const root of document.querySelectorAll<HTMLElement>('.guide-reader')) {
     const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
     const field = root.querySelector<HTMLInputElement>('input[readonly]')!;
-    const status = root.querySelector('output')!;
+    const status = root.querySelector<HTMLOutputElement>('.source-strip output')!;
     copy.hidden = false;
     copy.onclick = async () => {
       field.hidden = true;

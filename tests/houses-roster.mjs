@@ -13,7 +13,7 @@ await browserTest(async open => {
     assert.equal(await results.getAttribute('data-member'), 'byleth');
   }
   await name.fill('');
-  const form = page.locator('[data-roster] form');
+  const form = page.locator('[data-roster] > form');
   await form.locator('[name=edition]').selectOption('base');
   assert.equal(await results.count(), 35);
   await page.locator('[data-member=jeritza]').waitFor();

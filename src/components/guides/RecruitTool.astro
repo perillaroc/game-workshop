@@ -1,0 +1,62 @@
+---
+import type { RecruitProfile } from '../../lib/houses-reader';
+import { skillRanks } from '../../lib/houses-enlist.mjs';
+import ProgressPicker from './ProgressPicker.astro';
+interface Props { profiles:RecruitProfile[]; person?:boolean; guide:string }
+const { profiles, person=false, guide } = Astro.props;
+---
+<section class="planner" data-advisor data-unit={person ? profiles[0].id : ''} data-profiles={JSON.stringify(profiles)} hidden>
+  <ProgressPicker />
+  {!person && <label class="choose-unit">试算对象
+    <select data-unit-choice>
+      <option value="">选择人物</option>
+      {profiles.map(p => <option value={p.id} data-needs-pass={p.paid || undefined}>{p.name}{p.paid ? ' · 扩展票' : ''}</option>)}
+    </select>
+  </label>}
+  <section data-plan-result-wrap hidden>
+    <div class="decision" aria-live="polite" aria-atomic="true">
+      <small data-threshold></small>
+      <h3 data-verdict></h3>
+      <p data-instruction></p>
+    </div>
+    <div class="tool-fields" data-numbers hidden>
+      <label hidden>主角
+        <select data-value="avatar"><option value="">请选择</option><option value="female">贝雷丝（女）</option><option value="male">贝雷特（男）</option></select>
+      </label>
+      <label hidden>与主角支援
+        <select data-value="bond">
+          {['无','C','C+','B','B+','A'].map(label => <option value={label}>{label === 'A' ? 'A（继承）' : label}</option>)}
+        </select>
+      </label>
+      <label hidden><span data-amount-label>主角等级</span>
+        <input data-value="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="输入数值" />
+      </label>
+      <label hidden><span data-rank-label>科目等级</span>
+        <select data-value="rank"><option value="">未填写</option>{skillRanks.map(v => <option>{v}</option>)}</select>
+      </label>
+      <label class="tool-check" hidden><input data-value="inherited" type="checkbox"/>已继承该支援</label>
+      <label hidden>煤暗之章已通关
+        <select data-value="side"><option value="">未填写</option><option value="0">尚未通关第 1 章</option>
+          {Array.from({length:7},(_,i)=><option value={i+1}>第 {i+1} 章</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="hint" data-trial-tip hidden></p>
+    <div class="deployment-note"><strong data-field-title></strong><span data-field-note></span></div>
+    <nav aria-label="试算相关操作" class="tool-actions">
+      {person && <a href="#training-goal">培养目标 ↓</a>}
+      {person && <a href="#personal-skills">个人习得 ↓</a>}
+      <a data-trial-target href={guide + 'reference/recruitment/#trial'}>{person ? '换人试算' : '人物培养'} →</a>
+      <a data-related data-support-link href={guide + 'reference/recruitment/#support'}>折算原表</a>
+      <button type="button" data-reset-trial>清空输入</button>
+    </nav>
+  </section>
+  {person && <nav class="tool-actions" data-plan-jump hidden>
+    <a href="#training-goal">培养目标 ↓</a><a href="#personal-skills">个人习得 ↓</a>
+  </nav>}
+  <p data-choose-tip class="hint">按学级和章数判断可否邀请，再填写主角的数值。扩展票角色需在进度中勾选。</p>
+</section>
+<script>
+  import { setupAdvisor } from '../../lib/houses-advisor';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-advisor]')) setupAdvisor(root);
+</script>

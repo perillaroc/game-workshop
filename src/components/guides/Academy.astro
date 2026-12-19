@@ -80,6 +80,8 @@ const branch = periods.find(p => p.start === 11)!.links.find(l => l.url.endsWith
   <nav class="choices day-links" aria-label="继续查阅">
     <a data-related href={guide + 'characters/'}>人物名册</a>
     <a data-related href={guide + 'reference/recruitment/#recruit'}>逐月招募</a>
+    <a data-related href={guide + 'reference/recruitment/#trial'}>招募试算</a>
+    <a data-related href={guide + 'characters/#bow-pair'}>弓手对比</a>
     <a data-related href={guide + 'reference/learnsets/'}>个人习得</a>
     <a data-related data-branch-link hidden href={branch.url}>{branch.label}</a>
   </nav>

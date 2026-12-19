@@ -34,7 +34,14 @@
 
 [进度与回程](../src/lib/houses.mjs)共用游戏章数。学院书签如 `summary/teams/?house=be&chapter=11#academy`，黑鹫第 12 章选定路线才加 `route=cf` 或 `route=ss`。战争篇如 `summary/teams/?chapter=13#am`。在 `reference/recruitment/` 的 `#events` 中，`scope=all` 跨班查阅，`dlc=1` 包含扩展票，`time=expired` 查已过期的事项。原文表格和旧锚点继续保留。
 
-先跑 `pnpm test:houses`、`pnpm check` 和 `pnpm build`，再跑 `pnpm test:houses-publication`、`pnpm test:houses-browser`、`pnpm test:houses-layout` 和 `pnpm test:houses-change`。布局测试覆盖 12 个阅读场景、4 种宽度、深浅色和两档字号。可将 `GUIDE_SCREENSHOTS` 设为输出目录，以便保留截图与测量结果。
+[招募导入器](../scripts/guides/recruits.mjs)从 §11.1 的五张表读取入队时段、路线例外、主角属性和支线进度，从 §11.2 读取六档支援折算。三线第 13 章的到场名单和批次复用 §9 的出击表。修改表格缩写时，在导入器中补充识别和拒绝未知写法的测试。不要直接编辑 `src/data/houses-guide.json`。
+
+- [招募和出击](../src/lib/houses-enlist.mjs)分别判断可否邀请和主线能否上场。限时条件优先，已有队员的存活、支线完成情况和实际等级由玩家确认。第 6、7、11 章的出击限制、支援解锁和特殊归队逻辑修改后须重跑[边界测试](../tests/houses-enlist.mjs)。
+- 招募页 `#trial` 与人物页共用[试算表单](../src/components/guides/RecruitTool.astro)。`unit` 指人物，`amount` 指主角等级或基础属性，`rank` 指科目等级，`bond` 指支援，`avatar`、`inherited`、`side` 只在适用时使用。链接中的加号写作 `%2B`。选择培养阶段会在本页地址中记下 `stage`，留空显示全部。自动定位仅使用原稿明确标注的章节或战争篇。
+- 名册 `#bow-pair` 先按出击规则判断本章及下一战，再按 §9.6.3、§10.3 比较亚修与萨米亚。变更配装建议时核对[对照内容](../src/components/guides/ArcherPair.astro)与[装备交接](../src/lib/houses-archers.mjs)。可选的战斗预报仅计算普通命中的总伤害和所需命中次数，未写入网址。
+- 人物页 `#personal-skills` 与[反查页](../src/components/guides/Learnsets.astro)共用 §12 的个人习得表。`skill` 可填中文名或英文名，`category` 限定类别，`learner` 标明发起查询的人物，`available=1` 隐藏本章确定不能上场的人。独立打开习得表时默认显示全部 40 人，带进度时沿用扩展票选择。无需扩展票的 35 人包括免费更新的伊艾里扎。
+
+先跑 `pnpm test:houses`、`pnpm check` 和 `pnpm build`，再跑 `pnpm test:houses-publication`、`pnpm test:houses-browser`、`pnpm test:houses-layout` 和 `pnpm test:houses-change`。布局测试覆盖 24 个阅读场景、4 种宽度、深浅色和两档字号。可将 `GUIDE_SCREENSHOTS` 设为输出目录，以便保留截图与测量结果。改稿测试在临时副本中改变招募门槛、外传时段和一人习得的招式，核对生成页和反查链接。
 
 ### 更新《十三机兵防卫圈》
 

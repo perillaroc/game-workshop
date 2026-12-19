@@ -20,7 +20,7 @@ export function setupCalendar(root:HTMLElement) {
   const name = q.get('person')?.trim() ?? '';
   const all = q.get('scope') === 'all';
   const time = q.get('time');
-  const form = root.querySelector('form')!;
+  const form = root.querySelector<HTMLFormElement>('.event-form')!;
   const houseField = form.querySelector<HTMLSelectElement>('[name=house]')!;
   const routeField = form.querySelector<HTMLSelectElement>('[name=route]')!;
   const chapter = form.querySelector<HTMLSelectElement>('[name=chapter]')!;
@@ -70,7 +70,7 @@ export function setupCalendar(root:HTMLElement) {
   else if (!house && !route && !all) help.textContent = '只列学院共通事项。选定章节与学级，或选路线后，可查专属外传。';
   let hits = 0, events = 0, battles = 0;
   for (const person of root.querySelectorAll<HTMLElement>('[data-person]')) {
-    person.hidden = !person.dataset.person!.includes(name);
+    person.hidden = !person.dataset.person!.includes(name) || (!paid && person.hasAttribute('data-paid'));
     if (person.hidden) continue;
     hits++;
     if (route && !all && (n === null || n >= 12)) {
@@ -118,7 +118,8 @@ export function setupCalendar(root:HTMLElement) {
   root.querySelector('[data-calendar-count]')!.textContent = ' · ' + battles + ' 场外传，' + (events - battles) + ' 项提醒';
   root.querySelector('[data-people-count]')!.textContent = hits + ' 名角色 · ' + events + ' 个日历事项';
   const show = () => {
-    list.open = location.hash === '#events' || (!['#support','#recruit'].includes(location.hash) && (!!name || n !== null));
+    list.open = location.hash === '#events' || (!['#support','#recruit','#trial'].includes(location.hash) && (!!name || n !== null));
+    if (location.hash === '#trial') root.querySelector<HTMLDetailsElement>('#trial')!.open = true;
   };
   show();
   root.closest('.guide-reader')?.addEventListener('locate', show);

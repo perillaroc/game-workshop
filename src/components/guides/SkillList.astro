@@ -1,9 +1,21 @@
 ---
-interface Props { actor: { groups:{category:string; empty:string; skills:{ label:string; english:string }[]}[]; caveat:string } }
-const { actor } = Astro.props;
+import { guide } from '../../lib/houses-reader';
+interface Props {
+  actor:{ groups:{category:string; empty:string; skills:{ name:string; label:string; english:string; level:string }[]}[]; caveat:string };
+  learner?:string;
+}
+const { actor, learner } = Astro.props;
+const lookup = (skill:string,category:string) => {
+  const query = new URLSearchParams({ skill, category });
+  if (learner) query.set('learner',learner);
+  return guide + 'reference/learnsets/?' + query + '#skill-match';
+};
 ---
 {actor.groups.map(g => <section data-category={g.category}>
   <strong>{g.category}</strong>
-  <div class="slots">{g.empty || g.skills.map(s => <span data-skill={s.english} title={s.english || undefined}>{s.label}</span>)}</div>
+  <div class="slots">{g.empty || g.skills.map(s =>
+    <a data-related data-skill={s.english} data-move={s.name} data-level={s.level} href={lookup(s.name,g.category)}
+      title={(s.english ? s.english + ' · ' : '') + '查看习得者'}>{s.label}</a>
+  )}</div>
 </section>)}
 {actor.caveat && <p class="note">{actor.caveat}</p>}
