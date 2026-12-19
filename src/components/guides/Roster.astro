@@ -2,6 +2,7 @@
 import ArcherPair from './ArcherPair.astro';
 import Compare from './Compare.astro';
 import RolePicker from './RolePicker.astro';
+import TeamPlanner from './TeamPlanner.astro';
 interface Row { id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
 interface Props { data: { rows:Row[]; routes:[string,string][] } }
 const { rows, routes } = Astro.props.data;
@@ -21,6 +22,7 @@ const { rows, routes } = Astro.props.data;
   <output data-hits aria-live="polite"></output>
   <Compare />
   <RolePicker />
+  <TeamPlanner />
   <ArcherPair />
   <div class="pair">
     {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
@@ -29,7 +31,9 @@ const { rows, routes } = Astro.props.data;
       {routes.map(([key, label],i) => <p hidden data-enlist={key} class="note">{label} · {r.states[i]}</p>)}
       <details><summary>招募例外与去留（含剧情）</summary><p>{r.note}</p></details>
       <p>{r.direction}</p>
-      <a data-related href={'?left=' + r.id + '#compare'}>与其他人对比 →</a>
+      <nav class="tool-actions"><a data-related href={'?left=' + r.id + '#compare'}>与其他人对比 →</a>
+        <button type="button" data-team-add={r.id} hidden>加入编队</button>
+      </nav>
     </article>)}
   </div>
 </section>
@@ -38,6 +42,7 @@ const { rows, routes } = Astro.props.data;
   for (const root of document.querySelectorAll<HTMLElement>('[data-roster]')) {
     const state = fromChapter(root);
     const q = new URLSearchParams(location.search);
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-team-add]')) b.hidden = false;
     const form = root.querySelector<HTMLFormElement>(':scope > form')!;
     if (state) keepChapter(form, state);
     for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')) input.value = q.get(input.name) ?? '';

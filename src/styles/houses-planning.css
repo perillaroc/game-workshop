@@ -1,4 +1,19 @@
 .sl-markdown-content .guide-reader.houses {
+  & .team-add, & .team-member, & .team-buttons { display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; }
+  & .team-add { align-items:end; }
+  & .team-add label { flex:1 0 min(100%,10rem); min-width:0; font-size:.92rem; }
+  & .team-add select { text-overflow:ellipsis; }
+  & [data-team-list] { display:grid; gap:.68rem; grid-template-columns:minmax(0,1fr); }
+  & [data-team-list] h3 { font-size:1.1rem; }
+  & [data-team-status]:empty { display:none; }
+  & [data-team-status] { color:var(--manual-copper); font-size:.93rem; }
+  & .team-member { padding:.4rem 0; border-bottom:1px solid var(--edge); }
+  & .team-member > div:first-child { flex:1 1 8rem; }
+  & .team-member p { font-size:.92rem; color:var(--manual-muted); }
+  & .team-buttons button { font-size:.9rem; padding:.32rem .58rem; }
+  & [data-lineup]:is([data-lineup=overflow],[data-lineup=unavailable]) h3 { color:var(--tool-warn); }
+  & [data-lineup=wave] { padding:.7rem .9rem; background:var(--manual-tint); }
+  & [data-lineup=wave] p { margin:.3rem 0 0; }
   & .role-plan .tool-fields { margin:0; }
   & .role-plan .decision a { font-size:.91rem; }
   & [data-shortlist] {

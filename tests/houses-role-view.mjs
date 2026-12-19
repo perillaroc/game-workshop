@@ -23,8 +23,8 @@ await browserTest(async open=>{
     assert(!await group('out','cyril').isVisible());
     await activate(R('[data-role-group=out] summary'));
     assert.match(await person('cyril').innerText(),/学级对抗战[\s\S]+弓 C\+/);
-    await activate(person('leonie').locator('button'));
-    await activate(person('cyril').locator('button'));
+    await activate(person('leonie').locator('button[aria-pressed]'));
+    await activate(person('cyril').locator('button[aria-pressed]'));
     await activate(R('[data-shortlist] a'));
     await L('#compare [data-study]').first().waitFor();
     assert.equal(await L('#compare [data-side=left]').inputValue(),'leonie');

@@ -14,6 +14,13 @@ export function link(label:string, href:string) {
   return a;
 }
 
+export function teamButton(p:{id:string;name:string}) {
+  const b = node('button','加入编队');
+  b.dataset.teamAdd = p.id;
+  b.setAttribute('aria-label','加入编队 · '+p.name);
+  return b;
+}
+
 export function disclosure(title:string, ...body:HTMLElement[]) {
   const box = node('details');
   box.append(node('summary',title),...body);

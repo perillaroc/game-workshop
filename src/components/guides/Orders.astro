@@ -62,6 +62,7 @@ const { calendar } = Astro.props;
     <nav class="choices"><a href={'#case-' + r.id}>{r.name}实战与行动顺序</a>
       <a data-related href={guide + 'reference/recruitment/'}>招募与外传</a><a data-related href={guide + 'characters/'}>名册</a>
       <a data-related href={guide + 'characters/#bow-pair'}>弓手对比</a>
+      <a data-related href={guide + 'characters/#team'}>编排本战队伍</a>
       <a data-related href={guide + 'reference/learnsets/'}>个人习得</a></nav>
     <details><summary>查本线提到的队员</summary>
       <nav class="choices">{r.links.map(a => <a data-related href={a.url}>{a.name}</a>)}</nav>
