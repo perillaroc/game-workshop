@@ -51,7 +51,12 @@ for (const id of enemies) assert(body.includes(roster.get(id).name),id);
 assert.match(chapter.defeat,/主角或库罗德/);
 assert.match(chapter.victory,/10 名敌人/);
 assert.match(sections[3].goal,/没有新增援/);
-assert.match(sections[3].blocks[1].body,/黑鹫.*东北/);
+assert.match(sections[3].blocks[1].body,/东北.*杜笃和梅尔赛德司.*黑鹫.*帝弥托利/);
+assert.equal(chapter.watch.length,2);
+for (const watch of chapter.watch) {
+  assert(watch.title && watch.detail && watch.check);
+  assert(watch.refs.length>=2 && watch.refs.every(key=>info.references[key]));
+}
 for (const d of info.drops) {
   const item=sections[5].blocks.find(b=>b.heading.includes(roster.get(d.id).name));
   assert(item.heading.startsWith(d.area) && item.body.includes(d.item),d.id);

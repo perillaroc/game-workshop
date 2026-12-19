@@ -62,9 +62,9 @@ await browserTest(async open=>{
     }
     await activate(L('#after details summary'));
     assert(await L('#after details a').first().isVisible());
-    await activate(L('#sources summary'));
+    await activate(L('#sources details:not([data-watch]) summary'));
     assert.match(await L('#sources').innerText(),/休闲模式/);
-    await activate(L('#sources summary'));
+    await activate(L('#sources details:not([data-watch]) summary'));
     await activate(L('#grove [data-copy-step]'));
     const saved=await page.evaluate(()=>window.copied);
     assert(saved.endsWith(url+'#grove'),saved);

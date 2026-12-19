@@ -116,10 +116,17 @@ const citations=(list:string[])=>list.map(key=>refs[key]);
         <section id="sources" class="field-evidence" tabindex="-1" data-pagefind-ignore>
           <h2>资料与核对范围</h2>
           <p>{chapter.uncertainty}</p>
+          {chapter.watch.map(w=><details data-watch>
+            <summary>{w.title}</summary>
+            <p>{w.detail}</p>
+            <p><strong>实战中看这里</strong>　{w.check}</p>
+            <p>{citations(w.refs).map(r=><a href={r.url}>{r.name} ↗</a>)}</p>
+          </details>)}
           <details>
             <summary>其他模式、难度与学级差异</summary>
             <p>{chapter.otherModes}</p>
           </details>
+          <h3>资料出处</h3>
           <p>关卡名、胜败条件和敌军配置分别对读简中课题、金鹿专图和普通难度敌军表。网页中的方位图为本站绘制。</p>
           <ul>{Object.values(refs).map(r=><li><a href={r.url}>{r.name} ↗</a><span>{r.where}</span></li>)}</ul>
         </section>

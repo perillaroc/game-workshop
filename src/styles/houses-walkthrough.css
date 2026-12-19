@@ -96,7 +96,10 @@ html:has(.field-battle) { scroll-padding-top:0; }
   & .field-next a { padding-block:.55rem; }
   & .field-evidence { background:var(--surface); padding:1.25rem; border-block-start:.2rem solid var(--pine); }
   & .field-evidence :is(p,details,ul) { margin:.7rem 0 0; }
-  & .field-evidence details { color:var(--mark); }
+  & .field-evidence summary { color:var(--mark); }
+  & .field-evidence details { border-top:1px solid var(--line); }
+  & .field-evidence details a { display:block; width:fit-content; padding:.3rem 0; }
+  & .field-evidence h3 { margin-top:1rem; }
   & .field-evidence ul { padding-inline-start:1.25rem; }
   & .field-evidence li { margin:.5rem 0; }
   & .field-evidence li span { display:block; color:var(--muted); font-size:.92rem; }
