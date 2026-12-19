@@ -4,6 +4,8 @@ import { arrange, editLineup } from './houses-team.mjs';
 import { roles } from './houses-roles.mjs';
 import { withRoster, type Member } from './houses-catalog';
 import { readDraft, writeDraft } from './houses-draft';
+import { supplies } from './houses-resource-view';
+import { reconcile } from './houses-resources.mjs';
 import { disclosure, link, mountDrawer, node, roster, toolURL } from './houses-tools';
 
 type Mission = {limit:number;required:string[];waves:{ids:string[];trigger:string;text:string}[]};
@@ -22,6 +24,7 @@ export function setupTeam(drawer:HTMLDetailsElement) {
     if (add) add(id); else quick = id;
     drawer.scrollIntoView({block:'start'});
   });
+  if (location.hash==='#resources') drawer.open=true;
   mountDrawer(drawer,root=>{
     const state = bindProgress(root,'team');
     const book:Record<string,Mission> = JSON.parse(root.dataset.missions!);
@@ -36,6 +39,11 @@ export function setupTeam(drawer:HTMLDetailsElement) {
       let draft = readDraft(ids);
       const evaluate = ()=>arrange(people,book,state,draft.lineup);
       let team = evaluate();
+      const resources = root.querySelector<HTMLDetailsElement>('#resources')!;
+      const showResources = supplies(root.querySelector('[data-stock-box]')!,state,member,stock=>{
+        draft={...draft,stock,at:state};
+        return writeDraft(draft);
+      });
 
       function change(id:string,action:string) {
         const p=member.get(id);
@@ -109,7 +117,10 @@ export function setupTeam(drawer:HTMLDetailsElement) {
           option.disabled=used;
           select.add(option);
         }
-        if (draft.at && progressLabel(draft.at)!==progressLabel(state) || draft.at && draft.at.paid!==state.paid) {
+        const {data,released}=reconcile(draft.stock,active);
+        draft.stock=data;
+        showResources(data,active,released);
+        if (draft.at && (progressLabel(draft.at)!==progressLabel(state) || draft.at.paid!==state.paid)) {
           const old=arrange(people,book,draft.at,draft.lineup);
           const changes=node('div','','note');
           changes.append(node('strong','从'+progressLabel(draft.at)+'调整'));
@@ -165,6 +176,10 @@ export function setupTeam(drawer:HTMLDetailsElement) {
       form.onsubmit=e=>{e.preventDefault();change(select.value,'add');select.focus();};
       add=id=>change(id,'add');
       render();
+      if (location.hash==='#resources') {
+        resources.open=true;
+        resources.scrollIntoView({block:'start'});
+      }
       if (quick) add(quick);
     });
   });
