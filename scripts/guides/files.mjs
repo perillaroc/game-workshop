@@ -43,6 +43,11 @@ export function reviewedGuide(site) {
     const edition = load('edition');
     book.sha256LF = edition.sha256LF;
     Object.assign(book.totals, edition.totals);
+    for (const { route, anchor, header } of edition.addedTables ?? []) {
+      const section = book.pages.find(p => p.route === route)?.sections.find(s => s.anchor === anchor);
+      if (!section || !Array.isArray(header) || !header.length) throw new Error('新增表格位置或表头无效 ' + route + '#' + anchor);
+      section.tables.push({ header });
+    }
     for (const [route, revision] of Object.entries(edition.retained)) {
       const page = book.pages.find(p => p.route === route);
       const file = files.find(f => f.route === route && !f.managed);

@@ -7,9 +7,9 @@ export function dossier(panels, profile) {
   const { mode, direction, train, trait, stats, notes, learned } = panels[id];
   const skills = learned.groups.map(({ category, empty, skills }) => ({
     category, empty,
-    skills:skills.map(({ name, label, subject, level }) => ({ name, label, subject, level })),
+    skills:skills.map(({ name, label, subject, level, caveat }) => ({ name, label, subject, level, caveat })),
   }));
-  return { id, name, url, windows, side, fixed, paid, mode, direction, train, trait, stats, notes, skills, caveat:learned.caveat };
+  return { id, name, url, windows, side, fixed, paid, mode, direction, train, trait, stats, notes, skills };
 }
 
 export function pairSelection(query, known) {

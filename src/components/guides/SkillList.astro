@@ -1,7 +1,7 @@
 ---
 import { guide } from '../../lib/houses-reader';
 interface Props {
-  actor:{ groups:{category:string; empty:string; skills:{ name:string; label:string; english:string; level:string }[]}[]; caveat:string };
+  actor:{ groups:{category:string; empty:string; skills:{ name:string; label:string; english:string; level:string; caveat?:string }[]}[] };
   learner?:string;
 }
 const { actor, learner } = Astro.props;
@@ -17,5 +17,7 @@ const lookup = (skill:string,category:string) => {
     <a data-related data-skill={s.english} data-move={s.name} data-level={s.level} href={lookup(s.name,g.category)}
       title={(s.english ? s.english + ' · ' : '') + '查看习得者'}>{s.label}</a>
   )}</div>
+  {g.skills.map(s => s.caveat && <p class="note" data-caution={s.name}>
+    <strong>{s.name} · 等级待核</strong>　{s.caveat} <a href={guide + 'reference/learnsets/#extra'}>核对资料</a>
+  </p>)}
 </section>)}
-{actor.caveat && <p class="note">{actor.caveat}</p>}

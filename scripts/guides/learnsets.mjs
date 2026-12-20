@@ -10,9 +10,17 @@ export function learnsets(book, actors) {
       translations[cn] = en.join(' ');
     }
   }
-  const caveat = book.index.extra.lines.find(l => l.raw.startsWith('**几处容易混读'));
-  const levels = caveat && brief(caveat.raw).match(/巴鲁塔札尔的天使、休息[^。]+。Triangle Attack[^。]+。若当章[^。]+。/)?.[0];
-  if (!levels) book.fail(book.index.extra.line, '请复核信仰等级分歧');
+  // Each warning belongs to one learner and one move, even when several people share a move.
+  const warnings = new Map();
+  for (const { raw, line } of book.index.extra.lines) {
+    if (!raw.startsWith('**存档核对')) continue;
+    const found = raw.match(/^\*\*存档核对 · \[([^\]]+)\]\(#([a-z-]+)\) · ([^。]+)。\*\* (.+)$/);
+    if (!found) book.fail(line, '无法解析习得等级提示');
+    const [, name, id, move, note] = found;
+    const key = id + ':' + move;
+    if (warnings.has(key) || !actors.some(a => a.id === id && a.name === name)) book.fail(line, '重复或错链的等级提示 ' + key);
+    warnings.set(key, { line, text:brief(note) });
+  }
   const people = actors.map(({ id, name, url, learn }) => {
     const groups = ['个人战技','理学','信仰'].map((category, i) => {
       const cell = learn.cells[i + 1];
@@ -21,12 +29,20 @@ export function learnsets(book, actors) {
         const match = label.match(/^(?:(\S+) )?([A-E]\+?|才能开花) (.+)$/);
         if (!match || !!match[1] !== (i === 0)) book.fail(learn.line, '未识别的习得门槛 ' + label);
         const [, weapon, level, skill] = match;
-        return { name:skill, label, level, subject:weapon ?? category, english:translations[skill] ?? '' };
+        const result = { name:skill, label, level, subject:weapon ?? category, english:translations[skill] ?? '' };
+        const key = id + ':' + skill;
+        const warning = warnings.get(key);
+        if (warning) {
+          result.caveat = warning.text;
+          warnings.delete(key);
+        }
+        return result;
       });
       return { category, empty:empty ? cell : '', skills };
     });
-    return { id, name, url, line:learn.line, source:learn.url, groups, caveat:id === 'balthus' ? levels : '' };
+    return { id, name, url, line:learn.line, source:learn.url, groups };
   });
+  for (const [key, { line }] of warnings) book.fail(line, '等级提示没有对应招式 ' + key);
   return { people, names, scope: brief(book.index.learnsets.lines.find(l => l.raw.startsWith('**怎么查')).raw),
     system:book.anchors.certification };
 }

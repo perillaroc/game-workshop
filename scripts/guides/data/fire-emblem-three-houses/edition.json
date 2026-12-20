@@ -1,17 +1,25 @@
 {
-  "sha256LF": "4656f09040ed8519e6ef444f13752e7bb0823583350de4c167117c0fc60f8048",
+  "sha256LF": "8eedcec668e647bc61782a6311dffa34f8c5d6229506c82a0c3eb7a3f0f154a7",
   "totals": {
-    "links": 671,
-    "sources": 907
+    "links": 682,
+    "sources": 916,
+    "tables": 135
   },
+  "addedTables": [
+    {
+      "route": "certification/",
+      "anchor": "loadout",
+      "header": ["科目", "习得等级与特技", "谁用得上，没学会时怎么办"]
+    }
+  ],
   "retained": {
     "introduction/": {
       "bodyHash": "7b85111cb2863aaaf3a5529f296e061adf44a9752328ce5cad0d01135793e01f",
       "sha256LF": "9c6316c2d7e3de450ad549aa9e6e6160b0f9fdc8947c65b3833d0a04b6a981c2"
     },
     "certification/": {
-      "bodyHash": "a044a930cfc26ed87d742ce4217ee02c7dc5b3935fa5d746844b6e228c48afe0",
-      "sha256LF": "2aaf4e08a4bcc3c10a7c1463e0bbc06a6d897315555d48ca326fabaefba3cf38"
+      "bodyHash": "708dd22501a8ac0d3d3ca7484a2a8bb448442d9a56a9f1d5f5c7f5292dfb2da9",
+      "sha256LF": "b9bfe260929158c1555a0a4cff0b5c0f9c9feaa04555ec02ff30f2250f567eed"
     },
     "summary/topics/": {
       "bodyHash": "9304f2ce7785628e40561fc31e27266cd5c61c650b5de715d229193230d2d426",
@@ -20,6 +28,10 @@
     "reference/community-cases/": {
       "bodyHash": "73f4406fe8186a80f97f5fd3445c12bf2b1f78f7a4b885ad74fc1907088ca7bc",
       "sha256LF": "7c4ec2bc34e6f1dab5e72aef0b0a7de2134e367b79e822d1a1fe72e8023d5e1f"
+    },
+    "systems/": {
+      "bodyHash": "a379a1af9c226cc0b64d5d45332bf8b707a7a50a7669529b84429ce4e571c0a4",
+      "sha256LF": "df7fd3503a8693b96a53ea4c240460dcfe5f817507b75f0a313f52bc7d8ab1e7"
     }
   }
 }

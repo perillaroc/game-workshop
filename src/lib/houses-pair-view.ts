@@ -9,8 +9,7 @@ interface Fighter extends Profile {
   mode:string; direction:string; trait:string; notes:string[];
   train:{header:string[]; rows:string[][]};
   stats:{label:string; initial:string; growth:string}[];
-  skills:{category:string; empty:string; skills:{name:string; label:string; subject:string; level:string}[]}[];
-  caveat:string;
+  skills:{category:string; empty:string; skills:{name:string; label:string; subject:string; level:string; caveat?:string}[]}[];
 }
 const cache = new Map<string, Fighter>();
 async function load(id:string) {
@@ -218,8 +217,10 @@ export function setupCompare(root:HTMLElement) {
           group.append(link(skill.label,toolURL(lookup+'#skill-match',state,q)));
         }
         cell.append(group);
+        for (const skill of g.skills) {
+          if (skill.caveat) cell.append(node('p',skill.name + ' · 等级待核　' + skill.caveat,'hint'));
+        }
       }
-      if (p.caveat) cell.append(node('p',p.caveat,'hint'));
     });
     results.append(stats(people),link('职业考试、精通和整备 →',guide+'certification/'));
   }

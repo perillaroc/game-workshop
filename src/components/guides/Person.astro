@@ -63,7 +63,7 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
     <p>点招式查看其他习得者、所需等级和本章出击条件。</p>
     <SkillList actor={learned} learner={id} />
     {dedue && <p><a href={lessons[1].href}>复仇与治疗时机 →</a></p>}
-    <p><a data-related href={learned.source}>手册 §12 · 同组完整习得表</a></p>
+    <p><a data-related href={learned.source}>手册 §12 · 同组完整习得表</a>　<a href={guide + 'certification/#loadout'}>11 门通用特技与槽位</a></p>
   </article>
   <details>
     <summary>Lv.1 基准与个人成长率</summary>

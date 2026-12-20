@@ -32,7 +32,8 @@ export function setupLearnsets(root:HTMLElement) {
         const english = a.dataset.skill!;
         terms.set(lower(name),a);
         if (english) terms.set(lower(english),a);
-        return { a, name, rank:order(a.dataset.level!), text:lower(a.textContent + ' ' + english) };
+        const caution = [...group.querySelectorAll<HTMLElement>('[data-caution]')].find(el => el.dataset.caution === name);
+        return { a, name, caution, rank:order(a.dataset.level!), text:lower(a.textContent + ' ' + english) };
       });
       return { group, skills };
     });
@@ -99,8 +100,9 @@ export function setupLearnsets(root:HTMLElement) {
       let matches = false;
       for (const {group,skills} of groups) {
         let found = false;
-        for (const {a,name,rank,text} of skills) {
+        for (const {a,name,rank,text,caution} of skills) {
           a.hidden = exact ? name !== move : !byName && !text.includes(query);
+          if (caution) caution.hidden = a.hidden;
           if (!a.hidden) {
             found = true;
             if (exact) item.rank = rank;

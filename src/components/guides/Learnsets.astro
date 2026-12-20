@@ -24,7 +24,7 @@ const profiles = school!.recruitment.profiles.map(({id,paid,windows,fixed,side})
         <button>查询</button><a href="?">清除</a>
       </div>
       <nav class="choices"><a data-related href="?skill=近距离连射#skill-match">近距离连射</a><a data-related href="?skill=传送#skill-match">传送</a>
-        <a href={system}>职业与整备</a><a href="#names">中英索引</a></nav>
+        <a href={system}>职业与整备</a><a href={system.split('#')[0] + '#loadout'}>11 门通用特技</a><a href="#names">中英索引</a></nav>
     </details>
     <div class="lookup-options">
       <label class="tool-check"><input data-pick-paid type="checkbox" name="dlc" value="1" />含扩展票</label>
