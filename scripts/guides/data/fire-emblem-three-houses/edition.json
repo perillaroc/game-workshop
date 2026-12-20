@@ -1,13 +1,25 @@
 {
-  "sha256LF": "e7f0c33486a15444b8fb8c0141d9cb3666b84662d7e34c4261eeaadff5810775",
+  "sha256LF": "4656f09040ed8519e6ef444f13752e7bb0823583350de4c167117c0fc60f8048",
   "totals": {
     "links": 671,
-    "sources": 898
+    "sources": 907
   },
   "retained": {
     "introduction/": {
       "bodyHash": "7b85111cb2863aaaf3a5529f296e061adf44a9752328ce5cad0d01135793e01f",
       "sha256LF": "9c6316c2d7e3de450ad549aa9e6e6160b0f9fdc8947c65b3833d0a04b6a981c2"
+    },
+    "certification/": {
+      "bodyHash": "a044a930cfc26ed87d742ce4217ee02c7dc5b3935fa5d746844b6e228c48afe0",
+      "sha256LF": "2aaf4e08a4bcc3c10a7c1463e0bbc06a6d897315555d48ca326fabaefba3cf38"
+    },
+    "summary/topics/": {
+      "bodyHash": "9304f2ce7785628e40561fc31e27266cd5c61c650b5de715d229193230d2d426",
+      "sha256LF": "95fd3e0baf552db8c53ff95bf474e0eb6db94aa0debb1d4fb379d1a2ea598d2b"
+    },
+    "reference/community-cases/": {
+      "bodyHash": "73f4406fe8186a80f97f5fd3445c12bf2b1f78f7a4b885ad74fc1907088ca7bc",
+      "sha256LF": "7c4ec2bc34e6f1dab5e72aef0b0a7de2134e367b79e822d1a1fe72e8023d5e1f"
     }
   }
 }

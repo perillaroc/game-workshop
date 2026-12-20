@@ -22,7 +22,7 @@ sidebar:
 |---|---|---|---|
 | 开局没有成型职业 | 黑鹫的[贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/#bernadetta)能用曲射，青狮的[杜笃](/games/fire-emblem-three-houses/guide/blue-lions/dedue/#dedue)能待命接物理攻击，金鹿的[伊古纳兹](/games/fire-emblem-three-houses/guide/golden-deer/ignatz/#ignatz)靠个人命中稳定补刀。这些工作都可以用便宜武器完成 | 让一位主攻朝确定的战技节点走，其余人先补本班没有的治疗、远程或计策。需要控血、低耐久骑士团或两门高阶科目的练法，都需要过渡人手 | 参与强制图的本班学生保有自己能用的武器。把所有削血和击破都给主角，会让其他人缺少自己的职业经验 |
 | 有了中级职业，开始打外传 | [萨米亚](/games/fire-emblem-three-houses/guide/church/shamir/#shamir)进队就有狙击手射程，[卡多莉奴](/games/fire-emblem-three-houses/guide/church/catherine/#catherine)能在开放招募的路线直接补近战。已经练过几章的本班学生保留支援、精通和更合适的队形 | 将一个弓手留到狙击手精通、一个枪手冲枪 A，有清楚的出击用途。只为了“以后也许会用”而人人都考土匪，会抢走同一批战斗 | 白鹭杯人选、外传招募要求、银雪分线和其他路线不同的招募窗口。先看[限时表](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) |
-| 刚到 20 级或进入战争篇 | 已有高级证的职业专家、射程与移动当场生效。[西提司](/games/fire-emblem-three-houses/guide/church/seteth/#seteth)登场就能飞，[伊艾里扎](/games/fire-emblem-three-houses/guide/ashen-wolves/jeritza/#jeritza)加入就能骑马接敌 | 个人枪 A、箭 A 的招式可换职保留。职业专用战技则要在对应职业出击才有，升到 30 级仍可以继续当狙击手或综合格斗家 | 分线当月给实际留下的人交接物资。非红花第 13 章到场固定，外班王牌的毕业装备帮不到地图另一角的本班同学 |
+| 刚到 20 级或进入战争篇 | 已有高级证的职业专家、射程与移动当场生效。[西提司](/games/fire-emblem-three-houses/guide/church/seteth/#seteth)登场就能飞，[伊艾里扎](/games/fire-emblem-three-houses/guide/ashen-wolves/jeritza/#jeritza)加入就能骑马接敌 | 个人枪 A、弓 A 的招式可换职保留。职业专用战技则要在对应职业出击才有，升到 30 级仍可以继续当狙击手或综合格斗家 | 分线当月给实际留下的人交接物资。非红花第 13 章到场固定，外班王牌的毕业装备帮不到地图另一角的本班同学 |
 | 剩两三张图 | 以现有认证和团重新分工，比从 E 开一门新课更快。[芙莲](/games/fire-emblem-three-houses/guide/church/flayn/#flayn)的救援、已经获胜的舞者、能放支援计策的人可立即改善行动顺序 | 只差几次行动的精通、有明确奖励且未过期的外传，可以改变终盘。若还缺两整门高等级科目，先看现有兵种、普通银武器和已有团能做什么 | 连续战斗前把修理材料、备用武器、团的战力和分队治疗安排好。舞者或传送者不能在同一行动兼任两件事 |
 
 **同一格如何决定投资给谁。** 若两人都能杀掉第二章的残血敌人，经验给眼下欠缺工作的人。但若已经是要救村民的外传，萨米亚现在能从安全射程击杀，而学生必须近身赌一次反击，就先保奖励，回到自由战斗再补经验。把“最强角色”改成“本周谁能省掉另一人的一次行动”，普通新档与极限养成存档便能各取所需。[学院进度](/games/fire-emblem-three-houses/guide/summary/teams/#academy) · [按章节查短缺](/games/fire-emblem-three-houses/guide/summary/teams/#routes)
@@ -36,7 +36,7 @@ sidebar:
 | [艾黛尔贾特](/games/fire-emblem-three-houses/guide/black-eagles/edelgard/#edelgard)与[佩托拉](/games/fire-emblem-three-houses/guide/black-eagles/petra/#petra) | 前者带专斧越障、再行动后改换落点，后者能去接远处或被包围的队友 | 前者能用剧情重装配地面团，守近侧仍强。后者已有剑术时可以留地面打收尾，但跨越墙和水的能力会消失 | 红花要突破远端敌将，飞行给艾黛尔贾特。两侧同时接战、她守桥就够时，先给佩托拉。走银雪则提早把永久投入放到会留下者 |
 | [英谷莉特](/games/fire-emblem-three-houses/guide/blue-lions/ingrid/#ingrid)与[希尔凡](/games/fire-emblem-three-houses/guide/blue-lions/sylvain/#sylvain) | 飞行便于越过山水攻击法师、接应村民和抢据点 | 英谷莉特本身适合飞马，可利用专属外传团。希尔凡在地面圣骑士仍有枪术专家、再移动和个人连击 | 需求是远侧及时出现一人，优先已有飞行认证和团的人。需求是用枪连续两下压死眼前硬敌，圣骑士的希尔凡能省下一团 |
 | [库罗德](/games/fire-emblem-three-houses/guide/golden-deer/claude/#claude)与[希尔妲](/games/fire-emblem-three-houses/guide/golden-deer/hilda/#hilda) | 翠风的库罗德在剧情线上得到飞行弓和本线骑士团，希尔妲飞斧能第一个接近侧翼 | 暂时只有一支可带的飞行团时，希尔妲可以用地面斧职业与适合的地面团，她自己的外传团也有地面人选 | 库罗德的范围计策负责拦住一团敌人，先留给他能实际装备的团，再从外传或商店筹备第二支。查清指挥和兵种再分配 |
-| [西提司](/games/fire-emblem-three-houses/guide/church/seteth/#seteth)、[锥里尔](/games/fire-emblem-three-houses/guide/church/cyril/#cyril)与付费[康丝坦洁](/games/fire-emblem-three-houses/guide/ashen-wolves/constance/#constance) | 西提司入队就能飞行支援，锥里尔的贴身连射可带进飞行职业。暗飞马能用救援跨地形接人 | 锥里尔可用弓骑或地面弓过渡。康丝坦洁地面术士可取得更多黑魔法次数，主教或格莫瑞适合需要更多救援的场合 | 先问自己的团加物攻还是魔攻。普通物攻飞行团能让飞法师带计策，却未必改善攻击魔法，专用魔攻飞行团也不应重复分给第二人 |
+| [西提司](/games/fire-emblem-three-houses/guide/church/seteth/#seteth)、[锥里尔](/games/fire-emblem-three-houses/guide/church/cyril/#cyril)与付费[康丝坦洁](/games/fire-emblem-three-houses/guide/ashen-wolves/constance/#constance) | 西提司入队就能飞行支援，锥里尔的贴身连射可带进飞行职业。暗飞马骑士能用救援跨地形接人 | 锥里尔可用弓骑或地面弓过渡。康丝坦洁地面术士可取得更多黑魔法次数，主教或格莫瑞适合需要更多救援的场合 | 先问自己的团加物攻还是魔攻。普通物攻飞行团能让飞法师带计策，却未必改善攻击魔法，专用魔攻飞行团也不应重复分给第二人 |
 
 **一个实际分法。** 银雪分线前把一把好枪长期留给外援，进了第 13 章，西提司本人就少了一次稳定的反击或削血机会。更好的准备是先把已达到武器等级的投枪、近战枪交给西提司，将另一支地面团留给下方要靠计策保命的学生。后来的强团在仓库里等着也没关系，可装备的普通团今天就有用。[银雪名单与到场顺序](/games/fire-emblem-three-houses/guide/summary/teams/#ss) · [飞行兵种与配团](/games/fire-emblem-three-houses/guide/certification/#loadout)
 
@@ -48,8 +48,8 @@ sidebar:
 |---|---|---|---|
 | [亚修](/games/fire-emblem-three-houses/guide/blue-lions/ashe/#ashe)／[伊古纳兹](/games/fire-emblem-three-houses/guide/golden-deer/ignatz/#ignatz) | 本班从学院前期就有削血任务。亚修能开锁，伊古纳兹有个人命中优势，都可留狙击手精通远程双击 | 再转弓骑士要枪与马术，职业限定的猎箭齐发随切换收回。普攻能否两下要重新看速度 | 主角想把散步点留给研修、班里有人肯练弓。亚修在苍月、伊古纳兹在翠风，第 13 章还有别人替不了的到场位置 |
 | [萨米亚](/games/fire-emblem-three-houses/guide/church/shamir/#shamir) | 学院期满足条件即可带着高级职业上阵。第一场就有狙击手的在职加成，专用二连还需精通 | 留狙击手省掉考试科目。回中级职业拿命中或力量强化要分出实战时间 | 急需射程、飞兵威胁本班、或招聘时间已晚。需要击破后再行动时，要将舞者的站位与下一个敌人一起算进去 |
-| [雷欧妮](/games/fire-emblem-three-houses/guide/golden-deer/leonie/#leonie)／[锥里尔](/games/fire-emblem-three-houses/guide/church/cyril/#cyril) | 分别在箭 A、箭 C+ 得近距离连射，靠近敌人主动打两下。两人的到手时间不同 | 招式跟人，可带上马或飞。贴到一格才可使用，收尾后有没有路退比远射程更重要 | 需要绕到村民和敌军之间、击杀后撤，或欠一个能独立处理侧翼的人。没有安全近身格的图仍要靠普通远射 |
-| [贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/#bernadetta) | 早期曲射、枪 C+ 复仇、箭 A 合围之箭服务于不同目的 | 留狙击手可学用二连。上弓骑可扩大控制范围，携枪可沿复仇路线行动，控血又得协调治疗 | 有充足火力却老被第二排敌人越过，优先控制。希望不压血也能稳定输出，留狙击手更直接 |
+| [雷欧妮](/games/fire-emblem-three-houses/guide/golden-deer/leonie/#leonie)／[锥里尔](/games/fire-emblem-three-houses/guide/church/cyril/#cyril) | 分别在弓 A、弓 C+ 得近距离连射，靠近敌人主动打两下。两人的到手时间不同 | 招式跟人，可带上马或飞。贴到一格才可使用，收尾后有没有路退比远射程更重要 | 需要绕到村民和敌军之间、击杀后撤，或欠一个能独立处理侧翼的人。没有安全近身格的图仍要靠普通远射 |
+| [贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/#bernadetta) | 早期曲射、枪 C+ 复仇、弓 A 合围之箭服务于不同目的 | 留狙击手可学用二连。上弓骑可扩大控制范围，携枪可沿复仇路线行动，控血又得协调治疗 | 有充足火力却老被第二排敌人越过，优先控制。希望不压血也能稳定输出，留狙击手更直接 |
 
 **苍月只剩一格的作答。** 本月外传有飞兵压上而亚修只能安全削半血，则先上萨米亚，给亚修安排副官或下次训练。眼前任务是开箱、处理低血敌人、两人伤害已经足够，则上亚修积累狙击手进度，也给萨米亚留出以后补课的空间。到第 12 章最后的准备画面，给亚修本人留下当前能用的弓和伤药。下一章亚修随吉尔伯特到场，萨米亚不能替他接第一轮敌人。[苍月](/games/fire-emblem-three-houses/guide/summary/teams/#am) · [能否使用猎箭齐发](https://www.fe3h.com/combat_arts/hunters_volley)
 

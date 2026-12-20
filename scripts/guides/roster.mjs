@@ -17,7 +17,7 @@ export function people(book) {
       const paid = group === '扩展票';
       if (folder === 'ashen-wolves' && (paid === (id === 'jeritza') || !paid && group !== '免费更新')) fail(line, '版本分组错误 ' + name);
       actors[id] = { id, name, number, group, folder, paid, line, route, url: book.anchors[id],
-        direction: p.meta.title.split('｜').slice(1).join('｜') };
+        direction: p.meta.title.split('｜').slice(1).join('｜').replace('剑圣', '刀剑将领（剑圣）') };
     }
   }
   const rows = Object.values(actors);

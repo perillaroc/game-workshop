@@ -66,7 +66,7 @@ sidebar:
 
 ## 13.4　五种语言的记录怎样用来解决同一个分歧
 
-**一个弓手只能占一格。** 法文金鹿讨论里，提问者明确限制挖角与付费 DLC。有人想让雷欧妮也走狙击手，有人指出她箭 A 的贴身双击不依赖该职业，伊古纳兹却要留在狙击手才能保持猎箭齐发。同一个职业的推荐冲突，实质上是两人要做的工作不同。在自己存档里，先用训练弓查看雷欧妮打完还能退到哪里，再比较伊古纳兹从二至三格射击的安全性。确认攻击距离和战技归属后，再做只练一人的决定。[Jeuxvideo 玩家原帖及回复](https://www.jeuxvideo.com/forums/42-3014220-63535562-1-0-1-0-aide-en-difficulte-expert.htm) · [个人与职业战技](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets)
+**一个弓手只能占一格。** 法文金鹿讨论里，提问者明确限制挖角与付费 DLC。有人想让雷欧妮也走狙击手，有人指出她弓 A 的贴身双击不依赖该职业，伊古纳兹却要留在狙击手才能保持猎箭齐发。同一个职业的推荐冲突，实质上是两人要做的工作不同。在自己存档里，先用训练弓查看雷欧妮打完还能退到哪里，再比较伊古纳兹从二至三格射击的安全性。确认攻击距离和战技归属后，再做只练一人的决定。[Jeuxvideo 玩家原帖及回复](https://www.jeuxvideo.com/forums/42-3014220-63535562-1-0-1-0-aide-en-difficulte-expert.htm) · [个人与职业战技](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets)
 
 **想在第 13 章保住本班学生。** 日文 Spica 战报讲银雪无继承超难的前半场，西提司的整备窗口只有一章。英语 Reddit 的玩家是第四次游玩，在银雪超难用了许多外班主力，好的枪在别人身上，低练度的卡斯帕尔最后阵亡。两种记录一起读，能分清哪项可迁移。可以照着做的是在第 12 章分枪、药、团和存档，记住不同方位的到场者。只有自己的佩托拉已经能飞、自己有对应装备时，才照搬越地形接应。想保全员时，给刚到场的一组留退路比把主角送到地图最远端更重要。[日文作者配装与推进](https://coffeebooklife.com/fethree-ep13luna-snow/) · [英语玩家的失误复盘](https://www.reddit.com/r/FireEmblemThreeHouses/comments/u9eloj/i_assembled_an_all_star_team_from_all_houses_for/) · [银雪](/games/fire-emblem-three-houses/guide/summary/teams/#ss)
 
