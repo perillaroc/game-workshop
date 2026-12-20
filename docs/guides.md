@@ -32,6 +32,10 @@
 
 `pnpm houses:import` 生成 44 篇 MDX 和快照。另有 13 篇保留页，需要同时核对原稿与站内正文。若改动首篇，同步修订[站内导读](../src/content/docs/games/fire-emblem-three-houses/guide/introduction.md)。复核后，在[修订清单](../scripts/guides/data/fire-emblem-three-houses/edition.json)登记本版原稿摘要、链接统计和已改保留页的正文与文件摘要。保留初次迁移的清单以便回退。摘要计算前去掉 BOM 并将换行统一为 LF。
 
+§2.2 的授课周计划在 `systems.md`，§3.2 的认证条件和 §3.3 的通用特技表在 `certification.md`。新版新增的表头在 `edition.json` 的 `addedTables` 中按页面和锚点登记。正文改动后更新行号与原稿摘要，首次迁移的三份清单保留原样。
+
+§12 的每条等级分歧使用 `**存档核对 · [人物](#人物标识) · 招式。**` 开头，正文写采用值、各资料的名称与等级、存档核对步骤和替代用法，资料链接放在句末。导入时按人物标识与招式匹配，在人物卡、查询结果和双人对比中显示。复核等级时同时检查人物习得表和 `tests/houses-skills.mjs`。
+
 [进度与回程](../src/lib/houses.mjs)共用游戏章数。学院书签如 `summary/teams/?house=be&chapter=11#academy`，黑鹫第 12 章选定路线才加 `route=cf` 或 `route=ss`。战争篇如 `summary/teams/?chapter=13#am`。在 `reference/recruitment/` 的 `#events` 中，`scope=all` 跨班查阅，`dlc=1` 包含扩展票，`time=expired` 查已过期的事项。原文表格和旧锚点继续保留。
 
 [招募导入器](../scripts/guides/recruits.mjs)从 §11.1 的五张表读取入队时段、路线例外、主角属性和支线进度，从 §11.2 读取六档支援折算。三线第 13 章的到场名单和批次复用 §9 的出击表。修改表格缩写时，在导入器中补充识别和拒绝未知写法的测试。不要直接编辑 `src/data/houses-guide.json`。
@@ -58,7 +62,7 @@
 
 #### 验证培养攻略
 
-先跑 `pnpm test:houses`、`pnpm check` 和 `pnpm build`，再跑 `pnpm test:houses-publication`、`pnpm test:houses-browser`、`pnpm test:houses-layout` 和 `pnpm test:houses-change`。布局测试覆盖 24 个阅读场景、4 种宽度、深浅色和两档字号。可将 `GUIDE_SCREENSHOTS` 设为输出目录，以便保留截图与测量结果。改稿测试在临时副本中改变招募门槛、外传时段和一人习得的招式，核对生成页和反查链接。
+先跑 `pnpm test:houses`、`pnpm check` 和 `pnpm build`，再跑 `pnpm test:houses-publication`、`pnpm test:houses-training`、`pnpm test:houses-browser`、`pnpm test:houses-layout` 和 `pnpm test:houses-change`。培养测试检查 40 张人物卡、四人各五项指挥特技和 11 门通用特技。在手机与桌面视口分别打开七份示例，核对培养选择、对比、手账和刷新。实机习得等级另按原稿 §12 核实。布局测试覆盖 24 个阅读场景、4 种宽度、深浅色和两档字号。可将 `GUIDE_SCREENSHOTS` 设为输出目录，以便保留截图与测量结果。改稿测试在临时副本中改变招募门槛、外传时段和一人习得的招式，核对生成页和反查链接。
 
 ### 更新《十三机兵防卫圈》
 

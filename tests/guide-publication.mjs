@@ -61,6 +61,12 @@ for (const page of baseline.pages) {
   }
   if (key === 'houses' && $('[data-officer]').length) {
     const id = page.entry;
+    const text = compact($('[data-officer]').text());
+    for (const prefix of ['**个人特技 · ', '**科目与特技。**']) {
+      const matches = sourceLines.filter(l => l.startsWith(prefix));
+      assert.equal(matches.length,1,id + ' ' + prefix);
+      assert(text.includes(compact(matches[0].replace(markdown,''))),id + ' 人物卡没有完整展示 ' + prefix);
+    }
     const row = [['recruit','support'],['be','names']].flatMap(([a,b]) => lines
       .slice(lines.indexOf('<a id="' + a + '"></a>'), lines.indexOf('<a id="' + b + '"></a>'))
       .filter(l => l.startsWith('| [') && l.split('|')[1].includes('](#' + id + ')')));
