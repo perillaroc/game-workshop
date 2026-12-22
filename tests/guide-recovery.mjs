@@ -37,6 +37,11 @@ try {
     reject(source.replace(/^\|/m,'|错列|'), /错列/);
     reject(source.replace(/^<a id="[^"]+"><\/a>/m,'$&\n$&'), /锚点重复/);
     if (key === 'houses') reject(source.replace(/^\| \[杜笃\]\(#dedue\) \| 枪 C\+ .+\n/m,''), /漏列 杜笃/);
+    if (key === 'houses') {
+      // A complete, valid block can still silently break published links.
+      reject(source.replaceAll('build-leonie-sniper','build-leonie-renamed'),/缺少已发布路线 leonie sniper/);
+      reject(source.replace(/<!-- builds:petra -->[\s\S]*?<!-- \/builds -->/,''),/缺少已发布路线 petra/);
+    }
     const rawSnapshot = readFileSync(snapshot);
     const broken = JSON.parse(read(snapshot));
     broken.managedPages[0].to = '../stray.mdx';

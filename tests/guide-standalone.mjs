@@ -18,7 +18,8 @@ try {
     const site = locations(key, base);
     assert(!existsSync(site.source));
     delete env[key.toUpperCase() + '_GUIDE_SOURCE'];
-    delete env[key.toUpperCase() + '_GUIDE_MODE'];
+    if (key==='houses') env.HOUSES_GUIDE_MODE='snapshot';
+    else delete env[key.toUpperCase() + '_GUIDE_MODE'];
     const files = JSON.parse(read(path.join(site.archive,'file-baseline.json'))).files;
     for (const file of files.filter(f => f.managed)) unlinkSync(path.join(site.pages,file.to));
   }
@@ -57,6 +58,10 @@ try {
         await page.getByRole('searchbox',{name:'查人物、外传或招式'}).fill('希尔凡');
         await page.locator('[aria-label=外传结果] a:visible').filter({hasText:'不被眷顾的人们'}).click();
         await page.locator('[data-event=sylvain]:visible').waitFor();
+        await page.goto(site.guide+'golden-deer/leonie/builds/sniper/#sniper-example');
+        assert.match(await page.locator(':target').innerText(),/拉斐尔/);
+        await page.goto(site.guide+'ashen-wolves/hapi/builds/valkyrie/');
+        assert.match(await page.locator('h1').innerText(),/哈琵/);
       }
     }
   },base);

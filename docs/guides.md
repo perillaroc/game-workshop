@@ -52,7 +52,17 @@
 
 [路线解析器](../scripts/guides/builds.mjs)保留原稿行号，按人物和稳定英文标识生成 `builds/标识/`。改名或调整顺序时保留标识。原人物地址、训练入口、个人习得与教学锚点继续指向同一人物。新人物整组导入后才有路线入口。
 
-雷欧妮的[总览](../src/components/guides/BuildIndex.astro)和[路线子页](../src/pages/games/fire-emblem-three-houses/guide/%5Bgroup%5D/%5Bperson%5D/builds/%5Bbuild%5D.astro)共用同一份快照。首次迁移按 `golden-deer/leonie/`、`builds/sniper/` 和 `builds/bow-knight/` 复核。直接打开子页可以查阅，按同一人物的另一条路线跳到相同小节。构建后运行 `pnpm test:houses-builds`。局部走读可用 `BUILD_PEOPLE` 限定逗号分隔的人物标识，成品核对始终检查全员。
+40 人的[总览](../src/components/guides/BuildIndex.astro)和[路线子页](../src/pages/games/fire-emblem-three-houses/guide/%5Bgroup%5D/%5Bperson%5D/builds/%5Bbuild%5D.astro)共用同一份快照。当前收录 77 篇独立路线，示例按 `golden-deer/leonie/`、`builds/sniper/` 和 `builds/bow-knight/` 复核。直接打开子页可以查阅，按同一人物的另一条路线跳到相同小节。构建后运行 `pnpm test:houses-builds`。局部走读可用 `BUILD_PEOPLE` 限定逗号分隔的人物标识，成品核对始终检查全员。
+
+#### 全员路线发布核对
+
+1. 在人物原稿中维护简介、首选、菜单和正文。每条路线都要有独立的稳定标识。同一终职的两种打法按行动命名，例如佩托拉的 dragon-strike 与 dragon-lure。
+2. [现行版本](../scripts/guides/data/fire-emblem-three-houses/edition.json)记录完整原稿的 LF 摘要、保留页的独立摘要、修订的标题和表格及 publishedBuilds 清单。增加路线要同步登记，导入时拒绝漏登、误删、重复或改坏的地址。调整显示顺序无需改地址。旧版的 content-inventory、file-baseline 和 url-baseline 继续作为首次迁移依据。
+3. 运行 pnpm houses:import 两次，第二次不得产生差异。提交生成页、版次和快照。所有人物都以新总览开头，学习表与成长期信息保留为参考资料。目录按姓名、分工、职业或招式组合筛选，故事分线单独查阅。
+4. 构建后运行 pnpm test:houses-finder 检查目录及搜索。pnpm test:houses-audit 核对 40 人和 77 条路线的来源、职业限制、链接、槽数、战例、搜索收录与 320 像素大字阅读。需要导出核对表时将 GUIDE_AUDIT_TSV 设为已有目录下的文件名。pnpm test:houses-builds 从总览逐条走读后回程。
+5. 在隔离副本运行 pnpm test:guide-recovery、pnpm test:guide-standalone 与 pnpm test:guide-rollback。独立站以 HOUSES_GUIDE_MODE=snapshot 读取站内快照。回退时一并恢复已改写的保留页，并检查另一部作品及重新恢复后的新版地址。
+
+网页测试只证明公开查阅可用。英谷莉特「一击即离」、巴鲁塔札尔「天使」「休息」、杜笃外传的 C 支援条件和银雪「分隔世界的墙壁」截止时间仍待实机核对。
 
 #### 公开查阅
 

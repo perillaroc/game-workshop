@@ -42,6 +42,7 @@ export function reviewedGuide(site) {
   if (site.key === 'houses') {
     const edition = load('edition');
     book.sha256LF = edition.sha256LF;
+    book.publishedBuilds = edition.publishedBuilds;
     Object.assign(book.totals, edition.totals);
     for (const { route, anchor, header } of edition.addedTables ?? []) {
       const section = book.pages.find(p => p.route === route)?.sections.find(s => s.anchor === anchor);

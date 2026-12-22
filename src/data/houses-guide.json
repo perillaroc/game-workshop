@@ -1,7 +1,7 @@
 {
   "id": "fire-emblem-three-houses",
   "version": "完整版",
-  "sha256LF": "d8865d0298ef2f01de3b0955a176f403f3e2d934ce8c6fa66f007bc9ad6f1358",
+  "sha256LF": "609009cb223253a26ab026e63db5bd99b6d753970cb0b4450f393cd56700c046",
   "managedPages": [
     {
       "entry": "routes",
@@ -35945,5 +35945,5 @@
       "dedue": null
     }
   },
-  "integrity": "d5cb97df043196302fd2bfbba9f94d303541480c112cb0bd50650bd9415f0b6b"
+  "integrity": "84e751b6bca7972ea69e1c2f8056852dd60a458dee0e4a2cc01571f73d1e905a"
 }

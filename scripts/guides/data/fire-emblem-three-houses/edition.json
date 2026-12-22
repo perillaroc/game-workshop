@@ -1,5 +1,5 @@
 {
-  "sha256LF": "d8865d0298ef2f01de3b0955a176f403f3e2d934ce8c6fa66f007bc9ad6f1358",
+  "sha256LF": "609009cb223253a26ab026e63db5bd99b6d753970cb0b4450f393cd56700c046",
   "totals": {
     "links": 705,
     "sources": 916,
@@ -42,8 +42,8 @@
       "sha256LF": "e03b649d4a45272723a4e052df3efb5b6483fa46ec7b12cb19e5b9c9f4277a2e"
     },
     "reference/revision-notes/": {
-      "bodyHash": "f18b6f8e3b5f38cbb15bd19ddce055ce1812454028d2214c101fbe2275db84eb",
-      "sha256LF": "921eae3aeefe82a3e2653dcff028fef2d80943ae4b6c805f29fb93a691bc31a6"
+      "bodyHash": "7baad8eaf8cfaf95e7a5b28d00d9f79dce8b8a117a4525655ab74f9372c48055",
+      "sha256LF": "5471d992fee40e90c3490736a3829c5b7e8d1b40a78c6d63edc475ae586d1869"
     }
   },
   "headings": {
@@ -56,6 +56,165 @@
         "典型情境",
         "培养与出击取舍"
       ]
+    ]
+  },
+  "publishedBuilds": {
+    "edelgard": [
+      "dragon",
+      "emperor"
+    ],
+    "bernadetta": [
+      "sniper",
+      "bow-knight",
+      "paladin"
+    ],
+    "dorothea": [
+      "dancer",
+      "warlock"
+    ],
+    "hubert": [
+      "dark-knight"
+    ],
+    "ferdinand": [
+      "paladin",
+      "wyvern"
+    ],
+    "linhardt": [
+      "bishop"
+    ],
+    "caspar": [
+      "grappler",
+      "war-master"
+    ],
+    "petra": [
+      "dragon-strike",
+      "dragon-lure"
+    ],
+    "dimitri": [
+      "great-lord",
+      "battalion-counter"
+    ],
+    "dedue": [
+      "fortress",
+      "vengeance"
+    ],
+    "felix": [
+      "grappler",
+      "swordmaster",
+      "sniper"
+    ],
+    "mercedes": [
+      "bishop",
+      "gremory"
+    ],
+    "ashe": [
+      "sniper",
+      "bow-knight"
+    ],
+    "annette": [
+      "warlock",
+      "wyvern"
+    ],
+    "sylvain": [
+      "paladin",
+      "wyvern"
+    ],
+    "ingrid": [
+      "falcon"
+    ],
+    "claude": [
+      "barbarossa"
+    ],
+    "lorenz": [
+      "dark-knight",
+      "warlock"
+    ],
+    "hilda": [
+      "dragon"
+    ],
+    "raphael": [
+      "grappler",
+      "war-master"
+    ],
+    "lysithea": [
+      "gremory",
+      "bishop",
+      "dark-knight"
+    ],
+    "ignatz": [
+      "sniper"
+    ],
+    "marianne": [
+      "bishop",
+      "dancer"
+    ],
+    "leonie": [
+      "sniper",
+      "bow-knight"
+    ],
+    "byleth": [
+      "enlightened",
+      "falcon",
+      "grappler"
+    ],
+    "catherine": [
+      "swordmaster",
+      "falcon"
+    ],
+    "cyril": [
+      "wyvern",
+      "bow-knight"
+    ],
+    "shamir": [
+      "sniper"
+    ],
+    "flayn": [
+      "bishop",
+      "dancer",
+      "dark-flier"
+    ],
+    "hanneman": [
+      "warlock",
+      "dark-knight"
+    ],
+    "manuela": [
+      "bishop"
+    ],
+    "alois": [
+      "warrior",
+      "grappler",
+      "war-master"
+    ],
+    "seteth": [
+      "dragon"
+    ],
+    "gilbert": [
+      "fortress",
+      "paladin"
+    ],
+    "jeritza": [
+      "death-strike",
+      "death-counter"
+    ],
+    "yuri": [
+      "trickster"
+    ],
+    "balthus": [
+      "grappler",
+      "monk"
+    ],
+    "constance": [
+      "dark-flier",
+      "gremory"
+    ],
+    "hapi": [
+      "valkyrie",
+      "bishop",
+      "gremory"
+    ],
+    "anna": [
+      "sniper",
+      "bishop"
     ]
   }
 }

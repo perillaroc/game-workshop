@@ -4,11 +4,24 @@ import { readBuilds } from './builds.mjs';
 
 // The reviewed catalogue identifies boundaries and supported table formats, never line offsets.
 export function importBook(site, file = site.source) {
-  const { pages: catalogue, anchors, files } = reviewedGuide(site);
+  const { pages: catalogue, anchors, files, publishedBuilds } = reviewedGuide(site);
   const source = read(file);
   const fail = (line, message) => { throw new Error(`${file}:${line} ${message}`); };
   const originalLines = source.trimEnd().split('\n');
   const { builds, lines } = site.key === 'houses' ? readBuilds(originalLines,anchors,fail) : { lines:originalLines };
+  if (site.key === 'houses') {
+    if (!publishedBuilds || !Object.keys(publishedBuilds).length) fail(1,'缺少已发布的培养路线清单');
+    for (const [person, ids] of Object.entries(publishedBuilds)) {
+      const data=builds[person];
+      const missing=ids.filter(id=>!data?.routes.some(route=>route.id===id));
+      if (missing.length) fail(data?.line ?? 1,'缺少已发布路线 '+person+' '+missing.join(', '));
+    }
+    for (const [person, data] of Object.entries(builds)) {
+      for (const route of data.routes) {
+        if (!publishedBuilds[person]?.includes(route.id)) fail(route.line,'未登记路线 '+person+' '+route.id);
+      }
+    }
+  }
   const found = new Map();
   for (const [i, line] of lines.entries()) {
     const id = line.trim().match(anchorPattern)?.[1];

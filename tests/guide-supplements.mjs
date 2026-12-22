@@ -9,7 +9,7 @@ export function checkPageSet(site,actual,baseline,active) {
   const expected=Object.keys(baseline);
   if (active && site.key==='houses') {
     const rows=JSON.parse(readFileSync(path.resolve(site.dist,'../../../src/data/houses-guide.json'))).panels.characters.rows;
-    for (const row of rows) for (const route of row.builds ?? []) {
+    for (const row of rows) for (const route of row.builds) {
       expected.push(route.url);
       assert.equal(actual[route.url]?.title,row.name+' · '+route.title);
       for (const key of ['quick','train','skills','arts','kit','example','reference'])

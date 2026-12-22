@@ -1,9 +1,9 @@
 // Exercise one-game rollback only in disposable copies. No checkout/reset operations.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { root, locations, digest, normalize, read } from '../scripts/guides/files.mjs';
+import { root, locations, digest, normalize, read, reviewedGuide } from '../scripts/guides/files.mjs';
 import { published } from '../scripts/guides/urls.mjs';
 import { browserTest, activate } from './guide-browser.mjs';
 import { isolatedProject } from './guide-copy.mjs';
@@ -19,11 +19,15 @@ for (const key of ['sky','houses']) {
     const retained = digest(read(snapshot(other)));
     const { files } = JSON.parse(read(path.join(revert.archive, 'file-baseline.json')));
     const { managedPages } = JSON.parse(read(snapshot(key)));
-    const restored = files.filter(f => f.managed).map(f => {
+    const reviewed = reviewedGuide(locations(key)).files;
+    // Restore retained pages too if a reviewed revision changed their contents.
+    const restored = files.filter(f => f.managed || reviewed.find(page=>page.route===f.route).sha256LF!==f.sha256LF).map(f => {
       const md = path.join(revert.pages,f.from), mdx = path.join(revert.pages,f.to);
       assert(md.startsWith(revert.pages + path.sep) && mdx.startsWith(revert.pages + path.sep));
-      assert(!existsSync(md));
-      assert.equal(digest(read(mdx)),managedPages.find(p => p.to === f.to)?.sha256LF);
+      if (f.managed) assert(!existsSync(md));
+      else assert.equal(md,mdx);
+      const expected = f.managed ? managedPages.find(p=>p.to===f.to) : reviewed.find(p=>p.route===f.route);
+      assert.equal(digest(read(mdx)),expected.sha256LF);
       const name = path.relative(base,md).replaceAll('\\','/');
       const body = execFileSync('git',['show',original + ':' + name],{ cwd:root,encoding:'utf8' });
       assert.equal(digest(normalize(body)),f.sha256LF);
@@ -58,8 +62,15 @@ for (const key of ['sky','houses']) {
       checkPageSet(site,now.pages,baseline.pages,site===keep);
       assert.deepEqual(now.redirects,baseline.redirects);
       for (const f of Object.keys(baseline.pages)) {
-        assert.equal(now.pages[f].title,baseline.pages[f].title,f);
-        for (const h of baseline.pages[f].headings) assert.deepEqual(now.pages[f].headings.find(x=>x.id === h.id),h,f + '#' + h.id);
+        const active = site===keep && site.key==='houses';
+        const actor = active && JSON.parse(read(snapshot(other))).panels.characters.rows.find(p=>p.url.split('#')[0]===f);
+        const revised = active && reviewedGuide(locations('houses')).pages.find(p=>site.guide+p.route===f);
+        const title = actor ? actor.name+' · 培养路线' : revised?.meta?.title ?? baseline.pages[f].title;
+        assert.equal(now.pages[f].title,title,f);
+        for (const h of baseline.pages[f].headings) {
+          const heading=h.id==='_top' ? {...h,title} : h;
+          assert.deepEqual(now.pages[f].headings.find(x=>x.id === h.id),heading,f + '#' + h.id);
+        }
         for (const id of baseline.pages[f].content) assert(now.pages[f].content.includes(id), f + '#' + id);
       }
     }
@@ -91,6 +102,19 @@ for (const key of ['sky','houses']) {
         await page.locator('[data-deployment=am]:visible').waitFor();
       }
     },base);
+    if (key==='houses') {
+      // Reapply the checked-in snapshot and importer to this same rolled-back copy.
+      for (const {md} of restored) unlinkSync(md);
+      for (const folder of ['src','scripts','astro.config.mjs']) {
+        cpSync(path.join(root,folder),path.join(base,folder),{recursive:true});
+      }
+      const retry=spawnSync(process.execPath,[process.env.npm_execpath,'run','build'],{env,cwd:base,stdio:'inherit'});
+      assert.equal(retry.status,0,'重新部署新版快照');
+      assert.equal(digest(read(snapshot(key))),digest(read(path.join(root,'src/data/houses-guide.json'))));
+      assert.deepEqual(published(revert),published(locations(key)));
+      assert.equal(digest(read(snapshot(other))),retained);
+      console.log('同一副本已从初始版本恢复至 40 人、77 条培养路线。');
+    }
     console.log('回退验证通过',key,restored.length,'篇恢复，保留',other,'的原快照、搜索与往返');
   } finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }
 }
