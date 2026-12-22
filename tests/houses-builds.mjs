@@ -103,3 +103,11 @@ assert.equal(distance(rider,'我','敌'),3);
 assert.equal(distance(rider,'我','退'),2);
 assert.match(rider.join('/'),/退友我/);
 assert.equal(distance(['起空空空空我空空敌','空空空退空空空空空'],'我','退'),3);
+
+const catalogue=panels.characters.rows;
+assert.deepEqual([1,2,3].map(n=>catalogue.filter(p=>p.builds.length===n).length),[10,23,7]);
+for(const r of catalogue) {
+  assert(r.pick.length>10);
+  assert.equal(new Set(r.builds.map(b=>b.title)).size,r.builds.length);
+  assert.equal(new Set(r.builds.map(b=>b.signature)).size,r.builds.length);
+}
