@@ -21,7 +21,7 @@ export function personPages(book, actors, skills, dedue) {
     const refs = profile.map(l => extractLinks(book, l.raw));
     const links = [...new Map(refs.flatMap(p => p.links).map(l => [l.url,l])).values()];
     const data = {
-      id, name, group, paid, mode, school, builds:book.builds?.[id], states, lessons, guide:book.site.guide, direction:actor.direction,
+      id, name, group, paid, mode, school, builds:book.builds[id], states, lessons, guide:book.site.guide, direction:actor.direction,
       status:refs[0].text, exception:brief(recruit.cells[5]), trait:refs[profile.indexOf(personal)].text, links,
       notes:refs.filter((p,i) => i && p.text && profile[i] !== personal).map(p => p.text),
       train:{ line:train.line, header:train.header, rows:train.rows.map(r => r.cells.map(brief)) },

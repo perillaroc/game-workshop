@@ -9,22 +9,24 @@ import RecruitTool from './RecruitTool.astro';
 import { school as handbook } from '../../lib/field-guides';
 
 interface Props { data:{
-  builds?:Builds; id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
+  builds:Builds; id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
   states:{route:string;label:string;value:string}[]; lessons:{title:string;line:number;href:string}[];
   status:string; exception:string; trait:string; notes:string[]; links:{label:string;url:string}[];
-  train:{line:number;header:string[];rows:string[][]}; stats:{label:string;initial:string;growth:string}[];
+  stats:{label:string;initial:string;growth:string}[];
   learned:ComponentProps<typeof SkillList>['actor'] & { source:string; line:number };
   dedue:ReturnType<typeof dedueFacts> | null;
 } }
-const { id, group, mode, school, guide, states, lessons, status, exception, trait, notes, train, stats, learned, dedue, links } = Astro.props.data;
+const { id, school, guide, states, lessons, status, exception, trait, stats, learned, dedue, links } = Astro.props.data;
 const {name,builds}=Astro.props.data;
 const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
+if (!profile) throw new Error('缺少人物招募资料 '+id);
 ---
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <BattleReturn />
   <a hidden class="back" data-back></a>
-  {profile && <RecruitTool profiles={[profile]} person guide={guide} />}
-  {builds ? <BuildIndex data={builds} name={name} trait={trait} /> : <small>{group}　/　培养与出击</small>}
+  <RecruitTool profiles={[profile]} person guide={guide}>
+    <BuildIndex data={builds} name={name} trait={trait} />
+  </RecruitTool>
   <a data-compare-person href={guide + 'characters/?left=' + id + '#compare'}>选择另一人对比 →</a>
   <a data-role-return hidden>← 返回同岗位推荐</a>
   {['ashe','shamir'].includes(id) && <a data-related class="bow-link" href={guide + 'characters/#bow-pair'}>只留一个弓手位 · 对比亚修与萨米亚 →</a>}
@@ -37,27 +39,9 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
     <p><a data-related href={guide + 'reference/recruitment/?person=' + encodeURIComponent(Astro.props.data.name) + '#recruit'}>四线招募与支援折算 →</a></p>
     {links.length > 0 && <nav class="choices" aria-label="相关章节">{links.map(l => <a data-related href={l.url}>{l.label}</a>)}</nav>}
   </details>
-  {!builds && <>
-  <p>{trait}</p>
-  <div class="training-plan" id="training-goal">
-    <h2>培养方向与配置</h2>
-  </div>
-  {mode === 'paths' && <div class="choices" data-branches>
-    {train.header.slice(1).map((label,i) => <button data-goal={i + 1}>{label}</button>)}
-    <button data-goal="all" aria-pressed="true">对照</button>
-  </div>}
-  <div data-line={train.line} class="folio">
-    {train.rows.map(([label, ...cells],i) => <article data-training={i+1} data-stage-label={label}>
-      <h3>{label}</h3>
-      <div class:list={{ pair: mode === 'paths' }}>
-        {cells.map((cell,i) => <div data-column={i + 1}>{cells.length > 1 && <small>{train.header[i + 1]}</small>}<p>{cell}</p></div>)}
-      </div>
-    </article>)}
-  </div>
-  </>}
-  {builds ? <details><summary>更多培养资料与注意事项</summary>{notes.map(n => <p>{n}</p>)}</details> : notes.map(n => <p>{n}</p>)}
   <article data-line={learned.line} id="personal-skills">
     <h3>个人习得</h3>
+    <p>{Astro.props.data.notes.find(n=>n.startsWith('科目与特技。'))}</p>
     <p>点招式查看其他习得者、所需等级和本章出击条件。</p>
     <SkillList actor={learned} learner={id} />
     {dedue && <p><a href={lessons[1].href}>复仇与治疗时机 →</a></p>}
@@ -93,12 +77,5 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
       roles.hidden = false;
       roles.href = toolURL(roster + '#roles',context,pickParams(params,roleKeys));
     }
-    const goals = panel.querySelectorAll<HTMLButtonElement>('[data-goal]');
-    for (const button of goals) button.onclick = () => {
-      for (const option of goals) option.setAttribute('aria-pressed', String(option === button));
-      for (const col of panel.querySelectorAll<HTMLElement>('[data-column]')) {
-        col.hidden = button.dataset.goal !== 'all' && col.dataset.column !== button.dataset.goal;
-      }
-    };
   }
 </script>

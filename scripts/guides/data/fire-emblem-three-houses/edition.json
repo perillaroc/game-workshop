@@ -1,7 +1,7 @@
 {
-  "sha256LF": "7881d33d40f210ef2d53891cfef95083c2b732dc7197bc210a63a01a6fce2ea6",
+  "sha256LF": "7f64768056cfc36a39f833b052b0ae6cebb95fb113cac9e2eafd797c569a22cb",
   "totals": {
-    "links": 682,
+    "links": 705,
     "sources": 916,
     "tables": 135
   },
@@ -18,28 +18,32 @@
   ],
   "retained": {
     "introduction/": {
-      "bodyHash": "1c0d4beec6a10f2932cdc0fbab096f68d6189e0cf08a0d6ed017db6897e3ca25",
-      "sha256LF": "6ec1380155d30f98943930fe769095387cd7e7c9f724c0b29798882c1da300cf"
+      "bodyHash": "5c1396f65bb870c1be14ffb206b79784f1441637ade81137c4a95f3c03e440d5",
+      "sha256LF": "06a8d0e5c04497dd62562786a89c527041c89cdee69a0de31401bc0c4040868d"
     },
     "certification/": {
-      "bodyHash": "708dd22501a8ac0d3d3ca7484a2a8bb448442d9a56a9f1d5f5c7f5292dfb2da9",
-      "sha256LF": "b9bfe260929158c1555a0a4cff0b5c0f9c9feaa04555ec02ff30f2250f567eed"
+      "bodyHash": "7de12d469b6e79e5196a0ec7648221eceefe48b4114be7b387fddec7c88e91cb",
+      "sha256LF": "a112afbf8958ea6879c072d80701ce3259436be3159c6574e144efb409ba7803"
     },
     "summary/topics/": {
-      "bodyHash": "9304f2ce7785628e40561fc31e27266cd5c61c650b5de715d229193230d2d426",
-      "sha256LF": "95fd3e0baf552db8c53ff95bf474e0eb6db94aa0debb1d4fb379d1a2ea598d2b"
+      "bodyHash": "d23c222f7689948a7ff58639dcf89a6b5647b697a45d20a5a4dab533cb337e2f",
+      "sha256LF": "f68f5970b177ee14846fd72221004a143dc92a699eedf241d232c254c6305940"
     },
     "reference/community-cases/": {
-      "bodyHash": "73f4406fe8186a80f97f5fd3445c12bf2b1f78f7a4b885ad74fc1907088ca7bc",
-      "sha256LF": "7c4ec2bc34e6f1dab5e72aef0b0a7de2134e367b79e822d1a1fe72e8023d5e1f"
+      "bodyHash": "ce1d9ae46de52637a520c6fd1313dddffe2e26d6485b2a516a8eb7380586dac4",
+      "sha256LF": "02f8f50dffabac042de2897add95a5e6094c039cd51a4b4a706e1d699ef83bf8"
     },
     "systems/": {
-      "bodyHash": "b39aaf7c377cd8ec3bf3749d2468731efa2f8a10ae39cb183edb064452c5d291",
-      "sha256LF": "926e3d31ac5c31c009764f023a1fa803e11db803e580f0c9fe058e5da79d16e5"
+      "bodyHash": "0af3b4b03e66dadd7f7804064c72fa25abde743e38c8117952574c430a323032",
+      "sha256LF": "c2b5ef01a77c2e363bd811f5eba74f7332d44458077e437791b2b6451fabf144"
     },
     "reference/scenarios/": {
-      "bodyHash": "3348d0ea7b9bea38d16285a5c08d5d4c8993250814edb5ef9c4333adbe10aeb0",
-      "sha256LF": "f20a298844788fa74ed1b14f75de684a64ed586b57dfa9f511ea4badd5fa8428"
+      "bodyHash": "cc193100ce3aaa1e56b3fe298dfc76f4846d144e1b1606da3752a66998fce6d2",
+      "sha256LF": "e03b649d4a45272723a4e052df3efb5b6483fa46ec7b12cb19e5b9c9f4277a2e"
+    },
+    "reference/revision-notes/": {
+      "bodyHash": "f18b6f8e3b5f38cbb15bd19ddce055ce1812454028d2214c101fbe2275db84eb",
+      "sha256LF": "921eae3aeefe82a3e2653dcff028fef2d80943ae4b6c805f29fb93a691bc31a6"
     }
   },
   "headings": {

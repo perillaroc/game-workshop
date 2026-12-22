@@ -8,7 +8,7 @@ export function pageModel(book, entry, component, group, data) {
   const { meta, line } = page;
   const src = '../'.repeat(4 + route.split('/').length - 1);
   const header = { ...meta, handbook: { title: meta.title, section: group, anchor: entry, descriptionInBody: true } };
-  if (component === 'Person' && data.builds) {
+  if (component === 'Person' && book.site.key === 'houses') {
     header.title = header.handbook.title = data.name + ' · 培养路线';
     header.description = data.builds.intro;
   }

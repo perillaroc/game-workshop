@@ -91,6 +91,7 @@ export function setupRoles(root:HTMLElement) {
         box.append(move);
       }
       box.append(node('p',e.reason));
+      box.append(node('p',p.buildCount+' 条培养路线 · '+p.pick));
       const actions = node('nav','','tool-actions');
       const button = node('button');
       button.setAttribute('aria-label','对比人选 · '+p.name);

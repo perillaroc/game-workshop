@@ -9,9 +9,8 @@ import '../../../../../../../styles/houses-builds.css';
 interface Props { name:string; home:string; data:Builds; build:Build; trait:string }
 export function getStaticPaths() {
   return (school?.characters.rows ?? []).flatMap(person=>{
-    const entry=(school as unknown as Record<string,{ builds?:Builds; trait:string }>)[person.id];
+    const entry=(school as unknown as Record<string,{ builds:Builds; trait:string }>)[person.id];
     const data=entry.builds;
-    if (!data) return [];
     const home=person.url.split('#')[0];
     const [group,id]=home.split('/guide/')[1].split('/');
     return data.routes.map(build=>({
@@ -25,12 +24,17 @@ const topics:BodyKey[]=['train','skills','arts','kit','example'];
 const tiles:Record<string,string>={空:'',我:'我',友:'友',敌:'敌',退:'退',障:'▧',起:'起'};
 const anchor=(s:string)=>b.id+'-'+s;
 ---
-<Portal title={title} description={b.plan+b.cost} active="games" gameId="fire-emblem-three-houses" index={{kind:'guide',games:['fire-emblem-three-houses']}}>
+<Portal title={title} description={name+' · '+b.title+'。'+b.plan+b.signature+'。'+b.cost} active="games" gameId="fire-emblem-three-houses" index={{kind:'guide',games:['fire-emblem-three-houses']}}>
   <meta slot="head" data-pagefind-meta="title[content]" content={title}/>
   <div class="build-page" data-pagefind-body>
     <nav class="build-tabs" aria-label="培养路线" data-pagefind-ignore>
       <a href={home+'#routes'}>← {name} · 路线选择</a>
       {data.routes.map((r,i)=><a aria-current={b.id===r.id?'page':undefined} href={r.url}>{i+1}　{r.title}</a>)}
+    </nav>
+    <nav class="build-path" aria-label="攻略位置" data-pagefind-ignore>
+      <a href="/games/fire-emblem-three-houses/">风花雪月</a>
+      <a href="/games/fire-emblem-three-houses/guide/characters/#journal">培养目录</a>
+      <a href={home+'#routes'}>{name}</a>
     </nav>
     <BattleReturn />
     <div class="build-layout">
@@ -57,7 +61,7 @@ const anchor=(s:string)=>b.id+'-'+s;
             <div class="build-map" data-board={b.map.join('/')} style={'--cols:'+b.map[0].length} aria-hidden="true">
               {b.map.join('').split('').map(sym=><span data-tile={sym}>{tiles[sym]??sym}</span>)}
             </div>
-            <p>我为行动位置，友为同伴，敌为对手。起为出发点，退为撤回位置，斜线格不可通行。</p>
+            <p>我为行动位置，友为同伴，敌为对手。起为出发点，退为撤回位置，斜线格代表地形障碍，飞行可以越过。{b.map.join('').includes('落') && '落为传送落点。'}{b.map.join('').includes('目') && '目为目标位置。'}</p>
           </figure>}
           <dl>{b.body[key].map(({label,text})=><div class:list={{side:label.startsWith('◇')}}>
             <dt>{label.replace(/^◇ /,'')}</dt><dd>{text}</dd>

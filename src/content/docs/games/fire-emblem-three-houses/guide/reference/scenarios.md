@@ -9,6 +9,8 @@ sidebar:
 
 <a id="scenarios"></a>
 
+先从[林哈尔特](/games/fire-emblem-three-houses/guide/black-eagles/linhardt/#linhardt)的治疗与传送、[莉丝缇亚](/games/fire-emblem-three-houses/guide/golden-deer/lysithea/#lysithea)的三类施法或[芙莲](/games/fire-emblem-three-houses/guide/church/flayn/#flayn)的救援入手，再用下表比较一次行动的不同用途。
+
 
 <details>
 <summary>六种典型打法与培养取舍（含路线与外传剧透）</summary>

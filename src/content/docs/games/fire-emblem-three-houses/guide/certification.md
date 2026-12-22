@@ -9,6 +9,8 @@ sidebar:
 
 <a id="certification"></a>
 
+用[萨米亚](/games/fire-emblem-three-houses/guide/church/shamir/#shamir)区分转职和精通。她入队就是狙击手，猎箭齐发仍需精通。再看[锥里尔](/games/fire-emblem-three-houses/guide/church/cyril/#cyril)，他的贴身连射来自个人箭术，换成飞龙也能用。
+
 
 <a id="training"></a>
 

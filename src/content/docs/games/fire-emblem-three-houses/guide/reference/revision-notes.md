@@ -9,6 +9,8 @@ sidebar:
 
 <a id="audit"></a>
 
+本版按[人物与培养路线](/games/fire-emblem-three-houses/guide/characters/#characters)整理训练、特技、战技、法术和装备。战例为假设局面。英谷莉特、巴鲁塔札尔的习得等级仍有分歧，见[习得表](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets)。杜笃和希尔妲的外传条件见[日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#events)。
+
 
 本书把 K3 原稿中适合本作的战术、资源选择与队伍配合重新核过，并保留第二版的四线招募、逐章部署上限和学习表。人物配置以战斗预报和已有资源为前提，例题数字用于展示判断过程。来源可联网追查，攻略正文、数据表与相互引用均可离线阅读。
 

@@ -2,7 +2,7 @@ import { guide, type RecruitProfile } from './houses-reader';
 import { node } from './houses-tools';
 
 export type Job = {role:string; facet:string; move:string; rank:string; reason:string};
-export type Member = Pick<RecruitProfile,'id'|'name'|'url'|'windows'|'fixed'|'side'|'paid'> & { entries:Job[] };
+export type Member = Pick<RecruitProfile,'id'|'name'|'url'|'windows'|'fixed'|'side'|'paid'> & { entries:Job[]; pick:string; buildCount:number };
 let request:Promise<Member[]> | undefined;
 
 export async function loadRoster() {

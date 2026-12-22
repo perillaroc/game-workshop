@@ -1,6 +1,6 @@
 ---
 title: "《火焰纹章 风花雪月》全角色培养攻略（完整版）"
-description: "完整版入口。按进度与学级查阅培养系统、40 名角色、四条战争路线、招募和个人习得资料。"
+description: "完整版入口。按人物和分工选读 77 条培养路线，另查职业、招募、外传与故事分线。"
 gameId: fire-emblem-three-houses
 draft: false
 sidebar:
@@ -12,6 +12,8 @@ sidebar:
 
 
 **一周目顺序**　[选学级](/games/fire-emblem-three-houses/guide/summary/topics/#first-run) → [排第一场模拟战](/games/fire-emblem-three-houses/guide/summary/teams/?chapter=1#academy) → [按月查招募、支援和外传](/games/fire-emblem-three-houses/guide/reference/recruitment/#events) → [第 11～12 章分线与备装](/games/fire-emblem-three-houses/guide/summary/teams/?chapter=11#academy) → 进入所选路线。初玩先跟本班走，遇到期限再查当月条件。
+
+**40 人，77 条培养路线**　打开[人物目录](/games/fire-emblem-three-houses/guide/characters/#characters)，先看首选和其他打法的取舍，再选一篇读到底。想先看差别，可以从[雷欧妮](/games/fire-emblem-three-houses/guide/golden-deer/leonie/#leonie)的远射与骑马突击开始。分线和外传另见[故事流程](/games/fire-emblem-three-houses/guide/summary/teams/#routes)。
 
 适用 Nintendo Switch 本篇 Ver. 1.2.0，一周目、无继承、无付费 DLC 为默认。普通和困难可以沿人物的首选练法通关。超难、晚招、继承与扩展票改变选择时，正文另作说明。免费更新角色不需要扩展票。男女主角共用一篇。查看招募表、战争篇、人物的路线变动及末尾勘误前，请留意分线与后期剧情提示。
 

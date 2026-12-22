@@ -10,7 +10,7 @@ sidebar:
 <a id="topics"></a>
 
 
-先记住自己的学级、当前章节、空缺的行动和手头的骑士团，再从下面选人。同样是缺一名弓手，「明天就有人射到第三格」「打高速敌人一定要两下」「要射完能撤回」会导向三套不同的培养。
+按要解决的问题选人。想稳定连射看[萨米亚](/games/fire-emblem-three-houses/guide/church/shamir/#shamir)，让骑兵止步看[贝尔娜提塔](/games/fire-emblem-three-houses/guide/black-eagles/bernadetta/#bernadetta)，越过障碍贴身打两箭看[锥里尔](/games/fire-emblem-three-houses/guide/church/cyril/#cyril)。需要治疗或让主力再次行动，对照[玛莉安奴](/games/fire-emblem-three-houses/guide/golden-deer/marianne/#marianne)的两条路线。
 
 [10.1　现在值得投谁](#timing) · [10.2　飞行团给谁](#fliers) · [10.3　只剩一个弓手位](#archers) · [10.4　法师、治疗和位移](#magic-team) · [10.5　敌方回合](#enemy-phase) · [10.6　主动出手](#player-phase) · [10.7　三格战技](#combat-arts-topic) · [10.8　低投入选人](#low-cost) · [10.9　普通一周目](#first-run) · [10.10　无继承超难](#maddening)
 

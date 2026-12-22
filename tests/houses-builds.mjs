@@ -62,7 +62,7 @@ let size=0;
 for (const row of panels.characters.rows) {
   const builds=panels[row.id].builds;
   assert.deepEqual(row.builds,buildCards(builds));
-  if (!builds) continue;
+  assert(builds?.routes.length,row.id);
   for (const r of builds.routes) {
     assert.equal(r.url,row.url.split('#')[0]+'builds/'+r.id+'/');
     size++;

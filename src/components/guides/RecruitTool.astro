@@ -7,6 +7,7 @@ const { profiles, person, guide } = Astro.props;
   <small data-progress-label></small> <strong data-verdict></strong>
   <p><b data-field-title></b> <span data-field-note></span></p>
 </div>}
+<slot />
 {!person && <p>先查四线招募表中的邀请期限。下列数值按支援等级排列，属性看主角基础值，A 档涉及继承。满足数值也须符合剧情和学级条件。</p>}
 {profiles.map(p => <details id={'gate-'+p.id} data-requirement={p.id}>
   <summary>{person?'招募条件与支援门槛':p.name}</summary>

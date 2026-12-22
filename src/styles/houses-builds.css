@@ -103,3 +103,13 @@
   .build-page h1 { font-size:1.5rem; }
   .build-page .build-lead { font-size:1.1rem; margin:.4rem 0; }
 }
+.build-page .build-path { font-size:.92rem; margin-block:0 .85rem; }
+.build-page .build-path a + a::before { content:'›'; margin-inline-end:.65em; color:var(--soft); }
+.build-page [data-tile="落"], .build-page [data-tile="目"] { color:var(--pine); outline:1px dashed currentColor; }
+.build-page .build-map { container-type:inline-size; }
+.build-page [data-tile] { font-size:min(1rem,calc(78cqi / var(--cols))); min-height:0; }
+@media (max-width:40rem) {
+  .build-page .build-path { margin-bottom:.3rem; font-size:.85rem; }
+  .build-page .build-tabs { padding-bottom:.25rem; }
+  .build-page .build-toc { row-gap:0; }
+}

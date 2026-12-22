@@ -6,7 +6,7 @@ import { disclosure, link, lookup, lookupKeys, node, pairKeys, pickParams, roleK
 
 type Profile = Pick<RecruitProfile,'id'|'name'|'url'|'paid'|'windows'|'side'|'fixed'>;
 interface Fighter extends Profile {
-  builds?:{title:string;url:string;cost:string;goal:string}[];
+  builds:{title:string;url:string;cost:string;goal:string}[];
   mode:string; direction:string; trait:string; notes:string[];
   train:{header:string[]; rows:string[][]};
   stats:{label:string; initial:string; growth:string}[];
@@ -33,17 +33,12 @@ const sharedDirection:Record<string,string> = {
 
 function training(p:Fighter, protect:boolean) {
   const box = node('div');
-  if (p.builds) {
-    for (const b of p.builds) {
-      box.append(link(b.title,b.url),node('p',b.goal.replace(/^红花战争篇/,'战争篇')+'。'+b.cost));
-    }
-    return box;
+  box.append(node('strong',p.builds.length+' 条培养路线'));
+  for (const b of p.builds) {
+    const detail = b.goal+'。'+b.cost;
+    box.append(link(b.title,b.url),node('p',protect && routeDetail.test(detail)
+      ? '含分线条件，打开此路线查看具体要求。' : detail));
   }
-  for (const [name, ...columns] of p.train.rows) {
-    const title = protect && routeDetail.test(name) ? '后续训练（含剧情）' : name;
-    box.append(disclosure(title,...columns.map((v,i)=>node('p',(columns.length>1?p.train.header[i+1]+' · ':'')+v))));
-  }
-  box.append(disclosure('成型配置与科目（含后续剧情）',...p.notes.map(s=>node('p',s))));
   return box;
 }
 

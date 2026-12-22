@@ -5,25 +5,63 @@ import RolePicker from './RolePicker.astro';
 import BattleReturn from './BattleReturn.astro';
 import battle from '../../data/houses-battles/gd-01-sources.json';
 import { guide } from '../../lib/houses-reader';
-interface Row { builds?:{url:string;title:string}[]; id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
+import { school } from '../../lib/field-guides';
+import type { Builds } from '../../lib/houses-builds';
+import type { BuildCard } from '../../lib/houses-builds';
+interface Row { builds:BuildCard[]; pick:string; id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
 interface Props { data: { rows:Row[]; routes:[string,string][] } }
 const { rows, routes } = Astro.props.data;
+const groups = [
+  [/弓骑士|狙击手|飞行弓手/,'弓手 远射'],
+  [/飞龙|飞马|飞行/,'飞行'],
+  [/主教|治疗/,'治疗'],
+  [/救援|传送|换位/,'位移辅助'],
+  [/暗法|术士|暗骑士|格莫瑞|瓦尔基里|暗飞马/,'魔法输出'],
+  [/要塞|重装|反击|引敌/,'前排 防守'],
+  [/舞者/,'支援 再行动'],
+] as const;
+function searchable(person:string,b:BuildCard) {
+  const data = (school as unknown as Record<string,{builds:Builds}>)[person].builds;
+  const body = data.routes.find(x=>x.id===b.id)!.body;
+  const text = [b.title,b.plan,b.goal,b.signature,...body.skills.map(s=>s.label),...body.arts.map(s=>s.label)].join(' ');
+  return [text,...groups.filter(([match])=>match.test(text)).map(([,label])=>label)].join(' ');
+}
 ---
 <section class="folio" id="journal" data-roster>
   <a hidden class="back" data-back></a>
-  <small>人物名册　/　含免费更新及扩展票</small>
+  <h2>按人物选培养路线</h2>
+  <p>{rows.length} 人，{rows.reduce((n,p)=>n+p.builds.length,0)} 条推荐路线。点姓名比较打法，点职业直接读配置和战例。</p>
+  <small>可组合搜索，例如“主教 传送”或“佩托拉 引敌”。本篇、免费更新和扩展票分别标明。</small>
   <form class="choices">
-    <input type="search" name="name" placeholder="贝雷特、贝雷丝…" aria-label="姓名" />
+    <input type="search" name="name" placeholder="姓名、分工、职业、招式…" aria-label="姓名、分工、职业或招式" />
     <select name="group" aria-label="所属"><option value="">所有所属</option>
       {[...new Set(rows.map(r => r.group))].map(g => <option>{g}</option>)}</select>
     <select name="edition" aria-label="版本"><option value="">所有版本</option><option value="base">无需扩展票</option><option value="paid">扩展票</option></select>
-    <select name="route" aria-label="路线"><option value="">不显示分线信息</option>
+    <select name="route" aria-label="故事分线"><option value="">不显示分线信息</option>
       {routes.map(([id,name]) => <option value={id}>{name}</option>)}</select>
     <button>查询</button><a href="?">清除筛选</a>
   </form>
   <output data-hits aria-live="polite"></output>
   <Compare />
   <RolePicker />
+  <ArcherPair />
+  <div class="pair">
+    {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
+      <small>{r.group}{r.paid && ' · 扩展票'}</small>
+      <h3><a href={r.url}>{r.name}</a></h3>
+      {routes.map(([key, label],i) => <p hidden data-enlist={key} class="note">{label} · {r.states[i]}</p>)}
+      <details><summary>招募例外与去留（含剧情）</summary><p>{r.note}</p></details>
+      <p>{r.pick}</p>
+      <nav class="choices" aria-label={r.name+'培养路线'}>
+        <b>{r.builds.length} 条路线</b>
+        {r.builds.map(b=><a href={b.url} data-route-card
+          data-text={searchable(r.id,b)}
+          data-extra={b.condition.includes('扩展票')?'paid':'base'}>{b.title}</a>)}
+      </nav>
+      <nav class="tool-actions"><a data-related href={'?left=' + r.id + '#compare'}>与其他人对比 →</a>
+      </nav>
+    </article>)}
+  </div>
   <section class="entry-card" id="team" aria-labelledby="deployment-title">
     <h3 id="deployment-title">出击与资源取舍</h3>
     <BattleReturn />
@@ -31,21 +69,6 @@ const { rows, routes } = Astro.props.data;
     <p>飞行骑士团优先交给需要越过障碍的主攻手。知识宝珠优先给正在练关键职业精通的人，精通后再转交。每周指导先补转职所缺的科目。</p>
     <a href={guide+'summary/teams/#academy'}>查各学级出击示例、名额与到场顺序 →</a>
   </section>
-  <ArcherPair />
-  <div class="pair">
-    {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
-      <small>{r.group}</small>
-      <h3><a href={r.url}>{r.name}</a></h3>
-      {routes.map(([key, label],i) => <p hidden data-enlist={key} class="note">{label} · {r.states[i]}</p>)}
-      <details><summary>招募例外与去留（含剧情）</summary><p>{r.note}</p></details>
-      {r.builds ? <nav class="choices" aria-label={r.name+'培养路线'}>
-        <b>{r.builds.length} 条路线</b>
-        {r.builds.map(b=><a href={b.url}>{b.title}</a>)}
-      </nav> : <p>{r.direction}</p>}
-      <nav class="tool-actions"><a data-related href={'?left=' + r.id + '#compare'}>与其他人对比 →</a>
-      </nav>
-    </article>)}
-  </div>
 </section>
 <script>
   import { fromChapter, keepChapter, setChapterLink } from '../../lib/houses-reader';
@@ -57,21 +80,28 @@ const { rows, routes } = Astro.props.data;
     for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')) input.value = q.get(input.name) ?? '';
     function update() {
       const filter = new FormData(form);
-      const name = String(filter.get('name') ?? '').trim();
+      const terms = String(filter.get('name') ?? '').trim().split(/\s+/).filter(Boolean);
       const group = filter.get('group');
       const version = filter.get('edition');
       const route = String(filter.get('route') ?? '');
       let found = 0;
       for (const el of root.querySelectorAll<HTMLElement>('[data-member]')) {
         const d = el.dataset;
-        el.hidden = !d.name!.includes(name) || (!!group && group !== d.group) || (!!version && version !== d.version);
+        const cards = Array.from(el.querySelectorAll<HTMLAnchorElement>('[data-route-card]'));
+        for (const a of cards) {
+          const content = d.name + ' ' + a.dataset.text;
+          a.hidden = (version === 'base' && a.dataset.extra==='paid') || !terms.every(t=>content.includes(t));
+        }
+        const visible = cards.filter(a=>!a.hidden).length;
+        el.querySelector('nav b')!.textContent = visible+' 条路线';
+        el.hidden = !visible || (!!group && group !== d.group) || (!!version && version !== d.version);
         if (!el.hidden) found++;
         for (const info of el.querySelectorAll<HTMLElement>('[data-enlist]')) info.hidden = route !== info.dataset.enlist;
         const a = el.querySelector('a')!;
         if (state) setChapterLink(a, state);
         else a.search = route ? '?route=' + route : '';
       }
-      root.querySelector('[data-hits]')!.textContent = found ? found + ' / 40 人' : '没有匹配的人物。清除筛选可恢复完整名册。';
+      root.querySelector('[data-hits]')!.textContent = found ? found + ' / ' + root.querySelectorAll('[data-member]').length + ' 人' : '没有匹配的人物。清除筛选可恢复完整名册。';
     }
     form.oninput = update;
     update();

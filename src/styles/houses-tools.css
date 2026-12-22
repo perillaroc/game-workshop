@@ -56,12 +56,7 @@
   & .tool-actions a { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.93rem; }
   & .tool-actions button { margin-inline-start:auto; }
   & .planner .tool-actions { row-gap: 0; }
-  & .training-plan {
-    display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1rem; justify-content:space-between;
-  }
-  & .training-plan label { font-size:.9rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; max-width:100%; }
-  & .training-plan select { font-size:1rem; width:auto; min-width:0; text-overflow:ellipsis; }
-  & :is(.training-plan, #personal-skills, .tool-drawer) { scroll-margin-top:0; }
+  & :is(#training-goal, #personal-skills, .tool-drawer) { scroll-margin-top:0; }
   & .bow-link { padding:.6rem .88rem; background:var(--manual-tint); border-inline-start: .22rem solid var(--manual-copper); }
   & .archer-head, & .compare-cells { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
   & .archer-head a {

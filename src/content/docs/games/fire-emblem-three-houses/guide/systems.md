@@ -10,6 +10,8 @@ sidebar:
 
 <a id="growth"></a>
 
+先看[佩托拉](/games/fire-emblem-three-houses/guide/black-eagles/petra/#petra)的主动突袭和待命引敌。两条路线终职相同，主动先攻重视力量与速度，待命更看重回避。下面的面板和成长率用来解释这些取舍。
+
 
 ## 2.1　面板差两点时，先找今天就能改变的东西
 

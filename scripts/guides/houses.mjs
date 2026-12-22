@@ -48,9 +48,12 @@ export function houseOrders(book, actors) {
 export function housesSnapshot(book) {
   const rows = people(book);
   attachBuilds(book, rows);
+  for (const {id} of rows) {
+    if (!book.builds?.[id]?.routes.length) book.fail(book.index[id].line, '人物缺少培养路线 '+id);
+  }
   const skills = learnsets(book, rows);
   const roster = rows.map(({ id, name, group, paid, url, direction, recruit }) => ({
-    id, name, group, paid, url, direction, builds:buildCards(book.builds?.[id]), states: recruit.cells.slice(1, 5), note: brief(recruit.cells[5]),
+    id, name, group, paid, url, direction, pick:book.builds[id].pick, builds:buildCards(book.builds[id]), states: recruit.cells.slice(1, 5), note: brief(recruit.cells[5]),
   }));
   const orders = houseOrders(book, rows);
   const enlist = recruitmentPage(book, rows);

@@ -9,6 +9,8 @@ sidebar:
 
 <a id="cases"></a>
 
+原作者的例子用来讨论取舍。比较[帝弥托利](/games/fire-emblem-three-houses/guide/blue-lions/dimitri/#dimitri)的主动枪战与骑士团反击时，先分清人物生命和骑士团战力，再读相应的记录。
+
 
 ## 13.1　玩家在什么条件下作出这些选择
 

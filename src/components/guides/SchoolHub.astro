@@ -27,6 +27,10 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       <a class="resume" href={teams + '?house=' + g.id + '&chapter=2#academy'}>继续查{g.name}第 2 章 <span>→</span></a>
     </article>)}
   </section>
+  <a class="resume build-door" href={guide + 'characters/#journal'}>
+    <strong>角色培养攻略</strong>
+    <span>{people.length} 人 · {people.reduce((n,p)=>n+p.builds.length,0)} 条路线　→</span>
+  </a>
   <aside id="school-search">
     <header><h2>查人物与外传</h2><small>也可输入战技或魔法</small></header>
     <form data-quick action={guide + 'reference/recruitment/#events'}>
@@ -215,6 +219,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
   li::before { content:counter(step,decimal-leading-zero); position:absolute; left:.82rem; top:.75rem; width:1.8rem; height:1.8rem;
     border:1px solid currentColor; color:var(--gold); border-radius:50%; display:grid; place-items:center; font:bold .85rem Georgia,serif; }
   p { margin-top:.2rem; font-size:.96rem; line-height:1.7; }
+  .school .build-door { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:space-between; grid-column:1 / -1; }
   .school .resume { border:none; background:var(--tint); padding:.65rem 1rem; }
   .school .resume.battle { background:light-dark(#f9e9bf,#403924); }
   .indexes { display:grid; grid-template-columns:1fr; margin-top:.85rem; }

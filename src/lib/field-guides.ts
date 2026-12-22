@@ -13,7 +13,7 @@ interface SkyHub {
 }
 interface HousesPanels {
   routes: { academy: { groups: { id:string; name:string; team:string[]; duty:string; next:string }[] } };
-  characters: { rows:{ id:string; name:string; url:string; paid:boolean }[] };
+  characters: { rows:{ id:string; name:string; url:string; paid:boolean; builds:import('./houses-builds').BuildCard[] }[] };
   recruitment: { calendar:import('./houses-reader').CalendarItem[]; profiles:import('./houses-reader').RecruitProfile[] };
   learnsets: { people:{ groups:{ skills:{ name:string; english:string }[] }[] }[] };
 }

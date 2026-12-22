@@ -99,7 +99,8 @@ export function roleRoster(panels) {
     if (skills.some(s=>s.name==='远程圣疗')) {
       add('heal',healing[id]?'常用治疗':'转职补位','远程圣疗',healing[id] || '可作补位人选。主修物理时须另投信仰和可施法的职业，不能直接接手治疗。');
     }
-    return { id,name,url,paid,side,windows,fixed,entries };
+    const builds = panels[id].builds;
+    return { id,name,url,paid,side,windows,fixed,entries,pick:builds.pick,buildCount:builds.routes.length };
   });
 }
 
