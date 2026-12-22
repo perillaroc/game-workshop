@@ -175,6 +175,18 @@ function checkBuildPages(site,source) {
      const all=compact($('[data-build-text]').text());
      for (const [,label,text] of part.matchAll(/^- \*\*([^*]+)\*\*　(.+)$/gm)) {
        if(label==='站位图') assert.equal($('[data-board]').attr('data-board'),text);
+       else if (text.includes('　职业｜')) {
+         const [intro,table,after]=text.split('　');
+         assert(all.includes(compact(intro)) && all.includes(compact(after)),url);
+         const [names,...lines]=table.split('；').map(row=>row.split('｜'));
+         const rows=$('.exam-grid dl');
+         assert.equal(rows.length,lines.length,url);
+         rows.each((i,row)=>{
+           for (const [tag,cells] of [['dt',names],['dd',lines[i]]]) {
+             assert.deepEqual($(row).find(tag).toArray().map(el=>$(el).text()),cells,url+' '+i);
+           }
+         });
+       }
        else assert(all.includes(compact(text)),url+' '+label+' '+text.slice(0,26));
      }
      assert.equal($('main [aria-current=page]').length,1,url);

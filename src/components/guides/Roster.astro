@@ -90,11 +90,11 @@ function searchable(person:string,b:BuildCard) {
         const cards = Array.from(el.querySelectorAll<HTMLAnchorElement>('[data-route-card]'));
         for (const a of cards) {
           const content = d.name + ' ' + a.dataset.text;
-          a.hidden = (version === 'base' && a.dataset.extra==='paid') || !terms.every(t=>content.includes(t));
+          a.hidden = (!!version && version !== a.dataset.extra) || !terms.every(t=>content.includes(t));
         }
         const visible = cards.filter(a=>!a.hidden).length;
         el.querySelector('nav b')!.textContent = visible+' 条路线';
-        el.hidden = !visible || (!!group && group !== d.group) || (!!version && version !== d.version);
+        el.hidden = !visible || (!!group && group !== d.group);
         if (!el.hidden) found++;
         for (const info of el.querySelectorAll<HTMLElement>('[data-enlist]')) info.hidden = route !== info.dataset.enlist;
         const a = el.querySelector('a')!;

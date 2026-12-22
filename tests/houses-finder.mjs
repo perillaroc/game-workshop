@@ -46,7 +46,31 @@ await browserTest(async open=>{
     assert.equal(await visible.count(),35);
     assert.equal(await page.locator('[data-member=flayn] [data-route-card]:visible').count(),2);
     await form.locator('[name=edition]').selectOption('paid');
-    assert.equal(await visible.count(),5);
+    assert.equal(await visible.count(),6);
+    const edition=form.locator('[name=edition]');
+    const cards=page.locator('[data-member]:visible [data-route-card]:visible');
+    for (const [value,total,flayn] of [['',77,3],['base',66,2],['paid',11,1]]) {
+      await edition.selectOption(value);
+      assert.equal(await cards.count(),total);
+      assert.equal(await page.locator('[data-member=flayn] [data-route-card]:visible').count(),flayn);
+      assert.equal(await page.locator('[data-member=jeritza]:visible [data-route-card]:visible').count(),value==='paid'?0:2);
+    }
+    await q.fill('暗飞马');
+    assert.equal(await cards.count(),2);
+    await form.locator('[name=group]').selectOption({label:rows.find(r=>r.id==='flayn').group});
+    assert.equal(await cards.count(),1);
+    await form.locator('button').click();
+    await page.waitForURL(/edition=paid/);
+    await page.reload();
+    await activate(page.locator('[data-hits] a'));
+    assert.match(page.url(),/flayn\/builds\/dark-flier/);
+    await page.goBack();
+    await cards.first().waitFor();
+    assert.equal(await cards.count(),1);
+    await activate(form.locator('a'));
+    await page.waitForURL(url=>!url.search);
+    assert.equal(await cards.count(),77);
+    console.log('全部 77、无扩展票 66、扩展票 11 条。芙莲 3、2、1 条。重载及回退通过。');
     await page.close();
   }
 });
