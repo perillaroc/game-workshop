@@ -113,3 +113,13 @@
   .build-page .build-tabs { padding-bottom:.25rem; }
   .build-page .build-toc { row-gap:0; }
 }
+
+.build-page .exam-grid {
+  container-type: inline-size;
+  & dl { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.6rem; padding:1rem 0; margin:0; border-top:1px solid var(--rule); }
+  & dl > div { display:block; margin:0; padding:0; border:0; }
+  & dt { font-size:.85em; color:var(--soft); }
+  & dd { margin:0; }
+  @container (min-width: 34rem) { & dl { grid-template-columns:1.3fr 1.4fr 1fr .8fr; } }
+  @container (max-width: 14rem) { & dl { grid-template-columns:1fr; } }
+}

@@ -73,7 +73,17 @@ const anchor=(s:string)=>b.id+'-'+s;
         <section data-topic id={anchor('reference')}>
           <h2>路线速查</h2>
           <p>{trait}</p>
-          {b.body.reference.map(({label,text})=><details><summary>{label}</summary><p>{text}</p></details>)}
+          {b.body.reference.map(({label,text})=>{
+            const [intro,grid,after]=text.split('　');
+            if (!grid?.startsWith('职业｜')) return <details><summary>{label}</summary><p>{text}</p></details>;
+            const [columns,...rows]=grid.split('；').map(row=>row.split('｜'));
+            return <details><summary>{label}</summary><p>{intro}</p>
+              <div class="exam-grid">
+                {rows.map(row=><dl>{row.map((value,i)=><div><dt>{columns[i]}</dt><dd>{value}</dd></div>)}</dl>)}
+              </div>
+              <p>{after}</p>
+            </details>;
+          })}
           <details id="sources"><summary>资料来源与核对位置</summary>
             <p>原稿第 {b.line} 行起。职业要求、技能和道具可查下列资料，培养取舍与战例为攻略建议。</p>
             <ul>{b.body.sources.map(s=><li><a href={s.href}>{s.label}</a></li>)}</ul>

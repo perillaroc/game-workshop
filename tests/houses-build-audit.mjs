@@ -53,6 +53,13 @@ for (const person of rows) {
       if (key) assert.equal($('[id="'+key+'"]').length,1,b.url+'#'+key);
     }
     for (const key of Object.keys(chapters)) assert(b.body[key]?.length,b.url+' '+key);
+    if (id==='leonie') {
+      const rows=$('.exam-grid dl');
+      assert.equal(rows.length,6);
+      assert.deepEqual(rows.eq(0).find('dd').map((_,el)=>$(el).text()).get().slice(2),['力量 +2','60 点']);
+      assert.deepEqual(rows.eq(1).find('dd').map((_,el)=>$(el).text()).get().slice(2),['命中 +20','100 点']);
+    }
+    assert.doesNotMatch($('main').text(),/\+260 经验|\+20100 经验/);
     const count=key=>b.body[key].filter(a=>!a.label.startsWith('◇')).length;
     const all=JSON.stringify(b);
     assert(count('skills')<=5 && count('arts')<=3);
