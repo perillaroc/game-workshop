@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { readBuilds, attachBuilds, buildCards, chapters } from '../scripts/guides/builds.mjs';
+import { importHouses } from '../scripts/guides/source.mjs';
+import { housesSnapshot } from '../scripts/guides/houses.mjs';
+
+const read = s => readBuilds(s.split('\n'),{petra:'/games/p/guide/petra/#petra'},(line,why)=>{
+  throw Error('原稿:'+line+' '+why);
+});
+const fixture = n => {
+  const keys=['strike','guard','wing'].slice(0,n);
+  const title = key => '飞龙将领 · '+key;
+  return [
+    '<a id="petra"></a>','### 佩托拉','<!-- builds:petra -->','**简介** 机动','**首选** 突袭',
+    ...keys.map(k=>'- ['+title(k)+'](#build-petra-'+k+')'),
+    ...keys.flatMap(k=>[
+      '<a id="build-petra-'+k+'"></a>','#### '+title(k),
+      '**适用** '+(k==='wing'?'扩展票':'本篇'),'**打法** 越障','**关键** 斧','**培养** 飞行','**取舍** 避弓',
+      '**选择理由** 机动','**站位图** 空我敌/友空空',
+      ...Object.entries(chapters).flatMap(([part,name])=>['##### '+name,...(part==='sources'?
+        ['- [资料](#petra)']:Array(part==='quick'?5:1).fill('- **要点** 示范'))]),
+    ]),'<!-- /builds -->','保留正文',
+  ].join('\n');
+};
+for (const count of [1,2,3]) {
+  const raw=fixture(count);
+  const model=read(raw);
+  const {petra}=model.builds;
+  attachBuilds(model,[{id:'petra',url:'/games/p/guide/petra/#petra'}]);
+  const cards=buildCards(petra);
+  assert.equal(cards.length,count);
+  assert.equal(new Set(cards.map(c=>c.url)).size,count);
+  assert.equal(cards[0].url,'/games/p/guide/petra/builds/strike/');
+  assert.equal(model.lines.at(-1),'保留正文');
+  assert.equal(model.lines.length,raw.split('\n').length);
+  assert(!model.lines.join('').includes('示范'));
+  if (count===3) assert.equal(cards[2].condition,'扩展票');
+}
+const raw=fixture(2);
+for (const bad of [
+  raw.replaceAll('guard','strike'),raw.replace('(#petra)','(#unknown)'),
+  raw.replace('##### 特技怎么选',''), raw.replace('**适用** 本篇','**适用** '),
+  raw.replace('空我敌/友空空','空我敌/友'),raw.replace('<!-- /builds -->',''),
+  raw.replace('builds:petra','builds:ashe'),raw.replace(/<a id="build-petra-guard"[\s\S]*<!-- \/builds -->/,'<!-- /builds -->'),
+]) assert.throws(()=>read(bad),/原稿:\d+/);
+const {panels}=housesSnapshot(importHouses());
+let size=0;
+for (const row of panels.characters.rows) {
+  const builds=panels[row.id].builds;
+  assert.deepEqual(row.builds,buildCards(builds));
+  if (!builds) continue;
+  for (const r of builds.routes) {
+    assert.equal(r.url,row.url.split('#')[0]+'builds/'+r.id+'/');
+    size++;
+  }
+}
+console.log('已核对 40 人，正式路线',size,'条。单条、并列、同职业和 8 种异常原稿通过。');

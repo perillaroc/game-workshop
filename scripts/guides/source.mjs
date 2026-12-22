@@ -1,11 +1,14 @@
 import { anchorPattern, cells, digest, locations, read, reviewedGuide } from './files.mjs';
 
+import { readBuilds } from './builds.mjs';
+
 // The reviewed catalogue identifies boundaries and supported table formats, never line offsets.
 export function importBook(site, file = site.source) {
   const { pages: catalogue, anchors, files } = reviewedGuide(site);
   const source = read(file);
   const fail = (line, message) => { throw new Error(`${file}:${line} ${message}`); };
-  const lines = source.trimEnd().split('\n');
+  const originalLines = source.trimEnd().split('\n');
+  const { builds, lines } = site.key === 'houses' ? readBuilds(originalLines,anchors,fail) : { lines:originalLines };
   const found = new Map();
   for (const [i, line] of lines.entries()) {
     const id = line.trim().match(anchorPattern)?.[1];
@@ -35,6 +38,7 @@ export function importBook(site, file = site.source) {
     let anchor, section, level, table;
     const body = [];
     for (let number = first; number <= last; number++) {
+      if (!lines[number-1] && originalLines[number-1]) continue;
       const raw = lines[number - 1].trimEnd();
       const id = raw.match(anchorPattern)?.[1];
       if (id) {
@@ -104,7 +108,7 @@ export function importBook(site, file = site.source) {
       fail(first, '保留页有差异，需核对手写正文和迁移清单 ' + page.from);
     }
   }
-  return { site, pages, anchors, index, fail, sha256LF: digest(source) };
+  return { site, pages, anchors, index, fail, builds, sha256LF: digest(source) };
 }
 
 export const importSky = (file, base) => importBook(locations('sky', base), file);

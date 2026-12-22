@@ -35,7 +35,7 @@
     "test:guide-recovery": "node tests/guide-import.mjs && node tests/guide-recovery.mjs && node tests/azuma-journal-model.mjs && node tests/azuma-journal.mjs",
     "test:guide-standalone": "node tests/guide-standalone.mjs",
     "test:guide-rollback": "node tests/guide-rollback.mjs && node tests/azuma-rollback.mjs",
-    "test:houses": "node tests/houses-people.mjs && node tests/houses-academy.mjs && node tests/houses-orders.mjs && node tests/houses-calendar.mjs && node tests/houses-skills.mjs && node tests/houses-training.mjs && node tests/houses-enlist.mjs && node tests/houses-compare-model.mjs && node tests/houses-roles.mjs && node tests/houses-battle-data.mjs",
+    "test:houses": "node tests/houses-builds.mjs && node tests/houses-people.mjs && node tests/houses-academy.mjs && node tests/houses-orders.mjs && node tests/houses-calendar.mjs && node tests/houses-skills.mjs && node tests/houses-training.mjs && node tests/houses-enlist.mjs && node tests/houses-compare-model.mjs && node tests/houses-roles.mjs && node tests/houses-battle-data.mjs",
     "test:houses-change": "node tests/houses-change.mjs",
     "test:houses-browser": "node tests/guide-migration.mjs houses && node tests/houses-roster.mjs && node tests/guide-moon.mjs && node tests/houses-walk.mjs && node tests/houses-progress.mjs && node tests/houses-advisor.mjs && node tests/houses-comparison.mjs && node tests/houses-links.mjs && node tests/houses-pair-view.mjs && node tests/houses-notes-view.mjs && node tests/houses-role-view.mjs && node tests/houses-battle-view.mjs && node tests/houses-battle-review.mjs && node tests/houses-public.mjs",
     "test:houses-training": "node tests/houses-training.mjs && node tests/houses-training-view.mjs",

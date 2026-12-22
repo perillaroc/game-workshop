@@ -1,4 +1,5 @@
 import { pageModel, snapshot } from './pages.mjs';
+import { attachBuilds, buildCards } from './builds.mjs';
 import { people } from './roster.mjs';
 import { ordersPage } from './orders.mjs';
 import { recruitmentPage } from './calendar.mjs';
@@ -46,9 +47,10 @@ export function houseOrders(book, actors) {
 
 export function housesSnapshot(book) {
   const rows = people(book);
+  attachBuilds(book, rows);
   const skills = learnsets(book, rows);
   const roster = rows.map(({ id, name, group, paid, url, direction, recruit }) => ({
-    id, name, group, paid, url, direction, states: recruit.cells.slice(1, 5), note: brief(recruit.cells[5]),
+    id, name, group, paid, url, direction, builds:buildCards(book.builds?.[id]), states: recruit.cells.slice(1, 5), note: brief(recruit.cells[5]),
   }));
   const orders = houseOrders(book, rows);
   const enlist = recruitmentPage(book, rows);
