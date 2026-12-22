@@ -52,10 +52,26 @@ const { gameId } = Astro.props;
     sub_results: { title: string; url: string; anchor?: { element: string }; locations: number[] }[];
   }
   interface Hit {
+    id?: string;
     data(): Promise<SearchResult>;
   }
   interface Pagefind {
     search(term: string, options?: { filters: { game: string } }): Promise<{ results: Hit[] }>;
+  }
+
+  // CJK segmentation may match each character of a named spell separately.
+  // Keep the full result set, but prefer hits containing its contiguous name.
+  async function rankedHits(index: Pagefind, term: string, game: string | false | undefined) {
+    const options = game ? { filters: { game } } : undefined;
+    const stem = term.split(/[·・]/,1)[0].trim();
+    if (!/[·・]/.test(term) || !/^[\p{Script=Han}]{2,}$/u.test(stem)) return index.search(term, options);
+    const [hits, phrase] = await Promise.all([
+      index.search(term, options),
+      index.search('"'+stem+'"', options).catch(() => null),
+    ]);
+    const ids = new Set(phrase?.results.map(hit=>hit.id).filter(Boolean));
+    hits.results.sort((a,b)=>Number(ids.has(b.id))-Number(ids.has(a.id)));
+    return hits;
   }
 
   const bundle = '/pagefind/pagefind.js';
@@ -213,7 +229,7 @@ const { gameId } = Astro.props;
             const [direct, response] = await Promise.all([
               exactMatches(term, game),
               import(/* @vite-ignore */ bundle).then((index: Pagefind) =>
-                index.search(term, game ? { filters: { game } } : undefined)).catch(() => null),
+                rankedHits(index, term, game)).catch(() => null),
             ]);
             if (revision !== current) return;
             if (!response && !direct.length) return showError();
