@@ -20,6 +20,19 @@ const expected={
 };
 assert.equal(current.sha256LF,book.sha256LF);
 assert.deepEqual(Object.fromEntries(rows.map(r=>[r.id,r.builds.length])),expected);
+// Use the personal tables as an independent coverage oracle.
+const byClass = id => rows.flatMap(r => panels[r.id].builds.routes
+  .filter(b=>b.id===id).map(b=>({person:panels[r.id], b})));
+const grapplers=byClass('grappler'), mages=byClass('gremory');
+assert.equal(grapplers.length,6);
+assert.equal(mages.length,4);
+for (const {person,b} of [...grapplers,...mages]) {
+  const [arts,reason,faith]=person.learned.groups;
+  const choices=b.id==='grappler' ? arts.skills.filter(s=>s.subject==='格斗') : [...reason.skills,...faith.skills];
+  assert(choices.length>0 && choices.every(s=>s.name && s.level && s.subject),b.url);
+  if (person.id==='felix') assert.deepEqual(choices.map(s=>s.name),['踏步连击','魔法强打']);
+  if (person.id==='lysithea') assert.equal(choices.length,10);
+}
 const seen=new Set();
 const dom=url=>load(readFileSync(join('dist',url,'index.html'),'utf8'));
 const roster=dom(houses.guide+'characters/');
