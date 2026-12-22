@@ -22,6 +22,12 @@ export function getStaticPaths() {
 const {name,home,data,build:b,trait}=Astro.props;
 const title=name+' · '+b.title+'培养攻略';
 const topics:BodyKey[]=['train','skills','arts','kit','example'];
+const references:Partial<Record<BodyKey,string[][]>>={
+  train:[['study','十一门科目'],['classes','转职与精通'],['stats','属性与成长']],
+  skills:[['classes','职业来源与限制'],['study','科目可选特技']],
+  arts:[['moves','全部战技'],['magic','全部法术与次数']],
+  kit:[['team','装备门槛、配团与支援'],['moves','纹章与专武']],
+};
 const tiles:Record<string,string>={空:'',我:'我',友:'友',敌:'敌',退:'退',障:'▧',起:'起'};
 const anchor=(s:string)=>b.id+'-'+s;
 ---
@@ -40,9 +46,10 @@ const anchor=(s:string)=>b.id+'-'+s;
     <BattleReturn />
     <div class="build-layout">
       <nav class="build-toc" aria-label="本页目录" data-pagefind-ignore>
-        {(['quick',...topics,'reference'] as BodyKey[]).map(key=>
-          <a href={'#'+anchor(key)}>{chapters[key]}</a>)}
+        <a href={'#'+anchor('quick')}>{chapters.quick}</a>
         {b.projects && <a href={'#'+anchor('projects')}>全部培养项目</a>}
+        {([...topics,'reference'] as BodyKey[]).map(key=>
+          <a href={'#'+anchor(key)}>{chapters[key]}</a>)}
       </nav>
       <article data-build-text>
         <header data-pagefind-weight="3">
@@ -56,7 +63,7 @@ const anchor=(s:string)=>b.id+'-'+s;
           <h2>成型配置</h2>
           {b.body.quick.map((row,i)=><a href={'#'+anchor(topics[i])}><b>{row.label} ↓</b><span>{row.text}</span></a>)}
         </section>
-        {b.projects && <BuildProjects build={b} actor={Astro.params.person!} />}
+        {b.projects && <BuildProjects build={b} routes={data.routes} actor={Astro.params.person!} />}
         {topics.map((key,i)=><section id={anchor(key)} data-topic>
           <h2><small>{String(i+1).padStart(2,'0')}</small>{chapters[key]}</h2>
           {key==='example' && <figure>
@@ -66,6 +73,9 @@ const anchor=(s:string)=>b.id+'-'+s;
             </div>
             <p>我为行动位置，友为同伴，敌为对手。起为出发点，退为撤回位置，斜线格代表地形障碍，飞行可以越过。{b.map.join('').includes('落') && '落为传送落点。'}{b.map.join('').includes('目') && '目为目标位置。'}</p>
           </figure>}
+          {b.projects && references[key] && <p class="project-jump" data-pagefind-ignore>
+            {references[key]?.map(([id,label])=><a href={'#'+anchor('projects-'+id+'-list')}>{label} ↑</a>)}
+          </p>}
           <dl>{b.body[key].map(({label,text})=><div class:list={{side:label.startsWith('◇')}}>
             <dt>{label.replace(/^◇ /,'')}</dt><dd>{text}</dd>
           </div>)}</dl>

@@ -123,3 +123,13 @@
   @container (min-width: 34rem) { & dl { grid-template-columns:1.3fr 1.4fr 1fr .8fr; } }
   @container (max-width: 14rem) { & dl { grid-template-columns:1fr; } }
 }
+
+.build-page .project-jump { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; font-size:.96rem; }
+@media print {
+  .build-page :is(nav, .sample-link, .project-jump) { display:none; }
+  .build-page .build-layout { display:block; }
+  .build-page details::details-content { display:block; content-visibility:visible; }
+  .build-page details > :not(summary) { display:block; }
+  .build-page :is(h1,h2,summary,dt) { break-after:avoid; }
+  .build-page :is(dl > div,figure) { break-inside:avoid; }
+}

@@ -1,9 +1,10 @@
 ---
 import { school } from '../../lib/field-guides';
-import type { Build } from '../../lib/houses-builds';
+import type { Build, BuildCard } from '../../lib/houses-builds';
 import { projectsFor } from '../../../scripts/guides/projects.mjs';
-interface Props { build:Build; actor:string }
-const {build,actor}=Astro.props;
+interface Props { build:Build; actor:string; routes:BuildCard[] }
+const {build,actor,routes}=Astro.props;
+const peers=routes.filter(r=>r.id!==build.id);
 const p=build.projects!;
 type Group={ key:string; title:string; intro:string; rows:{label:string;text:string}[] };
 const person=(school as unknown as Record<string,unknown>)[actor];
@@ -19,8 +20,13 @@ const anchor=build.id+'-projects';
   <p><b>额外精通</b>　{p.额外精通}</p>
   {groups.map(g=><details data-project={g.key} id={anchor+'-'+g.key}>
     <summary>{g.title}</summary>
+    <div id={anchor+'-'+g.key+'-list'} tabindex="-1" class="project-content">
     <p>{g.intro}</p>
+    {peers.length>0 && <nav data-pagefind-ignore aria-label={'对照'+g.title}>
+      {peers.map(r=><a href={r.url+'#'+r.id+'-projects-'+g.key+'-list'}>对照{r.title} →</a>)}
+    </nav>}
     <dl>{g.rows.map(({label,text})=><div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
   </details>)}
   <details data-pagefind-ignore>
     <summary>共用数值与规则来源</summary>
@@ -30,7 +36,9 @@ const anchor=build.id+'-projects';
     <a href="https://serenesforest.net/three-houses/classes/class-abilities-arts/">职业与精通</a> ·
     <a href="https://serenesforest.net/three-houses/characters/learned-abilities-arts/">科目习得</a> ·
     <a href="https://serenesforest.net/three-houses/characters/crests/">纹章</a></p>
-    <p>Triangle Attack　<a href="https://www.fe3h.com/spells">魔法</a> ·
+    <p>Triangle Attack　<a href="https://www.fe3h.com/weapons">武器</a> ·
+    <a href="https://www.fe3h.com/monastery/greenhouse">温室与属性道具</a> ·
+    <a href="https://serenesforest.net/three-houses/miscellaneous/linked-attacks-gambit-boost/">连携</a> · <a href="https://www.fe3h.com/spells">魔法</a> ·
     <a href="https://www.fe3h.com/combat_arts">战技</a> ·
     <a href="https://www.fe3h.com/adjutants">副官</a></p>
   </details>
@@ -40,6 +48,9 @@ const anchor=build.id+'-projects';
 .targets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.55rem; }
 .targets p { background:var(--wash); padding:.65rem .85rem; margin:0; }
 .targets b { display:block; color:var(--pine); }
+.project-content { scroll-margin-top:4.2rem; }
+.project-content:focus { outline:none; }
+.project-content nav { font-size:.95rem; padding-bottom:.5rem; }
 .projects details { scroll-margin-top:1.3rem; }
 .projects dl div { padding:.75rem 0; }
 .projects dt { font-size:1em; }
