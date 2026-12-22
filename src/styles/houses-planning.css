@@ -1,27 +1,4 @@
 .sl-markdown-content .guide-reader.houses {
-  & .stock-box { display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; padding:.7rem 0; }
-  & .stock-box .tool-fields { margin:0; }
-  & .stock-box :is(output,p,.choices):empty { display:none; }
-  & .stock-box output { padding:.5rem .7rem; background:var(--manual-tint); }
-  & .stock-box .team-member button { padding:.35rem .55rem; font-size:.95rem; }
-  & .stock-box .team-member p { margin:0; }
-  & .stock-box form button { justify-content:center; }
-  & .stock-box [data-remaining="0"] h3 { color:var(--tool-warn); }
-  & .team-add, & .team-member, & .team-buttons { display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; }
-  & .team-add { align-items:end; }
-  & .team-add label { flex:1 0 min(100%,10rem); min-width:0; font-size:.92rem; }
-  & .team-add select { text-overflow:ellipsis; }
-  & [data-team-list] { display:grid; gap:.68rem; grid-template-columns:minmax(0,1fr); }
-  & [data-team-list] h3 { font-size:1.1rem; }
-  & [data-team-status]:empty { display:none; }
-  & [data-team-status] { color:var(--manual-copper); font-size:.93rem; }
-  & .team-member { padding:.4rem 0; border-bottom:1px solid var(--edge); }
-  & .team-member > div:first-child { flex:1 1 8rem; }
-  & .team-member p { font-size:.92rem; color:var(--manual-muted); }
-  & .team-buttons button { font-size:.9rem; padding:.32rem .58rem; }
-  & [data-lineup]:is([data-lineup=overflow],[data-lineup=unavailable]) h3 { color:var(--tool-warn); }
-  & [data-lineup=wave] { padding:.7rem .9rem; background:var(--manual-tint); }
-  & [data-lineup=wave] p { margin:.3rem 0 0; }
   & .role-plan .tool-fields { margin:0; }
   & .role-plan .decision a { font-size:.91rem; }
   & [data-shortlist] {

@@ -2,7 +2,7 @@ import { comparePeople, pairSelection } from './houses-compare.mjs';
 import { chapterName, finalChapters, validChapter } from './houses.mjs';
 import { bindProgress } from './houses-picker';
 import { guide, type RecruitProfile } from './houses-reader';
-import { disclosure, link, lookup, lookupKeys, node, pairKeys, pickParams, roleKeys, roster, teamButton, toolURL } from './houses-tools';
+import { disclosure, link, lookup, lookupKeys, node, pairKeys, pickParams, roleKeys, roster, toolURL } from './houses-tools';
 
 type Profile = Pick<RecruitProfile,'id'|'name'|'url'|'paid'|'windows'|'side'|'fixed'>;
 interface Fighter extends Profile {
@@ -194,7 +194,7 @@ export function setupCompare(root:HTMLElement) {
       const a = link('查看培养 →',toolURL(p.url,state,params));
       a.dataset.study = p.url;
       const actions=node('div','','tool-actions');
-      actions.append(a,teamButton(p));
+      actions.append(a);
       cell.append(node('p',protect && routeDetail.test(p.direction) ?
         sharedDirection[p.id] ?? '请按当前进度查看下方训练建议。' : p.direction),actions);
     });

@@ -2,7 +2,7 @@ import { roles, shortlist } from './houses-roles.mjs';
 import { withRoster, type Job, type Member } from './houses-catalog';
 import { guide } from './houses-reader';
 import { bindProgress } from './houses-picker';
-import { disclosure, link, lookup, node, pairURL, pickParams, roleKeys, teamButton, toolURL } from './houses-tools';
+import { disclosure, link, lookup, node, pairURL, pickParams, roleKeys, toolURL } from './houses-tools';
 
 type Candidate = { person:Member; entry:Job; field:{title:string; note:string} | null };
 const groups = [
@@ -101,7 +101,7 @@ export function setupRoles(root:HTMLElement) {
       controls.set(p.id,button);
       const study = link('培养依据',p.url);
       destinations.set(study,()=>toolURL(p.url,state,params));
-      actions.append(study,button,teamButton(p));
+      actions.append(study,button);
       box.append(actions);
       return box;
     }

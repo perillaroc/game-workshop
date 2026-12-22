@@ -75,7 +75,7 @@ await browserTest(async open=>{
     const manual=L(section+' input[readonly]');
     assert((await manual.inputValue()).endsWith(url+section));
     await activate(L(section+' [data-study-link=team]'));
-    await L('#team [data-counts] h3').waitFor();
+    await L('#team h3').waitFor();
     await capture(page,'五人上限与回程','#team');
     await activate(L('[data-battle-return]:visible'));
     assert(page.url().endsWith(url+section));
@@ -100,4 +100,4 @@ await browserTest(async open=>{
     await page.close();
   }
 });
-console.log('两种视口验证地图裁切、联动与教师分歧、复制失败回退、编队回程与跨章不改写周目通过');
+console.log('两种视口验证地图裁切、联动与教师分歧、复制失败回退、部署示例回程与跨章不改写周目通过');

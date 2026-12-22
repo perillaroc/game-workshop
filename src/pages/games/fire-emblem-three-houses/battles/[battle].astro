@@ -95,7 +95,7 @@ const citations=(list:string[])=>list.map(key=>refs[key]);
             <nav class="field-help" aria-label={'查阅'+s.label+'所需资料'} data-pagefind-ignore>
               <a data-handbook data-study-link="person" href={reference(person.url,s.id)}>{person.name}培养</a>
               <a data-handbook data-study-link="skill" href={reference(guide+'reference/learnsets/#skill-match',s.id,{skill:'圣疗',category:'信仰',learner:'marianne'})}>查圣疗</a>
-              <a data-handbook data-study-link="team" href={reference(guide+'characters/#team',s.id)}>核对编队</a>
+              <a data-handbook data-study-link="team" href={reference(guide+'characters/#team',s.id)}>查看部署示例</a>
             </nav>
             {s.blocks.map(b=><div class="field-instruction"><h3>{b.heading}</h3><p>{b.body}</p></div>)}
             <p class="field-stop"><strong>{i===steps.length-1?'继续前':'推进前'}</strong>　{s.stop}</p>

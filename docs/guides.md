@@ -44,7 +44,7 @@
 - 招募页 `#trial` 与人物页共用[试算表单](../src/components/guides/RecruitTool.astro)。`unit` 指人物，`amount` 指主角等级或基础属性，`rank` 指科目等级，`bond` 指支援，`avatar`、`inherited`、`side` 只在适用时使用。链接中的加号写作 `%2B`。选择培养阶段会在本页地址中记下 `stage`，留空显示全部。自动定位仅使用原稿明确标注的章节或战争篇。
 - 名册 `#bow-pair` 先按出击规则判断本章及下一战，再按 §9.6.3、§10.3 比较亚修与萨米亚。变更配装建议时核对[对照内容](../src/components/guides/ArcherPair.astro)与[装备交接](../src/lib/houses-archers.mjs)。可选的战斗预报仅计算普通命中的总伤害和所需命中次数，未写入网址。
 - 人物页 `#personal-skills` 与[反查页](../src/components/guides/Learnsets.astro)共用 §12 的个人习得表。`skill` 可填中文名或英文名，`category` 限定类别，`learner` 标明发起查询的人物，`available=1` 隐藏本章确定不能上场的人。独立打开习得表时默认显示全部 40 人，带进度时沿用扩展票选择。无需扩展票的 35 人包括免费更新的伊艾里扎。
-- 名册 `#compare` 通过 `left`、`right` 指定人物。岗位推荐 `#roles` 通过 `job` 和 `focus` 筛选。[编队](../src/lib/houses-team.mjs)在 `#team` 核对必上、到场批次及名额，[资源分配](../src/lib/houses-resources.mjs)分别检查飞行团、知识宝珠和每周指导点。临时草稿只留在当前标签页。
+- 名册 `#compare` 通过 `left`、`right` 指定人物。岗位推荐 `#roles` 通过 `job` 和 `focus` 筛选。旧 `#team` 指向固定部署示例与资源取舍，首战名单和人数来自关卡数据。不要再访问 `houses.lineup.v1` 系列会话键。
 
 #### 公开查阅
 

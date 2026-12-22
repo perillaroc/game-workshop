@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { browserTest, houses, fits } from './guide-browser.mjs';
 import { capture } from './houses-planner-utils.mjs';
 
-const urls = [houses.hub, ...['characters/#journal','golden-deer/leonie/','reference/recruitment/#events',
+const urls = [houses.hub, ...['characters/#journal','characters/?house=gd&chapter=1&lineup=old#team','golden-deer/leonie/','reference/recruitment/#events',
   'summary/teams/?house=gd&chapter=1#academy'].map(path => houses.guide + path), houses.hub+'battles/gd-01/'];
 await browserTest(async open => {
   const baseline = [];
@@ -12,7 +12,7 @@ await browserTest(async open => {
     await page.exposeFunction('reportPrivateUse', key => calls.push(key));
     await page.addInitScript(mode => {
       const book = 'workshop.houses.journal';
-      const entries = [[localStorage,book]];
+      const entries = [[localStorage,book],[sessionStorage,'houses.lineup.v1'],[sessionStorage,'houses.lineup.v1.old']];
       const original = Storage.prototype.getItem;
       const sample = '{"active":"old","profiles":[{"id":"old","name":"private-sentinel"}]}';
       for (const [store,key] of entries) {
@@ -22,7 +22,7 @@ await browserTest(async open => {
       for (const method of ['getItem','setItem','removeItem','clear']) {
         const fn = Storage.prototype[method];
         Storage.prototype[method] = function(...args) {
-          if (method==='clear' || String(args[0]).startsWith(book)) window.reportPrivateUse(method+' '+args[0]);
+          if (method==='clear' || entries.some(([,key])=>String(args[0]).startsWith(key))) window.reportPrivateUse(method+' '+args[0]);
           if (mode==='disabled') throw new DOMException('disabled','SecurityError');
           return fn.apply(this,args);
         };
@@ -32,9 +32,9 @@ await browserTest(async open => {
     for (const [i,url] of urls.entries()) {
       await page.goto(url);
       await page.waitForLoadState();
-      assert.equal(await page.locator('input[type=file],[data-open-journal],[data-log-person]').count(),0);
+      assert.equal(await page.locator('input[type=file],[data-open-journal],[data-log-person],[data-team-list],[data-team-add],[data-missions]').count(),0);
       const main = await page.locator('main').first().innerText();
-      assert.doesNotMatch(main,/个人游玩手账|记录入队|记录到手账|导入备份|private-sentinel/);
+      assert.doesNotMatch(main,/个人游玩手账|记录入队|记录到手账|导入备份|private-sentinel|加入编队|保存或恢复本章编队/);
       if (mode==='empty') baseline[i]=main;
       else assert.equal(main,baseline[i],mode+' '+url);
       assert(await page.evaluate(()=>window.untouched()));

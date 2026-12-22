@@ -86,8 +86,8 @@ await browserTest(async open=>{
           assert((await back.getAttribute('href')).endsWith(url+'#'+id));
           if (kind==='skill') assert.equal(await L('[data-lookup] [name=skill]').inputValue(),'圣疗');
           if (kind==='team') {
-            await L('[data-counts] h3').waitFor();
-            assert.match(await L('[data-counts]').innerText(),/首发 2 \/ 5 人/);
+            assert.match(await L('#team').innerText(),/金鹿首战可出击 5 人/);
+            assert.equal(await L('[data-team-add], [data-team-list]').count(),0);
           }
           await activate(back);
           await position(page,id);
