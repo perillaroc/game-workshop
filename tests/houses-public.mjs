@@ -5,7 +5,9 @@ import { capture } from './houses-planner-utils.mjs';
 const urls = [houses.hub, ...['characters/#journal','characters/?house=gd&chapter=1&lineup=old#team','golden-deer/leonie/','reference/recruitment/#events',
   'summary/teams/?house=gd&chapter=1#academy','summary/teams/?chapter=13#am',
   'characters/?left=leonie&right=cyril&chapter=7&house=gd#compare',
-  'reference/learnsets/?skill=传送#skill-match','reference/scenarios/'].map(path => houses.guide + path), houses.hub+'battles/gd-01/'];
+  'reference/learnsets/?skill=传送#skill-match','reference/scenarios/',
+  'golden-deer/leonie/builds/sniper/#sniper-example','black-eagles/petra/builds/dragon-lure/',
+  'church/flayn/builds/dark-flier/','ashen-wolves/hapi/builds/bishop/'].map(path => houses.guide + path), houses.hub+'battles/gd-01/'];
 await browserTest(async open => {
   const baseline = [];
   for (const mode of ['empty','legacy','disabled']) {

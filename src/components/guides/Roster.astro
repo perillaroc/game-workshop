@@ -45,7 +45,7 @@ function searchable(person:string,b:BuildCard) {
   <Compare />
   <RolePicker />
   <ArcherPair />
-  <div class="pair">
+  <div class="pair" id="build-results">
     {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
       <small>{r.group}{r.paid && ' · 扩展票'}</small>
       <h3><a href={r.url}>{r.name}</a></h3>
@@ -101,7 +101,16 @@ function searchable(person:string,b:BuildCard) {
         if (state) setChapterLink(a, state);
         else a.search = route ? '?route=' + route : '';
       }
-      root.querySelector('[data-hits]')!.textContent = found ? found + ' / ' + root.querySelectorAll('[data-member]').length + ' 人' : '没有匹配的人物。清除筛选可恢复完整名册。';
+      const hits = root.querySelector('[data-hits]')!;
+      hits.textContent = found ? found + ' / ' + root.querySelectorAll('[data-member]').length + ' 人' : '没有匹配的人物。清除筛选可恢复完整名册。';
+      if (found && (terms.length || version || group)) {
+        const matches = root.querySelectorAll<HTMLAnchorElement>('[data-member]:not([hidden]) [data-route-card]:not([hidden])');
+        const first = matches[0];
+        const jump = document.createElement('a');
+        jump.href = matches.length===1 ? first.getAttribute('href')! : '#build-results';
+        jump.textContent = matches.length===1 ? first.closest('article')!.dataset.name+' · '+first.textContent+' →' : '查看 '+matches.length+' 条匹配路线 ↓';
+        hits.append('　',jump);
+      }
     }
     form.oninput = update;
     update();

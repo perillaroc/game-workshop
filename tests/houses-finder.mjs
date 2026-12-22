@@ -22,6 +22,9 @@ await browserTest(async open=>{
       await q.fill(term);
       const link=page.locator('[data-member='+person+'] [data-route-card][href="'+target.url+'"]:visible');
       await link.waitFor();
+      if (person==='petra') {
+        assert.equal(await page.locator('[data-hits] a').getAttribute('href'),target.url);
+      }
       await fits(page);
       await activate(link);
       assert.equal(new URL(page.url()).pathname,target.url);
