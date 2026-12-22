@@ -114,11 +114,12 @@ for(const r of catalogue) {
 
 import { labels, projectsFor } from '../scripts/guides/projects.mjs';
 const fields=Object.fromEntries(labels.map(k=>[k,'无']));
-Object.assign(fields,{主修:'格斗 A',副修:'指挥 D',职业路径:'战士 → 综合格斗家'});
+Object.assign(fields,{主修:'格斗 A',副修:'指挥 D',职业路径:'战士 → 综合格斗家',无需投入:'剑、枪、斧、弓、理学、信仰、重装、马术、飞行'});
 const sample='##### 培养项目\n'+Object.entries(fields).map(([k,v])=>'- **'+k+'**　'+v).join('\n');
 const sampleText=fixture(1).replace('##### 职业与科目',sample+'\n##### 职业与科目');
 assert.deepEqual(read(sampleText).builds.petra.routes[0].projects,fields);
 assert.throws(()=>read(sampleText.replace('指挥 D','格斗 C')),/科目重复/);
+assert.throws(()=>read(sampleText.replace('剑、枪、斧','剑、枪')),/无需投入/);
 assert.throws(()=>read(sampleText.replace('主修','替代')),/未知/);
 const render=(actor,projects)=>Object.fromEntries(projectsFor(panels[actor],{projects}).map(g=>[g.key,g]));
 const fists=render('felix',fields);
@@ -129,7 +130,7 @@ for (const name of ['踏步连击','魔法强打']) {
 }
 assert.match(fists.classes.rows[1].text,/专用 猛烈铁拳/);
 assert(fists.magic.rows.every(s=>s.text.includes('不能施放')));
-const mage=render('lysithea',{...fields,主修:'理学 A、信仰 A',职业路径:'格莫瑞'});
+const mage=render('lysithea',{...fields,主修:'理学 A、信仰 A',职业路径:'格莫瑞',无需投入:'剑、枪、斧、弓、格斗、重装、马术、飞行'});
 assert.equal(mage.magic.rows.length,10);
 assert(mage.magic.rows.every(s=>s.text.includes('目标内')));
 assert.match(mage.magic.rows.find(s=>s.label.startsWith('传送')).text,/本职 2 次/);

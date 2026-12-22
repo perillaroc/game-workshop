@@ -16,6 +16,7 @@ const anchor=build.id+'-projects';
   <div class="targets">
     {['主修','副修','选修'].map(key=><p><b>{key}</b>{p[key]}</p>)}
   </div>
+  <p class="skipped"><b>无需投入</b>　{p.无需投入}</p>
   <p><b>职业路径</b>　{p.职业路径}</p>
   <p><b>额外精通</b>　{p.额外精通}</p>
   {groups.map(g=><details data-project={g.key} id={anchor+'-'+g.key}>
@@ -30,6 +31,7 @@ const anchor=build.id+'-projects';
   </details>)}
   <details data-pagefind-ignore>
     <summary>共用数值与规则来源</summary>
+    <p><a href="https://www.pegasusknight.com/wiki/fe16/クラス/兵種補正">天马骑士团 · 兵种与格斗武器限制</a></p>
     <p>Serenes Forest　<a href="https://serenesforest.net/three-houses/classes/base-stats/">职业基础</a> ·
     <a href="https://serenesforest.net/three-houses/classes/stat-boosts/">在职修正</a> ·
     <a href="https://serenesforest.net/three-houses/classes/growth-rates/">职业成长</a> ·
