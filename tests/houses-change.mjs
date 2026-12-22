@@ -39,6 +39,10 @@ try {
   for (const route of ['blue-lions/dedue','black-eagles/bernadetta','church/cyril']) {
     const id = route.split('/')[1];
     const page = html(route);
+    const path=page('[data-build-card]').first().attr('href').split('/guide/')[1];
+    const skills=html(path)('[data-project=moves]').text();
+    assert.equal(skills.includes(marker),id==='dedue',path);
+    assert(skills.includes('复仇'),path);
     const move = page('[data-officer] [data-skill]').filter((_,el)=>page(el).text().includes('复仇'));
     const href = new URL(move.attr('href'),'http://localhost');
     assert.equal(href.searchParams.get('skill'),id==='dedue' ? marker : '复仇');

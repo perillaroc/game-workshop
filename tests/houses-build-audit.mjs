@@ -90,7 +90,7 @@ for (const person of rows) {
         }
       }
       for (const text of Object.values(b.projects)) assert($('.projects').text().includes(text),b.url+' '+text);
-      assert.doesNotMatch($('.projects').text(),/undefined|NaN|\bnull\b/);
+      assert.doesNotMatch($('.projects').text(),/射程与(?:耐久|次数)待核|undefined|NaN|\bnull\b/);
     }
     const all=JSON.stringify(b);
     assert(count('skills')<=5 && count('arts')<=3);

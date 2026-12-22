@@ -27,6 +27,7 @@ const generalArts=[
 const dark=['Miasma Δ','Mire B','Swarm Z','Banshee Θ','Death Γ','Luna Λ','Hades Ω','Dark Spikes T'];
 const schoolOf=s=>s.subject==='信仰'?'白':dark.includes(s.english)?'暗':'黑';
 function spell(s,job) {
+  if (!Object.hasOwn(actions,s.english)) return {text:'射程与次数待核'};
   const [range,base]=actions[s.english], kind=schoolOf(s);
   const on=classes[job].on;
   const doubled=job==='格莫瑞'||job==='主教'&&kind==='白'||job==='术士'&&kind==='黑';
@@ -39,6 +40,8 @@ function spell(s,job) {
   return {kind,count,text:kind+'魔法 · '+distance+' · 基础 '+base+' 次 → '+count};
 }
 function art(s,job) {
+  // Draft manuscripts can introduce a name before its numeric record exists.
+  if (!Object.hasOwn(actions,s.english)) return '射程与耐久待核';
   const [range,uses]=actions[s.english];
   if (!uses) return s.name==='冥想'?'自身 · 不耗耐久':'相邻友军 · 不耗耐久';
   const cost=s.english==='Exhaustive Strike'?'剩余全部':uses;
