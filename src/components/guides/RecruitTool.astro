@@ -4,7 +4,7 @@ interface Props { profiles:RecruitProfile[]; person?:boolean; guide:string }
 const { profiles, person, guide } = Astro.props;
 ---
 {person && <div data-gate={JSON.stringify(profiles[0])} hidden>
-  <strong data-verdict></strong>
+  <small data-progress-label></small> <strong data-verdict></strong>
   <p><b data-field-title></b> <span data-field-note></span></p>
 </div>}
 {!person && <p>先查四线招募表中的邀请期限。下列数值按支援等级排列，属性看主角基础值，A 档涉及继承。满足数值也须符合剧情和学级条件。</p>}
@@ -21,7 +21,7 @@ const { profiles, person, guide } = Astro.props;
 <script>
   import { validChapter } from '../../lib/houses.mjs';
   import { planState } from '../../lib/houses-picker';
-  import { deployment, enlistment } from '../../lib/houses-enlist.mjs';
+  import { deployment, enlistment, progressLabel } from '../../lib/houses-enlist.mjs';
   for (const root of document.querySelectorAll<HTMLElement>('[data-gate]')) {
     const state = planState();
     if (!validChapter(state)) continue;
@@ -29,6 +29,7 @@ const { profiles, person, guide } = Astro.props;
     const entry = enlistment(profile,state);
     const mission = deployment(profile,state,entry);
     root.hidden = false;
+    root.querySelector('[data-progress-label]')!.textContent = progressLabel(state);
     root.querySelector('[data-verdict]')!.textContent = entry.title;
     root.querySelector('[data-field-title]')!.textContent = '本章主线 · ' + mission.title;
     root.querySelector('[data-field-note]')!.textContent = mission.note;

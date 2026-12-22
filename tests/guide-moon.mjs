@@ -8,7 +8,7 @@ await browserTest(async open => {
   assert.deepEqual(await page.locator('[data-arrival]:visible').evaluateAll(els => els.map(el => el.dataset.arrival)), ['2', '4', '3']);
   await page.getByText('查杜笃归队条件').click();
   const actor = page.locator('[data-dedue]');
-  await actor.locator('summary').first().click();
+  await actor.locator('summary').filter({hasText:'查看归队与外传条件'}).click();
   const text = await actor.innerText();
   for (const term of ['缺席', '弱者之战', '存活', '枪 C+ 复仇', '第 16 章', '战后归队']) assert(text.includes(term), term);
   await actor.locator('.back').click();

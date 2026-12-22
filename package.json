@@ -28,7 +28,7 @@
     "test:sky": "node tests/sky-index.mjs && node tests/sky-progress.mjs && node tests/sky-training.mjs && node tests/sky-arts.mjs && node tests/sky-collect.mjs",
     "test:sky-change": "node tests/sky-change.mjs",
     "test:sky-publication": "node tests/guide-publication.mjs sky",
-    "test:houses-publication": "node tests/guide-publication.mjs houses",
+    "test:houses-publication": "node tests/guide-publication.mjs houses && node tests/houses-publication.mjs",
     "test:guide-links": "node tests/guide-migration.mjs sky houses && node tests/guide-bookmarks.mjs && node tests/guide-journeys.mjs && node tests/azuma-publication.mjs && node tests/azuma-reader.mjs",
     "test:guide-search": "node tests/guide-search.mjs && node tests/guide-hubs.mjs && node tests/azuma-search.mjs",
     "test:guide-layout": "node tests/guide-responsive.mjs && node tests/sky-layout.mjs && node tests/houses-walk.mjs && node tests/azuma-layout.mjs",

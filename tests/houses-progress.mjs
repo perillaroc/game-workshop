@@ -46,7 +46,7 @@ await browserTest(async open => {
     ]);
     assert.equal(await page.locator('[data-person]:visible').count(),1);
     assert.equal(await page.locator('[data-exception][open]').count(),0);
-    await activate(page.locator('[data-person]:visible a'));
+    await activate(page.locator('[data-person]:visible h3 a'));
     await activate(page.locator('[data-back]'));
     assert(page.url().endsWith(black));
     await activate(academy.locator('.day-links a').filter({hasText:'人物名册'}));

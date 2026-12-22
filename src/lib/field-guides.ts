@@ -44,7 +44,7 @@ export function shortcuts(edition: Edition, path = ''): [string, string][] {
     ['学院日历', 'summary/teams/#academy'], ['人物名册', 'characters/'],
     ['红花出击', 'summary/teams/?chapter=13#cf'], ['银雪出击', 'summary/teams/?chapter=13#ss'],
     ['苍月出击', 'summary/teams/?chapter=13#am'], ['翠风出击', 'summary/teams/?chapter=13#vw'],
-    ['招募条件试算', 'reference/recruitment/#trial'],
+    ['招募条件表', 'reference/recruitment/#trial'],
     ['人物对比', 'characters/#compare'],
     ['弓手对比', 'characters/#bow-pair'],
     ['手册 §11　招募与外传', 'reference/recruitment/'], ['手册 §12　个人习得', 'reference/learnsets/'],
