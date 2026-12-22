@@ -86,3 +86,20 @@ for (const [actor,id,without,withSkill] of [
 }
 assert(!JSON.stringify(panels.petra.builds.routes[1].body.train).includes('精通取鬼神一击'));
 assert.match(JSON.stringify(panels.ignatz.builds.routes[0].body.skills),/个人命中/);
+
+function distance(rows,from,to) {
+  const cell = name => [rows.find(row=>row.includes(name)).indexOf(name), rows.findIndex(row=>row.includes(name))];
+  const [x,y]=cell(from), [a,b]=cell(to);
+  return Math.abs(x-a)+Math.abs(y-b);
+}
+const diagram=(who,id)=>panels[who].builds.routes.find(b=>b.id===id).map;
+const pair=diagram('mercedes','gremory');
+assert.equal(distance(pair,'我','敌'),2);
+assert.equal(pair.join('').split('友').length-1,2);
+assert.equal(distance(['空空友空','我空空敌'],'我','敌'),3);
+const rider=diagram('hanneman','dark-knight');
+assert.equal(distance(rider,'起','我'),5);
+assert.equal(distance(rider,'我','敌'),3);
+assert.equal(distance(rider,'我','退'),2);
+assert.match(rider.join('/'),/退友我/);
+assert.equal(distance(['起空空空空我空空敌','空空空退空空空空空'],'我','退'),3);
