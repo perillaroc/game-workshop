@@ -43,6 +43,21 @@ for (const bad of [
   raw.replace('builds:petra','builds:ashe'),raw.replace(/<a id="build-petra-guard"[\s\S]*<!-- \/builds -->/,'<!-- /builds -->'),
 ]) assert.throws(()=>read(bad),/原稿:\d+/);
 const {panels}=housesSnapshot(importHouses());
+const trial = {leonie:2,shamir:1,marianne:2,felix:3,bernadetta:3,byleth:3};
+if (panels.byleth.builds) {
+  for (const [key,count] of Object.entries(trial)) {
+    const {routes}=panels[key].builds;
+    assert.equal(routes.length,count);
+    assert.equal(new Set(routes.map(x=>x.id)).size,count);
+    for (const route of routes) {
+      assert.equal(route.body.quick.length,5);
+      assert(route.body.sources.some(s=>s.href.startsWith('https://')));
+      assert(route.body.example.length>=2);
+    }
+  }
+  assert.deepEqual(panels.byleth.builds.routes.map(r=>r.condition.split(' · ').at(-1)),['两位主角通用','仅贝雷丝','仅贝雷特']);
+  assert(panels.shamir.builds.routes[0].body.arts.some(a=>a.label.startsWith('◇')&&a.label.includes('猎箭齐发')));
+}
 let size=0;
 for (const row of panels.characters.rows) {
   const builds=panels[row.id].builds;

@@ -22,7 +22,10 @@ await browserTest(async open=>{
     await fits(page);
     await shot(page,person.id,size[0]);
     for (const [i,b] of person.builds.entries()) {
+      assert((await cards.nth(i).innerText()).includes(b.condition.split(' · 一周目')[0]));
       await activate(cards.nth(i));
+      assert.deepEqual(await page.locator('.build-tabs a').evaluateAll(links=>links.slice(1).map(a=>a.pathname)),person.builds.map(x=>x.url));
+      assert.equal(await page.locator('#'+b.id+'-kit nav a').count(),person.builds.length-1);
       assert.equal(new URL(page.url()).pathname,b.url);
       assert.equal(await page.locator('.build-tabs [aria-current=page]').count(),1);
       await fits(page);
