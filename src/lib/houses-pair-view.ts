@@ -35,7 +35,7 @@ function training(p:Fighter, protect:boolean) {
   const box = node('div');
   if (p.builds) {
     for (const b of p.builds) {
-      box.append(link(b.title,b.url),node('p',b.goal+'。'+b.cost));
+      box.append(link(b.title,b.url),node('p',b.goal.replace(/^红花战争篇/,'战争篇')+'。'+b.cost));
     }
     return box;
   }
