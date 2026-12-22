@@ -5,8 +5,8 @@ interface Props { separatePass?:boolean }
 ---
 <section class="progress-picker" data-progress-picker>
   <div class="tool-heading">
-    <strong data-progress-label>按进度查</strong>
-    <button type="button" data-edit-progress aria-expanded="false">改进度</button>
+    <strong data-progress-label>按章节查</strong>
+    <button type="button" data-edit-progress aria-expanded="false">改章节</button>
   </div>
   <form class="tool-fields" data-pick-progress hidden>
     <label>游戏章节
@@ -28,6 +28,6 @@ interface Props { separatePass?:boolean }
       </select>
     </label>
     {!Astro.props.separatePass && <label class="tool-check"><input data-pick-paid type="checkbox"/>含扩展票</label>}
-    <button type="submit" class="tool-primary">应用进度</button>
+    <button type="submit" class="tool-primary">查看章节</button>
   </form>
 </section>

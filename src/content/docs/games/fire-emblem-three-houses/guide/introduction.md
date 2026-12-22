@@ -20,7 +20,7 @@ sidebar:
 - 入门与整备　[§1　40 人目录](/games/fire-emblem-three-houses/guide/characters/#characters) · [§2　培养系统](/games/fire-emblem-three-houses/guide/systems/#growth) · [§3　职业、战技与出击整备](/games/fire-emblem-three-houses/guide/certification/#certification)
 - 人物详解　[§4　黑鹫](/games/fire-emblem-three-houses/guide/black-eagles/#house-be) · [§5　青狮子](/games/fire-emblem-three-houses/guide/blue-lions/#house-bl) · [§6　金鹿](/games/fire-emblem-three-houses/guide/golden-deer/#house-gd) · [§7　主角与教会](/games/fire-emblem-three-houses/guide/church/#house-church) · [§8　追加角色](/games/fire-emblem-three-houses/guide/ashen-wolves/#house-extra)
 - 路线与选人　[§9　学院篇与四条战争路线](/games/fire-emblem-three-houses/guide/summary/teams/#routes) · [§10　跨角色选人专题](/games/fire-emblem-three-houses/guide/summary/topics/#topics)
-- 查表与实战　[§11　招募与外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruitment) · [§12　个人战技与法术](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets) · [§13　社区实战与培养争议](/games/fire-emblem-three-houses/guide/reference/community-cases/#cases) · [§14　按自己的存档走读](/games/fire-emblem-three-houses/guide/reference/scenarios/#scenarios) · [§15　修订与核验说明](/games/fire-emblem-three-houses/guide/reference/revision-notes/#audit)
+- 查表与实战　[§11　招募与外传日历](/games/fire-emblem-three-houses/guide/reference/recruitment/#recruitment) · [§12　个人战技与法术](/games/fire-emblem-three-houses/guide/reference/learnsets/#learnsets) · [§13　社区实战与培养争议](/games/fire-emblem-three-houses/guide/reference/community-cases/#cases) · [§14　典型打法与路线取舍](/games/fire-emblem-three-houses/guide/reference/scenarios/#scenarios) · [§15　修订与核验说明](/games/fire-emblem-three-houses/guide/reference/revision-notes/#audit)
 
 | 你正在做什么 | 从这里开始 |
 |---|---|

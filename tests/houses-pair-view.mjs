@@ -41,12 +41,10 @@ await browserTest(async open=>{
     await Promise.all([page.waitForURL(u=>u.searchParams.get('chapter')==='8'),C('[data-pick-progress] button').click()]);
     await ready();
     assert.match(await pair.innerText(),/需已在队/);
-    await C('[data-candidate=leonie] select').first().selectOption('2');
     await activate(C('[data-swap]'));
     await page.waitForFunction(()=>document.querySelector('#compare [data-candidate]')?.dataset.candidate==='cyril');
     await page.reload();
     await ready();
-    assert.equal(await C('[data-candidate=leonie] select').first().inputValue(),'2');
     await activate(C('[data-study]').first());
     await activate(L('[data-compare-person]'));
     await ready();
@@ -70,8 +68,6 @@ await browserTest(async open=>{
     await compare('left=jeritza&right=hapi&route=cf&chapter=18');
     assert.match(await pair.innerText(),/可出击[\s\S]*需要扩展票[\s\S]*本线终章/);
     await compare('left=edelgard&right=bernadetta&chapter=11&house=be');
-    assert.equal(await C('[data-candidate=edelgard] select').count(),2);
-    assert.equal(await C('[data-candidate=bernadetta] select').count(),1);
     assert.doesNotMatch(await pair.innerText(),/红花|银雪/);
     await compare('left=petra&right=flayn&chapter=11&house=be&leftStage=2&rightStage=2');
     assert.doesNotMatch(await pair.innerText(),/红花|银雪/);
@@ -100,12 +96,9 @@ await browserTest(async open=>{
   await activate(narrow.locator('#compare').getByRole('button',{name:'重试'}));
   await narrow.locator('#compare [data-study]').last().waitFor();
   await narrow.evaluate(()=>document.documentElement.style.setProperty('font-size','125%','important'));
-  const panels=narrow.locator('#compare [data-candidate=edelgard] select');
-  await panels.last().selectOption('2');
-  assert.equal(await narrow.locator('#compare [data-candidate=constance] select').last().inputValue(),'1');
+  assert.equal(await narrow.locator('#compare [data-candidate] select').count(),0);
   await narrow.reload();
-  assert.equal(await panels.last().inputValue(),'2');
-  await narrow.evaluate(()=>document.documentElement.style.setProperty('font-size','125%','important'));
+  await narrow.locator('#compare [data-study]').last().waitFor();
   await capture(narrow,'双分支深色大字','#compare');
   await narrow.close();
   const plain=await open([375,812],{javaScriptEnabled:false});

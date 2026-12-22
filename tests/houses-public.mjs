@@ -32,7 +32,7 @@ await browserTest(async open => {
     for (const [i,url] of urls.entries()) {
       await page.goto(url);
       await page.waitForLoadState();
-      assert.equal(await page.locator('input[type=file],[data-open-journal],[data-log-person],[data-team-list],[data-team-add],[data-missions]').count(),0);
+      assert.equal(await page.locator('input[type=file],[data-open-journal],[data-log-person],[data-team-list],[data-team-add],[data-missions],[data-value],[data-training-stage],[data-forecast]').count(),0);
       const main = await page.locator('main').first().innerText();
       assert.doesNotMatch(main,/个人游玩手账|记录入队|记录到手账|导入备份|private-sentinel|加入编队|保存或恢复本章编队/);
       if (mode==='empty') baseline[i]=main;

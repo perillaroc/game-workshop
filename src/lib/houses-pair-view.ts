@@ -30,47 +30,13 @@ const sharedDirection:Record<string,string> = {
   jeritza:'从现有职业和武器等级接着练。',
 };
 
-function training(p:Fighter, key:string, params:URLSearchParams, update:()=>void, protect:boolean) {
+function training(p:Fighter, protect:boolean) {
   const box = node('div');
-  const {header,rows} = p.train;
-  const text = node('div');
-  function option(label:string, values:string[], suffix:string) {
-    const control = node('label',label);
-    const pick = node('select');
-    const field = key + suffix;
-    pick.setAttribute('aria-label',p.name + ' · ' + label);
-    values.forEach((v,i) => {
-      const name = protect && routeDetail.test(v) ? v.replace(/或银雪晚招/,'或晚招').replace(/至分线/,'').replace(/红花|银雪/,'战争篇') : v;
-      pick.add(new Option(name,String(i+1)));
-    });
-    pick.value = params.get(field) ?? '1';
-    if (pick.selectedIndex < 0) pick.selectedIndex = 0;
-    pick.onchange = () => {
-      params.set(field,pick.value);
-      show();
-      update();
-    };
-    control.append(pick);
-    box.append(control);
-    return pick;
+  for (const [name, ...columns] of p.train.rows) {
+    const title = protect && routeDetail.test(name) ? '后续训练（含剧情）' : name;
+    box.append(disclosure(title,...columns.map((v,i)=>node('p',(columns.length>1?p.train.header[i+1]+' · ':'')+v))));
   }
-  const stage = option(header[0],rows.map(r=>r[0]),'Stage');
-  const branch = p.mode === 'paths' ? option('培养方向',header.slice(1),'Path') : null;
-  function show() {
-    const columns = rows[stage.selectedIndex].slice(1);
-    text.replaceChildren();
-    columns.forEach((value,i) => {
-      if (branch && branch.selectedIndex !== i) return;
-      if (columns.length > 1) text.append(node('small',header[i+1]));
-      if (protect && routeDetail.test(value)) {
-        const safe = value.split(/(?<=。)/).filter(s=>!routeDetail.test(s)).join('');
-        if (safe) text.append(node('p',safe));
-        text.append(disclosure('完整训练建议（含后续剧情）',node('p',value)));
-      } else text.append(node('p',value));
-    });
-  }
-  show();
-  box.append(text,disclosure('成型配置与科目（含后续剧情）',...p.notes.map(s=>node('p',s))));
+  box.append(disclosure('成型配置与科目（含后续剧情）',...p.notes.map(s=>node('p',s))));
   return box;
 }
 
@@ -84,7 +50,7 @@ function stats(people:Fighter[]) {
     row.append(node('th',s.label));
     for (const p of people) row.insertCell().textContent = p.stats[i].initial + ' / ' + p.stats[i].growth;
   });
-  return disclosure('Lv.1 基准 / 个人成长率',node('p','不含职业修正。成长有随机性，请以存档面板为准。'),table);
+  return disclosure('Lv.1 基准 / 个人成长率',node('p','不含职业修正。成长有随机性，数值仅供比较。'),table);
 }
 
 export function setupCompare(root:HTMLElement) {
@@ -120,7 +86,7 @@ export function setupCompare(root:HTMLElement) {
     for (const s of selects) {
       const key = s.dataset.side!;
       if (s.value) params.set(key,s.value);
-      else for (const suffix of ['','Path','Stage']) params.delete(key + suffix);
+      else for (const suffix of ['']) params.delete(key + suffix);
     }
     swap.disabled = !chosen.length;
     clear.disabled = !chosen.length && !params.size && !invalid;
@@ -196,14 +162,14 @@ export function setupCompare(root:HTMLElement) {
       const actions=node('div','','tool-actions');
       actions.append(a);
       cell.append(node('p',protect && routeDetail.test(p.direction) ?
-        sharedDirection[p.id] ?? '请按当前进度查看下方训练建议。' : p.direction),actions);
+        sharedDirection[p.id] ?? '请按所选章节查看下方训练建议。' : p.direction),actions);
     });
     if (hasChapter && !final && rows[0].next) row('下一战 · ' + chapterName(state.n!+1),(_p,i,cell) => {
       const next = rows[i].next!;
       cell.append(node('b',next.title),node('p',next.note));
     });
     else if (final) results.append(node('p','已到本线终章。','hint'));
-    row('按实际进度看训练与精通',(p,i,cell) => cell.append(training(p,chosen[i].dataset.side!,params,update,protect)));
+    row('培养与精通',(p,_i,cell) => cell.append(training(p,protect)));
     row('个人特技',(p,_i,cell) => cell.append(node('p',p.trait)));
     row('战技与魔法',(p,_i,cell) => {
       for (const g of p.skills) {
@@ -229,11 +195,6 @@ export function setupCompare(root:HTMLElement) {
   };
   swap.onclick = () => {
     [left.value,right.value] = [right.value,left.value];
-    for (const suffix of ['Path','Stage']) {
-      const a = params.get('left'+suffix), b = params.get('right'+suffix);
-      if (a) params.set('right'+suffix,a); else params.delete('right'+suffix);
-      if (b) params.set('left'+suffix,b); else params.delete('left'+suffix);
-    }
     void render();
   };
   clear.onclick = () => {

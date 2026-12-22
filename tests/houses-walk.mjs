@@ -66,7 +66,7 @@ await browserTest(async open => {
   const checks = [['阿罗伊斯','alois'],['西提司','ss'],['吉尔伯特','dedue'],['洛廉兹','events'],['免费更新','academy'],['尤里斯','house-extra']];
   for (const [i, [term, anchor]] of checks.entries()) {
     await go('reference/scenarios/');
-    const fold = page.locator('details').filter({hasText:'六种常见存档'}).last();
+    const fold = page.locator('details').filter({hasText:'六种典型打法'}).last();
     assert.equal(await fold.getAttribute('open'), null);
     await activate(fold.locator('summary').first());
     const row = fold.locator('tbody tr').nth(i);
@@ -75,5 +75,5 @@ await browserTest(async open => {
     assert.equal(new URL(page.url()).hash, '#' + anchor);
     await fits(page);
   }
-  console.log('四线、越界、学院、招募、同名战技和第 14 章六种存档走读通过');
+  console.log('四线、越界、学院、招募、同名战技和第 14 章六种情境走读通过');
 });

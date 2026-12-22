@@ -5,7 +5,7 @@ const lords = ['edelgard','dimitri','claude'];
 const message = (code,title,note) => ({ code, title, note });
 const join = (title,note) => message('invite',title,note);
 const closed = (title,note) => message('closed',title,note);
-const waiting = note => message('choose','先选进度',note);
+const waiting = note => message('choose','先选章节',note);
 const condition = (title,note) => message('conditional',title,note);
 
 export function progressLabel({n,house,route}) {
@@ -88,7 +88,7 @@ export function deployment(person, state, entry = enlistment(person,state)) {
   const { id, fixed } = person;
   const { n, route } = state;
   const no = note => message('out','不能上场',note);
-  if (entry.code === 'choose') return message('unknown','待确认','先选择进度。');
+  if (entry.code === 'choose') return message('unknown','待确认','可按章节查看出击条件。');
   if (n === 0 && lords.includes(id)) return message('fixed','序章同行','仅本战同行，之后按学级决定。');
   if (n === 13 && route && route !== 'cf') {
     if (!fixed[route]) return no('本章固定到场，不能用其他成员替换。');

@@ -119,7 +119,9 @@ export function setupCalendar(root:HTMLElement) {
   root.querySelector('[data-people-count]')!.textContent = hits + ' 名角色 · ' + events + ' 个日历事项';
   const show = () => {
     list.open = location.hash === '#events' || (!['#support','#recruit','#trial'].includes(location.hash) && (!!name || n !== null));
-    if (location.hash === '#trial') root.querySelector<HTMLDetailsElement>('#trial')!.open = true;
+    const gate = root.querySelector<HTMLDetailsElement>('#trial')!;
+    if (location.hash === '#trial' || location.hash.startsWith('#gate-')) gate.open = true;
+    for (const link of root.querySelectorAll<HTMLAnchorElement>('a[href^="#gate-"]')) link.onclick = () => { gate.open = true; };
   };
   show();
   root.closest('.guide-reader')?.addEventListener('locate', show);

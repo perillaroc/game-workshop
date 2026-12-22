@@ -27,7 +27,7 @@ await browserTest(async open => {
       await L(card).waitFor();
       assert.match(await L(card).innerText(),backup,label);
       const row = card + ' [data-training="' + stage + '"]';
-      await L(card + ' [data-training-stage]').selectOption(String(stage));
+      assert.equal(await L(card + ' [data-training-stage]').count(),0);
       assert.match(await L(row).innerText(),plan,label);
       await capture(page,label + '-培养',row);
 

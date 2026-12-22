@@ -33,7 +33,7 @@ export function archers(profiles, state) {
   });
   const [a,s] = pair;
   let title = '同一张图，谁更适合这个弓手位？';
-  let note = '先选进度，再比较本章和下一战。可先阅读下方的培养代价。';
+  let note = '先选章节，再比较本章和下一战。可先阅读下方的培养代价。';
   if ([a,s].some(p=>p.current.code === 'unknown')) return { pair, title, note };
   if (route === 'am' && n === 12) {
     title = '课题前给亚修留好弓和药';
@@ -52,15 +52,4 @@ export function archers(profiles, state) {
     note = '只有萨米亚能可靠打掉威胁时先选她。两人都够用时，可让亚修开锁、积累职业经验。';
   }
   return { pair,title,note };
-}
-
-export function forecast(hp, damage, strikes, hit) {
-  if (![hp,damage,strikes,hit].every(v=>v !== '' && v != null)) return '填入同一敌人的战斗预报。';
-  if (![hp,damage,strikes,hit].every(v=>/^\d{1,3}$/.test(String(v))) || +hp < 1 || +hit > 100 || ![1,2,3,4].includes(+strikes)) {
-    return '请检查数值。体力须大于 0，命中填 0～100 的整数。';
-  }
-  const total = +damage * +strikes;
-  if (+hit === 0) return '显示命中为 0%，无法击破。';
-  const result = total < +hp ? '仍差 ' + (+hp-total) + ' 点' : '至少需命中 ' + Math.ceil(+hp / +damage) + ' 次';
-  return '全中 ' + total + ' 点，' + result + '。单击命中 ' + hit + '%。';
 }

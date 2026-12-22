@@ -73,6 +73,9 @@ html[data-theme="light"]:has(.guide-reader.houses), html[data-theme="light"] .gu
 }
 @media (scripting: none) {
   .sl-markdown-content .guide-reader { display: none; }
+  /* The threshold list is static and remains usable with native details. */
+  .sl-markdown-content .guide-reader.houses:has([data-thresholds]) { display: block; }
+  .sl-markdown-content .guide-reader.houses [data-recruitment] > :not([data-thresholds]) { display: none; }
 }
 .sl-markdown-content details.guide-original { border: 0; padding: 0; margin: 0; background: transparent; }
 .sl-markdown-content .guide-original > summary {

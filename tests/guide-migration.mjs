@@ -8,7 +8,7 @@ import { checkPageSet } from './guide-supplements.mjs';
 for (const key of process.argv.slice(2)) {
   const site = locations(key, process.env.GUIDE_PROJECT);
   const baseline = name => JSON.parse(read(path.join(site.archive, name + '-baseline.json')));
-  const { files } = reviewedGuide(site);
+  const { files, pages } = reviewedGuide(site);
   const before = baseline('url');
   const after = published(site);
   checkPageSet(site,after.pages,before.pages,true);
@@ -21,8 +21,10 @@ for (const key of process.argv.slice(2)) {
   }
   for (const [url, old] of Object.entries(before.pages)) {
     const page = after.pages[url];
-    assert.equal(page.title, old.title, url);
-    for (const h of old.headings) assert.deepEqual(page.headings.find(x => x.id === h.id), h, url + '#' + h.id);
+    const reviewed = pages.find(p => site.guide+p.route === url);
+    const title = reviewed?.meta?.title ?? old.title;
+    assert.equal(page.title, title, url);
+    for (const h of old.headings) assert.deepEqual(page.headings.find(x => x.id === h.id), h.id === '_top' ? {...h,title} : h, url + '#' + h.id);
     for (const id of old.content) assert(page.content.includes(id), url + '#' + id);
   }
   console.log(key, files.filter(f => f.managed).length, 'generated,', files.filter(f => !f.managed).length, 'retained,',

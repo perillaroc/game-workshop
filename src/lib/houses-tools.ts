@@ -43,7 +43,7 @@ export const roster = guide + 'characters/';
 export const lookup = guide + 'reference/learnsets/';
 export const lookupKeys = ['skill','category','learner','available'];
 export const roleKeys = ['job','focus','pickA','pickB'];
-export const pairKeys = ['left','right','leftStage','rightStage','leftPath','rightPath',...lookupKeys,...roleKeys];
+export const pairKeys = ['left','right',...lookupKeys,...roleKeys];
 export function pairURL(state:Progress, q:URLSearchParams) {
   return toolURL(roster + '#compare',state,pickParams(q,pairKeys));
 }

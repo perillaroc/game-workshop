@@ -1,5 +1,5 @@
 {
-  "sha256LF": "8eedcec668e647bc61782a6311dffa34f8c5d6229506c82a0c3eb7a3f0f154a7",
+  "sha256LF": "2deccc8979019ef92bbff2cae8097e951b804e0a1ae222dff36bd9898d9368a4",
   "totals": {
     "links": 682,
     "sources": 916,
@@ -9,13 +9,17 @@
     {
       "route": "certification/",
       "anchor": "loadout",
-      "header": ["科目", "习得等级与特技", "谁用得上，没学会时怎么办"]
+      "header": [
+        "科目",
+        "习得等级与特技",
+        "谁用得上，没学会时怎么办"
+      ]
     }
   ],
   "retained": {
     "introduction/": {
-      "bodyHash": "7b85111cb2863aaaf3a5529f296e061adf44a9752328ce5cad0d01135793e01f",
-      "sha256LF": "9c6316c2d7e3de450ad549aa9e6e6160b0f9fdc8947c65b3833d0a04b6a981c2"
+      "bodyHash": "1c0d4beec6a10f2932cdc0fbab096f68d6189e0cf08a0d6ed017db6897e3ca25",
+      "sha256LF": "6ec1380155d30f98943930fe769095387cd7e7c9f724c0b29798882c1da300cf"
     },
     "certification/": {
       "bodyHash": "708dd22501a8ac0d3d3ca7484a2a8bb448442d9a56a9f1d5f5c7f5292dfb2da9",
@@ -30,8 +34,24 @@
       "sha256LF": "7c4ec2bc34e6f1dab5e72aef0b0a7de2134e367b79e822d1a1fe72e8023d5e1f"
     },
     "systems/": {
-      "bodyHash": "a379a1af9c226cc0b64d5d45332bf8b707a7a50a7669529b84429ce4e571c0a4",
-      "sha256LF": "df7fd3503a8693b96a53ea4c240460dcfe5f817507b75f0a313f52bc7d8ab1e7"
+      "bodyHash": "b39aaf7c377cd8ec3bf3749d2468731efa2f8a10ae39cb183edb064452c5d291",
+      "sha256LF": "926e3d31ac5c31c009764f023a1fa803e11db803e580f0c9fe058e5da79d16e5"
+    },
+    "reference/scenarios/": {
+      "bodyHash": "3348d0ea7b9bea38d16285a5c08d5d4c8993250814edb5ef9c4333adbe10aeb0",
+      "sha256LF": "f20a298844788fa74ed1b14f75de684a64ed586b57dfa9f511ea4badd5fa8428"
     }
+  },
+  "headings": {
+    "systems/": "第 2 章　培养系统 · 从战斗分工选择训练重点",
+    "reference/scenarios/": "第 14 章　典型打法与路线取舍"
+  },
+  "headers": {
+    "reference/scenarios/": [
+      [
+        "典型情境",
+        "培养与出击取舍"
+      ]
+    ]
   }
 }

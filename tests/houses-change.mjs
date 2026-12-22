@@ -26,8 +26,8 @@ try {
   const lookup = html('reference/learnsets');
   for (const route of ['church/alois','reference/recruitment']) {
     const $ = html(route);
-    const alois = JSON.parse($('[data-advisor]').attr('data-profiles')).find(p=>p.id==='alois');
-    assert.deepEqual(alois.limits.map(l=>l.need),[20,16,12,8,4,0],route);
+    const values = $('[data-requirement=alois] [data-need]').toArray().map(n=>Number($(n).attr('data-need')));
+    assert.deepEqual(values,[20,16,12,8,4,0],route);
   }
   for (const [route, selector] of [['summary/teams','[data-battle-id]'], ['reference/recruitment','[data-event]']]) {
     const $ = html(route);
@@ -48,5 +48,5 @@ try {
     }
   }
   assert.equal(read(locations('houses').source), source);
-  console.log('临时改稿同步更新希尔凡窗口、阿罗伊斯六档招募试算及杜笃复仇反查，未影响其他习得者。');
+  console.log('临时改稿同步更新希尔凡窗口、阿罗伊斯六档公开招募表及杜笃复仇反查，未影响其他习得者。');
 } finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }

@@ -79,13 +79,6 @@
   & .compare-cells p { font-size:.95rem; margin-top:.17rem; }
   & .compare-cells strong { color:var(--ink); }
   & .compare-cells div + div strong { color:var(--manual-copper); }
-  & .forecast { border:1px solid var(--edge); padding:0 .75rem; background:var(--manual-tint); }
-  & .forecast summary { color:var(--manual-copper); font-weight:650; }
-  & .forecast fieldset { margin: .8rem 0; padding:.18rem .65rem .6rem; border:1px solid var(--edge); min-width:0; }
-  & .forecast legend { font-weight:650; padding-inline:.38rem; color:var(--ink); }
-  & .forecast .hp { display:grid; grid-template-columns:auto minmax(0,7rem); align-items:center; gap:.6rem; justify-content:start; }
-  & .forecast .tool-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  & .forecast output { color:var(--ink); font-size:.93rem; }
   & .slots a[data-skill] {
     background: var(--manual-tint); color: var(--ink); border: 1px solid var(--edge);
     padding: .45rem .68rem; border-radius:.28rem; font-size:.93rem; min-height:2.75rem;
@@ -138,9 +131,7 @@
     & .archer-head a { font-size:.87rem; }
   }
   @container plan (width < 19rem) {
-    & .compare-cells > div, & .forecast .tool-fields { grid-template-columns:minmax(0,1fr); }
-    & .forecast .tool-fields label { grid-template-columns:4.65rem minmax(0,1fr); align-items:center; }
-    & .forecast .hp { grid-template-columns:minmax(0,1fr); }
+    & .compare-cells > div { grid-template-columns:minmax(0,1fr); }
   }
   @media (width < 40rem) {
     & .planner { padding: .3rem .68rem .15rem; gap:.45rem; }

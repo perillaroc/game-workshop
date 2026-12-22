@@ -7,7 +7,7 @@ import { disclosure, link, lookup, node, pairURL, pickParams, roleKeys, toolURL 
 type Candidate = { person:Member; entry:Job; field:{title:string; note:string} | null };
 const groups = [
   ['ready','本章可出击'],['check','先确认已在队'],['fixed','按关卡固定到场'],
-  ['reinforcement','战中到场，不占首发'],['unknown','培养候选 · 选进度后核对出击'],['out','本章不能上场'],
+  ['reinforcement','战中到场，不占首发'],['unknown','培养候选 · 选章节后核对出击'],['out','本章不能上场'],
 ] as const;
 
 export function setupRoles(root:HTMLElement) {
@@ -117,7 +117,7 @@ export function setupRoles(root:HTMLElement) {
       if (!results.ready.length && !results.check.length && !results.unknown.length) {
         const info = node('div','','note');
         info.append(node('p',results.fixed.length ? '本章按固定名单到场，不能用其他人补位。' : '当前条件下没有可选的首发。换章或放宽需求再试。'));
-        const adjust = node('button',facet.value ? '查看全部需求' : '更改进度');
+        const adjust = node('button',facet.value ? '查看全部需求' : '更改章节');
         adjust.onclick = ()=>{
           if (facet.value) {facet.value=''; render(true); facet.focus();}
           else {
@@ -140,7 +140,7 @@ export function setupRoles(root:HTMLElement) {
         if (key!=='out') section.append(node('h3',title),cards);
         list.append(section);
       }
-      if (results.excluded.length) list.append(node('p','未含扩展票人物 '+results.excluded.length+' 人。可在进度中开启。','hint'));
+      if (results.excluded.length) list.append(node('p','未含扩展票人物 '+results.excluded.length+' 人。可在章节筛选中开启。','hint'));
       list.append(node('p','个人习得列出学习门槛。出击前仍需核对实际熟练度、当前职业和剩余次数。','hint'));
       sync(change);
     }

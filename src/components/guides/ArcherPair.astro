@@ -31,20 +31,7 @@ const criteria = [
           <p>{copy[i]}</p>
         </div>)}
       </div>
-      {key === 'power' && <details class="forecast">
-        <summary>用同一目标的战斗预报试算</summary>
-        <p class="hint">按游戏中的单击伤害和攻击次数比较。只算普通命中，不计必杀与额外效果。实际出击前先确认两人都已在队。</p>
-        <label class="hp">敌人剩余体力<input data-hp type="text" inputmode="numeric" maxlength="3" placeholder="体力" /></label>
-        {profiles.map(p=><fieldset data-forecast={p.id}>
-          <legend>{p.name}</legend>
-          <div class="tool-fields">
-            <label>每击伤害<input data-damage type="text" inputmode="numeric" maxlength="3" /></label>
-            <label>攻击次数<select data-strikes>{[1,2,3,4].map(n=><option value={n}>× {n}</option>)}</select></label>
-            <label>命中 %<input data-hit type="text" inputmode="numeric" maxlength="3" /></label>
-          </div>
-          <output aria-live="polite"></output>
-        </fieldset>)}
-      </details>}
+      {key === 'power' && <p class="hint" data-example>固定例题 · 敌人剩 35 点体力。每箭 17 点、命中两箭仍差 1 点。换弓后每箭 18 点，两箭全中才够。先比较命中率和第二箭的发动条件，再决定是否消耗耐久。</p>}
     </section>)}
     <p class="hint">猎箭齐发是狙击手的职业战技。转弓骑士后不可用，普通攻击能否追击要另看速度。</p>
     <nav class="tool-actions" aria-label="继续比较">
@@ -55,7 +42,7 @@ const criteria = [
 </details>
 
 <script>
-  import { archers, forecast } from '../../lib/houses-archers.mjs';
+  import { archers } from '../../lib/houses-archers.mjs';
   import { bindProgress } from '../../lib/houses-picker';
   import { chapterName, validChapter } from '../../lib/houses.mjs';
   import { setChapterLink, type RecruitProfile } from '../../lib/houses-reader';
@@ -68,10 +55,6 @@ const criteria = [
     if (validChapter(state)) {
       for (const link of root.querySelectorAll<HTMLAnchorElement>('a[data-related]')) setChapterLink(link,state);
     }
-    const box = root.querySelector<HTMLDetailsElement>('.forecast')!;
-    box.hidden = !pair.some((item:{enabled:boolean})=>item.enabled);
-    const hp = box.querySelector<HTMLInputElement>('[data-hp]')!;
-    const estimates: (()=>void)[] = [];
     for (const row of pair) {
       function show(key:string,value:string) {
         root.querySelector('[data-criterion=' + key + '] [data-archer=' + row.id + '] p')!.textContent = value;
@@ -80,15 +63,7 @@ const criteria = [
       show('next',row.later ? chapterName((state.n ?? 0)+1) + ' · ' + row.later.title + '。' + row.later.note
         : state.route && validChapter(state) ? '已到本线终章。' : '选定学级、章节与走向后核对。');
       show('equipment',row.equipment);
-      const group = box.querySelector<HTMLFieldSetElement>('[data-forecast=' + row.id + ']')!;
-      group.disabled = !row.enabled;
-      group.hidden = !row.enabled;
-      const get = (key:string) => group.querySelector<HTMLInputElement | HTMLSelectElement>('[data-' + key + ']')!.value;
-      estimates.push(()=>{ group.querySelector('output')!.textContent = forecast(hp.value,get('damage'),get('strikes'),get('hit')); });
     }
-    const update = () => estimates.forEach(fn=>fn());
-    box.oninput = update;
-    update();
     if (location.hash === '#bow-pair') root.closest('details')!.open = true;
   }
 </script>

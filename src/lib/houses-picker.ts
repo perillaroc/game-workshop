@@ -17,7 +17,7 @@ export function bindProgress(root: HTMLElement, anchor: string, extra?: () => UR
   const complete = valid && state.n !== null && (state.n === 0 || (state.n <= 12 && state.house && !(state.n === 12 && state.house === 'be' && !state.route))
     || (state.n > 12 && state.route));
   const summary = valid ? progressLabel(state) + (state.paid && !separatePass ? ' · 含扩展票' : '') :
-    separatePass ? '按章节核对出击' : '选择当前进度';
+    separatePass ? '按章节核对出击' : '选择查阅章节';
   area.querySelector('[data-progress-label]')!.textContent = summary;
   chapter.value = valid ? String(state.n) : '';
   route.value = state.route;
@@ -25,7 +25,7 @@ export function bindProgress(root: HTMLElement, anchor: string, extra?: () => UR
   paid.checked = state.paid;
   const reveal = (open:boolean) => {
     form.hidden = !open;
-    toggle.textContent = open ? '收起' : valid ? '改进度' : '选进度';
+    toggle.textContent = open ? '收起' : valid ? '改章节' : '选章节';
     toggle.setAttribute('aria-expanded',String(open));
   };
   toggle.onclick = () => { reveal(form.hidden); if (!form.hidden) chapter.focus(); };

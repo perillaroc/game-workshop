@@ -52,6 +52,12 @@ export function reviewedGuide(site) {
       const page = book.pages.find(p => p.route === route);
       const file = files.find(f => f.route === route && !f.managed);
       if (!page || !file) throw new Error('修订清单中有未知保留页 ' + route);
+      if (edition.headings?.[route]) page.meta.title = edition.headings[route];
+      if (edition.headers?.[route]) {
+        const tables = page.sections.flatMap(s => s.tables);
+        if (tables.length !== edition.headers[route].length) throw new Error('保留页表头修订不完整 ' + route);
+        tables.forEach((table,i) => table.header = edition.headers[route][i]);
+      }
       page.bodyHash = revision.bodyHash;
       file.sha256LF = revision.sha256LF;
     }

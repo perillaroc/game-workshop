@@ -31,18 +31,18 @@ const paid = new Set(profiles.filter(p=>p.paid).map(p=>p.id));
         {Object.entries(war).map(([id,name]) => <option value={id}>{name}</option>)}
       </select>
       <select name="time" aria-label="日期范围">
-        <option value="">当前进度</option><option value="expired">已经错过</option><option value="all">含前后章节</option>
+        <option value="">所选章节</option><option value="expired">已经错过</option><option value="all">含前后章节</option>
       </select>
       <label class="dlc"><input name="dlc" type="checkbox" value="1"/>含扩展票</label>
       <label class="dlc"><input type="checkbox" name="scope" value="all"/>查全部路线</label>
       <div class="choices">
-        <button>查外传</button><button formaction="#recruit">查人物</button><button formaction="#trial">试算招募</button><a data-clear href="?">清除</a>
+        <button>查外传</button><button formaction="#recruit">查人物</button><button formaction="#trial">支援门槛</button><a data-clear href="?">清除</a>
       </div>
     </form>
     <output data-people-count aria-live="polite"></output>
   </section>
-  <details id="trial" class="tool-drawer">
-    <summary>招募条件试算</summary>
+  <details id="trial" class="tool-drawer" data-thresholds>
+    <summary>招募条件表</summary>
     <RecruitTool profiles={profiles} guide={guide} />
   </details>
   <details data-event-list>
@@ -78,7 +78,7 @@ const paid = new Set(profiles.filter(p=>p.paid).map(p=>p.id));
     {rows.map(p => <article data-person={p.name} data-line={p.line} data-paid={paid.has(p.id) || undefined}>
       <div class="tool-heading">
         <h3><a data-related href={p.url}>{p.name}</a></h3>
-        <button type="button" data-try={p.id}>查入队条件</button>
+        <a href={`#gate-${p.id}`}>查招募门槛</a>
       </div>
       {p.states.map(s => <strong hidden data-current-state={s.route}>{s.label} · {s.value}</strong>)}
       <details data-exception><summary>条件与例外（含去留）</summary><p>{p.exception}</p></details>
