@@ -9,7 +9,8 @@ export function dossier(panels, profile) {
     category, empty,
     skills:skills.map(({ name, label, subject, level, caveat }) => ({ name, label, subject, level, caveat })),
   }));
-  return { id, name, url, windows, side, fixed, paid, mode, direction, train, trait, stats, notes, skills };
+  const builds = panels.characters.rows.find(r=>r.id===id)?.builds;
+  return { id, name, url, windows, side, fixed, paid, mode, direction, train, trait, stats, notes, skills, ...(builds ? {builds} : {}) };
 }
 
 export function pairSelection(query, known) {

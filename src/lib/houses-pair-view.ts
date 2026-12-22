@@ -6,6 +6,7 @@ import { disclosure, link, lookup, lookupKeys, node, pairKeys, pickParams, roleK
 
 type Profile = Pick<RecruitProfile,'id'|'name'|'url'|'paid'|'windows'|'side'|'fixed'>;
 interface Fighter extends Profile {
+  builds?:{title:string;url:string;cost:string;goal:string}[];
   mode:string; direction:string; trait:string; notes:string[];
   train:{header:string[]; rows:string[][]};
   stats:{label:string; initial:string; growth:string}[];
@@ -32,6 +33,12 @@ const sharedDirection:Record<string,string> = {
 
 function training(p:Fighter, protect:boolean) {
   const box = node('div');
+  if (p.builds) {
+    for (const b of p.builds) {
+      box.append(link(b.title,b.url),node('p',b.goal+'。'+b.cost));
+    }
+    return box;
+  }
   for (const [name, ...columns] of p.train.rows) {
     const title = protect && routeDetail.test(name) ? '后续训练（含剧情）' : name;
     box.append(disclosure(title,...columns.map((v,i)=>node('p',(columns.length>1?p.train.header[i+1]+' · ':'')+v))));

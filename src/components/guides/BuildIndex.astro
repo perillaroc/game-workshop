@@ -7,7 +7,7 @@ const { data, name, trait } = Astro.props;
 <div class="build-index" id="training-goal">
   <header>
     <small>一周目 · 普通与困难</small>
-    <h2 id="routes">{name}的 {data.routes.length} 条培养路线</h2>
+    <h2 id="routes">{data.routes.length} 条路线怎么选</h2>
     <p>{data.intro}</p>
     <p class="build-pick"><b>初次培养</b>{data.pick}</p>
   </header>
@@ -19,7 +19,7 @@ const { data, name, trait } = Astro.props;
         <strong>{job}</strong>
         <span>{b.plan}</span>
         <dl>{[['关键',b.signature],['培养',b.goal],['取舍',b.cost]].map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <small>{b.condition}</small>
+        <small>{b.condition.replace(' · 一周目普通与困难','')}</small>
         <b>查看{data.routes.filter(s=>s.title.startsWith(job+' · ')).length>1?role:job}培养攻略　→</b>
       </a>;
     })}

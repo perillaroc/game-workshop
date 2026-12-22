@@ -11,6 +11,16 @@ const labels=Object.fromEntries(chapter.sections.map(s=>[s.id,s.label]));
     link.href=hit.href;
     link.textContent='← 返回金鹿首战 · '+hit.label;
     link.hidden=false;
+    // Pass through only a validated section of the published battle.
+    const scope = link.closest('[data-officer],.build-page');
+    for (const next of scope?.querySelectorAll<HTMLAnchorElement>('[data-build-card],.build-tabs a,.build-page article nav a') ?? []) {
+      const url = new URL(next.href);
+      const params = new URL(hit.href,location.origin).searchParams;
+      for (const [key,value] of params) url.searchParams.set(key,value);
+      url.searchParams.set('battle',hit.id);
+      url.searchParams.set('step',hit.step);
+      next.href=url.href;
+    }
     link.closest('[data-lookup]')?.querySelector('form')?.addEventListener('formdata',event=>{
       event.formData.set('battle',hit.id);
       event.formData.set('step',hit.step);

@@ -25,12 +25,17 @@ await browserTest(async open => {
       const from = progress.startsWith('route=') ? 'teams' : 'academy';
       await page.goto(path + '?from=' + from + '&' + progress + '#' + id);
       await L(card).waitFor();
-      assert.match(await L(card).innerText(),backup,label);
-      const row = card + ' [data-training="' + stage + '"]';
-      assert.equal(await L(card + ' [data-training-stage]').count(),0);
-      assert.match(await L(row).innerText(),plan,label);
-      await capture(page,label + '-培养',row);
-
+      const builds=panels[id].builds?.routes;
+      if (builds) {
+        const cards=L(card+' [data-build-card]');
+        assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),builds.map(b=>b.url));
+        await capture(page,label+'-路线',card+' .build-options');
+      } else {
+        assert.match(await L(card).innerText(),backup,label);
+        const row=card+' [data-training="'+stage+'"]';
+        assert.match(await L(row).innerText(),plan,label);
+        await capture(page,label+'-培养',row);
+      }
       await activate(L(card + ' [data-compare-person]'));
       await L('#compare [data-study]').first().waitFor();
       assert.equal(await L('#compare [data-side=left]').inputValue(),id);

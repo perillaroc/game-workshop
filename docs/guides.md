@@ -52,6 +52,8 @@
 
 [路线解析器](../scripts/guides/builds.mjs)保留原稿行号，按人物和稳定英文标识生成 `builds/标识/`。改名或调整顺序时保留标识。原人物地址、训练入口、个人习得与教学锚点继续指向同一人物。新人物整组导入后才有路线入口。
 
+雷欧妮的[总览](../src/components/guides/BuildIndex.astro)和[路线子页](../src/pages/games/fire-emblem-three-houses/guide/%5Bgroup%5D/%5Bperson%5D/builds/%5Bbuild%5D.astro)共用同一份快照。首次迁移按 `golden-deer/leonie/`、`builds/sniper/` 和 `builds/bow-knight/` 复核。直接打开子页可以查阅，按同一人物的另一条路线跳到相同小节。构建后运行 `pnpm test:houses-builds`。局部走读可用 `BUILD_PEOPLE` 限定逗号分隔的人物标识，成品核对始终检查全员。
+
 #### 公开查阅
 
 按章节查公开条件、切换角色和查招式无需建档。旧 `#journal` 落到人物名册。全站停止读取、写入或清除个人手账，移除记录入口、个人待办请求及 JSON 文件操作。运行 `pnpm exec node tests/houses-public.mjs` 检查旧浏览器和新浏览器的公开内容。

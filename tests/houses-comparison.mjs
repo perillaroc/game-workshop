@@ -17,7 +17,9 @@ await browserTest(async open => {
     };
     await page.goto(guide + 'church/alois/?from=academy&house=be&chapter=11#alois');
     assert.equal(await L('[data-training-stage]').count(),0);
-    assert.equal(await L('[data-training]:visible').count(),3);
+    const count=await L('[data-build-card]').count();
+    if (count) assert.equal(count,3);
+    else assert.equal(await L('[data-training]:visible').count(),3);
     await page.goto(guide + 'blue-lions/ashe/?from=academy&house=bl&chapter=12#ashe');
     assert.match(await read('[data-field-title]'),/可出击/);
     await activate(L('.bow-link'));

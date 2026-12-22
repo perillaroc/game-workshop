@@ -176,10 +176,10 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .tool-columns { grid-template-columns: 1fr; }
 }
 @media (max-width: 660px) {
-  .masthead-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding-top: 8px; }
+  .masthead-inner { display: flex; flex-wrap: wrap; gap: 0 8px; padding-top: 8px; }
   .masthead-inner .workshop-brand { justify-self: start; }
-  .header-tools { grid-column: 2; grid-row: 1; gap: 0; }
-  .site-nav { grid-column: 1 / -1; grid-row: 2; gap: 22px; }
+  .header-tools { gap: 0; }
+  .site-nav { order: 3; width: 100%; gap: 22px; }
   .site-nav a { padding: 8px 2px; font-size: 13px; }
 }
 @media (max-width: 575px) {

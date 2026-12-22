@@ -22,7 +22,12 @@ export async function browserTest(test, base = process.env.GUIDE_PROJECT || root
       res.end(body);
     } catch { res.writeHead(404).end(); }
   });
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  // Some Windows hosts assign ephemeral ports below Chromium's restricted range.
+  for (let attempt = 0; attempt < 32; attempt++) {
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    if (server.address().port > 10080 || attempt === 31) break;
+    await new Promise(resolve => server.close(resolve));
+  }
   const baseURL = 'http://127.0.0.1:' + server.address().port;
   const errors = [];
   let browser;
