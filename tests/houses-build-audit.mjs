@@ -74,6 +74,24 @@ for (const person of rows) {
     }
     assert.doesNotMatch($('main').text(),/\+260 经验|\+20100 经验/);
     const count=key=>b.body[key].filter(a=>!a.label.startsWith('◇')).length;
+    if (b.projects) {
+      const groups=$('[data-project]');
+      assert.equal(groups.length,6,b.url);
+      const section=k=>$('[data-project='+k+']');
+      assert.equal(section('study').find('dt').length,12,b.url);
+      assert.equal(section('stats').find('dt').length,10,b.url);
+      const [arts,reason,faith]=panels[id].learned.groups;
+      for (const [group,skills] of [['moves',arts.skills],['magic',[...reason.skills,...faith.skills]]]) {
+        const labels=section(group).find('dt').toArray().map(el=>$(el).text());
+        if (group==='magic') assert.equal(labels.length,skills.length,b.url);
+        for(const s of skills) {
+          assert(labels.includes(s.name+' · '+s.subject+' '+s.level),b.url+' '+s.label);
+          if(s.caveat) assert(section(group).text().includes(s.caveat),b.url);
+        }
+      }
+      for (const text of Object.values(b.projects)) assert($('.projects').text().includes(text),b.url+' '+text);
+      assert.doesNotMatch($('.projects').text(),/undefined|NaN|\bnull\b/);
+    }
     const all=JSON.stringify(b);
     assert(count('skills')<=5 && count('arts')<=3);
     assert(b.body.example.length>=2 && b.map.join('').includes('我'));

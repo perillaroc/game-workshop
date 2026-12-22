@@ -30,6 +30,17 @@ await browserTest(async open=>{
       assert.equal(await page.locator('.build-tabs [aria-current=page]').count(),1);
       await fits(page);
       await shot(page,person.id+'-'+b.id,size[0]);
+      if(await page.locator('.projects').count()) {
+        const details=page.locator('[data-project]');
+        assert.equal(await details.count(),6);
+        for (const d of await details.all()) {
+          await activate(d.locator('summary'));
+          assert(await d.locator('dl').isVisible());
+          await fits(page);
+        }
+        await page.locator('.projects').evaluate(el=>el.scrollIntoView());
+        await shot(page,person.id+'-'+b.id+'-projects',size[0]);
+      }
       await activate(page.locator('.build-quick a').last());
       const fragment='#'+b.id+'-example';
       assert.equal(new URL(page.url()).hash,fragment);
