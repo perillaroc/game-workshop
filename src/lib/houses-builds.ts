@@ -4,6 +4,7 @@ export type BuildCard = {
 };
 export type BodyKey = 'quick' | 'train' | 'skills' | 'arts' | 'kit' | 'example' | 'reference';
 export type Build = BuildCard & {
+  projects?:Record<string,string>;
   reason:string; map:string[]; line:number;
   body: Record<BodyKey,{label:string; text:string}[]> & {sources:{label:string;href:string}[]};
 };

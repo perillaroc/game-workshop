@@ -3,6 +3,7 @@ import Portal from '../../../../../../../layouts/Portal.astro';
 import { school } from '../../../../../../../lib/field-guides';
 import { chapters } from '../../../../../../../../scripts/guides/builds.mjs';
 import type { Builds, Build, BodyKey } from '../../../../../../../lib/houses-builds';
+import BuildProjects from '../../../../../../../components/guides/BuildProjects.astro';
 import BattleReturn from '../../../../../../../components/guides/BattleReturn.astro';
 import '../../../../../../../styles/houses-builds.css';
 
@@ -41,6 +42,7 @@ const anchor=(s:string)=>b.id+'-'+s;
       <nav class="build-toc" aria-label="本页目录" data-pagefind-ignore>
         {(['quick',...topics,'reference'] as BodyKey[]).map(key=>
           <a href={'#'+anchor(key)}>{chapters[key]}</a>)}
+        {b.projects && <a href={'#'+anchor('projects')}>全部培养项目</a>}
       </nav>
       <article data-build-text>
         <header>
@@ -54,6 +56,7 @@ const anchor=(s:string)=>b.id+'-'+s;
           <h2>成型配置</h2>
           {b.body.quick.map((row,i)=><a href={'#'+anchor(topics[i])}><b>{row.label} ↓</b><span>{row.text}</span></a>)}
         </section>
+        {b.projects && <BuildProjects build={b} actor={Astro.params.person!} />}
         {topics.map((key,i)=><section id={anchor(key)} data-topic>
           <h2><small>{String(i+1).padStart(2,'0')}</small>{chapters[key]}</h2>
           {key==='example' && <figure>

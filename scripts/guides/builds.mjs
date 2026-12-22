@@ -1,3 +1,4 @@
+import { labels, verifyProjects } from './projects.mjs';
 // Route blocks are ordinary Markdown in a person's chapter. Keep the original
 // line numbers for the surrounding manuscript, including the retained pages.
 export const chapters = {
@@ -42,6 +43,12 @@ function parseBlock(rows, actor, start, anchors, fail) {
       if (route.title || title!==links.get(route.id) || !/^.+ · .+$/.test(title)) error(line,'路线标题和目录不符');
       route.title=title;
     } else if (route && /^##### /.test(text)) {
+      if (text==='##### 培养项目') {
+        if (route.projects) error(line,'重复培养项目');
+        route.projects={};
+        part='projects';
+        continue;
+      }
       part=byTitle(chapters,text.slice(6));
       if (!part || route.body[part]) error(line,'无效或重复的小节 '+text);
       route.body[part]=[];
@@ -49,6 +56,9 @@ function parseBlock(rows, actor, start, anchors, fail) {
       const href=link[2].startsWith('#') ? anchors[link[2].slice(1)] : link[2];
       if (!href || (!href.startsWith('/games/') && !/^https:\/\/[^/?#\s]+\/\S*$/.test(href))) error(line,'无效资料引用 '+link[2]);
       route.body.sources.push({label:link[1],href});
+    } else if (field && part==='projects') {
+      if (!labels.includes(field[1]) || Object.hasOwn(route.projects,field[1])) error(line,'未知或重复的培养项目 '+field[1]);
+      route.projects[field[1]]=field[2];
     } else if (field && part && part!=='sources') {
       route.body[part].push({label:field[1],text:field[2]});
     } else if (field && !part) {
@@ -68,6 +78,9 @@ function parseBlock(rows, actor, start, anchors, fail) {
       r.body.arts.filter(x=>!x.label.startsWith('◇')).length>3) error(r.line,'配置行数或槽位不符');
     if (r.map.split('/').some(row=>!/^[我友敌退起终障空目标支落前后舞援]{2,9}$/.test(row) || row.length!==r.map.split('/')[0].length))
       error(r.line,'站位图不规则');
+    if (r.projects) {
+      try { verifyProjects(r.projects); } catch (err) { error(r.line,err.message); }
+    }
     r.map=r.map.split('/');
   }
   return section;
