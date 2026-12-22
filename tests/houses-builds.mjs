@@ -69,3 +69,20 @@ for (const row of panels.characters.rows) {
   }
 }
 console.log('已核对 40 人，正式路线',size,'条。单条、并列、同职业和 8 种异常原稿通过。');
+
+// Check the fallback and its activation condition independently.
+for (const [actor,id,without,withSkill] of [
+  ['petra','dragon-strike','弓手削血','鬼神一击'],
+  ['petra','dragon-lure','队友掩护','飞行 B 学会并装备'],
+  ['dimitri','battalion-counter','旋风枪','两项都学会并装备'],
+  ['ingrid','falcon','轻枪','装备飞燕一击'],
+  ['byleth','falcon','残血目标','装备飞燕一击'],
+  ['alois','warrior','幸运 +8','力量 4 点'],
+  ['jeritza','death-counter','投枪','装备应击'],
+]) {
+  const r=panels[actor].builds.routes.find(r=>r.id===id);
+  const recommendation=r.body.skills.find(s=>s.label==='◇ 优先装备').text;
+  assert(recommendation.includes(without) && recommendation.includes(withSkill), actor+' '+id);
+}
+assert(!JSON.stringify(panels.petra.builds.routes[1].body.train).includes('精通取鬼神一击'));
+assert.match(JSON.stringify(panels.ignatz.builds.routes[0].body.skills),/个人命中/);
