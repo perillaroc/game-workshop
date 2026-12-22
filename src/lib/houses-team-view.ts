@@ -3,8 +3,7 @@ import { progressLabel } from './houses-enlist.mjs';
 import { arrange, editLineup } from './houses-team.mjs';
 import { roles } from './houses-roles.mjs';
 import { withRoster, type Member } from './houses-catalog';
-import { draftEvent, readDraft, writeDraft } from './houses-draft';
-import { journalKey } from './houses-journal.mjs';
+import { readDraft, writeDraft } from './houses-draft';
 import { supplies } from './houses-resource-view';
 import { reconcile } from './houses-resources.mjs';
 import { disclosure, link, mountDrawer, node, roster, toolURL } from './houses-tools';
@@ -183,8 +182,6 @@ export function setupTeam(drawer:HTMLDetailsElement) {
         status.textContent='';
         render();
       };
-      window.addEventListener(draftEvent,reloadDraft);
-      window.addEventListener('storage',e=>{if(e.key===journalKey || e.key===null) reloadDraft();});
       window.addEventListener('pageshow',e=>{if(e.persisted) reloadDraft();});
       render();
       if (location.hash==='#resources') {

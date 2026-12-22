@@ -3,8 +3,7 @@ import { readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { activate, browserTest, fits, houses } from './guide-browser.mjs';
 import { capture,views } from './houses-planner-utils.mjs';
-import { sampleBook } from './houses-journal-fixtures.mjs';
-import { journalKey } from '../src/lib/houses-journal.mjs';
+const journalKey='workshop.houses.journal';
 
 const read=f=>readFileSync(f,'utf8');
 const info=JSON.parse(read('src/data/houses-battles/gd-01-sources.json'));
@@ -60,7 +59,7 @@ await browserTest(async open=>{
       writeText:async()=>{throw Error('clipboard disabled');}
     }}));
     await page.goto(houses.hub);
-    const raw=JSON.stringify(sampleBook());
+    const raw='{"active":"legacy","profiles":[]}';
     await page.evaluate(([key,data])=>localStorage.setItem(key,data),[journalKey,raw]);
     await page.goto(houses.guide+'summary/teams/?house=gd&chapter=1#academy');
     await L('[data-walkthrough]').waitFor();

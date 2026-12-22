@@ -55,7 +55,6 @@ const { calendar } = Astro.props;
       <small>阵容建议　/　{row.range}</small><p>{row.text}</p>
     </article>)}
     <div data-battle-slot></div>
-    <button type="button" data-open-journal hidden>记录到手账</button>
     <details><summary>出击准备与分线前检查</summary><p>{r.notes[0]}</p>
       {r.references.map(link => <a data-related href={link.url}>{link.label} →</a>)}
     </details>

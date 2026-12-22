@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { browserTest, houses, fits } from './guide-browser.mjs';
+import { capture } from './houses-planner-utils.mjs';
+
+const urls = [houses.hub, ...['characters/#journal','golden-deer/leonie/','reference/recruitment/#events',
+  'summary/teams/?house=gd&chapter=1#academy'].map(path => houses.guide + path), houses.hub+'battles/gd-01/'];
+await browserTest(async open => {
+  const baseline = [];
+  for (const mode of ['empty','legacy','disabled']) {
+    const page = await open([375,812]);
+    const calls = [];
+    await page.exposeFunction('reportPrivateUse', key => calls.push(key));
+    await page.addInitScript(mode => {
+      const book = 'workshop.houses.journal';
+      const entries = [[localStorage,book]];
+      const original = Storage.prototype.getItem;
+      const sample = '{"active":"old","profiles":[{"id":"old","name":"private-sentinel"}]}';
+      for (const [store,key] of entries) {
+        if (mode === 'legacy') store.setItem(key,sample);
+      }
+      window.untouched = () => entries.every(([store,key]) => original.call(store,key) === (mode==='legacy'?sample:null));
+      for (const method of ['getItem','setItem','removeItem','clear']) {
+        const fn = Storage.prototype[method];
+        Storage.prototype[method] = function(...args) {
+          if (method==='clear' || String(args[0]).startsWith(book)) window.reportPrivateUse(method+' '+args[0]);
+          if (mode==='disabled') throw new DOMException('disabled','SecurityError');
+          return fn.apply(this,args);
+        };
+      }
+    },mode);
+    page.on('request',r => { if (/private-sentinel|records\/events\.json|journal|backup/.test(r.url())) calls.push(r.url()); });
+    for (const [i,url] of urls.entries()) {
+      await page.goto(url);
+      await page.waitForLoadState();
+      assert.equal(await page.locator('input[type=file],[data-open-journal],[data-log-person]').count(),0);
+      const main = await page.locator('main').first().innerText();
+      assert.doesNotMatch(main,/个人游玩手账|记录入队|记录到手账|导入备份|private-sentinel/);
+      if (mode==='empty') baseline[i]=main;
+      else assert.equal(main,baseline[i],mode+' '+url);
+      assert(await page.evaluate(()=>window.untouched()));
+      if (i===1) {
+        assert.equal(await page.locator('[data-member]').count(),40);
+        if (mode==='legacy') await capture(page,'旧书签查人物','[data-roster] > form');
+      }
+      await fits(page);
+    }
+    assert.deepEqual(calls,[]);
+    await page.close();
+    console.log(mode, urls.length, '个公开入口，存储与文件检查通过');
+  }
+});

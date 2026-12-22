@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { activate, browserTest, fits, houses } from './guide-browser.mjs';
-import { journalKey } from '../src/lib/houses-journal.mjs';
+const journalKey='workshop.houses.journal';
 
 const route=houses.hub+'battles/gd-01/';
 const url=route+'?house=gd&chapter=1';

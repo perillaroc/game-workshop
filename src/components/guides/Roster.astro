@@ -7,7 +7,7 @@ interface Row { id:string; name:string; group:string; paid:boolean; url:string; 
 interface Props { data: { rows:Row[]; routes:[string,string][] } }
 const { rows, routes } = Astro.props.data;
 ---
-<section class="folio" data-roster>
+<section class="folio" id="journal" data-roster>
   <a hidden class="back" data-back></a>
   <small>人物名册　/　含免费更新及扩展票</small>
   <form class="choices">
@@ -23,7 +23,6 @@ const { rows, routes } = Astro.props.data;
   <Compare />
   <RolePicker />
   <TeamPlanner />
-  <button type="button" data-open-journal hidden>个人游玩手账 · 继续上次进度</button>
   <ArcherPair />
   <div class="pair">
     {rows.map(r => <article data-member={r.id} data-name={r.name} data-group={r.group} data-version={r.paid ? 'paid' : 'base'}>
