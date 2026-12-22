@@ -1,0 +1,32 @@
+---
+import type { Builds } from '../../lib/houses-builds';
+import '../../styles/houses-builds.css';
+interface Props { data: Builds; name:string; trait:string }
+const { data, name, trait } = Astro.props;
+---
+<div class="build-index" id="training-goal">
+  <header>
+    <small>一周目 · 普通与困难</small>
+    <h2 id="routes">{name}的 {data.routes.length} 条培养路线</h2>
+    <p>{data.intro}</p>
+    <p class="build-pick"><b>初次培养</b>{data.pick}</p>
+  </header>
+  <div class="build-options">
+    {data.routes.map((b,i) => {
+      const [job,role] = b.title.split(' · ');
+      return <a class="build-card" data-build-card href={b.url} aria-label={'查看'+name+' · '+b.title+'培养攻略'}>
+        <span class="build-rank">{String(i+1).padStart(2,'0')}　{role}</span>
+        <strong>{job}</strong>
+        <span>{b.plan}</span>
+        <dl>{[['关键',b.signature],['培养',b.goal],['取舍',b.cost]].map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <small>{b.condition}</small>
+        <b>查看{data.routes.filter(s=>s.title.startsWith(job+' · ')).length>1?role:job}培养攻略　→</b>
+      </a>;
+    })}
+  </div>
+  <p class="build-trait">{trait}</p>
+  <details id="terms"><summary>转职、精通、特技与战技有什么区别？</summary>
+    <p>科目字母代表熟练度。每周把主要科目设为目标，再用个别指导补缺。达到职业要求去考试，通过后即可转职。用该职业反复参战，练满职业经验才能取得精通奖励。</p>
+    <p>整备时可选最多五项特技与三项战技。个人特技、现职业自带能力和专用战技另算。学会魔法后还要能在当前职业施放，每次出击有次数限制。</p>
+  </details>
+</div>

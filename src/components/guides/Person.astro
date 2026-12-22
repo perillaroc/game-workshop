@@ -2,12 +2,14 @@
 import type { ComponentProps } from 'astro/types';
 import type { dedueFacts } from '../../../scripts/guides/houses.mjs';
 import SkillList from './SkillList.astro';
+import BuildIndex from './BuildIndex.astro';
+import type { Builds } from '../../lib/houses-builds';
 import BattleReturn from './BattleReturn.astro';
 import RecruitTool from './RecruitTool.astro';
 import { school as handbook } from '../../lib/field-guides';
 
 interface Props { data:{
-  id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
+  builds?:Builds; id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
   states:{route:string;label:string;value:string}[]; lessons:{title:string;line:number;href:string}[];
   status:string; exception:string; trait:string; notes:string[]; links:{label:string;url:string}[];
   train:{line:number;header:string[];rows:string[][]}; stats:{label:string;initial:string;growth:string}[];
@@ -15,12 +17,13 @@ interface Props { data:{
   dedue:ReturnType<typeof dedueFacts> | null;
 } }
 const { id, group, mode, school, guide, states, lessons, status, exception, trait, notes, train, stats, learned, dedue, links } = Astro.props.data;
+const {name,builds}=Astro.props.data;
 const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
 ---
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <BattleReturn />
   <a hidden class="back" data-back></a>
-  <small>{group}　/　培养与出击</small>
+  {builds ? <BuildIndex data={builds} name={name} trait={trait} /> : <small>{group}　/　培养与出击</small>}
   {profile && <RecruitTool profiles={[profile]} person guide={guide} />}
   <a data-compare-person href={guide + 'characters/?left=' + id + '#compare'}>选择另一人对比 →</a>
   <a data-role-return hidden>← 返回同岗位推荐</a>
@@ -34,6 +37,7 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
     <p><a data-related href={guide + 'reference/recruitment/?person=' + encodeURIComponent(Astro.props.data.name) + '#recruit'}>四线招募与支援折算 →</a></p>
     {links.length > 0 && <nav class="choices" aria-label="相关章节">{links.map(l => <a data-related href={l.url}>{l.label}</a>)}</nav>}
   </details>
+  {!builds && <>
   <p>{trait}</p>
   <div class="training-plan" id="training-goal">
     <h2>培养方向与配置</h2>
@@ -50,7 +54,8 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
       </div>
     </article>)}
   </div>
-  {notes.map(n => <p>{n}</p>)}
+  </>}
+  {builds ? <details><summary>更多培养资料与注意事项</summary>{notes.map(n => <p>{n}</p>)}</details> : notes.map(n => <p>{n}</p>)}
   <article data-line={learned.line} id="personal-skills">
     <h3>个人习得</h3>
     <p>点招式查看其他习得者、所需等级和本章出击条件。</p>
@@ -58,7 +63,7 @@ const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
     {dedue && <p><a href={lessons[1].href}>复仇与治疗时机 →</a></p>}
     <p><a data-related href={learned.source}>手册 §12 · 同组完整习得表</a>　<a href={guide + 'certification/#loadout'}>11 门通用特技与槽位</a></p>
   </article>
-  <details>
+  <details id="profile">
     <summary>Lv.1 基准与个人成长率</summary>
     <table><thead><tr><th>属性</th><th>Lv.1</th><th>个人成长率</th></tr></thead>
       <tbody>{stats.map(s => <tr><th>{s.label}</th><td>{s.initial}</td><td>{s.growth}</td></tr>)}</tbody></table>

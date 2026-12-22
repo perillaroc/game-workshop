@@ -1,0 +1,82 @@
+---
+import Portal from '../../../../../../../layouts/Portal.astro';
+import { school } from '../../../../../../../lib/field-guides';
+import { chapters } from '../../../../../../../../scripts/guides/builds.mjs';
+import type { Builds, Build, BodyKey } from '../../../../../../../lib/houses-builds';
+import BattleReturn from '../../../../../../../components/guides/BattleReturn.astro';
+import '../../../../../../../styles/houses-builds.css';
+
+interface Props { name:string; home:string; data:Builds; build:Build; trait:string }
+export function getStaticPaths() {
+  return (school?.characters.rows ?? []).flatMap(person=>{
+    const entry=(school as unknown as Record<string,{ builds?:Builds; trait:string }>)[person.id];
+    const data=entry.builds;
+    if (!data) return [];
+    const home=person.url.split('#')[0];
+    const [group,id]=home.split('/guide/')[1].split('/');
+    return data.routes.map(build=>({
+      params:{group,person:id,build:build.id},props:{name:person.name,home,data,build,trait:entry.trait},
+    }));
+  });
+}
+const {name,home,data,build:b,trait}=Astro.props;
+const title=name+' · '+b.title+'培养攻略';
+const topics:BodyKey[]=['train','skills','arts','kit','example'];
+const tiles:Record<string,string>={空:'',我:'我',友:'友',敌:'敌',退:'退',障:'▧',起:'起'};
+const anchor=(s:string)=>b.id+'-'+s;
+---
+<Portal title={title} description={b.plan+b.cost} active="games" gameId="fire-emblem-three-houses" index={{kind:'guide',games:['fire-emblem-three-houses']}}>
+  <meta slot="head" data-pagefind-meta="title[content]" content={title}/>
+  <div class="build-page" data-pagefind-body>
+    <nav class="build-tabs" aria-label="培养路线" data-pagefind-ignore>
+      <a href={home+'#routes'}>← {name} · 路线选择</a>
+      {data.routes.map((r,i)=><a aria-current={b.id===r.id?'page':undefined} href={r.url}>{i+1}　{r.title}</a>)}
+    </nav>
+    <BattleReturn />
+    <div class="build-layout">
+      <nav class="build-toc" aria-label="本页目录" data-pagefind-ignore>
+        {(['quick',...topics,'reference'] as BodyKey[]).map(key=>
+          <a href={'#'+anchor(key)}>{chapters[key]}</a>)}
+      </nav>
+      <article data-build-text>
+        <header>
+          <small>{b.condition}</small>
+          <h1>{name} · <span>{b.title.split(' · ')[0]}</span> · <span>{b.title.split(' · ')[1]}</span></h1>
+          <p class="build-lead">{b.plan}</p>
+          <p>{b.reason}</p>
+          <p class="build-trait"><b>{b.signature}</b>　{b.goal}。{b.cost}</p>
+        </header>
+        <section id={anchor('quick')} data-topic class="build-quick">
+          <h2>成型配置</h2>
+          {b.body.quick.map((row,i)=><a href={'#'+anchor(topics[i])}><b>{row.label} ↓</b><span>{row.text}</span></a>)}
+        </section>
+        {topics.map((key,i)=><section id={anchor(key)} data-topic>
+          <h2><small>{String(i+1).padStart(2,'0')}</small>{chapters[key]}</h2>
+          {key==='example' && <figure>
+            <figcaption>假设战况 · 每格代表一个位置</figcaption>
+            <div class="build-map" data-board={b.map.join('/')} style={'--cols:'+b.map[0].length} aria-hidden="true">
+              {b.map.join('').split('').map(sym=><span data-tile={sym}>{tiles[sym]??sym}</span>)}
+            </div>
+            <p>我为行动位置，友为同伴，敌为对手。起为出发点，退为撤回位置，斜线格不可通行。</p>
+          </figure>}
+          <dl>{b.body[key].map(({label,text})=><div class:list={{side:label.startsWith('◇')}}>
+            <dt>{label.replace(/^◇ /,'')}</dt><dd>{text}</dd>
+          </div>)}</dl>
+          {data.routes.length>1 && <nav aria-label={'对照其他路线的'+chapters[key]} data-pagefind-ignore>
+            {data.routes.filter(r=>r.id!==b.id).map(r=><a href={r.url+'#'+r.id+'-'+key}>对照{r.title}的{chapters[key]} →</a>)}
+          </nav>}
+        </section>)}
+        <section data-topic id={anchor('reference')}>
+          <h2>路线速查</h2>
+          <p>{trait}</p>
+          {b.body.reference.map(({label,text})=><details><summary>{label}</summary><p>{text}</p></details>)}
+          <details id="sources"><summary>资料来源与核对位置</summary>
+            <p>原稿第 {b.line} 行起。职业要求、技能和道具可查下列资料，培养取舍与战例为攻略建议。</p>
+            <ul>{b.body.sources.map(s=><li><a href={s.href}>{s.label}</a></li>)}</ul>
+          </details>
+          <nav><a href={home+'#routes'}>← 返回{name}路线选择</a><a href={home+'#personal-skills'}>个人习得表</a><a href={home+'#profile'}>基础与成长</a></nav>
+        </section>
+      </article>
+    </div>
+  </div>
+</Portal>

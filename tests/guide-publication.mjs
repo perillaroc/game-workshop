@@ -7,7 +7,8 @@ import { locations, read, digest, reviewedGuide } from '../scripts/guides/files.
 const key = process.argv[2];
 const site = locations(key, process.env.GUIDE_PROJECT);
 const source = read(process.env[key.toUpperCase() + '_GUIDE_SOURCE'] || locations(key).source);
-const lines = source.trimEnd().split('\n');
+const baseText = key==='houses' ? source.replace(/<!-- builds:[a-z0-9-]+ -->[\s\S]*?<!-- \/builds -->/g,'') : source;
+const lines = baseText.trimEnd().split('\n');
 const baseline = reviewedGuide(site);
 const counts = { headings:0, tables:0, cells:0, lines:0, anchors:0, links:0, sources:0, folds:0 };
 const compact = text => text.replace(/\s+/g,'').replaceAll('**','').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
@@ -118,11 +119,15 @@ for (const page of baseline.pages) {
     line = line.replace(/^>\s?/, '').replace(/^(?:[-*]|\d+\.)\s+/, '');
     if (line) { wanted.push(plain(line)); counts.lines++; }
   }
-  const ids = $('main [id]').toArray().map(e => e.attribs.id).filter(id => Object.hasOwn(baseline.anchors, id));
+  const ids = $('main [id]').toArray().map(e => e.attribs.id).filter(id => baseline.anchors[id] === url + "#"+id);
   assert.deepEqual(ids, anchors, url);
   counts.anchors += ids.length;
   if (page.line) {
     const titles = [$('main h1').first(), ...content.find('h2,h3,h4,h5,h6').toArray().map(e => $(e))];
+    if (key==='houses' && $('[data-build-card]').length) {
+      const name=sourceLines.find(l=>l.startsWith('### ')).split('　')[1].split('｜')[0];
+      headings[0]=compact(name+' · 培养路线');
+    }
     assert.deepEqual(titles.map(t => compact(t.text())), headings, url);
     counts.headings += headings.length;
   }
@@ -154,3 +159,31 @@ const c = panelCounts;
 if (key === 'sky') assert.deepEqual([c.quick, c.options, panelTargets.size, c.steps], [30,76,66,72]);
 else assert.deepEqual([c.people, c.lessons, c.skills, c.states], [40,116,423,160]);
 console.log(key, baseline.pages.length, '页', counts, digest(source) === baseline.sha256LF ? '与冻结原稿一致' : '原稿哈希变化，请复核变更');
+
+// Cross-check every route against the manuscript, without invoking its parser.
+function checkBuildPages(site,source) {
+ const records=source.matchAll(/<!-- builds:([a-z0-9-]+) -->([\s\S]+?)<!-- \/builds -->/g);
+ let count=0;
+ for (const [,id,body] of records) {
+   const overview=baseline.anchors[id].split('#')[0];
+   const card=load(read(path.join(site.dist,overview.slice(site.hub.length),'index.html')));
+   const items=body.split(/<a id="build-[a-z0-9-]+"><\/a>/).slice(1);
+   const paths=[...body.matchAll(/<a id="([^"]+)"><\/a>/g)].map(m=>overview+'builds/'+m[1].slice(id.length+7)+'/');
+   assert.deepEqual(card('[data-build-card]').toArray().map(el=>card(el).attr('href')),paths,id);
+   for (const [i,part] of items.entries()) {
+     const url=paths[i], $=load(read(path.join(site.dist,url.slice(site.hub.length),'index.html')));
+     const all=compact($('[data-build-text]').text());
+     for (const [,label,text] of part.matchAll(/^- \*\*([^*]+)\*\*　(.+)$/gm)) {
+       if(label==='站位图') assert.equal($('[data-board]').attr('data-board'),text);
+       else assert(all.includes(compact(text)),url+' '+label+' '+text.slice(0,26));
+     }
+     assert.equal($('main [aria-current=page]').length,1,url);
+     assert.equal($('main h1').length,1,url);
+     assert.equal($('[data-build-text] [data-topic]').length,7,url);
+     count++;
+   }
+ }
+ console.log(count,'条独立路线与原稿逐行相符');
+}
+
+if (key==='houses') checkBuildPages(site,source);
