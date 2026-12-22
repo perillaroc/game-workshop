@@ -11,27 +11,17 @@ import type { BuildCard } from '../../lib/houses-builds';
 interface Row { builds:BuildCard[]; pick:string; id:string; name:string; group:string; paid:boolean; url:string; direction:string; states:string[]; note:string }
 interface Props { data: { rows:Row[]; routes:[string,string][] } }
 const { rows, routes } = Astro.props.data;
-const groups = [
-  [/弓骑士|狙击手|飞行弓手/,'弓手 远射'],
-  [/飞龙|飞马|飞行/,'飞行'],
-  [/主教|治疗/,'治疗'],
-  [/救援|传送|换位/,'位移辅助'],
-  [/暗法|术士|暗骑士|格莫瑞|瓦尔基里|暗飞马/,'魔法输出'],
-  [/要塞|重装|反击|引敌/,'前排 防守'],
-  [/舞者/,'支援 再行动'],
-] as const;
+import { routeKeywords } from '../../../scripts/guides/route-keywords.mjs';
 function searchable(person:string,b:BuildCard) {
-  const data = (school as unknown as Record<string,{builds:Builds}>)[person].builds;
-  const body = data.routes.find(x=>x.id===b.id)!.body;
-  const text = [b.title,b.plan,b.goal,b.signature,...body.skills.map(s=>s.label),...body.arts.map(s=>s.label)].join(' ');
-  return [text,...groups.filter(([match])=>match.test(text)).map(([,label])=>label)].join(' ');
+  const item=(school as unknown as Record<string,{builds:Builds}>)[person];
+  return routeKeywords(item,item.builds.routes.find(x=>x.id===b.id)!);
 }
 ---
 <section class="folio" id="journal" data-roster>
   <a hidden class="back" data-back></a>
   <h2>按人物选培养路线</h2>
   <p>{rows.length} 人，{rows.reduce((n,p)=>n+p.builds.length,0)} 条推荐路线。点姓名比较打法，点职业直接读配置和战例。</p>
-  <small>可组合搜索，例如“主教 传送”或“佩托拉 引敌”。本篇、免费更新和扩展票分别标明。</small>
+  <small>多个词须同时符合一条路线，例如“主教 传送”或“佩托拉 引敌”。搜“主角”看三条路线，输入贝雷特或贝雷丝只看本人能用的路线。本篇、免费更新和扩展票分别标明。</small>
   <form class="choices">
     <input type="search" name="name" placeholder="姓名、分工、职业、招式…" aria-label="姓名、分工、职业或招式" />
     <select name="group" aria-label="所属"><option value="">所有所属</option>
@@ -56,7 +46,9 @@ function searchable(person:string,b:BuildCard) {
         <b>{r.builds.length} 条路线</b>
         {r.builds.map(b=><a href={b.url} data-route-card
           data-text={searchable(r.id,b)}
-          data-extra={b.condition.includes('扩展票')?'paid':'base'}>{b.title}</a>)}
+          data-extra={b.condition.includes('扩展票')?'paid':'base'}><strong>{b.title}</strong>
+          <span>{b.signature}</span><span>{b.goal}</span><small>{b.condition}</small>
+        </a>)}
       </nav>
       <nav class="tool-actions"><a data-related href={'?left=' + r.id + '#compare'}>与其他人对比 →</a>
       </nav>
@@ -70,6 +62,23 @@ function searchable(person:string,b:BuildCard) {
     <a href={guide+'summary/teams/#academy'}>查各学级出击示例、名额与到场顺序 →</a>
   </section>
 </section>
+<style>
+  #build-results [data-route-card]:not([hidden]) {
+    display:grid;
+    width:100%;
+    gap:.22rem;
+    border-left:3px solid var(--sl-color-accent);
+    background:var(--sl-color-gray-6);
+    padding:.72rem .86rem;
+    text-decoration:none;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:start;
+  }
+  [data-route-card] span { font-size:.92rem; color:var(--sl-color-text); }
+  [data-route-card] small { color:var(--sl-color-gray-2); }
+  [data-route-card]:hover strong, [data-route-card]:focus-visible strong { text-decoration:underline; }
+</style>
 <script>
   import { fromChapter, keepChapter, setChapterLink } from '../../lib/houses-reader';
   for (const root of document.querySelectorAll<HTMLElement>('[data-roster]')) {
@@ -89,7 +98,7 @@ function searchable(person:string,b:BuildCard) {
         const d = el.dataset;
         const cards = Array.from(el.querySelectorAll<HTMLAnchorElement>('[data-route-card]'));
         for (const a of cards) {
-          const content = d.name + ' ' + a.dataset.text;
+          const content = a.dataset.text ?? '';
           a.hidden = (!!version && version !== a.dataset.extra) || !terms.every(t=>content.includes(t));
         }
         const visible = cards.filter(a=>!a.hidden).length;
@@ -108,7 +117,7 @@ function searchable(person:string,b:BuildCard) {
         const first = matches[0];
         const jump = document.createElement('a');
         jump.href = matches.length===1 ? first.getAttribute('href')! : '#build-results';
-        jump.textContent = matches.length===1 ? first.closest('article')!.dataset.name+' · '+first.textContent+' →' : '查看 '+matches.length+' 条匹配路线 ↓';
+        jump.textContent = matches.length===1 ? first.closest('article')!.dataset.name+' · '+first.querySelector('strong')!.textContent+' →' : '查看 '+matches.length+' 条匹配路线 ↓';
         hits.append('　',jump);
       }
     }

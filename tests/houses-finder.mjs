@@ -1,3 +1,4 @@
+import { capture } from './houses-planner-utils.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {browserTest,activate,houses,fits} from './guide-browser.mjs';
@@ -39,6 +40,30 @@ await browserTest(async open=>{
       await activate(page.locator('.build-path a').nth(1));
       console.log(size[0],term,target.url,'目录与搜索均可直达');
     }
+    const results=page.locator('[data-member]:visible [data-route-card]:visible');
+    async function find(term) {
+      await q.fill(term);
+      return results.evaluateAll(links=>links.map(a=>a.pathname));
+    }
+    const hero=await find('主角');
+    assert.equal(hero.length,3);
+    assert.deepEqual(await find('贝雷丝'),hero.filter(s=>!s.includes('/grappler/')));
+    assert.deepEqual(await find('贝雷特'),hero.filter(s=>!s.includes('/falcon/')));
+    assert.equal((await find('佩托拉 引敌')).length,1);
+    assert.equal((await find('主教 传送')).length,4);
+    assert.deepEqual(await find('弓术'),await find('箭术'));
+    assert.deepEqual(await find('剑圣'),await find('刀剑将领'));
+    assert.equal((await find('剑圣')).length,2);
+    assert((await find('加血')).some(s=>s.includes('/mercedes/builds/bishop/')));
+    assert.deepEqual(await find('奶妈'),await find('加血'));
+    assert.deepEqual(await find('雅妮特 法师'),[panels.annette.builds.routes[0].url]);
+    assert.deepEqual(await find('雷欧妮 法师'),[]);
+    assert.deepEqual(await find('雷欧妮 狙击手 马术'),[]);
+    assert.equal((await find('佩托拉 飞龙将领')).length,2);
+    await capture(page,'同职两种打法','[data-member=petra]');
+    assert.equal((await find('芙莲')).length,3);
+    await fits(page);
+    console.log('主角和性别、同人同职、个人职责、职业和科目别名、交叉命中反例通过。');
     await q.fill('弓手');
     assert(await visible.count()>=5);
     await q.fill('');

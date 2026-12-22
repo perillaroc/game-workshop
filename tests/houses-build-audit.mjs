@@ -57,6 +57,8 @@ for (const person of rows) {
     assert.equal(b.url,home+'builds/'+b.id+'/');
     assert.equal(rosterCard.find('a[href="'+b.url+'"]').length,1,b.url);
     assert.equal(card('[data-build-card][href="'+b.url+'"]').length,1);
+    const line=rosterCard.find('a[href="'+b.url+'"]').text();
+    for (const text of [b.title,b.signature,b.goal,b.condition]) assert(line.includes(text),b.url);
     const $=dom(b.url);
     assert.equal($('.build-tabs [aria-current=page]').attr('href'),b.url);
     assert.equal($('.build-tabs a').length,expected[id]+1);

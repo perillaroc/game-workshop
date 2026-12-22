@@ -18,7 +18,7 @@ const { data, name, trait } = Astro.props;
         <span class="build-rank">{String(i+1).padStart(2,'0')}　{role}</span>
         <strong>{job}</strong>
         <span>{b.plan}</span>
-        <dl>{[['关键',b.signature],['培养',b.goal],['取舍',b.cost]].map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{[['关键',b.signature],['培养',b.goal],...(b.projects?[['主修',b.projects.主修],['另练',b.projects.额外精通]]:[]),['取舍',b.cost]].map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <small>{b.condition.replace(' · 一周目普通与困难','')}</small>
         <b>查看{data.routes.filter(s=>s.title.startsWith(job+' · ')).length>1?role:job}培养攻略　→</b>
       </a>;

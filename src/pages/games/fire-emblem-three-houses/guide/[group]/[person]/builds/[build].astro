@@ -45,7 +45,7 @@ const anchor=(s:string)=>b.id+'-'+s;
         {b.projects && <a href={'#'+anchor('projects')}>全部培养项目</a>}
       </nav>
       <article data-build-text>
-        <header>
+        <header data-pagefind-weight="3">
           <small>{b.condition}</small>
           <h1>{name} · <span>{b.title.split(' · ')[0]}</span> · <span>{b.title.split(' · ')[1]}</span></h1>
           <p class="build-lead">{b.plan}</p>
