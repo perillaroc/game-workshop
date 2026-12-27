@@ -34,10 +34,6 @@ const anchor=(s:string)=>b.id+'-'+s;
 <Portal title={title} description={name+' · '+b.title+'。'+b.plan+b.signature+'。'+b.cost} active="games" gameId="fire-emblem-three-houses" index={{kind:'guide',games:['fire-emblem-three-houses']}}>
   <meta slot="head" data-pagefind-meta="title[content]" content={title}/>
   <div class="build-page" data-pagefind-body>
-    <nav class="build-tabs" aria-label="培养路线" data-pagefind-ignore>
-      <a href={home+'#routes'}>← {name} · 路线选择</a>
-      {data.routes.map((r,i)=><a aria-current={b.id===r.id?'page':undefined} href={r.url}>{i+1}　{r.title}</a>)}
-    </nav>
     <nav class="build-path" aria-label="攻略位置" data-pagefind-ignore>
       <a href="/games/fire-emblem-three-houses/">风花雪月</a>
       <a href="/games/fire-emblem-three-houses/guide/characters/#journal">培养目录</a>
@@ -47,19 +43,34 @@ const anchor=(s:string)=>b.id+'-'+s;
     <a class="sample-link" hidden data-back></a>
     <a class="sample-link" hidden data-results-back></a>
     <div class="build-layout">
-      <nav class="build-toc" aria-label="本页目录" data-pagefind-ignore>
-        <a href={'#'+anchor('quick')}>{chapters.quick}</a>
-        {b.projects && <a href={'#'+anchor('projects')}>全部培养项目</a>}
-        {([...topics,'reference'] as BodyKey[]).map(key=>
-          <a href={'#'+anchor(key)}>{chapters[key]}</a>)}
-      </nav>
+      <details class="build-directory" data-pagefind-ignore>
+        <summary>本页目录</summary>
+        <nav class="build-toc" aria-label="本页目录">
+          <a href={'#'+anchor('quick')}>{chapters.quick}</a>
+          {b.projects && <a href={'#'+anchor('projects')}>全部培养项目</a>}
+          {([...topics,'reference'] as BodyKey[]).map(key=>
+            <a href={'#'+anchor(key)}>{chapters[key]}</a>)}
+        </nav>
+      </details>
       <article data-build-text>
         <header data-pagefind-weight="3">
           <small>{b.condition}</small>
           <h1>{name} · <span>{b.title.split(' · ')[0]}</span> · <span>{b.title.split(' · ')[1]}</span></h1>
           <p class="build-lead">{b.plan}</p>
-          <p>{b.reason}</p>
-          <p class="build-trait"><b>{b.signature}</b>　{b.goal}。{b.cost}</p>
+          <nav class="build-tabs" aria-label="培养路线" data-pagefind-ignore>
+            <a href={home+'#routes'}>选练法</a>
+            {data.routes.map(r=>{
+              const [job,role]=r.title.split(' · ');
+              const shared=data.routes.some(other=>r!==other && other.title.startsWith(job+' · '));
+              return <a aria-current={b.id===r.id?'page':undefined} href={r.url} aria-label={r.title}>
+                {shared ? role : job}
+              </a>;
+            })}
+          </nav>
+          <div class="build-trait">
+            <b>{b.signature}</b>
+            <p>{b.goal}。{b.cost}</p>
+          </div>
         </header>
         <section id={anchor('quick')} data-topic class="build-quick">
           <h2>成型配置</h2>
@@ -68,6 +79,7 @@ const anchor=(s:string)=>b.id+'-'+s;
         {b.projects && <BuildProjects build={b} routes={data.routes} actor={Astro.params.person!} />}
         {topics.map((key,i)=><section id={anchor(key)} data-topic>
           <h2><small>{String(i+1).padStart(2,'0')}</small>{chapters[key]}</h2>
+          {key==='train' && <p class="build-reason"><b>选择理由</b>　{b.reason}</p>}
           {key==='example' && <figure>
             <figcaption>假设战况 · 每格代表一个位置</figcaption>
             <div class="build-map" data-board={b.map.join('/')} style={'--cols:'+b.map[0].length} aria-hidden="true">
@@ -112,6 +124,12 @@ const anchor=(s:string)=>b.id+'-'+s;
 <script>
   import { connectReading } from '../../../../../../../lib/houses-origin';
   for (const panel of document.querySelectorAll<HTMLElement>('.build-page')) connectReading(panel);
+
+  const directory = document.querySelector<HTMLDetailsElement>('.build-directory')!;
+  const wide = matchMedia('(min-width:58rem)');
+  const resize = () => { directory.open = wide.matches; };
+  wide.addEventListener('change',resize);
+  resize();
 
   // A browser reload may restore a scroll offset without revealing a closed project.
   function revealTopic() {

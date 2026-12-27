@@ -27,7 +27,8 @@ await browserTest(async open => {
       await L(card).waitFor();
       const builds=panels[id].builds.routes;
       const cards=L(card+' [data-build-card]');
-      assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),builds.map(b=>b.url));
+      assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.href)),
+        builds.map(b=>new URL(b.url+'?from='+from+'&'+progress,page.url()).href));
       await capture(page,label+'-路线',card+' .build-options');
       await activate(L(card + ' [data-compare-person]'));
       await L('#compare [data-study]').first().waitFor();

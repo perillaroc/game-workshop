@@ -63,6 +63,17 @@ for (const person of rows) {
     assert.equal($('.build-tabs [aria-current=page]').attr('href'),b.url);
     assert.equal($('.build-tabs a').length,expected[id]+1);
     assert.equal($('.build-quick a').length,5);
+    const header=$('[data-build-text] header').text();
+    for (const field of [b.condition,b.plan,b.signature,b.goal,b.cost]) assert(header.includes(field),b.url+' '+field);
+    assert($('.build-reason').text().includes(b.reason),b.url);
+    assert.deepEqual($('.build-quick a span').toArray().map(el=>$(el).text()),b.body.quick.map(row=>row.text),b.url);
+    for (const topic of ['train','skills','arts','kit','example']) {
+      const body=$('#'+b.id+'-'+topic+' > dl > div');
+      const actual=body.toArray().map(el=>[$(el).find('dt').text(),$(el).find('dd').text()]);
+      assert.deepEqual(actual,b.body[topic].map(row=>[row.label.replace(/^◇ /,''),row.text]),b.url+' '+topic);
+    }
+    assert.equal($('.build-map').attr('data-board'),b.map.join('/'));
+    assert.deepEqual($('#sources a').toArray().map(el=>$(el).attr('href')),b.body.sources.map(s=>s.href),b.url);
     for (const a of $('main [href^="#"]').toArray()) {
       const key=$(a).attr('href').slice(1);
       if (key) assert.equal($('[id="'+key+'"]').length,1,b.url+'#'+key);

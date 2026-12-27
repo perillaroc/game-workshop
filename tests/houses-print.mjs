@@ -29,6 +29,9 @@ await browserTest(async open=>{
       }
       await page.emulateMedia({media:'screen'});
       await groups.evaluateAll(list=>list.forEach(group=>group.open=true));
+      const clipped=await page.locator('.build-page :is(article,summary,nav,h1,h2,dt,dd,p,section)').evaluateAll(els=>
+        els.filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+3).map(el=>el.tagName+' '+el.className));
+      assert.deepEqual(clipped,[],b.url+' 大字号局部裁切');
       await fits(page);
     }
     console.log(r.name,r.builds.length,'条路线的无脚本、无图、深色、两倍字号和打印项目通过。');
