@@ -1,6 +1,7 @@
 ---
 import { slug } from 'github-slugger';
 import handbook from '../../data/octopath-handbook.json';
+import { capabilities } from '../../lib/octopath-builds';
 import { builds, columnLabels } from '../../lib/octopath-formation';
 import GearText from './GearText.astro';
 import '../../styles/octopath-builds.css';
@@ -10,11 +11,14 @@ const id = Astro.props.memberId;
 const actor = [...handbook.jobs, ...handbook.companions].find(a => a.identity === id)!;
 const job = actor.type === 'protagonist-job';
 const route = builds.profiles.get(id);
+const { support, weapons } = capabilities[id];
 const costs = [30, 100, 300, 800, 1500];
 const total = (index: number) => costs.slice(0, index + 1).reduce((a, b) => a + b).toLocaleString('en-US');
 const base = '/games/octopath-traveler-0/guide/';
 const refs = new Map(Object.values(handbook.sections).map(s => [s.number, s.href]));
 const skillUrl = (name: string) => job ? refs.get(actor.number + '.4') : '#skill-' + slug(name);
+const supportUrl = refs.get(actor.number + (job ? '.5' : '.4'));
+const sourceUrl = (name: string) => refs.get(name) ?? (support.includes(name) ? supportUrl : skillUrl(name));
 const windows = (route?.windows ?? []).map(w => {
   const team = builds.teams.get(w.number)!;
   const seat = team.members.find(m => m.identity === id);
@@ -29,7 +33,7 @@ const windows = (route?.windows ?? []).map(w => {
 });
 ---
 {route && <section class="training-route ot-build not-content" aria-label={actor.name + ' 培养路线'} id={'route-' + id}>
-  <div class="build-title"><strong>培养路线</strong><span>{job ? '当前职业 · 换职前后' : '入队起步 · 按职责投入'}</span></div>
+  <div class="build-title"><strong>培养路线</strong><span>可用武器 · {weapons.join('、')}</span></div>
   <p class="route-stop">{route.stop}</p>
   <details class="build-fold" open>
     <summary>{route.storySkills ? '同行期间的技能取舍' : '技能学习顺序与 JP'}</summary>
@@ -41,12 +45,13 @@ const windows = (route?.windows ?? []).map(w => {
         {route.learn.map((step, i) => <li>
           <div>{!route.storySkills && <span class="jp-total">累计 {total(i)} JP</span>}<a href={skillUrl(step.name)}>{step.name}</a></div>
           <p>{step.why}</p>
-          {!route.storySkills && i > 0 && <small>本次 {costs[i].toLocaleString('en-US')} JP · 开放第{'一二三四'[i - 1]}项自有支援{job && i === 2 && ' · 可开下一职'}</small>}
+          {!route.storySkills && i > 0 && <small>本次 {costs[i].toLocaleString('en-US')} JP · 开放支援「{support[i - 1]}」{job && i === 2 && ' · 可开下一职'}</small>}
         </li>)}
       </ol>
       <strong>支援与必杀</strong>
+      {route.storySkills && <p>自有支援按本次同行已开放的项目启用。{support.join('、')}。</p>}
       <p>{route.support}</p>
-      <p class="build-hint">自有支援需启用，不占额外槽。{job
+      <p class="build-hint"><a href={supportUrl}>自有支援与必杀详解</a> · 自有支援需启用，不占额外槽。{job
         ? <a href={base + 'protagonist/training-route/#section-4-1-5'}>主角各职共用剧情解锁的戒指必杀。</a>
         : route.storySkills ? '剧情同行先检查必杀是否开放、量表是否足够。' : '同伴学全自有战技且训练所达到二级后，另花 2,000 JP 学必杀。'}
         <a href={base + 'basics/skills-and-training/#section-2-4-2'}>JP 与设施条件</a> · <a href="https://monogamer.net/games/ot0-skills/">支援解锁进度</a>
@@ -63,11 +68,11 @@ const windows = (route?.windows ?? []).map(w => {
   <details class="build-fold">
     <summary>精粹借用、换槽与制作</summary>
     <div class="fold-body" id={'mastery-' + id}>
-      {route.emptyKit ? <p>{route.emptyKit}</p> : <p class="build-hint">按各类槽内的推荐先后排列。开槽依次花 0、200、500、1,000、2,000 JP，开满三战技和两支援共 3,700 JP。缺成品时先用自有技能。</p>}
+      {route.emptyKit ? <p>{route.emptyKit}</p> : <p class="build-hint">按各类槽内的推荐先后排列。开槽依次花 0、200、500、1,000、2,000 JP，开满三战技和两支援共 3,700 JP。先查已有空槽，缺成品时先用自有技能。</p>}
       {(['active', 'passive', 'give'] as const).filter(kind => route[kind].length).map(kind => <>
         <strong>{kind === 'active' ? '自己装 · 额外战技' : kind === 'passive' ? '自己装 · 额外支援' : '制给队友或留作转职'}</strong>
         <dl class="build-rows">{route[kind].map(step => <div>
-          <dt>{refs.has(step.name) ? <a href={refs.get(step.name)}>{step.name}</a> : step.name}</dt>
+          <dt><a href={sourceUrl(step.name)}>{step.name}</a></dt>
           <dd>{step.why}</dd>
         </div>)}</dl>
       </>)}

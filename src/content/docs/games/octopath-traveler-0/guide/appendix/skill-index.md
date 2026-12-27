@@ -238,8 +238,11 @@ sidebar:
 | 蝙蝠 | [泰里翁](/games/octopath-traveler-0/guide/characters/c25/#section-5-24-3) | 泰里翁可制。 [查蝙蝠](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E8%9D%99%E8%9D%A0) |
 
 <a id="section-6-3-2"></a>
+<a id="632自有支援94-项按名称查持有人"></a>
 
-## 6.3.2　自有支援（94 项，按名称查持有人）
+## 6.3.2　自有支援（93 项，按名称查持有人）
+
+「予」延长自己给出的强化，「受」延长自己得到的强化。只有主角舞娘能把「强化回合数增加（予）」制成精粹。
 
 | 技能 | 自带的职业或同伴 | 制作者与其他来源 |
 |---|---|---|
@@ -294,9 +297,8 @@ sidebar:
 | 破防BP还原 | [萨赞特斯](/games/octopath-traveler-0/guide/characters/c34/#section-5-33-4) | 萨赞特斯自有、不可制。 |
 | 破防追击 | [塔图洛克](/games/octopath-traveler-0/guide/characters/c36/#section-5-35-4) | 塔图洛克可制。 [查破防追击](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%A0%B4%E9%98%B2%E8%BF%BD%E5%87%BB) |
 | 气力恢复 | [古德温](/games/octopath-traveler-0/guide/characters/c15/#section-5-14-4)、[艾尔](/games/octopath-traveler-0/guide/characters/c35/#section-5-34-4) | 列出的持有人均为自有、不可制。 |
-| 强化回合数增加(受) | [欧菲莉亚](/games/octopath-traveler-0/guide/characters/c19/#section-5-18-4) | 欧菲莉亚自有、不可制。 |
-| 强化回合数增加(予) | [普里姆萝洁](/games/octopath-traveler-0/guide/characters/c23/#section-5-22-4) | 普里姆萝洁自有、不可制。 |
-| 强化回合数增加（予） | [舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-5) | 主角舞娘可制。 [查强化回合数增加（予）](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%BC%BA%E5%8C%96%E5%9B%9E%E5%90%88%E6%95%B0%E5%A2%9E%E5%8A%A0-%E4%BA%88) |
+| 强化回合数增加（受） | [欧菲莉亚](/games/octopath-traveler-0/guide/characters/c19/#section-5-18-4) | 欧菲莉亚自有、不可制。 |
+| 强化回合数增加（予） | [舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-5)、[普里姆萝洁](/games/octopath-traveler-0/guide/characters/c23/#section-5-22-4) | 主角舞娘可制，普里姆萝洁自有、不可制。 [查强化回合数增加（予）](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%BC%BA%E5%8C%96%E5%9B%9E%E5%90%88%E6%95%B0%E5%A2%9E%E5%8A%A0-%E4%BA%88) |
 | 强化破防 | [隆德](/games/octopath-traveler-0/guide/characters/c32/#section-5-31-4) | 隆德可制。 [查强化破防](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%BC%BA%E5%8C%96%E7%A0%B4%E9%98%B2) |
 | 弱化效果回合增加 | [盗贼](/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4-5)、[戴莉蒂娅](/games/octopath-traveler-0/guide/characters/c17/#section-5-16-4)、[泰里翁](/games/octopath-traveler-0/guide/characters/c25/#section-5-24-4) | 主角盗贼可制，戴莉蒂娅、泰里翁自有、不可制。 [查弱化效果回合增加](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%BC%B1%E5%8C%96%E6%95%88%E6%9E%9C%E5%9B%9E%E5%90%88%E5%A2%9E%E5%8A%A0) |
 | 神清气爽 | [西尔莎](/games/octopath-traveler-0/guide/characters/c11/#section-5-10-4) | 西尔莎可制。 [查神清气爽](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%A5%9E%E6%B8%85%E6%B0%94%E7%88%BD) |
@@ -325,8 +327,8 @@ sidebar:
 | 异常状态回避上升 | [药师](/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5-5)、[亚芬](/games/octopath-traveler-0/guide/characters/c24/#section-5-23-4) | 主角药师可制，亚芬自有、不可制。 |
 | 异常状态延长 | [埃斯佩路](/games/octopath-traveler-0/guide/characters/c16/#section-5-15-4) | 埃斯佩路可制。 [查异常状态延长](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%BC%82%E5%B8%B8%E7%8A%B6%E6%80%81%E5%BB%B6%E9%95%BF) |
 | 勇猛果敢 | [巴鲁杰罗](/games/octopath-traveler-0/guide/characters/c27/#section-5-26-4) | 巴鲁杰罗可制。 [查勇猛果敢](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E5%8B%87%E7%8C%9B%E6%9E%9C%E6%95%A2) |
-| 用‘战斗’攻击恢复HP | [路德](/games/octopath-traveler-0/guide/characters/c09/#section-5-8-4) | 路德可制。 |
-| 用‘战斗’攻击恢复SP | [皮乌斯](/games/octopath-traveler-0/guide/characters/c10/#section-5-9-4) | 皮乌斯自有、不可制。 |
+| 用“战斗”攻击恢复HP | [路德](/games/octopath-traveler-0/guide/characters/c09/#section-5-8-4) | 路德可制。 |
+| 用“战斗”攻击恢复SP | [皮乌斯](/games/octopath-traveler-0/guide/characters/c10/#section-5-9-4) | 皮乌斯自有、不可制。 |
 | 预习 | [学者](/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8-5)、[赛拉斯](/games/octopath-traveler-0/guide/characters/c21/#section-5-20-4) | 主角学者可制，赛拉斯自有、不可制。 |
 | 再次攻击 | [海茵特](/games/octopath-traveler-0/guide/characters/c26/#section-5-25-4) | 海茵特可制。 |
 | 战斗后恢复 | [弗恩](/games/octopath-traveler-0/guide/characters/c03/#section-5-2-4) | 弗恩可制。 [查战斗后恢复](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%88%98%E6%96%97%E5%90%8E%E6%81%A2%E5%A4%8D) |

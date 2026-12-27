@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import data from '../src/data/octopath-handbook.json' with { type: 'json' };
-import { buildBook, kitId } from '../src/lib/octopath-builds.ts';
+import { buildBook, capabilities, kitId, masteryName } from '../src/lib/octopath-builds.ts';
 
 const book = buildBook(data);
 const teams = [...book.teams.values()];
@@ -42,6 +42,18 @@ invalid(n => n.teams[0].members.pop(), /人数/);
 invalid((_, m) => m.actor = 'c24', /缺少开战配置/);
 invalid((_, m) => m.active = ['BP传递'], /重复自有战技/);
 invalid((_, m) => m.active = ['战斗后恢复'], /类别或出处/);
+invalid((_, m) => m.passive = ['顺便恢复'], /重复自有支援/);
+invalid((_, m) => m.active = ['箭雨'], /无法使用弓技/);
+invalid((_, m) => m.gear = '历战之书', /无法装备/);
+invalid((n, m) => {
+  m.gear = '历战之斧';
+  n.teams[1].members.find(s => s.actor === 'c03').gear = m.gear;
+}, /稀有装备重复分配/);
+invalid((n, m) => {
+  m.active = ['格挡'];
+  n.teams[1].members.find(s => s.actor === 'c03').active = ['格挡（可选）'];
+}, /同队精粹需标出/);
+invalid((_, m) => m.active = ['格挡（第二枚）'], /缺少首枚优先人选/);
 invalid((_, m) => m.passive = ['战斗后恢复', '战斗后恢复（赶路）'], /重复/);
 invalid((_, m) => m.active = ['紧急回避', '格挡', '稍作休息', '治疗'], /超限/);
 invalid(n => n.variants.push({ number: '1.5.4', members: ['c24'], note: '错误的替补关系' }), /未登记/);
@@ -50,9 +62,50 @@ assert.deepEqual(isla.give, []);
 assert.match(isla.noMastery, /不能制成精粹/);
 invalid(n => n.routes.push({ ...isla, noMastery: '' }), /制作说明/);
 invalid(n => n.routes.push({ ...isla, give: [{ name: '彗星魔法', why: '错误来源' }] }), /无法制作/);
+const wrongGift = (id, name, message) => invalid(n =>
+  n.routes.push({ ...book.profiles.get(id), give: [{ name, why: '错误的制作人' }] }), message);
+wrongGift('c20', 'BP传递', /无法制作/);
+wrongGift('c09', '接二连三', /不在可制来源/);
+wrongGift('c23', '强化回合数增加（予）', /不在可制来源/);
+wrongGift('c11', '伴舞', /缺少可制作依据/);
+wrongGift('c10', '不存在的支援', /不能制作其他人/);
+wrongGift('merchant', '三刃', /不能制作其他人/);
 assert.deepEqual(book.profiles.get('c16').learn[0].name, '复活处理');
 assert.deepEqual(book.profiles.get('c10').learn[0].name, '恢复魔法');
 const seats = teams.flatMap(t => t.members);
+assert.equal(Object.keys(capabilities).length, 43);
+assert.equal(Object.values(capabilities).flatMap(c => c.support).length, 172);
+assert.deepEqual(capabilities.c02.weapons, ['斧', '短剑']);
+assert.deepEqual(capabilities.c27.weapons, ['短剑']);
+assert.deepEqual(capabilities.c33.weapons, ['书']);
+for (const [number, count, holdings] of [['6.3.1', 213, 301], ['6.3.2', 93, 172]]) {
+  const lines = data.sections[number].markdown.split('\n').filter(line => line.startsWith('| ') && line.includes(']('));
+  assert.equal(lines.length, count);
+  assert.equal(lines.reduce((n, line) => n + line.split('|')[2].split('、').length, 0), holdings);
+}
+const duplicateSupport = structuredClone(data);
+const supports = duplicateSupport.sections['6.3.2'];
+const buff = supports.markdown.split('\n').find(line => line.includes('| 强化回合数增加（予） |'));
+assert.match(buff, /主角舞娘可制，普里姆萝洁自有、不可制/);
+supports.markdown += '\n' + buff.replace('（予）', '(予)');
+assert.throws(() => buildBook(duplicateSupport), /技能名重复/);
+const wrongEntry = structuredClone(data);
+wrongEntry.sections['6.3.1'].markdown = wrongEntry.sections['6.3.1'].markdown.replace(
+  '主角商人、斯蒂娅可制，特蕾莎自有、不可制', '列出的持有人均可制');
+assert.throws(() => buildBook(wrongEntry), /反查表与战技制作资格不符 BP传递/);
+assert.match(data.sections['突然必杀充能'].markdown, /享欲沙楼.*斗技场.*捕获.*大会/);
+const multiple = teams.flatMap(t => {
+  const groups = Map.groupBy(t.members.flatMap(m => [...m.active, ...m.passive].map(s => ({
+    name: masteryName(s), primary: !/（第二枚|（有余量/.test(s), actor: m.identity,
+  }))), s => s.name);
+  return [...groups].filter(([, group]) => group.length > 1).map(([name, group]) =>
+    [t.formation.number, name, group.length, group.filter(s => s.primary).map(s => s.actor)]);
+});
+assert.deepEqual(multiple, [
+  ['1.5.6', '后方射击', 2, ['c06']],
+  ['1.5.9', '格挡', 3, ['c10']],
+  ['1.8.4', '突然必杀充能', 2, ['c11']],
+]);
 assert.equal(teams.length, 36);
 assert.equal(seats.length, 276);
 assert.equal(new Set(seats.map(s => s.id)).size, seats.length);

@@ -1,6 +1,6 @@
 ---
 import type { TeamBuild } from '../../lib/octopath-builds';
-import { masteryName } from '../../lib/octopath-builds';
+import { capabilities, masteryName } from '../../lib/octopath-builds';
 import { columnLabels, trainingHref } from '../../lib/octopath-formation';
 import handbook from '../../data/octopath-handbook.json';
 import GearText from './GearText.astro';
@@ -41,6 +41,7 @@ const special = f.stage === '1.8';
         <div><dt>自有战技</dt><dd>{m.skills}</dd></div>
         <div><dt>下一笔 JP</dt><dd>{m.jp}</dd></div>
         <div><dt>自有支援</dt><dd>{m.support}</dd></div>
+        <div><dt>可用武器</dt><dd>{capabilities[m.identity].weapons.join('、')}</dd></div>
         <div><dt>装备优先项</dt><dd><GearText text={m.gear} /></dd></div>
         <div><dt>换装取舍</dt><dd><GearText text={m.change} /></dd></div>
         {(['active', 'passive'] as const).map(kind =>
