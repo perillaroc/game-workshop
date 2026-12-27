@@ -50,7 +50,9 @@ for (const stage of data.stages) {
     const f = data.formations.find(f => f.number === number);
     const board = panel.find('.formation[data-formation="' + f.id + '"]');
     assert.equal(board.prev().attr('class'), 'stage-condition', number);
-    assert.equal(board.next().attr('class'), 'stage-tactics', number);
+    const kits = board.next('.team-build');
+    assert.equal((kits.length ? kits : board).next().attr('class'), 'stage-tactics', number);
+    if (kits.length) assert.equal(kits.find('.seat').length, f.columns.flat().filter(Boolean).length);
     assert.ok(board.nextAll('details').length, number);
     assert.equal(board.find('li').length, 4, number);
     for (const [i, pair] of f.columns.entries()) {
@@ -58,7 +60,13 @@ for (const stage of data.stages) {
       assert.equal(seats.length, 2);
       for (const [j, member] of pair.entries()) {
         assert.equal(seats.eq(j).text(), member?.name ?? '空位', number);
-        const href = seats.eq(j).find('a').attr('href');
+        const link = seats.eq(j).find('a');
+        const href = link.attr('data-profile');
+        if (kits.length && member) {
+          const target = '#kit-' + number.replaceAll('.', '-') + '-' + member.identity;
+          assert.equal(link.attr('href'), target);
+          assert.equal(kits.find(target).closest('details').attr('data-seat'), member.identity);
+        } else assert.equal(link.attr('href'), href);
         if (member && data.companions.some(actor => actor.identity === member.identity)) {
           const target = new URL(href, 'https://guide.invalid');
           assert.equal(target.search, '?formation=' + f.id, number);
@@ -178,6 +186,7 @@ try {
     }
     if (width === 390) {
       await active.locator('.formation').getByRole('link', { name: '斯蒂娅' }).click();
+      if (await active.locator('.team-build').count()) await active.locator('#kit-1-2-3-c02 .full-training').click();
       assert.equal(new URL(page.url()).pathname + new URL(page.url()).hash, data.companions.find(c => c.name === '斯蒂娅').href);
     }
     await open(route('1.5'));

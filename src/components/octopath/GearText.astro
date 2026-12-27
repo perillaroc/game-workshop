@@ -1,0 +1,7 @@
+---
+import { gearLinks } from '../../lib/octopath-formation';
+interface Props { text: string }
+const { paths, pattern } = gearLinks;
+const parts = Astro.props.text.split(pattern);
+---
+{parts.map((text, i) => i % 2 ? <a href={paths.get(text)}>{text}</a> : text)}

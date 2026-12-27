@@ -75,7 +75,7 @@ const groups = stage.groups.map(group => ({
           else link.removeAttribute('aria-current');
         }
         const seats = new Map(Array.from(selected.querySelectorAll<HTMLAnchorElement>('.formation a[data-member]'),
-          link => [link.dataset.member, link.getAttribute('href')!]));
+          link => [link.dataset.member, link.dataset.profile!]));
         for (const { link, canonical } of sidebarMembers) link.setAttribute('href', seats.get(link.dataset.stageMember) ?? canonical);
         urlField.hidden = true;
         status.textContent = '';
@@ -92,7 +92,8 @@ const groups = stage.groups.map(group => ({
       }, events);
       select.addEventListener('change', () => choose(links.find(a => a.dataset.choice === select.value)!), events);
       copy.addEventListener('click', async () => {
-        const url = links.find(a => a.dataset.choice === select.value)!.href;
+        const focus = document.querySelector('[data-stage-panel]:not([hidden]) .team-build :target');
+        const url = focus ? location.href : links.find(a => a.dataset.choice === select.value)!.href;
         try {
           await navigator.clipboard.writeText(url);
           status.textContent = '链接已复制';

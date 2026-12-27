@@ -1,22 +1,27 @@
 ---
 import handbook from '../../data/octopath-handbook.json';
-import { columnLabels, memberHref } from '../../lib/octopath-formation';
+import { builds, columnLabels, memberHref } from '../../lib/octopath-formation';
+import { kitId } from '../../lib/octopath-builds';
+import TeamBuild from './TeamBuild.astro';
 interface Props { id: string }
 const formation = handbook.formations.find(item => item.id === Astro.props.id);
 if (!formation) throw new Error('找不到开战站位 ' + Astro.props.id);
+const team = builds.teams.get(formation.number)!;
 ---
-<figure class="formation not-content" data-formation={formation.id}>
-  <figcaption><strong>开战站位</strong><span>每列每回合一人行动</span></figcaption>
+<figure class="formation not-content" data-formation={formation.id} id={'board-' + formation.id}>
+  <figcaption><strong>开战站位</strong><span>每列每回合一人行动{team.plan && ' · 点人名查本队配置'}</span></figcaption>
   <ol aria-label="四列搭档" role="list">
     {formation.columns.map((pair, index) => <li>
       <b class="pair-heading">{columnLabels[index]}</b>
       <dl>{pair.map((member, row) => <div class:list={['rank', { reserve: row === 1 }]}>
         <dt>{row === 0 ? '前排' : '后排'}</dt>
-        <dd>{member ? <a href={memberHref(member, formation.id)} data-member={member.identity}>{member.name}</a> : <span>空位</span>}</dd>
+        <dd>{member ? <a href={team.plan ? '#' + kitId(formation.number, member.identity) : memberHref(member, formation.id)}
+          data-profile={memberHref(member, formation.id)} data-member={member.identity}>{member.name}</a> : <span>空位</span>}</dd>
       </div>)}</dl>
     </li>)}
   </ol>
 </figure>
+{team.plan && <TeamBuild team={team} plan={team.plan} />}
 
 <style>
   .formation { container-type: inline-size; margin: 1rem 0; color: var(--sl-color-white); }
@@ -34,6 +39,7 @@ if (!formation) throw new Error('找不到开战站位 ' + Astro.props.id);
   dd a { color: var(--sl-color-white); text-decoration: underline; text-decoration-color: var(--manual-line); text-underline-offset: .22em; }
   dd a::after { content: ''; position: absolute; inset: 0; }
   .rank:has(a:hover), .rank:has(a:focus-visible) { background: var(--manual-hover); }
+  dd a:focus-visible::after { outline: 2px solid var(--manual-copper); outline-offset: -2px; }
   @container (min-width: 35rem) {
     ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }

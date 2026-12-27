@@ -1,0 +1,102 @@
+---
+import type { TeamBuild } from '../../lib/octopath-builds';
+import { masteryName } from '../../lib/octopath-builds';
+import { columnLabels, trainingHref } from '../../lib/octopath-formation';
+import handbook from '../../data/octopath-handbook.json';
+import GearText from './GearText.astro';
+import '../../styles/octopath-builds.css';
+
+interface Props { team: TeamBuild; plan: NonNullable<TeamBuild['plan']> }
+const { team, plan } = Astro.props;
+const { formation: f, members, compare, alternatives } = team;
+const id = f.id;
+const board = '#board-' + id;
+const references = new Map(Object.values(handbook.sections).map(s => [s.number, s.href]));
+const labels = ['自有战技', '自有支援', '装备优先项', '额外精粹'];
+const special = f.stage === '1.8';
+---
+<section class="team-build ot-build not-content" aria-label={f.number + ' 本队配置'}>
+  <nav class="build-links" aria-label={f.number + ' 配装速查'}>
+    <a href={'#list-' + id}>全队清单</a>
+    <a href={'#action-' + id}>实战要点</a>
+    <a href={'#reserve-' + id}>替补与换队</a>
+  </nav>
+  <div class="resources">
+    <strong>资源分配</strong>
+    <p>{plan.entry}</p>
+    <ul>{plan.resources.map(text => <li><GearText text={text} /></li>)}</ul>
+  </div>
+  <div class="build-title"><strong>逐人配置</strong><span>按开战列序 · {members.length} 人</span></div>
+  {members.map(m => <details class="seat" data-seat={m.identity}>
+    <summary>
+      <span class="seat-position">{'①②③④'[m.column - 1]} {m.rank}</span>
+      <strong>{m.name}</strong><span class="seat-role">{m.role}</span>
+    </summary>
+    <div class="seat-body" id={m.id} tabindex="-1" data-pagefind-title={f.number + '　' + m.name + ' · ' + m.role}>
+      <div class="seat-source">
+        <span>{columnLabels[m.column - 1]}{m.rank} · {m.partner ? '同列' + m.partner.name : '后排空位'}</span>
+        <a class="full-training" href={trainingHref(m.profile, id)}>{m.name}培养与换队 →</a>
+      </div>
+      <dl class="build-rows">
+        <div><dt>自有战技</dt><dd>{m.skills}</dd></div>
+        <div><dt>下一笔 JP</dt><dd>{m.jp}</dd></div>
+        <div><dt>自有支援</dt><dd>{m.support}</dd></div>
+        <div><dt>装备优先项</dt><dd><GearText text={m.gear} /></dd></div>
+        <div><dt>换装取舍</dt><dd><GearText text={m.change} /></dd></div>
+        {(['active', 'passive'] as const).map(kind =>
+          <div><dt>{kind === 'active' ? '额外战技' : '额外支援'}</dt><dd>
+            {m[kind].length ? m[kind].map((name, i) => <>{i > 0 && '、'}<a href={references.get(masteryName(name))}>{name}</a></>) : '留空'}
+          </dd></div>)}
+        <div><dt>精粹取舍</dt><dd>{m.slots}</dd></div>
+        <div><dt>行动与换前</dt><dd>{m.swap}</dd></div>
+      </dl>
+      <nav class="seat-links" aria-label={m.name + ' 本队跳转'}>
+        <a href={board}>↑ 返回站位</a>
+        {m.partner && <a href={'#' + members.find(p => p.identity === m.partner!.identity)!.id}>同列 · {m.partner.name}</a>}
+        <a href={'#action-' + id}>实战要点</a>
+      </nav>
+    </div>
+  </details>)}
+  <details class="build-fold kit-list">
+    <summary>全队清单 · 技能、精粹与装备</summary>
+    <div id={'list-' + id} class="fold-body" tabindex="-1">
+      <p class="build-hint">自有支援学到后启用。额外战技与支援须已取得精粹并开槽，点人名查看拿到前的搭配。</p>
+      <table aria-label={f.number + ' 全队清单'} data-pagefind-ignore>
+        <thead><tr><th scope="col">站位</th>{labels.map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{members.map(m => <tr>
+          <th scope="row"><span>{'①②③④'[m.column - 1]} {m.rank}</span><a href={'#' + m.id}>{m.name}</a></th>
+          <td data-label={labels[0]}>{m.skills}</td>
+          <td data-label={labels[1]}>{m.support}</td>
+          <td data-label={labels[2]}><GearText text={m.gear} /></td>
+          <td data-label={labels[3]}>
+            {m.active.length > 0 && <span>战技 · {m.active.join('、')}</span>}
+            {m.passive.length > 0 && <span>支援 · {m.passive.join('、')}</span>}
+            {!m.active.length && !m.passive.length && '留空'}
+          </td>
+        </tr>)}</tbody>
+      </table>
+      <a class="up-link" href={board}>↑ 返回站位</a>
+    </div>
+  </details>
+  <details class="build-fold" open={!special}>
+    <summary>实战要点{special && '（含通关后内容）'}</summary>
+    <div id={'action-' + id} class="fold-body" tabindex="-1">
+      <dl class="build-rows">{plan.action.map(step =>
+        <div><dt>{step.label}</dt><dd>{step.text}</dd></div>)}</dl>
+      <a class="up-link" href={board}>↑ 返回站位</a>
+    </div>
+  </details>
+  <details class="build-fold">
+    <summary>替补与换队{alternatives.length > 0 && ' · 战前变阵'}</summary>
+    <div class="fold-body" id={'reserve-' + id} tabindex="-1">
+      <p>{plan.reserve}</p>
+      {alternatives.map(v => <div class="variant" id={v.id}>
+        <strong>战前调整</strong> {v.people.map((actor, i) =>
+          <>{i > 0 && ' ／ '}<a href={actor.href}>{actor.name}</a></>)}
+        <p>{v.condition}</p>{v.note && <p>{v.note}</p>}
+        <a href={v.href}>变阵原表</a>
+      </div>)}
+      {compare && <a class="up-link" href={compare.href}>对照 {compare.label} →</a>}
+    </div>
+  </details>
+</section>

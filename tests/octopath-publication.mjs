@@ -81,7 +81,16 @@ function verifyBoard($, panel, part, tableAt, reverse) {
       const location = part.number + ' ' + label + rank;
       assert.equal(slot.text().trim(), member?.name ?? '空位', location);
       assert.equal(slot.find('a').length, member ? 1 : 0, location);
-      assert.equal(slot.find('a').attr('href'), member?.href, location);
+      const link = slot.find('a');
+      assert.equal(link.attr('data-profile'), member?.href, location);
+      if (member && panel.find('.team-build').length) {
+        const target = '#kit-' + part.number.replaceAll('.', '-') + '-' + link.attr('data-member');
+        assert.equal(link.attr('href'), target, location);
+        const profile = panel.find(target + ' .full-training');
+        const url = new URL(member.href, 'https://guide.invalid');
+        url.searchParams.set('formation', id);
+        assert.equal(profile.attr('href'), url.pathname + url.search + url.hash, location);
+      } else assert.equal(link.attr('href'), member?.href, location);
       if (member && reverse.has(member.number)) reverse.get(member.number).push({
         id, stage: part.number.split('.').slice(0, 2).join('.'), href: address, position: label + ' · ' + rank,
         partner: '同列' + (partner?.name ?? '空位'), partnerHref: partner?.href,

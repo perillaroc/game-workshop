@@ -127,6 +127,7 @@ try {
     assert.equal(await page.locator('#starlight__sidebar a[href="' + hub + '#guide-index"]').count(), 1);
     await fits(page);
     await activate(board.getByRole('link', { name: '皮乌斯' }), touch);
+    if (await panel.locator('.team-build').count()) await activate(panel.locator('#kit-1-2-2-c10 .full-training'), touch);
     await page.waitForURL(baseURL + source);
     const back = page.locator('training-navigation[data-has-source] [data-return]');
     assert.equal(await back.evaluate(link => link.href), baseURL + seven);
@@ -185,6 +186,7 @@ try {
       const six = await selected(page, '1.2.1');
       assert.equal(await six.locator('.formation dd a').count(), 6);
       await six.locator('.formation').getByRole('link', { name: '梅西' }).tap();
+      if (await six.locator('.team-build').count()) await six.locator('#kit-1-2-1-c06 .full-training').tap();
       await page.getByRole('navigation', { name: '培养速查' }).getByRole('link', { name: '战斗技能' }).tap();
       const rescue = page.locator('.training-skill').filter({ has: page.getByText('救护处理', { exact: true }) });
       if (await rescue.evaluate(el => el.open)) await rescue.locator('summary').tap();
@@ -327,6 +329,7 @@ try {
   assert.equal(await plain.locator('[data-stage-panel]:visible').count(), 3);
   assert.ok(await plain.locator('#section-1-2-3-4').evaluate(el => el.closest('details').open));
   await plain.locator('[data-stage-panel="1.2.2"] .formation').getByRole('link', { name: '皮乌斯' }).tap();
+  if (await plain.locator('#kit-1-2-2-c10').count()) await plain.locator('#kit-1-2-2-c10 .full-training').tap();
   await plain.locator('.training-shortcuts a[href="#party-index-title"]').tap();
   await plain.locator('.party-index a.party-name[href="' + seven + '"]').tap();
   await plain.waitForURL(baseURL + seven);
