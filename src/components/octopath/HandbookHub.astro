@@ -1,6 +1,7 @@
 ---
 import type { getGuideNavigation } from '../../lib/navigation';
 import handbook from '../../data/octopath-handbook.json';
+import { readerLabels } from '../../lib/octopath-labels.mjs';
 import GuideTree from '../GuideTree.astro';
 import Icon from '../Icon.astro';
 
@@ -29,7 +30,7 @@ const companions = handbook.companions;
       {handbook.stages.map(stage => <li>
         <a href={stage.href}>
           <span class="chapter-ref">{stage.number}</span>
-          <span><strong>{stage.name}</strong><small>{stage.title}</small></span>
+          <span><strong>{stage.name}</strong><small>{readerLabels(stage.title)}</small></span>
           <Icon name="chevron" size={15} />
         </a>
       </li>)}

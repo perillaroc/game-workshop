@@ -1,15 +1,11 @@
 ---
-import octopath from '../data/octopath-handbook.json';
 interface Props {
   gameId?: string;
 }
 const { gameId } = Astro.props;
-// A frequent party member can be mentioned more often on team pages than in their own guide.
-const travelers = gameId === 'octopath-traveler-0' ? [...octopath.companions, ...octopath.jobs]
-  .map(actor => [actor.name, actor.href.split('#')[0]]) : undefined;
 ---
 
-<workshop-search data-game={gameId} data-travelers={travelers && JSON.stringify(travelers)} data-pagefind-ignore>
+<workshop-search data-game={gameId} data-pagefind-ignore>
   <button class="trigger" type="button" aria-haspopup="dialog" aria-label="搜索">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" stroke-linecap="round" />
@@ -81,6 +77,23 @@ const travelers = gameId === 'octopath-traveler-0' ? [...octopath.companions, ..
 
   const bundle = '/pagefind/pagefind.js';
   const pageSize = 10;
+
+  // A name can appear more often in recommended teams than on its own page.
+  let handbookIndex: Promise<[string, string, string][]> | undefined;
+  async function handbookMatches(term: string, game: string | false | undefined): Promise<Hit[]> {
+    if (game !== 'octopath-traveler-0') return [];
+    handbookIndex ??= fetch('/games/octopath-traveler-0/find.json').then(r => {
+      if (!r.ok) throw new Error('无法读取配装索引');
+      return r.json();
+    }).catch(() => { handbookIndex = undefined; return []; });
+    const key = (name: string) => name.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+    const normalized = key(term);
+    const match = (await handbookIndex).find(([name]) => key(name) === normalized ||
+      (name.startsWith('主角') && name.slice(2) === normalized.replace(/主角$/, '')));
+    if (!match) return [];
+    const [title, url, excerpt] = match;
+    return [{ data: async () => ({ url, exact: true, meta: { title }, excerpt, sub_results: [] }) }];
+  }
 
   type ExactMatches = Record<string, Array<[string, string, string]>>;
   const shards = new Map<number, Promise<ExactMatches>>();
@@ -155,7 +168,6 @@ const travelers = gameId === 'octopath-traveler-0' ? [...octopath.companions, ..
       const status = this.querySelector<HTMLElement>('.status')!;
       const list = this.querySelector('ul')!;
       const more = this.querySelector<HTMLButtonElement>('.more')!;
-      const profiles: [string, string][] = JSON.parse(this.dataset.travelers ?? '[]');
       let hits: Hit[] = [];
       let shown = 0;
       let revision = 0;
@@ -251,13 +263,8 @@ const travelers = gameId === 'octopath-traveler-0' ? [...octopath.companions, ..
         timer = window.setTimeout(async () => {
           try {
             const game = local?.checked && this.dataset.game;
-            const profile = game && profiles.find(([name]) => name === term ||
-              (name.startsWith('主角') && name.slice(2) === term.replace(/主角$/, '')));
-            const traveler: Hit[] = profile ? [{ data: async () => ({
-              url: profile[1], exact: true, meta: { title: profile[0] },
-              excerpt: '培养路线 · 技能、装备与出场队伍', sub_results: [],
-            }) }] : [];
-            const [direct, book, response] = await Promise.all([
+            const [traveler, direct, book, response] = await Promise.all([
+              handbookMatches(term, game),
               exactMatches(term, game),
               bookMatches(term, game),
               import(/* @vite-ignore */ bundle).then((index: Pagefind) =>

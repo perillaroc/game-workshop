@@ -2,7 +2,7 @@
   "edition": "第三版",
   "source": {
     "title": "歧路旅人0　角色培养与队伍攻略",
-    "sha256LF": "9b5c32ab974716fc4382dc8b1bc14cf52e7337c6472d044c4bbf0238d203df7a"
+    "sha256LF": "13eff1ac352b936f97701dd51397110fb78a1113b7894bc271dd45255d2a8bf0"
   },
   "introduction": {
     "href": "/games/octopath-traveler-0/guide/introduction/#party-progress",
@@ -3824,7 +3824,7 @@
         "practice": "5.2.6"
       },
       "recruitment": "「点燃圣火之人」第1章，在雪花晶洞的首领战加入。 [入队条件](https://game8.jp/octopathtraveler0/747770)",
-      "available": "早期用[舞娘先强化、弗恩出手](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2)，权力线招到戴莉蒂娅后看[后步箭怎样把前排交还给他](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2-1)。",
+      "available": "早期用[舞娘先强化、弗恩出手](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2)，权力线招到戴莉蒂娅后看[后步箭与前排交接](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2-1)。",
       "when": "弓弱敌人或缺一名能扛单体攻击的前排时上场，身后没人也能用低耗双击。",
       "firstJP": "连射只花 8 SP，能精确削两层弓盾。遇风弱首领先学「旋风」扩成两段风打点。",
       "prerequisites": [
@@ -10520,7 +10520,7 @@
         "practice": "5.33.6"
       },
       "recruitment": "此页含结局条件。三条初始路线收束后，在故乡森道对战后第一次临时加入，开始「穷极一切之人」第1章即离队。该线终章结束后再加入，完成「授予名望之人」第3章再次离队。 [分段加入与恢复主角必杀](https://monogamer.net/games/ot0-sazantos/)",
-      "available": "临时同行或离开时看[剑由谁接](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5)。[确认正式归队条件](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-5)后才按[祖龙第四列主攻](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-3)长期分配资源。",
+      "available": "临时同行或离开时看[强剑交接](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5)。[确认正式归队条件](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-5)后才按[祖龙第四列主攻](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-3)长期分配资源。",
       "when": "短期内可补剑光与整排治疗。正式使用的条件是「授予一切之人」第8章最终战前完成圣火神祠第二次试炼，强化照亮之力，在事件中照亮年幼的萨赞特斯并返回。",
       "firstJP": "每次剧情同行，先用菜单已开放的技能。需要剑削盾时用五月雨斩，圣火的恩宠已开放时可救一排。正式回归后若要主打剑连击，检查「幻影剑」的习得状态。已经学会可直接用，仍待习得才花 JP。 [临时同行与正式回归](https://monogamer.net/games/ot0-sazantos/)",
       "prerequisites": [
@@ -12416,7 +12416,7 @@
       "parent": "第二篇",
       "href": "/games/octopath-traveler-0/guide/basics/reading-guide/#section-2-1",
       "line": 2184,
-      "markdown": "**（1）不知道用哪队**　看任务日志和已招同伴，从[八个进度入口](/games/octopath-traveler-0/guide/introduction/#party-progress)进到当前节点。先核对开战表里四列各缺谁，再读该队的「替补与拆列」。例如没有封纹钥匙、已招皮乌斯，就用[七人整排急救队](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2)。想避开结局剧透，先停在当前主线。\n\n**（2）搞不清谁先动**　到[行动时序表](/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2-1)分清开战额外行动、换排与回合末追击。首领只剩一盾时，到[最后一盾的两回合示例](/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3-2)判断现在打断，还是等主攻准备好再破防。\n\n**（3）决定下一笔 JP**　到[学习、制作、开槽和必杀费用](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2)看自己还差哪项前置。第一份精粹有两人都想要时看[本场给谁](/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-8)，换角色和补装备之间拿不定主意时看[按现有成员决定投入](/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2)。推荐档位见[培养排序的标准](/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-1)，名称与资料依据见[卷末说明](/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-2)。"
+      "markdown": "**（1）不知道用哪队**　看任务日志和已招同伴，从[八个进度入口](/games/octopath-traveler-0/guide/introduction/#party-progress)进到当前节点。先核对开战表里四列各缺谁，再读该队的「替补与拆列」。例如没有封纹钥匙、已招皮乌斯，就用[七人整排急救队](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2)。想避开结局剧透，先停在当前主线。\n\n**（2）搞不清谁先动**　到[行动时序表](/games/octopath-traveler-0/guide/basics/front-and-back-rows/#section-2-2-1)分清开战额外行动、换排与回合末追击。首领只剩一盾时，到[最后一盾的两回合示例](/games/octopath-traveler-0/guide/basics/boost-and-break/#section-2-3-2)判断现在打断，还是等主攻准备好再破防。\n\n**（3）决定下一笔 JP**　到[学习、制作、开槽和必杀费用](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2)看自己还差哪项前置。第一份精粹有两人都想要时看[本场分配](/games/octopath-traveler-0/guide/appendix/masteries/#section-6-1-8)，换角色和补装备之间拿不定主意时看[按现有成员决定投入](/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2)。推荐档位见[培养排序的标准](/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4-1)，名称与资料依据见[卷末说明](/games/octopath-traveler-0/guide/appendix/sources-and-revisions/#section-a-2)。"
     },
     "2.2": {
       "number": "2.2",
@@ -12595,7 +12595,7 @@
       "parent": "第三篇",
       "href": "/games/octopath-traveler-0/guide/rankings/recruitment/#section-3-1",
       "line": 2344,
-      "markdown": "主线、圣火与当地支线可分别推进。先找已达到的剧情或设施条件，再看最右栏的最后一步与可用队伍。角色名直达本人培养卡。标为「替补」的链接给出换人位置，其余同伴的招募条件仍要逐一满足。若只想找人顶一个动作，直接看[同期怎么选](/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2)或[按职责查人](/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3)。[加入时点总表](https://game8.jp/octopathtraveler0/747770) · [相遇任务步骤](https://gamecap.jp/octopathtraveler0/quest_nakama.html)"
+      "markdown": "主线、圣火与当地支线可分别推进。先找已达到的剧情或设施条件，再看最右栏的最后一步与可用队伍。角色名直达本人培养卡。标为「替补」的链接给出换人位置，其余同伴的招募条件仍要逐一满足。若只想找人顶一个动作，直接看[同期人选](/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2)或[按职责查人](/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3)。[加入时点总表](https://game8.jp/octopathtraveler0/747770) · [相遇任务步骤](https://gamecap.jp/octopathtraveler0/quest_nakama.html)"
     },
     "3.1.1": {
       "number": "3.1.1",
@@ -12645,7 +12645,7 @@
       "parent": "第三篇",
       "href": "/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2",
       "line": 2403,
-      "markdown": "| 你现在缺的动作 | 可选的人和动作 | 换上后要补回什么 |\n|---|---|---|\n| 三至四人时急救 | 梅西的单救省 SP。若只需要偶尔补血，斯蒂娅也可用应急处理 | 斯蒂娅当回合承担治疗就不能同时给 BP；主攻安排在另一列。 |\n| 同一排多人同时掉血 | 皮乌斯的恢复魔法负责当回合。西尔莎预先铺休息之舞，梅西保留另一路单救 | 持续恢复要等结算；担心来不及就把即时治疗者与主攻分列。 |\n| 初始三线要强化物理首领战 | 权力先行可招戴莉蒂娅补弓与弱化；名望先行可招西尔莎做续航；财富先行可沿用弗恩 | 放弗恩身后的角色要在他挑衅的回合让出行动。 |\n| 破防回合要供 BP 又要输出 | 斯蒂娅、特蕾莎或商人主角用普通技给一人；亚芬需已学必杀并蓄好量表才能用石榴喷雾供全队 | 普通技支援与主攻分列。临时把商人换回剑士，就把送 BP 的动作交给斯蒂娅。 |\n| 已过授予名望第 2 章，法伤低或治疗慢 | 缺多属性先追赛拉斯，已练阿蕾可西雅可沿用；缺治疗先看皮乌斯，再核欧菲莉亚的圣火条件 | 只有一本高属攻书时优先给本场主法师；治疗者优先看属防和速度。 |\n| 授予一切第 2 章，已招巴鲁杰罗 | 雷梅能做「接二连三」、巴鲁杰罗能在破防时用「三刃」，首份给他。雷梅保留自有支援。[剑与短剑分列](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4) | 雷梅未招或巴鲁杰罗只上来降防时，用自有多段，先省制作费。[短剑列轮换](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-3-1) |\n| 决战前只够先练一名辅助 | 前排在物理连击中撑不到治疗，就先练艾特里克斯，斯蒂娅留后保护。两三人经常同时掉血，先让皮乌斯或欧菲莉亚独占能及时行动的治疗列。[守前排](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1) · [留一列救人](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-3) | 艾特里克斯还未加入，物理单点可由维阿特鲁或弗恩暂接。群伤用即时群疗，承伤者撑不住先补防具。 |\n| 通关后准备祖龙，JP 要不要投海茵特 | 能做「箭雨」、主角能持弓，西尔莎进战能开二级必杀且先于猎人出手，再为这套队制作箭雨。[猎人开战准备](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4) | 缺必杀、精粹或行动顺序时，先用现有主攻按弱点组换人。[祖龙首胜的常规配置](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-2) |\n\n[返回当前进度](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E) · [两人怎样分列](/games/octopath-traveler-0/guide/teams/pairing-basics/#section-1-0) · [全流程培养排序及原评价理由](/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4)"
+      "markdown": "| 你现在缺的动作 | 可选的人和动作 | 换上后要补回什么 |\n|---|---|---|\n| 三至四人时急救 | 梅西的单救省 SP。若只需要偶尔补血，斯蒂娅也可用应急处理 | 斯蒂娅当回合承担治疗就不能同时给 BP；主攻安排在另一列。 |\n| 同一排多人同时掉血 | 皮乌斯的恢复魔法负责当回合。西尔莎预先铺休息之舞，梅西保留另一路单救 | 持续恢复要等结算；担心来不及就把即时治疗者与主攻分列。 |\n| 初始三线要强化物理首领战 | 权力先行可招戴莉蒂娅补弓与弱化；名望先行可招西尔莎做续航；财富先行可沿用弗恩 | 放弗恩身后的角色要在他挑衅的回合让出行动。 |\n| 破防回合要供 BP 又要输出 | 斯蒂娅、特蕾莎或商人主角用普通技给一人；亚芬需已学必杀并蓄好量表才能用石榴喷雾供全队 | 普通技支援与主攻分列。临时把商人换回剑士，就把送 BP 的动作交给斯蒂娅。 |\n| 已过授予名望第 2 章，法伤低或治疗慢 | 缺多属性先追赛拉斯，已练阿蕾可西雅可沿用；缺治疗先看皮乌斯，再核欧菲莉亚的圣火条件 | 只有一本高属攻书时优先给本场主法师；治疗者优先看属防和速度。 |\n| 授予一切第 2 章，已招巴鲁杰罗 | 雷梅能做「接二连三」、巴鲁杰罗能在破防时用「三刃」，首份给他。雷梅保留自有支援。[剑与短剑分列](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4) | 雷梅未招或巴鲁杰罗只上来降防时，用自有多段，先省制作费。[短剑列轮换](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-3-1) |\n| 决战前只够先练一名辅助 | 前排在物理连击中撑不到治疗，就先练艾特里克斯，斯蒂娅留后保护。两三人经常同时掉血，先让皮乌斯或欧菲莉亚独占能及时行动的治疗列。[守前排](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1) · [留一列救人](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-3) | 艾特里克斯还未加入，物理单点可由维阿特鲁或弗恩暂接。群伤用即时群疗，承伤者撑不住先补防具。 |\n| 通关后准备祖龙，JP 要不要投海茵特 | 能做「箭雨」、主角能持弓，西尔莎进战能开二级必杀且先于猎人出手，再为这套队制作箭雨。[猎人开战准备](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4) | 缺必杀、精粹或行动顺序时，先用现有主攻按弱点组换人。[祖龙首胜的常规配置](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-2) |\n\n[返回当前进度](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E) · [两人分列示例](/games/octopath-traveler-0/guide/teams/pairing-basics/#section-1-0) · [全流程培养排序及原评价理由](/games/octopath-traveler-0/guide/rankings/training-priorities/#section-3-4)"
     },
     "3.3": {
       "number": "3.3",
@@ -13483,7 +13483,7 @@
       "parent": "5.2",
       "href": "/games/octopath-traveler-0/guide/characters/c03/#section-5-2-1",
       "line": 3427,
-      "markdown": "「点燃圣火之人」第1章，在雪花晶洞的首领战加入。 [入队条件](https://game8.jp/octopathtraveler0/747770)\n\n**可用队伍**　早期用[舞娘先强化、弗恩出手](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2)，权力线招到戴莉蒂娅后看[后步箭怎样把前排交还给他](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2-1)。\n\n- **上场时机**　弓弱敌人或缺一名能扛单体攻击的前排时上场，身后没人也能用低耗双击。\n- **第一笔 JP**　连射只花 8 SP，能精确削两层弓盾。遇风弱首领先学「旋风」扩成两段风打点。\n- **第一份给谁**　[战斗后恢复](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%88%98%E6%96%97%E5%90%8E%E6%81%A2%E5%A4%8D)先给常刷野的阿蕾可西雅，胜利后回本人最大 HP、SP 的 30%。专打单场首领时先省这一份。\n- **自己先装**　普通探索留空即可；转为物理副坦时借维阿特鲁的[格挡](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%A0%BC%E6%8C%A1)挡数次物理伤害。"
+      "markdown": "「点燃圣火之人」第1章，在雪花晶洞的首领战加入。 [入队条件](https://game8.jp/octopathtraveler0/747770)\n\n**可用队伍**　早期用[舞娘先强化、弗恩出手](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2)，权力线招到戴莉蒂娅后看[后步箭与前排交接](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2-1)。\n\n- **上场时机**　弓弱敌人或缺一名能扛单体攻击的前排时上场，身后没人也能用低耗双击。\n- **第一笔 JP**　连射只花 8 SP，能精确削两层弓盾。遇风弱首领先学「旋风」扩成两段风打点。\n- **第一份给谁**　[战斗后恢复](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%88%98%E6%96%97%E5%90%8E%E6%81%A2%E5%A4%8D)先给常刷野的阿蕾可西雅，胜利后回本人最大 HP、SP 的 30%。专打单场首领时先省这一份。\n- **自己先装**　普通探索留空即可；转为物理副坦时借维阿特鲁的[格挡](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%A0%BC%E6%8C%A1)挡数次物理伤害。"
     },
     "5.2.2": {
       "number": "5.2.2",
@@ -15313,7 +15313,7 @@
       "parent": "5.28",
       "href": "/games/octopath-traveler-0/guide/characters/c29/#section-5-28-2",
       "line": 4945,
-      "markdown": "这场由雷梅打破防爆发，第一把[历战之剑](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%8E%86%E6%88%98%E4%B9%8B%E5%89%91)给她，利夏尔用现有的[月之刃](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E6%9C%88%E4%B9%8B%E5%88%83)就能施放「强击阵」。若他赶不上主攻，先试[高速头盔](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E9%AB%98%E9%80%9F%E5%A4%B4%E7%9B%94)或[元素轻甲](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%85%83%E7%B4%A0%E8%BD%BB%E7%94%B2)。进战看行动条，利夏尔第一个用技能才会触发「士气高昂」。[利夏尔快与慢的两种开场](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4)\n\n与雷梅同列时先强化、下一回合换她出刀。当轮就要强化又出刀时，把两人分列。缺利夏尔可由舞娘给指定主攻加攻。[利夏尔与雷梅怎样轮换](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-2-1)"
+      "markdown": "这场由雷梅打破防爆发，第一把[历战之剑](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%8E%86%E6%88%98%E4%B9%8B%E5%89%91)给她，利夏尔用现有的[月之刃](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E6%9C%88%E4%B9%8B%E5%88%83)就能施放「强击阵」。若他赶不上主攻，先试[高速头盔](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E9%AB%98%E9%80%9F%E5%A4%B4%E7%9B%94)或[元素轻甲](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%85%83%E7%B4%A0%E8%BD%BB%E7%94%B2)。进战看行动条，利夏尔第一个用技能才会触发「士气高昂」。[利夏尔快与慢的两种开场](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4)\n\n与雷梅同列时先强化、下一回合换她出刀。当轮就要强化又出刀时，把两人分列。缺利夏尔可由舞娘给指定主攻加攻。[利夏尔与雷梅的轮换](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-2-1)"
     },
     "5.28.3": {
       "number": "5.28.3",
@@ -15653,7 +15653,7 @@
       "parent": "5.33",
       "href": "/games/octopath-traveler-0/guide/characters/c34/#section-5-33-1",
       "line": 5223,
-      "markdown": "此页含结局条件。三条初始路线收束后，在故乡森道对战后第一次临时加入，开始「穷极一切之人」第1章即离队。该线终章结束后再加入，完成「授予名望之人」第3章再次离队。 [分段加入与恢复主角必杀](https://monogamer.net/games/ot0-sazantos/)\n\n**可用队伍**　临时同行或离开时看[剑由谁接](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5)。[确认正式归队条件](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-5)后才按[祖龙第四列主攻](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-3)长期分配资源。\n\n- **上场时机**　短期内可补剑光与整排治疗。正式使用的条件是「授予一切之人」第8章最终战前完成圣火神祠第二次试炼，强化照亮之力，在事件中照亮年幼的萨赞特斯并返回。\n- **第一笔 JP**　每次剧情同行，先用菜单已开放的技能。需要剑削盾时用五月雨斩，圣火的恩宠已开放时可救一排。正式回归后若要主打剑连击，检查「幻影剑」的习得状态。已经学会可直接用，仍待习得才花 JP。 [临时同行与正式回归](https://monogamer.net/games/ot0-sazantos/)\n- **第一份给谁**　本人没有可制作的自有战斗或支援精粹。把 JP 用于实际要用的能力；想给队友剑招时改找其他制作者。\n- **自己先装**　临时同行可空槽。正式加入且常需支援其他列时借[BP传递](/games/octopath-traveler-0/guide/appendix/masteries/#section-bp%E4%BC%A0%E9%80%92)。主角若因真路线事件失去必杀，可在最终战前回圣火神祠调查圣火恢复。"
+      "markdown": "此页含结局条件。三条初始路线收束后，在故乡森道对战后第一次临时加入，开始「穷极一切之人」第1章即离队。该线终章结束后再加入，完成「授予名望之人」第3章再次离队。 [分段加入与恢复主角必杀](https://monogamer.net/games/ot0-sazantos/)\n\n**可用队伍**　临时同行或离开时看[强剑交接](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5)。[确认正式归队条件](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-5)后才按[祖龙第四列主攻](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-3)长期分配资源。\n\n- **上场时机**　短期内可补剑光与整排治疗。正式使用的条件是「授予一切之人」第8章最终战前完成圣火神祠第二次试炼，强化照亮之力，在事件中照亮年幼的萨赞特斯并返回。\n- **第一笔 JP**　每次剧情同行，先用菜单已开放的技能。需要剑削盾时用五月雨斩，圣火的恩宠已开放时可救一排。正式回归后若要主打剑连击，检查「幻影剑」的习得状态。已经学会可直接用，仍待习得才花 JP。 [临时同行与正式回归](https://monogamer.net/games/ot0-sazantos/)\n- **第一份给谁**　本人没有可制作的自有战斗或支援精粹。把 JP 用于实际要用的能力；想给队友剑招时改找其他制作者。\n- **自己先装**　临时同行可空槽。正式加入且常需支援其他列时借[BP传递](/games/octopath-traveler-0/guide/appendix/masteries/#section-bp%E4%BC%A0%E9%80%92)。主角若因真路线事件失去必杀，可在最终战前回圣火神祠调查圣火恢复。"
     },
     "5.33.2": {
       "number": "5.33.2",
@@ -16942,7 +16942,7 @@
       "parent": "6.2.3",
       "href": "/games/octopath-traveler-0/guide/appendix/equipment/#section-历战之剑",
       "line": 6053,
-      "markdown": "牧人岩城前广场，曾为剑士的招牌店员。首次赢取道具可拿首把；另走招揽、解雇再挑战，战利品掉率2%。物攻400、会心150、强化物理伤害，第一把给雷梅等本场物理主攻，其他剑手先用原剑。 [物品资料](https://game8.jp/octopathtraveler0/752103)\n\n[看当前队如何分剑](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-3) · [持有者战斗示例](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-9)"
+      "markdown": "牧人岩城前广场，曾为剑士的招牌店员。首次赢取道具可拿首把；另走招揽、解雇再挑战，战利品掉率2%。物攻400、会心150、强化物理伤害，第一把给雷梅等本场物理主攻，其他剑手先用原剑。 [物品资料](https://game8.jp/octopathtraveler0/752103)\n\n[本队强剑分配](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-3) · [持有者战斗示例](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-9)"
     },
     "圣剑菲斯特拉尔达": {
       "number": "圣剑菲斯特拉尔达",

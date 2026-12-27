@@ -1,41 +1,8 @@
+import { readerLabels } from '../src/lib/octopath-labels.mjs';
 import { sectionId } from './octopath-source.mjs';
 import { slug } from 'github-slugger';
 
 const components = '../../../../../../components/octopath/';
-
-// Keep manuscript section numbers and bookmarks stable when shortening an online label.
-const labels = new Map([
-  ['序章后只有两三人，第四列先让谁上场', '序章后补齐四列的入队顺序'],
-  ['初始三城跑完，先补整排治疗还是 BP', '初始三城后的整排治疗与 BP 补给'],
-  ['临时剑手离队时换谁', '临时剑手离队后的接替人选'],
-  ['授予一切之人第 1～4 章，谁加入就换哪一列', '授予一切之人第 1～4 章的入队与换列'],
-  ['通关后怎样补另一结局，怎样打祖龙', '通关后的另一结局与祖龙打法'],
-  ['入队先做什么', '入队起步与上场条件'],
-  ['同列怎样轮换', '同列轮换'],
-  ['已招到谁', '已招募成员'],
-  ['哪一列行动', '行动列'],
-  ['如何安排', '行动安排'],
-  ['一把强弓给谁', '首把强弓的分配'],
-  ['第三列随剧情换谁', '第三列的剧情换人'],
-  ['追击什么时候生效', '追击生效条件'],
-  ['祖龙选哪队', '祖龙队伍选择'],
-  ['首破怎么赶上', '首次破防的准备'],
-  ['唯一装备怎么分', '唯一装备分配'],
-  ['第一份给谁', '首份精粹去向'],
-  ['本场给谁', '本场分配'],
-  ['后步箭怎样把前排交还给他', '后步箭与前排交接'],
-  ['利夏尔与雷梅怎样轮换', '利夏尔与雷梅的轮换'],
-  ['剑由谁接', '强剑交接'],
-  ['同期怎么选', '同期人选'],
-  ['两人怎样分列', '两人分列示例'],
-]);
-function readerLabels(text) {
-  return text.split('\n').map(line => {
-    if (line.startsWith('<a id=')) return line;
-    for (const [from, to] of labels) line = line.replaceAll(from, to);
-    return line;
-  }).join('\n');
-}
 
 function frontmatter(title, subtitle, description, section, number, order, { label, hideToc, descriptionInBody } = {}) {
   return [
