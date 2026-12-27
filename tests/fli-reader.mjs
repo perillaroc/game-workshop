@@ -65,7 +65,7 @@ for (const [i, p] of pages.entries()) {
     assert.equal($(img).parent().attr('href'), img.attribs.src);
     illustrations.add(img.attribs.src);
   }
-  assert.equal($('.fli-reader .fli-scroll[role=region][tabindex="0"][aria-label] table').length, ch.tables);
+  assert.equal($('.fli-reader .fli-scroll[role=region][tabindex="0"][aria-label] table').length, ch.tables + (p.sid === 'S1505' ? 6 : 0));
   assert.equal($('.fli-sheet').length, ch.entries);
   assert.equal($('.fli-sheet a.fli-open').length, ch.entries);
   assert.equal($('.fli-refs a').length, ch.references);

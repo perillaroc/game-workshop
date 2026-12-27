@@ -40,6 +40,7 @@ const { gameId } = Astro.props;
 </workshop-search>
 
 <script>
+  import { gameId as fliId, home as fliHome } from '../lib/fli/shared.mjs';
   import { guide as sentinelGuide } from '../lib/sentinels.mjs';
   import { azumaId, guide as azumaGuide, hub as azumaHub } from '../lib/azuma/paths';
   import { normalizeTerm, protectedTitle, shard } from '../lib/azuma/terms.mjs';
@@ -77,8 +78,8 @@ const { gameId } = Astro.props;
   const bundle = '/pagefind/pagefind.js';
   const pageSize = 10;
 
-  type AzumaMatches = Record<string, Array<[string, string, string]>>;
-  const shards = new Map<number, Promise<AzumaMatches>>();
+  type ExactMatches = Record<string, Array<[string, string, string]>>;
+  const shards = new Map<number, Promise<ExactMatches>>();
   async function exactMatches(term: string, game: string | false | undefined): Promise<Hit[]> {
     if (game && game !== azumaId) return [];
     const n = shard(term);
@@ -95,6 +96,25 @@ const { gameId } = Astro.props;
     return terms[key]!.map(([part, title, category]) => ({
       data: async () => ({ url: azumaGuide + part, exact: true, meta: { title },
         excerpt: '龙之天地 · ' + category, sub_results: [] }),
+    }));
+  }
+
+  const bookIndex = new Map<number, Promise<ExactMatches>>();
+  async function bookMatches(term: string, game: string | false | undefined): Promise<Hit[]> {
+    if (game && game !== fliId) return [];
+    const n = shard(term), key = normalizeTerm(term);
+    if (!bookIndex.has(n)) {
+      const request = fetch('/guides/fli/find/' + n + '.json').then(r => {
+        if (!r.ok) throw new Error('无法读取直达索引');
+        return r.json();
+      }).catch(() => { bookIndex.delete(n); return {}; });
+      bookIndex.set(n, request);
+    }
+    const terms = (await bookIndex.get(n))!;
+    if (!Object.hasOwn(terms, key)) return [];
+    return terms[key]!.map(([part, title, category]) => ({
+      data: async () => ({ url: fliHome + part, exact: true, meta: { title },
+        excerpt: '幻想生活ｉ · ' + category, sub_results: [] }),
     }));
   }
 
@@ -226,15 +246,16 @@ const { gameId } = Astro.props;
         timer = window.setTimeout(async () => {
           try {
             const game = local?.checked && this.dataset.game;
-            const [direct, response] = await Promise.all([
+            const [direct, book, response] = await Promise.all([
               exactMatches(term, game),
+              bookMatches(term, game),
               import(/* @vite-ignore */ bundle).then((index: Pagefind) =>
                 rankedHits(index, term, game)).catch(() => null),
             ]);
             if (revision !== current) return;
-            if (!response && !direct.length) return showError();
+            if (!response && !direct.length && !book.length) return showError();
             partial = !response;
-            hits = [...direct, ...(response?.results ?? [])];
+            hits = [...direct, ...book, ...(response?.results ?? [])];
             await appendPage(current);
           } catch {
             if (revision === current) showError();

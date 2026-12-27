@@ -34,8 +34,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q168 游泳的诀窍</th>
+<tr id="Q168" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q168&amp;from=S1204">Q168 游泳的诀窍</a></th>
 <td>10</td>
 <td>交付</td>
 <td>甘栗×5</td>
@@ -58,8 +58,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q169 骑乘的诀窍</th>
+<tr id="Q169" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q169&amp;from=S1204">Q169 骑乘的诀窍</a></th>
 <td>10</td>
 <td>交付</td>
 <td>甘栗×30</td>
@@ -85,24 +85,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q150 为了金光闪闪的男友</th>
+<tr id="Q150" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q150&amp;from=S1204">Q150 为了金光闪闪的男友</a></th>
 <td>10</td>
 <td>炼金术师</td>
 <td>极品治疗药水×4</td>
 <td>500 · 精力药×3</td>
 <td>R12-001</td>
 </tr>
-<tr>
-<th scope="row">Q151 想和他说上话</th>
+<tr id="Q151" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q151&amp;from=S1204">Q151 想和他说上话</a></th>
 <td>20</td>
 <td>炼金术师</td>
 <td>极品魔力药×4</td>
 <td>1000 · 恢复粉×3</td>
 <td>R12-081</td>
 </tr>
-<tr>
-<th scope="row">Q152 我不行了……</th>
+<tr id="Q152" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q152&amp;from=S1204">Q152 我不行了……</a></th>
 <td>50</td>
 <td>炼金术师</td>
 <td>极品耐久喷雾×2</td>
@@ -125,24 +125,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q156 把甲壳擦得闪闪发亮</th>
+<tr id="Q156" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q156&amp;from=S1204">Q156 把甲壳擦得闪闪发亮</a></th>
 <td>10</td>
 <td>裁缝</td>
 <td>蒲公英棉布×9</td>
 <td>500 · 秘斯特岩间水×3</td>
 <td>R11-007</td>
 </tr>
-<tr>
-<th scope="row">Q157 上好布料的手帕</th>
+<tr id="Q157" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q157&amp;from=S1204">Q157 上好布料的手帕</a></th>
 <td>20</td>
 <td>裁缝</td>
 <td>丝绸×9</td>
 <td>1000 · 遥樱天然水×3</td>
 <td>R11-064</td>
 </tr>
-<tr>
-<th scope="row">Q158 温暖的龟壳罩</th>
+<tr id="Q158" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q158&amp;from=S1204">Q158 温暖的龟壳罩</a></th>
 <td>30</td>
 <td>裁缝</td>
 <td>眩光山羊绒×4</td>
@@ -246,24 +246,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q153 大陆的地盘争夺战·狼</th>
+<tr id="Q153" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q153&amp;from=S1204">Q153 大陆的地盘争夺战·狼</a></th>
 <td>20</td>
 <td>讨伐</td>
 <td>红狼×5</td>
 <td>500 · 铜币袋×3</td>
 <td>N117 野牛寨西南，约 20 级</td>
 </tr>
-<tr>
-<th scope="row">Q154 大陆的地盘争夺战·猴</th>
+<tr id="Q154" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q154&amp;from=S1204">Q154 大陆的地盘争夺战·猴</a></th>
 <td>30</td>
 <td>讨伐</td>
 <td>苹果猴×5</td>
 <td>1000 · 银币袋×3</td>
 <td>N078 村西南，30～32 级</td>
 </tr>
-<tr>
-<th scope="row">Q155 大陆的地盘争夺战·熊</th>
+<tr id="Q155" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q155&amp;from=S1204">Q155 大陆的地盘争夺战·熊</a></th>
 <td>50</td>
 <td>讨伐</td>
 <td>杀手熊×2</td>
@@ -286,24 +286,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q159 歪门邪道的樱花？</th>
+<tr id="Q159" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q159&amp;from=S1204">Q159 歪门邪道的樱花？</a></th>
 <td>20</td>
 <td>讨伐</td>
 <td>樱花树精×2</td>
 <td>500 · 草原蜂蜜×3</td>
 <td>N089 猴子村西南，约 20 级</td>
 </tr>
-<tr>
-<th scope="row">Q160 蜜蜂的暴行？</th>
+<tr id="Q160" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q160&amp;from=S1204">Q160 蜜蜂的暴行？</a></th>
 <td>30</td>
 <td>讨伐</td>
 <td>桃色蜂×5</td>
 <td>1000 · 樱花蜂蜜×3</td>
 <td>N157 村西南，30～32 级</td>
 </tr>
-<tr>
-<th scope="row">Q161 布丁和黑豹？</th>
+<tr id="Q161" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q161&amp;from=S1204">Q161 布丁和黑豹？</a></th>
 <td>50</td>
 <td>讨伐</td>
 <td>黑豹×2</td>
@@ -328,24 +328,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q162 事半功倍的铜</th>
+<tr id="Q162" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q162&amp;from=S1204">Q162 事半功倍的铜</a></th>
 <td>10</td>
 <td>铁匠</td>
 <td>上等以上 铜镐×1</td>
 <td>500 · 黄玉×3</td>
 <td>R10-019</td>
 </tr>
-<tr>
-<th scope="row">Q163 铿锵有力的铁</th>
+<tr id="Q163" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q163&amp;from=S1204">Q163 铿锵有力的铁</a></th>
 <td>20</td>
 <td>铁匠</td>
 <td>上等以上 铁镐×1</td>
 <td>1000 · 海蓝宝石×3</td>
 <td>R10-069</td>
 </tr>
-<tr>
-<th scope="row">Q164 无坚不摧的金</th>
+<tr id="Q164" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q164&amp;from=S1204">Q164 无坚不摧的金</a></th>
 <td>40</td>
 <td>铁匠</td>
 <td>上等以上 黄金镐×1</td>
@@ -368,24 +368,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q165 用炸弹取暖</th>
+<tr id="Q165" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q165&amp;from=S1204">Q165 用炸弹取暖</a></th>
 <td>20</td>
 <td>讨伐</td>
 <td>烈焰蛇×5</td>
 <td>500 · 牛肉×3</td>
 <td>N081 秘豹基地北面，约 20 级</td>
 </tr>
-<tr>
-<th scope="row">Q166 用炸弹炸山</th>
+<tr id="Q166" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q166&amp;from=S1204">Q166 用炸弹炸山</a></th>
 <td>30</td>
 <td>讨伐</td>
 <td>焰庆蛇×5</td>
 <td>1000 · 鸡肉×3</td>
 <td>N131 村北，30～32 级</td>
 </tr>
-<tr>
-<th scope="row">Q167 给你炸弹</th>
+<tr id="Q167" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q167&amp;from=S1204">Q167 给你炸弹</a></th>
 <td>50</td>
 <td>讨伐</td>
 <td>燃炎焰庆蛇×2</td>

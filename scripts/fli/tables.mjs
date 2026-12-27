@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { pages, assets } from './catalog.mjs';
+import { exactIndex, searchFiles } from './find.mjs';
 import { associations } from './associations.mjs';
 import { selection, isSpoiler, tableCode } from '../../src/lib/fli/shared.mjs';
 
@@ -7,6 +8,7 @@ export const dataFile = (key) => 'public' + assets + 'data/' + key + '.json';
 export const catalogName = 'src/data/fli/tables.json';
 export const fileSet = (baseline) => [
   catalogName,
+  ...searchFiles,
   ...Object.keys(baseline.data).flatMap((code) => [dataFile(code), dataFile('links/' + code)]),
 ];
 
@@ -94,6 +96,7 @@ export function exportTables(input, result) {
     .filter((el) => !input.book.$(el).closest('article').length)
     .map((el) => [tableCode(el.attribs['data-table']), input.book.$(el).text()]);
   assert.equal(nav.length, 7);
+  exactIndex(input, anchors, result);
   result.set(catalogName, JSON.stringify({ tables, counts, anchors, nav }, null, 2) + '\n');
   return { ledgers, bySlug };
 }

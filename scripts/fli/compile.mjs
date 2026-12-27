@@ -60,7 +60,7 @@ function verifyPage(page, result, art, targets, links) {
   const total = selector => $(selector).length;
   const check = (selector, count) => assert.equal(total(selector), count, page.key + ' ' + selector);
   check('h1,script,iframe,object,embed,form,button', 0);
-  check('.fli-scroll table', ch.tables);
+  check('.fli-scroll table', ch.tables + (page.sid === 'S1505' ? 6 : 0));
   check('figure img[alt]', ch.assets.length);
   check('.fli-refs a', ch.references);
   check('.fli-sheet', ch.entries);
@@ -86,7 +86,7 @@ function verifyPage(page, result, art, targets, links) {
   for (const el of $('a')) {
     const href = el.attribs.href;
     assert(href && !href.includes('\\') && !href.includes('file:'), page.key + ' 非网页链接');
-    if (href.startsWith('https://') || href.startsWith(home + 'library/?')) continue;
+    if (href === home || href.startsWith('https://') || href.startsWith(home + 'library/?')) continue;
     if (href.startsWith(assets)) assert(art.has(href.slice(assets.length)), href);
     else links.push([page.url, href]);
   }

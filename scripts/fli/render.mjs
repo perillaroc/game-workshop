@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { markdownToHtml } from 'satteri';
-import { assets, bySection, pages } from './catalog.mjs';
+import { assets, bySection, pages, hub } from './catalog.mjs';
 import { bodyOf } from './inventory.mjs';
 import { escape as e, sheetsFor } from './sheets.mjs';
 import { related } from './reading.mjs';
@@ -56,7 +56,31 @@ function references(refs) {
     links.join('') + '</ol></details>';
 }
 
-function items(rows) {
+function reviewArticle(raw) {
+  const article = raw.split('\n').slice(1).join('\n').replace('在离线书中复查。', '在附表中复查。');
+  const $ = load(markdownToHtml(article, { features: { gfm: true, rawHtml: false } }).html, null, false);
+  const route = key => key === 'home' ? hub : bySection.get(key.toUpperCase()).url + '#' + key;
+  $('a[href^="index.html#"]').each((_, node) => {
+    const key = node.attribs.href.split('#')[1];
+    $(node).attr('href', route(key));
+  });
+  for (const [i, el] of $('h2,h3').toArray().entries()) {
+    el.name = el.name === 'h2' ? 'h3' : 'h4';
+    $(el).attr('id','review-topic-'+i);
+  }
+  const back = (key, name) => '<a href="' + e(route(key)) + '">' + e(name) + '</a>';
+  const nav = (label, args) => '<nav class="fli-more" aria-label="' + label + '">' +
+    args.map(pair=>back(...pair)).join('') + '</nav>';
+  $.root().prepend(nav('考证相关章节',[['home','专区'],['s1505','物品总目'],['s1213','衣装'],['s1214','陈列与设计'],['s1305','女神果实'],['s1511','完成度']]));
+  $.root().append(nav('结束考证',[['s1505','回到 15.05 节首']]));
+  assert.equal($('a[href^="/games/"]').length,16);
+  assert.equal($('a[href^="https:"]').length,101);
+  assert.equal($('table').length,6);
+  decorateTables($, {key:'物品考证'});
+  return '<div class="fli-supplement">' + $.html() + '</div>';
+}
+
+function items(rows, reviewText) {
   const groups = [['armor', '防具', 'P31-'], ['squares', '工会广场', '广场'],
     ['fruit', '女神果实·彩', 'P40-0212'], ['coin', '旅行币', 'P40-0219']];
   const list = groups.map(([key, heading, pattern]) => {
@@ -72,6 +96,7 @@ function items(rows) {
     return `<h3 id="item-review-${key}">${heading}</h3>` + records.join('');
   });
   return `<section class="fli-review"><h2 id="item-review">九条物品记录考证</h2>` +
+    reviewArticle(reviewText) +
     '<p id="item-review-list">九个物号，七个名称。全部保留供查阅，不计入单人收集目标。点物号查看证据。</p>' +
     '<div id="item-review-records">' + list.join('') + '</div>' +
     '<p id="item-review-languages">每项依次列出繁中、日、韩、英、法、西、德、意名称，简中名见条目标题。</p>' +
@@ -173,6 +198,14 @@ export function render(page, input, raw, art) {
     if ($(el).text().includes('黑暗巨龙')) $(el).attr('data-pagefind-ignore', '');
   }
   decorateTables($, page);
+  if (page.part === '12') {
+    for (const el of $('tbody th[scope=row]')) {
+      const q = $(el).text().trim().match(/^(Q\d{3})\s/);
+      if (!q || $('#' + q[1]).length || $(el).closest('.fli-spoiler').length) continue;
+      $(el).parent().attr({id:q[1],tabindex:'-1'});
+      $(el).wrapInner('<a href="' + hub + 'library/?t=D23&c=-10&q=' + q[1] + '&from=' + sid + '"></a>');
+    }
+  }
   if (sid === 'S1505') {
     const ids = new Set(input.review.map(r => r[0]));
     for (const node of $('th[scope=row],td')) {
@@ -180,7 +213,7 @@ export function render(page, input, raw, art) {
       if (ids.has(id)) $(node).html(`<a href="#${id}">${id}</a>`);
     }
     toc.push(['item-review', '九条物品记录考证']);
-    $.root().append(items(input.review));
+    $.root().append(items(input.review, input.reviewText));
   }
   if (sid === 'S1118') {
     $('#shrine-02').after(`<p>${linkTo('04.03', '查看劳拉的技能与装备 →', 'B01')}</p>`);

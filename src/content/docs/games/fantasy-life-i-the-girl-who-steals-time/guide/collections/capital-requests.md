@@ -35,8 +35,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q001 拉诺亚的宝物</th>
+<tr id="Q001" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q001&amp;from=S1202">Q001 拉诺亚的宝物</a></th>
 <td>5</td>
 <td>事件</td>
 <td>夜间调查，捣蛋幽灵×2</td>
@@ -59,8 +59,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q002 沉重的情感</th>
+<tr id="Q002" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q002&amp;from=S1202">Q002 沉重的情感</a></th>
 <td>5</td>
 <td>事件</td>
 <td>追到海岸，甲壳龟×1</td>
@@ -86,8 +86,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q018 急需铜锭！</th>
+<tr id="Q018" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q018&amp;from=S1202">Q018 急需铜锭！</a></th>
 <td>5</td>
 <td>铁匠</td>
 <td>铜锭×3</td>
@@ -110,8 +110,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q019 傀儡树方材的示好方式</th>
+<tr id="Q019" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q019&amp;from=S1202">Q019 傀儡树方材的示好方式</a></th>
 <td>5</td>
 <td>木匠</td>
 <td>傀儡树方材×3</td>
@@ -137,8 +137,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q020 蒲公英公主</th>
+<tr id="Q020" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q020&amp;from=S1202">Q020 蒲公英公主</a></th>
 <td>5</td>
 <td>裁缝</td>
 <td>蒲公英棉布×3</td>
@@ -161,8 +161,8 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q021 工作需精力</th>
+<tr id="Q021" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q021&amp;from=S1202">Q021 工作需精力</a></th>
 <td>5</td>
 <td>炼金术师</td>
 <td>精力药×3</td>
@@ -229,24 +229,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q003 想要斧头的男人</th>
+<tr id="Q003" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q003&amp;from=S1202">Q003 想要斧头的男人</a></th>
 <td>5</td>
 <td>木匠</td>
 <td>上等以上 傀儡斧×1</td>
 <td>400 · 大丰收箱配方</td>
 <td>R09-015</td>
 </tr>
-<tr>
-<th scope="row">Q004 想要钓竿的男人</th>
+<tr id="Q004" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q004&amp;from=S1202">Q004 想要钓竿的男人</a></th>
 <td>20</td>
 <td>木匠</td>
 <td>上等以上 针叶钓竿×1</td>
 <td>800 · 樱花蜂蜜×3</td>
 <td>R09-054</td>
 </tr>
-<tr>
-<th scope="row">Q005 想要锄头的男人</th>
+<tr id="Q005" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q005&amp;from=S1202">Q005 想要锄头的男人</a></th>
 <td>25</td>
 <td>铁匠</td>
 <td>上等以上 白银锄头×1</td>
@@ -269,24 +269,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q006 消灭围巾蜥蜴</th>
+<tr id="Q006" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q006&amp;from=S1202">Q006 消灭围巾蜥蜴</a></th>
 <td>5</td>
 <td>讨伐</td>
 <td>椰可可蜥蜴×3</td>
 <td>500 · 治疗药水×3</td>
 <td>N093 M11 村外打椰可可蜥蜴，接单后算</td>
 </tr>
-<tr>
-<th scope="row">Q007 消灭沙地蜥蜴</th>
+<tr id="Q007" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q007&amp;from=S1202">Q007 消灭沙地蜥蜴</a></th>
 <td>25</td>
 <td>讨伐</td>
 <td>沙地蜥蜴×10</td>
 <td>1000 · 恢复粉×3</td>
 <td>N092 M10 龙臀洞窟或 M24 近岸</td>
 </tr>
-<tr>
-<th scope="row">Q008 消灭幻之蜥蜴</th>
+<tr id="Q008" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q008&amp;from=S1202">Q008 消灭幻之蜥蜴</a></th>
 <td>40</td>
 <td>讨伐</td>
 <td>宝石蜥蜴×10</td>
@@ -311,24 +311,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q009 健康的秘诀</th>
+<tr id="Q009" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q009&amp;from=S1202">Q009 健康的秘诀</a></th>
 <td>5</td>
 <td>交付</td>
 <td>鸡蛋×3</td>
 <td>500 · 南国木桌配方</td>
 <td>M11 蛋窝，Z05 餐厅</td>
 </tr>
-<tr>
-<th scope="row">Q010 笑容的秘诀</th>
+<tr id="Q010" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q010&amp;from=S1202">Q010 笑容的秘诀</a></th>
 <td>20</td>
 <td>交付</td>
 <td>巨蛋×3</td>
 <td>2000 · 极品柔软布丁×2</td>
 <td>Z28 勇健岛餐厅，先留三枚</td>
 </tr>
-<tr>
-<th scope="row">Q011 长寿的秘诀</th>
+<tr id="Q011" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q011&amp;from=S1202">Q011 长寿的秘诀</a></th>
 <td>35</td>
 <td>交付</td>
 <td>丸丸的蛋×3</td>
@@ -351,24 +351,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q012 永结铜心！</th>
+<tr id="Q012" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q012&amp;from=S1202">Q012 永结铜心！</a></th>
 <td>5</td>
 <td>采矿师</td>
 <td>秘斯特尼亚铜×10</td>
 <td>400 · 古式算盘配方</td>
 <td>M12 新手矿洞，铜矿床</td>
 </tr>
-<tr>
-<th scope="row">Q013 父亲钢铁般的意志</th>
+<tr id="Q013" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q013&amp;from=S1202">Q013 父亲钢铁般的意志</a></th>
 <td>20</td>
 <td>采矿师</td>
 <td>遥樱铁×10</td>
 <td>800 · 中型炸弹×3</td>
 <td>M22 精灵小道，铁矿床</td>
 </tr>
-<tr>
-<th scope="row">Q014 银光闪闪的人生</th>
+<tr id="Q014" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q014&amp;from=S1202">Q014 银光闪闪的人生</a></th>
 <td>35</td>
 <td>采矿师</td>
 <td>悦夏银×10</td>
@@ -393,24 +393,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q015 轻轻撒上白盐</th>
+<tr id="Q015" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q015&amp;from=S1202">Q015 轻轻撒上白盐</a></th>
 <td>5</td>
 <td>厨师</td>
 <td>盐烤鲫鱼×3</td>
 <td>600 · 牛肉×4</td>
 <td>R13-002</td>
 </tr>
-<tr>
-<th scope="row">Q016 满满菜香四溢</th>
+<tr id="Q016" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q016&amp;from=S1202">Q016 满满菜香四溢</a></th>
 <td>20</td>
 <td>厨师</td>
 <td>黄油烤鳟鱼×3</td>
 <td>1200 · 鸡肉×5</td>
 <td>R13-017</td>
 </tr>
-<tr>
-<th scope="row">Q017 啧啧称赞珍馐</th>
+<tr id="Q017" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q017&amp;from=S1202">Q017 啧啧称赞珍馐</a></th>
 <td>35</td>
 <td>厨师</td>
 <td>极品河豚刺身×3</td>
@@ -469,24 +469,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q022 九天之青</th>
+<tr id="Q022" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q022&amp;from=S1202">Q022 九天之青</a></th>
 <td>5</td>
 <td>交付</td>
 <td>雾蓝花×5</td>
 <td>400 · 复生药</td>
 <td>M13 蓝花，或 Z07</td>
 </tr>
-<tr>
-<th scope="row">Q023 日暮之赤</th>
+<tr id="Q023" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q023&amp;from=S1202">Q023 日暮之赤</a></th>
 <td>20</td>
 <td>交付</td>
 <td>乌红花×10</td>
 <td>1200 · 复生药×3</td>
 <td>M11 花丛，或 Z04</td>
 </tr>
-<tr>
-<th scope="row">Q024 大地之黄</th>
+<tr id="Q024" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q024&amp;from=S1202">Q024 大地之黄</a></th>
 <td>35</td>
 <td>交付</td>
 <td>玫黄花×10</td>
@@ -509,24 +509,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q028 黄的那个</th>
+<tr id="Q028" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q028&amp;from=S1202">Q028 黄的那个</a></th>
 <td>5</td>
 <td>采矿师</td>
 <td>黄矿石×3</td>
 <td>800 · 铜制烛台配方</td>
 <td>M12 铜矿床，或 Z01</td>
 </tr>
-<tr>
-<th scope="row">Q029 蓝的那个</th>
+<tr id="Q029" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q029&amp;from=S1202">Q029 蓝的那个</a></th>
 <td>25</td>
 <td>采矿师</td>
 <td>海蓝矿石×3</td>
 <td>1600 · 遥樱铁×9</td>
 <td>M22 上等天青矿床，或 Z16</td>
 </tr>
-<tr>
-<th scope="row">Q030 紫的那个</th>
+<tr id="Q030" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q030&amp;from=S1202">Q030 紫的那个</a></th>
 <td>35</td>
 <td>采矿师</td>
 <td>紫矿石×3</td>
@@ -551,24 +551,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q031 想要木柴</th>
+<tr id="Q031" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q031&amp;from=S1202">Q031 想要木柴</a></th>
 <td>5</td>
 <td>伐木工</td>
 <td>傀儡树原木×5</td>
 <td>500 · 傀儡树方材×3</td>
 <td>M11 村外伐傀儡树</td>
 </tr>
-<tr>
-<th scope="row">Q032 想要更多木柴</th>
+<tr id="Q032" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q032&amp;from=S1202">Q032 想要更多木柴</a></th>
 <td>20</td>
 <td>伐木工</td>
 <td>针叶原木×5</td>
 <td>1200 · 针叶方材×3</td>
 <td>M19 祥静村外伐针叶树</td>
 </tr>
-<tr>
-<th scope="row">Q033 想要更多更～多木柴</th>
+<tr id="Q033" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q033&amp;from=S1202">Q033 想要更多更～多木柴</a></th>
 <td>35</td>
 <td>伐木工</td>
 <td>糖树原木×5</td>
@@ -591,24 +591,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q025 惹人厌的巨型玉米精</th>
+<tr id="Q025" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q025&amp;from=S1202">Q025 惹人厌的巨型玉米精</a></th>
 <td>15</td>
 <td>讨伐</td>
 <td>巨型玉米精×1</td>
 <td>600 · 精美篝火配方</td>
 <td>N043 M13 王都外，约 11 级</td>
 </tr>
-<tr>
-<th scope="row">Q026 强敌杀手熊</th>
+<tr id="Q026" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q026&amp;from=S1202">Q026 强敌杀手熊</a></th>
 <td>20</td>
 <td>讨伐</td>
 <td>杀手熊×1</td>
 <td>1200 · 皇室绒毯配方</td>
 <td>N072 白天 M20，入夜去 M22</td>
 </tr>
-<tr>
-<th scope="row">Q027 噩梦黑豹</th>
+<tr id="Q027" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q027&amp;from=S1202">Q027 噩梦黑豹</a></th>
 <td>40</td>
 <td>讨伐</td>
 <td>黑豹×1</td>
@@ -633,24 +633,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q034 乘时钓鱼之王</th>
+<tr id="Q034" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q034&amp;from=S1202">Q034 乘时钓鱼之王</a></th>
 <td>5</td>
 <td>钓鱼人</td>
 <td>秘斯特锦鲤×2</td>
 <td>400 · 奇怪的物体×5</td>
 <td>M13 淡水大影，或 Z10</td>
 </tr>
-<tr>
-<th scope="row">Q035 金闪闪的鲤鱼？！</th>
+<tr id="Q035" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q035&amp;from=S1202">Q035 金闪闪的鲤鱼？！</a></th>
 <td>20</td>
 <td>钓鱼人</td>
 <td>黄金锦鲤×2</td>
 <td>1200 · 谜之物体×5</td>
 <td>摇篮森林淡水大影，另查 Z36</td>
 </tr>
-<tr>
-<th scope="row">Q036 居然是透明的？！</th>
+<tr id="Q036" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q036&amp;from=S1202">Q036 居然是透明的？！</a></th>
 <td>35</td>
 <td>钓鱼人</td>
 <td>骸骨鱼×2</td>
@@ -673,24 +673,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q037 想要重一点的剑</th>
+<tr id="Q037" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q037&amp;from=S1202">Q037 想要重一点的剑</a></th>
 <td>15</td>
 <td>铁匠</td>
 <td>上等以上 铜大剑×1</td>
 <td>900 · 兽皮×5</td>
 <td>R10-034</td>
 </tr>
-<tr>
-<th scope="row">Q038 想要更重一点的剑</th>
+<tr id="Q038" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q038&amp;from=S1202">Q038 想要更重一点的剑</a></th>
 <td>25</td>
 <td>铁匠</td>
 <td>上等以上 铁大剑×1</td>
 <td>1800 · 魔兽皮×5</td>
 <td>R10-072</td>
 </tr>
-<tr>
-<th scope="row">Q039 给我最重的剑！</th>
+<tr id="Q039" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q039&amp;from=S1202">Q039 给我最重的剑！</a></th>
 <td>35</td>
 <td>铁匠</td>
 <td>上等以上 黄金大剑×1</td>
@@ -715,24 +715,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q040 想要轻便的椅子</th>
+<tr id="Q040" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q040&amp;from=S1202">Q040 想要轻便的椅子</a></th>
 <td>10</td>
 <td>木匠</td>
 <td>南国椅子×1</td>
 <td>500 · 绒线×4</td>
 <td>R09-001</td>
 </tr>
-<tr>
-<th scope="row">Q041 刺激的生活</th>
+<tr id="Q041" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q041&amp;from=S1202">Q041 刺激的生活</a></th>
 <td>20</td>
 <td>木匠</td>
 <td>淡色桌子×1</td>
 <td>1200 · 丝绸×4</td>
 <td>R09-311</td>
 </tr>
-<tr>
-<th scope="row">Q042 浪漫的生活</th>
+<tr id="Q042" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q042&amp;from=S1202">Q042 浪漫的生活</a></th>
 <td>25</td>
 <td>木匠</td>
 <td>港城衣柜×1</td>
@@ -755,24 +755,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q043 想体验老年生活</th>
+<tr id="Q043" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q043&amp;from=S1202">Q043 想体验老年生活</a></th>
 <td>20</td>
 <td>裁缝</td>
 <td>上等以上 南国休闲帽×1</td>
 <td>600 · 上等炼金草×9</td>
 <td>R11-066</td>
 </tr>
-<tr>
-<th scope="row">Q044 想去度假</th>
+<tr id="Q044" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q044&amp;from=S1202">Q044 想去度假</a></th>
 <td>25</td>
 <td>裁缝</td>
 <td>上等以上 沙漠休闲帽×1</td>
 <td>1200 · 超级炼金草×9</td>
 <td>R11-286</td>
 </tr>
-<tr>
-<th scope="row">Q045 想安全地进行参观</th>
+<tr id="Q045" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q045&amp;from=S1202">Q045 想安全地进行参观</a></th>
 <td>40</td>
 <td>裁缝</td>
 <td>上等以上 洞窟休闲帽×1</td>
@@ -797,24 +797,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q046 想要炸弹</th>
+<tr id="Q046" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q046&amp;from=S1202">Q046 想要炸弹</a></th>
 <td>10</td>
 <td>炼金术师</td>
 <td>迷你炸弹×3</td>
 <td>600 · 秘斯特岩间水×9</td>
 <td>R12-010</td>
 </tr>
-<tr>
-<th scope="row">Q047 渴望力量</th>
+<tr id="Q047" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q047&amp;from=S1202">Q047 渴望力量</a></th>
 <td>25</td>
 <td>炼金术师</td>
 <td>力量药×3</td>
 <td>1200 · 遥樱天然水×9</td>
 <td>R12-080</td>
 </tr>
-<tr>
-<th scope="row">Q048 活力充沛</th>
+<tr id="Q048" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q048&amp;from=S1202">Q048 活力充沛</a></th>
 <td>40</td>
 <td>炼金术师</td>
 <td>大活力粉×3</td>
@@ -837,24 +837,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q049 精气之源</th>
+<tr id="Q049" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q049&amp;from=S1202">Q049 精气之源</a></th>
 <td>10</td>
 <td>厨师</td>
 <td>牛排×3</td>
 <td>600 · 小尾巴×7</td>
 <td>R13-005</td>
 </tr>
-<tr>
-<th scope="row">Q050 回忆里的烤鸡肉串</th>
+<tr id="Q050" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q050&amp;from=S1202">Q050 回忆里的烤鸡肉串</a></th>
 <td>20</td>
 <td>厨师</td>
 <td>极品烤鸡肉串×2</td>
 <td>1200 · 大尾巴×7</td>
 <td>R13-003</td>
 </tr>
-<tr>
-<th scope="row">Q051 汉堡肉之王</th>
+<tr id="Q051" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q051&amp;from=S1202">Q051 汉堡肉之王</a></th>
 <td>40</td>
 <td>厨师</td>
 <td>极品国王汉堡肉×1</td>
@@ -879,24 +879,24 @@ handbook:
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Q052 缓解疼痛的药草</th>
+<tr id="Q052" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q052&amp;from=S1202">Q052 缓解疼痛的药草</a></th>
 <td>5</td>
 <td>交付</td>
 <td>治愈草×3</td>
 <td>400 · 精力药×3</td>
 <td>M11 草丛或 Z04</td>
 </tr>
-<tr>
-<th scope="row">Q053 焕发活力的药草</th>
+<tr id="Q053" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q053&amp;from=S1202">Q053 焕发活力的药草</a></th>
 <td>20</td>
 <td>交付</td>
 <td>活力草×10</td>
 <td>1200 · 高级精力药×3</td>
 <td>M13 药草，Q020 回补四份</td>
 </tr>
-<tr>
-<th scope="row">Q054 起死回生的药草</th>
+<tr id="Q054" tabindex="-1">
+<th scope="row"><a href="/games/fantasy-life-i-the-girl-who-steals-time/library/?t=D23&amp;c=-10&amp;q=Q054&amp;from=S1202">Q054 起死回生的药草</a></th>
 <td>25</td>
 <td>交付</td>
 <td>复活草×10</td>

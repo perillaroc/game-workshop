@@ -59,12 +59,12 @@ for (const item of pages) {
   assert.equal($('table').length, $('table thead').length);
   assert.equal($('table tbody tr').length, $('table th[scope=row]').length);
   assert.equal($('.fli-spoiler [id], .fli-spoiler[open], h1, script, iframe').length, 0);
-  for (const link of $('a[href^="/games/"]')) assert(urls.has(link.attribs.href.split('#')[0]) || link.attribs.href.startsWith('/games/' + id + '/library/?'));
+  for (const link of $('a[href^="/games/"]')) assert(link.attribs.href === '/games/' + id + '/' || urls.has(link.attribs.href.split('#')[0]) || link.attribs.href.startsWith('/games/' + id + '/library/?'));
   for (const sheet of $('.fli-sheet')) assert($(sheet).find('li').length > 0, name + ' 空预选');
   $('[data-pagefind-ignore]').remove();
   assert.doesNotMatch($.text(), /尤利娅|黑暗巨龙|破坏时间齿轮/);
 }
-assert.deepEqual(counts, [385, 713, 1505, 2001, 42]);
+assert.deepEqual(counts, [385, 719, 1505, 2001, 42]);
 assert.equal(Object.keys(current.manifest.files).length, managed.size - 1);
 const tampered = structuredClone(current.manifest);
 tampered.pages[0].url = '/test/';
