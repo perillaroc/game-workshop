@@ -12,7 +12,7 @@ interface Handbook {
   sections: Record<string, Section>;
   formations: Formation[];
   companions: (Member & { skills: { name: string; mastery: { canCreate: boolean } }[] })[];
-  jobs: Member[];
+  jobs: (Member & { number: string })[];
   variants: { members: string[]; targets: { formation: string }[]; condition: string; href: string }[];
 }
 
@@ -52,7 +52,7 @@ export interface Route {
   active: Step[];
   passive: Step[];
   give: Step[];
-  windows: { number: string; text: string }[];
+  windows: { number: string; text: string; label?: string }[];
   transfer?: string;
 }
 interface Notes { teams: Team[]; routes: Route[]; variants: Variant[] }
@@ -115,8 +115,16 @@ export function masteryName(item: string) {
   return item.replace(/（(?:赶路|单段触顶后)）$/, '');
 }
 
+function learnedSkills(data: Handbook, actor: string) {
+  const companion = data.companions.find(c => c.identity === actor);
+  if (companion) return companion.skills.map(s => s.name);
+  const job = data.jobs.find(j => j.identity === actor)!;
+  const list = data.sections[job.number + '.4'].markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('**', '');
+  return [...list.matchAll(/^- ([^，：\n]+)[，：]/gm)].map(match => match[1]);
+}
+
 function verifySlots(data: Handbook, actor: string, kit: Pick<Kit, 'active' | 'passive'>, context: string) {
-  const own = data.companions.find(c => c.identity === actor)?.skills;
+  const own = learnedSkills(data, actor);
   for (const kind of ['active', 'passive'] as const) {
     const slots = kit[kind].map(masteryName);
     const type = kind === 'active' ? '主动' : '支援';
@@ -126,7 +134,7 @@ function verifySlots(data: Handbook, actor: string, kit: Pick<Kit, 'active' | 'p
       check(section?.href.includes('/appendix/masteries/') &&
         (section.markdown.startsWith('**' + type) || (kind === 'passive' && name === '突然必杀充能')),
         context + ' ' + type + '精粹类别或出处有误 ' + name);
-      check(!own?.some(skill => skill.name === name), context + ' 重复自有战技 ' + name);
+      check(!own.includes(name), context + ' 重复自有战技 ' + name);
     }
   }
 }
@@ -190,13 +198,17 @@ export function buildBook(data: Handbook, extra: Notes = notes) {
     const companion = data.companions.find(c => c.identity === id);
     const order = [...route.start, ...route.learn.map(s => s.name)];
     check(route.start.length === 2 && route.learn.length === 5 && new Set(order).size === 7, id + ' 需要两项起步战技与五项新增战技');
-    if (companion) check(companion.skills.every(s => order.includes(s.name)), id + ' 学习路线与自有战技不符');
-    else required([route.transfer!], id + ' 转职');
+    const ownSkills = learnedSkills(data, id);
+    check(ownSkills.length === 7 && order.every(s => ownSkills.includes(s)), id + ' 学习路线与自有战技不符');
+    if (!companion) required([route.transfer!], id + ' 转职');
+    check(route.active.length === 3 && route.passive.length === 2, id + ' 未列齐成型五格');
     required([route.stop, route.support, ...order], id);
     for (const step of [...route.learn, ...route.equipment, ...route.active, ...route.passive, ...route.give]) required([step.name, step.why], id);
     for (const step of route.give) {
       const own = companion?.skills.find(s => s.name === step.name);
       check(!own || own.mastery.canCreate, id + ' 无法制作 ' + step.name);
+      const source = data.sections[step.name]?.markdown.match(/\*\*自带可制\*\*([^\n*]+)/)?.[1];
+      if (source) check(source.includes(actors.get(id)!.href), id + ' 不在可制来源中 ' + step.name);
     }
     check(route.equipment.length && route.windows.length && route.give.length, id + ' 缺少装备、出场或制作说明');
     for (const w of route.windows) {

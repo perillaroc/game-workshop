@@ -5,6 +5,9 @@ interface Props { memberId: string }
 const rows = formationsFor(Astro.props.memberId);
 const member = [...handbook.companions, ...handbook.jobs].find(actor => actor.identity === Astro.props.memberId);
 const kits = new Map([...builds.teams.values()].map(t => [t.formation.id, t.members.find(m => m.identity === member?.identity)]));
+const adjustments = [...builds.teams.values()].flatMap(t => t.alternatives
+  .filter(v => v.note && v.members.includes(Astro.props.memberId))
+  .map(v => ({ ...v, number: t.formation.number, back: t.plan ? t.formation.href.split('#')[0] + '#' + v.id : t.formation.href })));
 const groups = handbook.stages.map(stage => ({ stage, rows: rows.filter(row => row.stage === stage.number) })).filter(group => group.rows.length);
 const teams = '/games/octopath-traveler-0/#party-stages';
 ---
@@ -26,7 +29,10 @@ const teams = '/games/octopath-traveler-0/#party-stages';
         </span>
     </li>)}</ul>
   </details>)}
-  <div class="party-advice"><strong>{groups.length ? '用队建议' : '替补与同行建议'}</strong><slot /></div>
+  <div class="party-advice">
+    <strong>{groups.length ? '用队建议' : '替补与同行建议'}</strong><slot />
+    {adjustments.map(v => <p class="party-change"><a href={v.back}>{v.number} 战前调整</a>　{v.note}</p>)}
+  </div>
 </section>
 
 <style>

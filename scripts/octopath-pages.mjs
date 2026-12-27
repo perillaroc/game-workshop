@@ -21,6 +21,7 @@ const labels = new Map([
   ['祖龙选哪队', '祖龙队伍选择'],
   ['首破怎么赶上', '首次破防的准备'],
   ['唯一装备怎么分', '唯一装备分配'],
+  ['第一份给谁', '首份精粹去向'],
 ]);
 function readerLabels(text) {
   return text.split('\n').map(line => {

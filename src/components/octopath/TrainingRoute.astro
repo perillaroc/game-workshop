@@ -22,7 +22,7 @@ const windows = (route?.windows ?? []).map(w => {
   const alt = team.alternatives.find(v => v.members.includes(id));
   const href = team.formation.href;
   return { ...w, action: team.plan && href.split('#')[0] + '#action-' + team.formation.id,
-    label: pos ? columnLabels[pos.column - 1] + pos.rank : '战前调整',
+    label: pos ? columnLabels[pos.column - 1] + pos.rank : w.label ?? '战前调整',
     href: seat?.href ?? (alt && team.plan ? href.split('#')[0] + '#' + alt.id : href) };
 });
 ---
