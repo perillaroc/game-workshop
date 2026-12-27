@@ -1,0 +1,785 @@
+{
+  "schema": 1,
+  "kind": "pilot",
+  "gameId": "fantasy-life-i-the-girl-who-steals-time",
+  "version": "2.2.0",
+  "inputs": "82084fcb73e8d39ccbea58efd8dc959c34c76d9a0fb4554e147163d7d2a48f73",
+  "pages": [
+    {
+      "key": "00.01",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/start/version-and-solo/",
+      "volume": "B",
+      "toc": [
+        [
+          "read-1",
+          "从手上的游戏开始"
+        ],
+        [
+          "read-2",
+          "一人出发，岛上会越来越热闹"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "01.03",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/story/first-license/",
+      "volume": "B",
+      "toc": [
+        [
+          "read-1",
+          "选一件最想先会的事"
+        ],
+        [
+          "read-2",
+          "认准第一次升阶"
+        ],
+        [
+          "read-3",
+          "战斗开局 · 从第一招练到独自交差"
+        ],
+        [
+          "read-4",
+          "趁第一趟试试手里的武器"
+        ],
+        [
+          "read-5",
+          "采集开局 · 从村边练到王都"
+        ],
+        [
+          "read-6",
+          "制作开局 · 在工作台前把原料变成成品"
+        ],
+        [
+          "night",
+          "三路汇合 · 第一晚"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "01.11",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/story/first-residence/",
+      "volume": "B",
+      "toc": [
+        [
+          "read-1",
+          "工具组落地，到住户登记"
+        ],
+        [
+          "read-2",
+          "门前两件摆设"
+        ],
+        [
+          "read-3",
+          "顺路做一把南国椅子"
+        ],
+        [
+          "read-4",
+          "两道工序，给椅子找个位置"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "01.28",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/story/finale/",
+      "volume": "B",
+      "toc": [],
+      "deferred": []
+    },
+    {
+      "key": "02.02",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/lives/skill-board/",
+      "volume": "C",
+      "toc": [
+        [
+          "read-1",
+          "一次算清 40 点"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "04.03",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/buddies/paladins/",
+      "volume": "C",
+      "toc": [
+        [
+          "read-1",
+          "一次只换一人"
+        ],
+        [
+          "read-2",
+          "分担正面"
+        ],
+        [
+          "read-3",
+          "劳拉 · 迎击暗属性"
+        ],
+        [
+          "read-4",
+          "奥利维娅 · 风线与收入"
+        ],
+        [
+          "read-5",
+          "奥丁 · 集中火力的前卫"
+        ],
+        [
+          "read-6",
+          "马斯塔格 · 拉住正面"
+        ],
+        [
+          "read-7",
+          "基克 · 水刃与冻伤"
+        ],
+        [
+          "read-8",
+          "希尔达 · 前排兼回复"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "04.06",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/buddies/magicians/",
+      "volume": "C",
+      "toc": [
+        [
+          "read-1",
+          "一次只换一人"
+        ],
+        [
+          "read-2",
+          "同站一侧再换法术"
+        ],
+        [
+          "read-3",
+          "奈克 · 雷击控制"
+        ],
+        [
+          "read-4",
+          "鲁萨 · 暗属性直射"
+        ],
+        [
+          "read-5",
+          "克里夫 · 针对火属性"
+        ],
+        [
+          "read-6",
+          "库库 · 早期火力"
+        ],
+        [
+          "read-7",
+          "斯洛耐 · 范围支援"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "05.04",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/party/boss-teams/",
+      "volume": "C",
+      "toc": [
+        [
+          "read-1",
+          "从开战到救援"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "06.07",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/base/residences/",
+      "volume": "C",
+      "toc": [
+        [
+          "read-1",
+          "后续改动"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "07.10",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/island/production/",
+      "volume": "C",
+      "toc": [
+        [
+          "read-1",
+          "北街与工坊的放样"
+        ]
+      ],
+      "deferred": []
+    },
+    {
+      "key": "08.09",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/crafting/carpentry/",
+      "volume": "C",
+      "toc": [],
+      "deferred": [
+        "07.08",
+        "08.16"
+      ]
+    },
+    {
+      "key": "11.01",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/ginormosia/area-rank/",
+      "volume": "D",
+      "toc": [
+        [
+          "read-1",
+          "区域点只在当地累计"
+        ],
+        [
+          "read-3",
+          "一趟能走多远"
+        ]
+      ],
+      "deferred": [
+        "11.17"
+      ]
+    },
+    {
+      "key": "11.18",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/ginormosia/shrines/",
+      "volume": "D",
+      "toc": [
+        [
+          "read-1",
+          "二十件惊魂器对照"
+        ],
+        [
+          "shrine-01",
+          "S01　愉悦神祠 · 阿栎"
+        ],
+        [
+          "shrine-02",
+          "S02　悲伤神祠 · 劳拉"
+        ],
+        [
+          "shrine-03",
+          "S03　愤怒神祠 · 奈克"
+        ],
+        [
+          "shrine-04",
+          "S04　恐惧神祠 · 奥丁"
+        ],
+        [
+          "shrine-05",
+          "S05　害羞神祠 · 马斯塔格"
+        ],
+        [
+          "shrine-06",
+          "S06　喜悦神祠 · 哈波"
+        ],
+        [
+          "shrine-07",
+          "S07　嫌恶神祠 · 霍克"
+        ],
+        [
+          "shrine-08",
+          "S08　安心神祠 · 格鲁切"
+        ],
+        [
+          "shrine-09",
+          "S09　羡慕神祠 · 伊穆卡"
+        ],
+        [
+          "shrine-10",
+          "S10　喜爱神祠 · 克里夫"
+        ],
+        [
+          "shrine-11",
+          "S11　寂寞神祠 · 希尔维娅"
+        ],
+        [
+          "shrine-12",
+          "S12　慵懒神祠 · 莫妮卡"
+        ],
+        [
+          "shrine-13",
+          "S13　乐趣神祠 · 艾萨克"
+        ],
+        [
+          "shrine-14",
+          "S14　干劲神祠 · 白雪"
+        ],
+        [
+          "shrine-15",
+          "S15　枯燥神祠 · 霍依芙"
+        ],
+        [
+          "shrine-16",
+          "S16　快乐神祠 · 贝尔哈特"
+        ],
+        [
+          "shrine-17",
+          "S17　怨恨神祠 · 克劳斯"
+        ],
+        [
+          "shrine-18",
+          "S18　幸福神祠 · 布莱依"
+        ],
+        [
+          "shrine-19",
+          "S19　期待神祠 · 艾朗"
+        ],
+        [
+          "shrine-20",
+          "S20　不安神祠 · 狄蜜艾尔"
+        ]
+      ],
+      "deferred": [
+        "04.04",
+        "04.05",
+        "04.07",
+        "04.08",
+        "04.09",
+        "04.10",
+        "04.11",
+        "04.12",
+        "04.13",
+        "04.14",
+        "04.15",
+        "04.16",
+        "11.02",
+        "11.03",
+        "11.04",
+        "11.05",
+        "11.06",
+        "11.07",
+        "11.08",
+        "11.09",
+        "11.10",
+        "11.11",
+        "11.12",
+        "11.13",
+        "11.14",
+        "11.15",
+        "11.16"
+      ]
+    },
+    {
+      "key": "12.02",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/collections/capital-requests/",
+      "volume": "D",
+      "toc": [
+        [
+          "read-1",
+          "王座到海岸 · 两件独立事件"
+        ],
+        [
+          "read-4",
+          "时音村 · 锻锭与锯木"
+        ],
+        [
+          "read-7",
+          "时音村 · 裁缝和炼金互相补货"
+        ],
+        [
+          "read-10",
+          "时音村 · 工具交付与蜥蜴讨伐"
+        ],
+        [
+          "read-13",
+          "时音村 · 蛋与三地原矿"
+        ],
+        [
+          "read-16",
+          "丰渔码头 · 把第一批鱼做成菜"
+        ],
+        [
+          "read-18",
+          "王城 · 三种花与三种矿石"
+        ],
+        [
+          "read-21",
+          "繁盛集市 · 收木料和找强敌"
+        ],
+        [
+          "read-24",
+          "桥下与训练场 · 钓鱼、练剑"
+        ],
+        [
+          "read-27",
+          "旅店门前 · 家具和帽子"
+        ],
+        [
+          "read-30",
+          "王城河岸 · 爆炸物与热菜"
+        ],
+        [
+          "read-33",
+          "中央阶梯 · 三种药草与最后一趟"
+        ]
+      ],
+      "deferred": [
+        "10.02",
+        "10.03",
+        "12.01"
+      ]
+    },
+    {
+      "key": "13.04",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/postgame/aging/",
+      "volume": "E",
+      "toc": [
+        [
+          "read-1",
+          "用材料决定星数"
+        ],
+        [
+          "read-2",
+          "先看终点，再放第一颗钻石"
+        ],
+        [
+          "read-3",
+          "武器、盾与职业工具各留一件"
+        ],
+        [
+          "read-4",
+          "取出后再决定下一道工序"
+        ]
+      ],
+      "deferred": [
+        "03.11"
+      ]
+    },
+    {
+      "key": "14.07",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/snoozaland/shop/",
+      "volume": "E",
+      "toc": [
+        [
+          "read-1",
+          "先算手里的物品"
+        ],
+        [
+          "read-2",
+          "宝物与同名物"
+        ],
+        [
+          "read-3",
+          "到床边看两条进度"
+        ],
+        [
+          "read-4",
+          "升级当天的顺序"
+        ],
+        [
+          "read-5",
+          "两柜都能结清的一张单"
+        ],
+        [
+          "read-6",
+          "跨局收藏的长期账"
+        ]
+      ],
+      "deferred": [
+        "03.11",
+        "12.14",
+        "13.09",
+        "14.11"
+      ]
+    },
+    {
+      "key": "15.05",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/reference/items/",
+      "volume": "F",
+      "toc": [
+        [
+          "read-1",
+          "从背包的一栏找到详表"
+        ],
+        [
+          "read-2",
+          "留下能追踪的编号"
+        ],
+        [
+          "read-3",
+          "同名的三个去处 · 烤玉米"
+        ],
+        [
+          "read-4",
+          "一双鞋、一把剑、一块广场"
+        ],
+        [
+          "read-5",
+          "制作六册 · 图号怎样落到工作台"
+        ],
+        [
+          "read-6",
+          "从配方反查目标"
+        ],
+        [
+          "read-7",
+          "一张工作台的四种买法"
+        ],
+        [
+          "read-8",
+          "素材的二十六组"
+        ],
+        [
+          "read-9",
+          "食物、药品、种子与使用时机"
+        ],
+        [
+          "read-10",
+          "同名素材与事件的七行对照"
+        ],
+        [
+          "read-11",
+          "宝物与普通物的分流"
+        ],
+        [
+          "read-12",
+          "工程物、强化物与重要物品"
+        ],
+        [
+          "read-13",
+          "货架、交换、抽取与两柜"
+        ],
+        [
+          "read-14",
+          "九条留档 · 不计入单人收集目标"
+        ],
+        [
+          "item-review",
+          "九条物品记录考证"
+        ]
+      ],
+      "deferred": [
+        "02.03",
+        "03.08",
+        "04.18",
+        "06.12",
+        "08.06",
+        "08.10",
+        "08.11",
+        "08.12",
+        "08.13",
+        "08.14",
+        "09.04",
+        "12.12",
+        "12.13",
+        "12.14",
+        "12.15",
+        "13.01",
+        "13.09",
+        "15.08"
+      ]
+    },
+    {
+      "key": "15.11",
+      "url": "/games/fantasy-life-i-the-girl-who-steals-time/guide/reference/completion/",
+      "volume": "F",
+      "toc": [
+        [
+          "read-2",
+          "十四张执照与四种战法"
+        ],
+        [
+          "read-3",
+          "伙伴的成长与生活"
+        ],
+        [
+          "read-4",
+          "五块公告栏和三个岛上读数"
+        ],
+        [
+          "read-5",
+          "从清障到整座岛的作品"
+        ],
+        [
+          "read-6",
+          "从材料到陈列"
+        ],
+        [
+          "read-7",
+          "委托、赛程和三类图鉴"
+        ],
+        [
+          "read-8",
+          "诸岛与大陆的发现"
+        ],
+        [
+          "read-11",
+          "个人权益与旅程留影"
+        ],
+        [
+          "read-12",
+          "全收集先划范围 · 按实际保留"
+        ],
+        [
+          "read-13",
+          "全收集再分形态 · 留在过程里"
+        ],
+        [
+          "read-14",
+          "六条进程，读完一段就能接回正文"
+        ],
+        [
+          "read-21",
+          "存档年表 · 十二种留记"
+        ],
+        [
+          "read-22",
+          "存档年表 · 空白续页"
+        ]
+      ],
+      "deferred": [
+        "00.02",
+        "01.01",
+        "01.04",
+        "01.05",
+        "01.09",
+        "01.12",
+        "01.13",
+        "01.17",
+        "01.21",
+        "01.25",
+        "01.26",
+        "01.27",
+        "01.29",
+        "02.01",
+        "02.03",
+        "02.04",
+        "02.18",
+        "03.01",
+        "03.07",
+        "03.12",
+        "04.01",
+        "04.02",
+        "04.17",
+        "04.18",
+        "05.01",
+        "06.01",
+        "06.02",
+        "06.04",
+        "06.05",
+        "06.08",
+        "06.09",
+        "06.11",
+        "06.12",
+        "06.15",
+        "07.04",
+        "07.08",
+        "07.13",
+        "07.14",
+        "08.01",
+        "08.07",
+        "08.08",
+        "08.13",
+        "09.01",
+        "09.05",
+        "09.08",
+        "10.01",
+        "10.15",
+        "11.19",
+        "11.20",
+        "12.01",
+        "12.05",
+        "12.06",
+        "12.07",
+        "12.08",
+        "12.10",
+        "12.11",
+        "12.12",
+        "12.13",
+        "12.14",
+        "12.16",
+        "13.01",
+        "13.05",
+        "13.06",
+        "13.07",
+        "13.08",
+        "13.09",
+        "14.01",
+        "14.06",
+        "14.08",
+        "14.10",
+        "14.11",
+        "15.01",
+        "15.02",
+        "15.08",
+        "15.09",
+        "15.10"
+      ]
+    }
+  ],
+  "files": {
+    "src/data/fli/game.yaml": "e342cce9c2858c0ac9fb2562eb24b4af178c10ab80bd683dd9cfa78a4a88030c",
+    "src/data/fli/art/0103a.svg": "97943d7afb3b13d3ae73e174d4af5fb260c00a509e6431c37acde824607f4925",
+    "src/data/fli/art/0111a.svg": "b9a5323aa960b893135cfc713adbbae40e5e420b5c1f839c1942d21dcf518a59",
+    "src/data/fli/art/0111b.png": "1a33ed5df53846808b51d9c3400711bba8deafb903fb7f020426824b79bdf4a5",
+    "src/data/fli/art/0111c.png": "aa5fd68b055b638c60cd25db142c22897d6ce3d693f9b3810e0dcfbd5bdd335b",
+    "src/data/fli/art/0128a.svg": "a396610ea57d12e1f798574928b619ad908d2aff821018080116fc6ef40149f5",
+    "src/data/fli/art/0128b.svg": "a041f77eedfb431afa1839e3a68c9347a86a5c0d9b74f5b73fcea84657720fd5",
+    "src/data/fli/art/0128c.svg": "169694cf80d645a5ef02b14b5671c3fbaa86062a0178cd9f777be70adfc853fd",
+    "src/data/fli/art/0128d.svg": "128f8950925be107a0522bd57e1b276f008ae5b07d2e57b2a8666827556f2af3",
+    "src/data/fli/art/0128e.svg": "8bbbd1db50e11f3a059fc25e50068108e2319a3d8d4293269fc2a1d3e8609a14",
+    "src/data/fli/art/0202.svg": "a23ba597c5496756a12fc8bde8a003f45bc80a5a44390daa7585a8c5c3b04f4d",
+    "src/data/fli/art/0406.svg": "f813970cf71fffc4375c9906a373cbf2b0304e4098cafeeca2fe89eca5c88116",
+    "src/data/fli/art/0504.svg": "e15101d70c5d5e4f88a5d41c800ae87af5af0db567d0b7614fb3fbeef0680fe8",
+    "src/data/fli/art/0607.svg": "6b4ae8a5276f29d5b35f1bc012f1ece6108f400e7f8f993e8779777b90318e0c",
+    "src/data/fli/art/0710.svg": "372c629985e06fdbb0e4327152966d78422c98b318d5a8397cc56da554b4c20c",
+    "src/data/fli/art/0710a.svg": "19767bb23dbbaa6d20c68e5b29ae804a5e63bc0d9d6476a38f70ad9389abfbd9",
+    "src/data/fli/art/0710b.svg": "5f678e0f543074f32e8c6bad8cbb896f797280b5f91c86f8cb5d114185490227",
+    "src/data/fli/art/0809.svg": "64aaaa6131694377ed9e31e79d229995cc5c2f1f24759ae185f5746e85b84da0",
+    "src/data/fli/art/1101a.svg": "461941fb66824e465b7d8b69d418731985751ca5291ba1e77502695049814aa5",
+    "src/data/fli/art/1101b.svg": "030100b8bf6b91dc9ecf0b67fda4ac4b859f478f26e205fa227799b2938d38e7",
+    "src/data/fli/art/1118a.svg": "b29e2eaa226c5eca1c80ad81284a2ac10dd791e00cfa094f8b0205b14fa48fe1",
+    "src/data/fli/art/1118b.svg": "36f284c58ecf002483f7781578b02bcedc80225236ef15237903666ce1e54a6b",
+    "src/data/fli/art/1118c.svg": "a247e2f9fd3d75baa7f9e441cdc8ad1ab2782f74f52a19f50e9c3e19e549815a",
+    "src/data/fli/art/1118d.svg": "55a83cb4f2d5560762bb143100d141325a41f941ce1663ae2ae0d14532ca7173",
+    "src/data/fli/art/1118e.svg": "e7250c10595537d4fc6233d715ba9f5b16f48bd3bc4ccffd4ae86543d38cf47a",
+    "src/data/fli/art/1118f.svg": "3e3475f59ba9b592c5c54665012dc42ac16c3c0f6fb194bbbeb96ab903aea1fd",
+    "src/data/fli/art/1118g.svg": "19da43adffdee37f06c35bed2eff369f3de76086c80610bad9bd7c9037d1e578",
+    "src/data/fli/art/1118h.svg": "165d2c5f8ddd3abc12e69017fb65bab92e99cb256a6aad83c92a943f1b4d7b0e",
+    "src/data/fli/art/1118i.svg": "822db8ceae30acc66f201ae08d8f5c6fdd4f5f43d0400becc8679e967ebdac57",
+    "src/data/fli/art/1118j.svg": "eb91e7f30108f35b81ad85808388b9d4dad6e55964911149f414d2e806e63280",
+    "src/data/fli/art/1118k.svg": "8d1e9d885df9747f8e18a42867cece191497153ae7348b1abc233ce46b354662",
+    "src/data/fli/art/1118l.svg": "5b47f01d32924aa797c1bd30a880d4a7dc2f8a4fc4771923060b0d6a5b9c50fb",
+    "src/data/fli/art/1118m.svg": "dfc982f0ff462c04dc290f38a8b8708c2fa6f530996087a1ce4159bc0ba4d4c4",
+    "src/data/fli/art/1118n.svg": "c38de46105840f9104484a05b4ec0c5578925d30881e9d55c0031fc72380b587",
+    "src/data/fli/art/1118o.svg": "9f4c948494a8df24c0a787b17c7c7717caca670eb6156d6e8879b0867f3403ba",
+    "src/data/fli/art/1118p.svg": "a4af4764128da7d3e5c87d8c418513a6410a70a80b184f024bf96919ae2494f5",
+    "src/data/fli/art/1118q.svg": "fd19dd29ba02262e3b9426d1380f01fc1ecbe519f0a0257f2782eba3cee40bd3",
+    "src/data/fli/art/1118r.svg": "6360b73feaf3bfb1cd85eef0adfd3e0c11c0a013aaa5d6359a49e87b7de1e33f",
+    "src/data/fli/art/1118s.svg": "3da797b7eb8d37326ec3267032ffe8688f369e3544a48ddc7e4010bfbb858dc1",
+    "src/data/fli/art/1118t.svg": "ca3f46c695045998877db181daad0137b65ddef20646ce8170b88d154cd3a202",
+    "src/data/fli/art/1118u.svg": "4a793bdbd344cc651fe028831112b7ffa363031f4c43e014244ef35cff14e254",
+    "src/data/fli/art/1202a.svg": "8a3d019ffc5b7dffa72114b25904ade0193199204ac3e2eb1af90d6bcda039cb",
+    "src/data/fli/art/1304a.svg": "eda265e4897f46408dd9efe65b2515361fee5efd529b0a340a2122756288e956",
+    "src/data/fli/art/1304b.svg": "a57c5ba5c18b6c95af5cd8276b28df061cfadc6b4d268937f0780b53af4d30ef",
+    "src/data/fli/art/1304c.svg": "a94ad6324b00f7de0352c0f210a1f376afbffed30e521a96f280c43d8a0291a3",
+    "src/data/fli/art/1407a.svg": "24bf16df78fec5e253bf4aa2fb415d42ba7f5397ea9ec56aa6811a54ef960663",
+    "src/data/fli/art/1407b.svg": "68b28c9dc3606308959ad8b1843887719c0c2ff3ea09f025d45e71de5922cf98",
+    "src/data/fli/art/1407c.svg": "a1407d899f3a38174da3ac2e76bcc3d851da54462953f38e4a6e5bf771b5c4cd",
+    "src/data/fli/art/1505a.svg": "a9c92c1fb0f54df0fd260f4d29bc1484094824db2b23144cdd30ad76ec6e1b86",
+    "src/data/fli/art/1505b.svg": "6413cdd54c56135c269f91b6051d25768cb786340ee7dd5205f8cf8c2ff40211",
+    "src/data/fli/art/1505c.svg": "ce4d31194fa2fe37745d77d721a2b114086a82d25f88503b05ff67e36d5cf1f9",
+    "src/data/fli/art/1511a.svg": "56c774d1e72c94b8d446c78d9d63a56861472e1adfb00f0de81665d0d0f24c84",
+    "src/data/fli/art/voyage.svg": "45e170bdd2a15e7778111d2b927dee64efb1e5139fc65abf5766a58eb2213a81",
+    "src/data/fli/guide/start/version-and-solo.md": "8f409d7c0902110982fd0d9188ac9340972e76ed5110a870118609c248735429",
+    "src/data/fli/guide/story/first-license.md": "3b87f8b9fdcb66bb55786abffcfb843c09007178195e8e3e893a1484c852b7ea",
+    "src/data/fli/guide/story/first-residence.md": "0ff55626d3f7ee6ec532e8d8a50ebd4434e68485d71db2adaf076d1c7beeed62",
+    "src/data/fli/guide/story/finale.md": "c64a91173528f49f1053cbbba0230b0201f7ef90a0d0dbb791778b1067307b1d",
+    "src/data/fli/guide/lives/skill-board.md": "d5ecf66c0d11e20f0bebbc3a5222bbf29779983cc5653e2983f8c475ba8927a8",
+    "src/data/fli/guide/buddies/paladins.md": "711b71def1139392aa08d790fd3c2ea6652644db923e4fa9ccef671c9c7177ff",
+    "src/data/fli/guide/buddies/magicians.md": "d6c3a694c937536b1d6a039813dec0f17fb60267f7c905330ac266dede44672d",
+    "src/data/fli/guide/party/boss-teams.md": "47621c7d9ee02278df145a798c883bff97b4bb85fa512b7bd5f0357effeca9e2",
+    "src/data/fli/guide/base/residences.md": "f90666780027cabb50fbef38be663d97b36a21756cb9d82e2ee7f49ebd7639eb",
+    "src/data/fli/guide/island/production.md": "be6329ba94c0ec937787eb735f33760ee0c144c6ef28d955ae1459703ef59f63",
+    "src/data/fli/guide/crafting/carpentry.md": "fa05d002b90492cbf4131db20e7b34d1a5ffd2cbd25407f7ccc890162ed6189a",
+    "src/data/fli/guide/ginormosia/area-rank.md": "c2c954eaf2080c96d866f6aa901bbcfa32e9b9b49d02669982199d1bec083d98",
+    "src/data/fli/guide/ginormosia/shrines.md": "ae0d68ec0332b95a4abb3cc2a1cb0c8f5700583e6baf19444c18201f04e915bc",
+    "src/data/fli/guide/collections/capital-requests.md": "8b8660e6e59230a337797adf6db2b9dbb65193b4018f9d3e829bc5e2ed205c0e",
+    "src/data/fli/guide/postgame/aging.md": "1e8f6b92ccfa149e6fa687f544937844c976abd8b812ab28125c224d3fcc1cab",
+    "src/data/fli/guide/snoozaland/shop.md": "bd9ac0a8992be740ea1c550ac820bb5b98f79730b99d46b4d95d627103d74efa",
+    "src/data/fli/guide/reference/items.md": "44229058d05b07f0fb4b802d8ae86799714e9e180b5ac20a79cb1ec7df5bec80",
+    "src/data/fli/guide/reference/completion.md": "a0389bac49ce33baf1da8e64db6089a0ca4aced745763dbfd5c2bf3049c648ee"
+  },
+  "integrity": "205cfbe3c140a4b9bcfaa84bbc54e832a30d32629a60e82020f932add4893f78"
+}

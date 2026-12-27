@@ -12,9 +12,9 @@
     }
   },
   "scripts": {
-    "dev": "node scripts/azuma/import.mjs --prepare && astro dev",
-    "check": "node scripts/azuma/import.mjs --prepare && node scripts/validate-content.mjs && astro check",
-    "build": "node scripts/azuma/import.mjs --prepare && node scripts/validate-content.mjs && astro build && node scripts/check-output.mjs",
+    "dev": "node scripts/azuma/import.mjs --prepare && node scripts/fli/import.mjs --prepare && astro dev",
+    "check": "node scripts/azuma/import.mjs --prepare && node scripts/fli/import.mjs --prepare && node scripts/validate-content.mjs && astro check",
+    "build": "node scripts/azuma/import.mjs --prepare && node scripts/fli/import.mjs --prepare && node scripts/validate-content.mjs && astro build && node scripts/check-output.mjs",
     "preview": "astro preview",
     "deploy": "pnpm build && wrangler deploy",
     "demo:build": "node scripts/demo.mjs build",
@@ -50,6 +50,8 @@
     "sentinels:import": "node scripts/guides/sentinels.mjs",
     "azuma:import": "node scripts/azuma/import.mjs",
     "fli:inventory": "node scripts/fli/inventory.mjs",
+    "fli:import": "node scripts/fli/import.mjs",
+    "test:fli-import": "node tests/fli-import.mjs",
     "test:fli-catalog": "node tests/fli-catalog.mjs",
     "test:azuma": "node tests/azuma.mjs",
     "test:azuma-import": "node tests/azuma-catalog.mjs && node tests/azuma-import.mjs",
@@ -69,6 +71,7 @@
     "@types/node": "^24",
     "cheerio": "1.2.0",
     "playwright": "1.65.0",
+    "satteri": "0.11.6",
     "typescript": "~5.9.3",
     "wrangler": "4.171.0"
   }

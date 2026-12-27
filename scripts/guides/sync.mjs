@@ -28,6 +28,10 @@ function validate(data, site, files) {
 // Store the previous bytes next to the staged files. A killed process leaves a journal
 // for the next writer. Recovery never follows file names supplied by the snapshot.
 export function transaction(base, site, changes, allowed, afterWrite) {
+  // Source text is compared with normalized line endings. Binary artwork must
+  // round-trip as bytes, both while staging and when skipping identical files.
+  const equals = (file, value) => Buffer.isBuffer(value)
+    ? readFileSync(file).equals(value) : read(file) === value;
   const parent = path.join(base, '.workshop-demo');
   mkdirSync(parent, { recursive: true });
   const pending = path.join(parent, 'pending-' + site.key);
@@ -58,13 +62,13 @@ export function transaction(base, site, changes, allowed, afterWrite) {
     for (const [file, text] of changes) {
       requireThat(allowed.has(file), '写入越界 ' + file);
       const before = existsSync(file) ? readFileSync(file) : null;
-      if (text === null ? !before : before && read(file) === text) continue;
+      if (text === null ? !before : before && equals(file, text)) continue;
       const n = log.length;
       if (before) writeFileSync(path.join(stage, n + '.bak'), before);
       if (text !== null) {
         const tmp = path.join(stage, n + '.new');
         writeFileSync(tmp, text);
-        requireThat(read(tmp) === text, '临时文件验证失败 ' + file);
+        requireThat(equals(tmp, text), '临时文件验证失败 ' + file);
       }
       log.push({ file: path.relative(base, file), before: before && digest(before), after: text !== null ? digest(text) : null });
     }
