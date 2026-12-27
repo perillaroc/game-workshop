@@ -112,7 +112,7 @@ function originalKit(section: Section, members: Member[]) {
 }
 
 export function masteryName(item: string) {
-  return item.replace(/（(?:赶路|单段触顶后)）$/, '');
+  return item.replace(/（(?:赶路|单段触顶后|第二枚|有余量|可选|长战|物理战)）$/, '');
 }
 
 function learnedSkills(data: Handbook, actor: string) {
