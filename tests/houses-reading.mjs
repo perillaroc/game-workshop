@@ -111,6 +111,32 @@ await browserTest(async open => {
     console.log(mode,'可读原稿、外传、人物、配件与练法');
   }
 
+  // A full title and two scalable toolbar buttons can squeeze the home link out of the header.
+  for (const width of [320,375]) {
+    const page=await open([width,812]);
+    for (const target of ['introduction/', 'summary/teams/?chapter=21#vw']) {
+      await page.goto(houses.guide+target);
+      for (const font of [100,200]) {
+        const toolbar=await page.evaluate(async font=>{
+          document.documentElement.style.setProperty('font-size',font+'%','important');
+          await document.fonts.ready;
+          return ['.site-title','workshop-search .trigger','.header .theme-toggle','.sl-menu-button'].map(selector=>{
+            const {left,right,width,height}=document.querySelector(selector).getBoundingClientRect();
+            return {left,right,width,height};
+          });
+        },font);
+        assert(toolbar[0].width>=44 && toolbar[0].height>=44,'站名链接触控区域过小');
+        assert(toolbar.every((r,i)=>r.width>=32 && r.height>=32 && r.right<=width &&
+          r.left>=(toolbar[i-1]?.right ?? 0)),JSON.stringify({target,width,font,toolbar}));
+        await fits(page);
+      }
+      await activate(page.getByRole('link',{name:/Perillaroc 游戏工坊/}));
+      assert.equal(new URL(page.url()).pathname,'/');
+    }
+    await page.close();
+  }
+  console.log('320、375 宽，默认和 200% 字号，两种手册页头入口互不遮挡，可点站名返回首页');
+
   const narrow=await open([320,740],{javaScriptEnabled:false});
   await narrow.goto(houses.guide+'summary/teams/?chapter=21#vw');
   await narrow.evaluate(()=>{

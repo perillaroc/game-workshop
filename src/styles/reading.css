@@ -84,6 +84,25 @@ html:has(meta[data-pagefind-filter][content="13-sentinels-aegis-rim"]) .sl-markd
   .site-title span { white-space: normal; text-wrap: balance; line-height: 1.2; }
 }
 
+/* Let the home link adapt to the space left by the three mobile controls. */
+html:has(meta[data-pagefind-filter][content="fire-emblem-three-houses"]) .header {
+  @media (width < 50rem) {
+    .title-wrapper { flex: 1; container: houses-title / inline-size; }
+    .site-title { min-width: 44px; min-height: 44px; }
+    .site-title span { white-space: normal; line-height: 1.2; text-wrap: balance; }
+  }
+  @media (max-width: 35rem) {
+    :is(workshop-search .trigger, .theme-toggle) { max-width: max(44px, 15vw); padding-inline: 0; }
+  }
+  @container houses-title (width < 12rem) {
+    .site-title::before { display: none; }
+  }
+  @container houses-title (width < 7rem) {
+    .site-title span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .site-title::before { content: '首页'; display: block; width: auto; height: auto; background: none; }
+  }
+}
+
 @media (max-width: 48rem) {
   /* Keep party and equipment columns readable in the Octopath guide. */
   html:has(meta[data-pagefind-filter][content="octopath-traveler-0"]) .sl-markdown-content table:has(thead th:nth-child(4)):not(.ot-build table) {
