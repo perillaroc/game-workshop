@@ -1,0 +1,122 @@
+---
+import type { Gear } from '../../lib/houses-gear';
+interface Props {
+  core:string[];
+  required:string;
+  links:{id:string; name:string; url:string}[];
+  gear:Gear[];
+  change:string;
+  plan:{
+    line:number; extra:string[]; before:string; action:string;
+    swaps:{line:number; gap:string; out:string; into:string; note:string}[];
+    gear:{line:number; ring:string; gem:string; note:string};
+    sources:{label:string; href:string}[];
+  };
+}
+const { core, required, links, gear, change, plan }=Astro.props;
+const forced=required.split('、');
+const units=[...core,...plan.extra];
+const person=(name:string)=>links.find(p=>name==='主角'?p.id==='byleth':p.name===name)!.url;
+const holders=gear.map(item=>({item,name:item.id==='knowledge-gem'?plan.gear.gem:plan.gear.ring})).reverse();
+---
+<section data-lineup data-line={plan.line}>
+  <small>普通 / 困难 · 无继承 · 无需扩展票</small>
+  <p data-intro="">{change}</p>
+  {plan.swaps.map(s=><p data-intro={s.gap} hidden>
+    第 {units.indexOf(s.out)+1} 席改由{s.into}接替{s.out}，其余 {units.length-1} 席不变。下方列出分工调整。
+  </p>)}
+  {[core,plan.extra].map((group,i)=>
+    <section class="squad">
+      <h3>{i===0?'建议核心 · '+group.length+' 人':'补足 '+group.length+' 席'}</h3>
+      <ol start={i===0?1:core.length+1}>
+        {group.map(name=><li data-seat={name}>
+          <span aria-hidden="true">{String(units.indexOf(name)+1).padStart(2,'0')}</span>
+          <a data-related data-starter={name} href={person(name)}>{name}</a>
+          {forced.includes(name) && <strong>必上</strong>}
+          {plan.swaps.filter(s=>s.out===name).map(s=>
+            <span data-replacement={s.gap} hidden><a data-related href={person(s.into)}>{s.into}</a> <strong>替</strong></span>)}
+        </li>)}
+      </ol>
+    </section>
+  )}
+  <p class="conditions">必上成员已计入核心。跨班与教职员须已入队。副官另计。</p>
+  <h3>缺人时怎么换</h3>
+  <div class="choices" role="group" aria-label="查看一人缺席时的阵容">
+    <button type="button" data-swap="" aria-pressed="true">原阵容</button>
+    {plan.swaps.map(s=><button type="button" data-swap={s.gap} data-out={s.out} aria-pressed="false">{s.gap}</button>)}
+  </div>
+  <div role="status" aria-atomic="true">
+    <p data-scenario="" class="conditions">每次演示换一人。候补须已招到，缺员时也可以少上一人。</p>
+    {plan.swaps.map(s=><p class="note" data-scenario={s.gap} data-line={s.line} hidden>
+      <a data-related href={person(s.out)}>{s.out}</a> 缺席，换上 <a data-related href={person(s.into)}>{s.into}</a>。{s.note}
+    </p>)}
+  </div>
+  <h3>出击前先查</h3>
+  <p>{plan.before}</p>
+  <h3>配件交接</h3>
+  <dl data-handoff class="deployment" data-line={plan.gear.line}>
+    {holders.map(({item,name})=><>
+      <dt><a data-related href={item.url}>{item.name}</a></dt>
+      <dd>{name==='收起'?name:<>
+        <a data-related data-starter={name} href={person(name)}>{name}</a>
+        {plan.swaps.filter(s=>s.out===name).map(s=>
+          <a data-related data-replacement={s.gap} hidden href={person(s.into)}>{s.into}</a>)}
+      </>}</dd>
+    </>)}
+  </dl>
+  <p>{plan.gear.note}</p>
+  <h3>本战行动</h3>
+  <p class="conditions" data-sub-note hidden>以下按原阵容说明。缺席者的行动请按上面的换人建议调整。</p>
+  <p>{plan.action}</p>
+  <details>
+    <summary>示例前提与地图资料</summary>
+    <p>示例按普通、困难编写，假设本班成员在队、芙莲和西提司均已加入。玛莉安奴用主教治疗，若赢得白鹭杯后用舞者，芙莲负责主治。超难地图仅供对照，增援数量与回合请以所选难度为准。</p>
+    <div class="choices">{plan.sources.map(s=><a href={s.href}>{s.label} ↗</a>)}</div>
+  </details>
+</section>
+
+<script>
+  for (const plan of document.querySelectorAll<HTMLElement>('[data-lineup]')) {
+    const choices=plan.querySelectorAll<HTMLButtonElement>('[data-swap]');
+    for (const button of choices) button.addEventListener('click',()=>{
+      const {swap,out}=button.dataset;
+      for (const option of choices) option.setAttribute('aria-pressed',String(option===button));
+      plan.querySelector<HTMLElement>('[data-sub-note]')!.hidden=!swap;
+      for (const el of plan.querySelectorAll<HTMLElement>('[data-intro]')) el.hidden=el.dataset.intro!==swap;
+      for (const el of plan.querySelectorAll<HTMLElement>('[data-starter]')) el.hidden=el.dataset.starter===out;
+      for (const el of plan.querySelectorAll<HTMLElement>('[data-replacement]')) el.hidden=el.dataset.replacement!==swap;
+      for (const el of plan.querySelectorAll<HTMLElement>('[data-scenario]')) el.hidden=el.dataset.scenario!==swap;
+    });
+  }
+</script>
+
+<style>
+  :global(.guide-reader.houses) [data-lineup] {
+    container: squad / inline-size;
+    & h3 { font-size: 1.05rem; margin-block: 1rem .35rem; }
+    & .conditions { font-size: .92rem; color: var(--manual-muted); }
+    & .squad h3 { font-size: .95rem; font-family: inherit; }
+    & ol {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none;
+      padding:0; margin:0; gap:0 .7rem; border-block-start:1px solid var(--rule);
+    }
+    & li {
+      display:flex; flex-wrap:wrap; align-items:center; gap:0 .4em; padding:0; margin:0;
+      min-block-size:2.75rem; border-block-end:1px solid var(--rule);
+    }
+    & li > span:first-child { font: .8rem ui-monospace,monospace; color:var(--manual-muted); }
+    & li a { display:inline-flex; min-block-size:2.7rem; align-items:center; font-weight:600; }
+    & li strong { color:var(--ink); background:var(--manual-tint); padding:.08rem .3rem; font-size:.76rem; }
+    & .choices button { padding-inline:.65rem; }
+    & .choices button[aria-pressed="true"]::before { content:"✓ " / ""; }
+    & [data-handoff] { margin-block:.45rem; }
+    & details { border-block-start:1px solid var(--rule); }
+    @container squad (min-width: 34rem) {
+      & ol { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    }
+    @container squad (max-width: 15.75rem) {
+      & ol { grid-template-columns:1fr; }
+      & [data-handoff] { grid-template-columns:1fr; gap:.1rem; }
+    }
+  }
+</style>

@@ -1,20 +1,22 @@
 ---
 import Academy from './Academy.astro';
 import BattleDates from './BattleDates.astro';
+import VerdantPlan from './VerdantPlan.astro';
+import type { Gear } from '../../lib/houses-gear';
 import type { CalendarItem } from '../../lib/houses-reader';
 import '../../styles/houses-reader.css';
 import type { ComponentProps } from 'astro/types';
 interface Route {
   id:string; name:string; end:number; notes:string[]; prep:string; resource:string; line:number;
-  rows:{line:number; text:string; range:string; limits:{chapter:number; limit:number}[]}[];
+  rows:{line:number; text:string; range:string; limits:{chapter:number; limit:number}[]; plan?:ComponentProps<typeof VerdantPlan>['plan']}[];
   fixed:{trigger:string; members:string[]; line:number; text:string}[];
   links:{id:string; name:string; url:string}[];
   deployment:{required:string; substitutes:string; rest:string; line:number};
   core:string[];
   references:{url:string; label:string}[];
 }
-interface Props { calendar:CalendarItem[]; data: { academy:ComponentProps<typeof Academy>['data']; routes:Route[]; guide:string } }
-const { routes, academy, guide } = Astro.props.data;
+interface Props { calendar:CalendarItem[]; data: { academy:ComponentProps<typeof Academy>['data']; routes:Route[]; guide:string; gear:Gear[] } }
+const { routes, academy, guide, gear } = Astro.props.data;
 const { calendar } = Astro.props;
 ---
 <section class="folio" data-orders>
@@ -46,6 +48,7 @@ const { calendar } = Astro.props;
     </section>}
     {r.rows.map(row => <article data-line={row.line} data-army>
       {row.limits.map(c => <h2 data-limit={c.chapter}>第 {c.chapter} 章 · 可部署 {c.limit} 人</h2>)}
+      {row.plan ? <VerdantPlan plan={row.plan} core={r.core} change={row.text} links={r.links} gear={gear} required={r.deployment.required} /> : <>
       <dl class="deployment" data-line={r.deployment.line}>
         <dt>必上</dt><dd>{r.deployment.required}</dd>
         <dt>建议核心</dt><dd>{r.core.join('、')}</dd>
@@ -53,6 +56,7 @@ const { calendar } = Astro.props;
         <dt>轮休</dt><dd>{r.deployment.rest}</dd>
       </dl>
       <small>阵容建议　/　{row.range}</small><p>{row.text}</p>
+      </>}
     </article>)}
     <div data-battle-slot></div>
     <details><summary>出击准备与分线前检查</summary><p>{r.notes[0]}</p>
