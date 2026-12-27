@@ -42,7 +42,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
           <strong>{p.name} · {b.title}</strong><span>{b.condition.includes('扩展票') && '扩展票 · '}{b.signature}</span>
         </a>))}</nav>
       <nav aria-label="人物结果"><h3>人物</h3>{people.map(p =>
-        <a data-term={p.name} data-paid={p.paid ? '1' : '0'} href={p.url}>{p.name}</a>)}</nav>
+        <a data-quick-person data-term={p.name} data-paid={p.paid ? '1' : '0'} href={p.url}>{p.name}</a>)}</nav>
       <nav aria-label="外传结果"><h3>外传与行动</h3>{events.map(e =>
         <a data-term={e.title + ' ' + e.actors} data-date={dateData(e)}
           href={guide + 'reference/recruitment/?person=' + encodeURIComponent(e.title) + '#events'}>{e.title}</a>)}</nav>
@@ -52,7 +52,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     </div>
     <nav class="shortcuts" aria-label="专区导航" data-pagefind-ignore>
       <a href="#school-dates">按章查</a>
-      <a href={guide + 'characters/#journal'}>查角色</a>
+      <a data-hub-tool href={guide + 'characters/#journal'}>查角色</a>
       <a href="#school-start">一周目起步</a>
       <a href={start}>从头读</a>
       <a href="#guide-index">目录 ↓</a>
@@ -107,13 +107,13 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     </section>
     <aside>
       <header><h2>角色与资料</h2><small>随手查</small></header>
-      <a class="resume build-door" href={guide + 'characters/#journal'}>
+      <a data-hub-tool class="resume build-door" href={guide + 'characters/#journal'}>
         <strong>角色培养攻略</strong>
         <span>{people.length} 人 · {people.reduce((n,p)=>n+p.builds.length,0)} 条路线　→</span>
       </a>
       <nav class="indexes" aria-label="随手查">
         <a href={battleLink()}>逐章实战 <span>金鹿第 1 章 →</span></a>
-        <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
+        <a data-hub-tool href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
         <a href={guide + 'reference/recruitment/#events'}>招募与外传 <span>手册 §11 →</span></a>
         <a data-hub-tool href={guide + 'reference/recruitment/#trial'}>招募条件表 <span>查门槛 →</span></a>
         <a data-hub-tool href={guide + 'characters/#compare'}>人物对比 <span>任选两人 →</span></a>
@@ -127,12 +127,18 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
 </section>
 
 <script>
-  import { calendarStatus, finalChapters, progress } from '../../lib/houses.mjs';
-  import { bindBranch, matchesTerms, queryTerms, setChapterLink } from '../../lib/houses-reader';
+  import { calendarStatus, chapterLabel, finalChapters, progress } from '../../lib/houses.mjs';
+  import { bindBranch, matchesTerms, queryTerms, readChapter, setChapterLink } from '../../lib/houses-reader';
+  import { filterOrigin, setReadingLink } from '../../lib/houses-origin';
 
   for (const root of document.querySelectorAll<HTMLElement>('.school')) {
     const academy = root.querySelector<HTMLFormElement>('[data-school-form]')!;
     const house = academy.querySelector<HTMLSelectElement>('[name=house]')!;
+    const chapter = academy.querySelector<HTMLSelectElement>('[name=chapter]')!;
+    const branch = academy.querySelector<HTMLSelectElement>('[name=route]')!;
+    const params = new URLSearchParams(location.search);
+    const initial = readChapter(params,true);
+    let war = !!initial && initial.n! > 12;
     const refresh = bindBranch(academy);
     const starters = [...root.querySelectorAll<HTMLButtonElement>('[data-start]')];
     function show(id:string) {
@@ -140,6 +146,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       for (const card of root.querySelectorAll<HTMLElement>('[data-starter]')) card.hidden = card.dataset.starter !== id;
     }
     for (const button of starters) button.onclick = () => {
+      war = false;
       house.value = button.dataset.start!;
       show(house.value);
       refresh();
@@ -156,27 +163,55 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       chapters.value = String(current >= 13 && current <= end ? current : 13);
     }
     side.onchange = routeChange;
+    if (initial && war) side.value = initial.route;
     routeChange();
+    if (initial) {
+      if (war) chapters.value = String(initial.n);
+      else {
+        house.value = initial.house;
+        chapter.value = String(initial.n);
+        refresh();
+        if (!branch.disabled) branch.value = initial.route;
+      }
+    }
 
     const quick = root.querySelector<HTMLFormElement>('[data-quick]')!;
     const input = quick.querySelector<HTMLInputElement>('[type=search]')!;
+    const scope = quick.querySelector<HTMLInputElement>('[name=scope]')!;
+    const dlc = quick.querySelector<HTMLInputElement>('[name=dlc]')!;
+    input.value = params.get('q') ?? '';
+    scope.checked = params.get('scope') === 'all';
+    dlc.checked = params.get('dlc') === '1';
+    for (const form of [academy,battle]) form.addEventListener('formdata', e => {
+      if (dlc.checked) e.formData.set('dlc','1');
+    });
     const results = root.querySelector<HTMLElement>('.suggestions')!;
     const toggles = quick.querySelector<HTMLElement>('.toggles')!;
     const full = results.querySelector<HTMLButtonElement>('[data-fulltext]')!;
     full.onclick = () => document.querySelector('workshop-search')?.dispatchEvent(
       new CustomEvent('search-game', { detail:{ term:input.value.trim(), source:full } })
     );
-    function search() {
+    function search(remember = true) {
       const terms = queryTerms(input.value);
-      const all = quick.querySelector<HTMLInputElement>('[name=scope]')!.checked;
-      const paid = quick.querySelector<HTMLInputElement>('[name=dlc]')!.checked;
-      const state = progress(new URLSearchParams({ house:house.value, chapter:academy.querySelector<HTMLSelectElement>('[name=chapter]')!.value,
-        route:academy.querySelector<HTMLSelectElement>('[name=route]')!.value, dlc:paid ? '1' : '' }));
+      const all = scope.checked;
+      const paid = dlc.checked;
+      const hasDate = war || !!house.value || chapter.value !== '0';
+      const state = progress(new URLSearchParams({ house:war ? '' : house.value,
+        chapter:war ? chapters.value : hasDate ? chapter.value : '',
+        route:war ? side.value : branch.value, dlc:paid ? '1' : '' }));
+      const query = new URLSearchParams({via:'quick',q:input.value,scope:all ? 'all' : '',dlc:paid ? '1' : ''});
+      const origin = filterOrigin(query,hasDate ? state : undefined);
+      if (remember && (origin || new URLSearchParams(location.search).has('q'))) {
+        const url = new URL(origin?.href ?? location.pathname,location.origin);
+        url.hash = location.hash;
+        history.replaceState(history.state,'',url);
+      }
       for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-hub-tool]')) {
-        if (house.value) setChapterLink(link,state);
+        if (hasDate) setChapterLink(link,state);
         else if (link.dataset.originalLink) link.href = link.dataset.originalLink;
       }
-      results.hidden = toggles.hidden = !terms.length;
+      results.hidden = !terms.length;
+      toggles.hidden = !terms.length && !all && !paid;
       if (!terms.length) return;
       let total = 0;
       let needsPass = false, otherRoute = false;
@@ -193,9 +228,10 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
           if (locked || outside) continue;
           a.hidden = false;
           const url = new URL(a.dataset.originalLink ??= a.href);
-          if (house.value) setChapterLink(a, state);
+          if (origin && a.matches('[data-quick-build],[data-quick-person]')) setReadingLink(a,origin.q);
+          else if (hasDate) setChapterLink(a, state);
           else a.href = url.href;
-          if (!house.value && a.hasAttribute('data-move-result')) {
+          if (!hasDate && a.hasAttribute('data-move-result')) {
             url.searchParams.set('dlc', paid ? '1' : '0');
             a.href = url.href;
           }
@@ -211,19 +247,21 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         total += count;
       }
       const tips = [total ? total + ' 项结果' : '没有匹配的结果'];
+      if (hasDate) tips[0] += ' · ' + chapterLabel(state);
       if (otherRoute) tips.push('其他学级或路线有结果，勾选「查全部路线」查看');
       if (needsPass) tips.push('勾选「含扩展票」查看付费内容');
       if (!total && !needsPass && !otherRoute) tips.push('可缩短关键词，或查本游戏全文');
       results.querySelector('p')!.textContent = tips.join('。');
       results.scrollTop = 0;
     }
-    academy.addEventListener('change', () => { if (house.value) show(house.value); search(); });
+    academy.addEventListener('change', () => { war = false; if (house.value) show(house.value); search(); });
+    battle.addEventListener('change', () => { war = true; search(); });
     for (const button of quick.querySelectorAll<HTMLButtonElement>('[data-example]')) button.onclick = () => {
       input.value = button.textContent!.trim();
       search();
       input.focus();
     };
-    quick.oninput = search;
+    quick.oninput = () => search();
     quick.onsubmit = e => {
       if (!input.value.trim()) return;
       e.preventDefault();
@@ -231,7 +269,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       (results.querySelector<HTMLAnchorElement>('a:not([hidden])') ?? full).focus();
     };
     if (house.value) show(house.value);
-    search();
+    search(false);
   }
 </script>
 

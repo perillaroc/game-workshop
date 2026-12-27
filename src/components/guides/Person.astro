@@ -24,6 +24,7 @@ if (!profile) throw new Error('缺少人物招募资料 '+id);
 <section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <BattleReturn />
   <a hidden class="back" data-back></a>
+  <a hidden class="sample-link" data-results-back></a>
   <RecruitTool profiles={[profile]} person guide={guide}>
     <BuildIndex data={builds} name={name} trait={trait} />
   </RecruitTool>
@@ -57,13 +58,14 @@ if (!profile) throw new Error('缺少人物招募资料 '+id);
   </details>
 </section>
 <script>
-  import { fromChapter } from '../../lib/houses-reader';
+  import { connectReading } from '../../lib/houses-origin';
   import { planState } from '../../lib/houses-picker';
   import { pairURL, pickParams, roleKeys, roster, toolURL } from '../../lib/houses-tools';
   for (const panel of document.querySelectorAll<HTMLElement>('[data-officer]')) {
-    const state = fromChapter(panel);
+    const state = connectReading(panel);
     if (state && state.n !== null && state.n > 12) {
-      panel.querySelector<HTMLElement>('[data-route-state="' + state.route + '"]')!.hidden = false;
+      const availability = panel.querySelector<HTMLElement>('[data-route-state="' + state.route + '"][data-available=yes]');
+      if (availability) availability.hidden = false;
       if (panel.dataset.officer === 'dedue' && state.n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
     }
     const context = state ?? planState();

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { browserTest, houses, fits } from './guide-browser.mjs';
+import { activate, browserTest, houses, fits } from './guide-browser.mjs';
 import { capture } from './houses-planner-utils.mjs';
 
 const urls = [houses.hub, ...['characters/#journal','characters/?house=gd&chapter=1&lineup=old#team','golden-deer/leonie/','reference/recruitment/#events',
@@ -49,6 +49,16 @@ await browserTest(async open => {
       }
       await fits(page);
     }
+    await page.goto(houses.hub);
+    await page.locator('[data-school-form] [name=house]').selectOption('gd');
+    await page.locator('[data-school-form] [name=chapter]').selectOption('7');
+    await page.locator('[data-quick] [type=search]').fill('雷欧妮 猎箭齐发');
+    await activate(page.locator('[data-quick-build]:visible'));
+    await activate(page.locator('.build-tabs a').last());
+    await page.reload();
+    await activate(page.locator('.build-page [data-back]'));
+    assert(page.url().endsWith('?house=gd&chapter=7#academy'));
+    assert(await page.evaluate(()=>window.untouched()));
     assert.deepEqual(calls,[]);
     await page.close();
     console.log(mode, urls.length, '个公开入口，存储与文件检查通过');

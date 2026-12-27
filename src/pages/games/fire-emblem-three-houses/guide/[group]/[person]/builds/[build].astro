@@ -44,6 +44,8 @@ const anchor=(s:string)=>b.id+'-'+s;
       <a href={home+'#routes'}>{name}</a>
     </nav>
     <BattleReturn />
+    <a class="sample-link" hidden data-back></a>
+    <a class="sample-link" hidden data-results-back></a>
     <div class="build-layout">
       <nav class="build-toc" aria-label="本页目录" data-pagefind-ignore>
         <a href={'#'+anchor('quick')}>{chapters.quick}</a>
@@ -107,3 +109,19 @@ const anchor=(s:string)=>b.id+'-'+s;
     </div>
   </div>
 </Portal>
+<script>
+  import { connectReading } from '../../../../../../../lib/houses-origin';
+  for (const panel of document.querySelectorAll<HTMLElement>('.build-page')) connectReading(panel);
+
+  // A browser reload may restore a scroll offset without revealing a closed project.
+  function revealTopic() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.closest('.build-page')) return;
+    const details = target.closest('details');
+    if (!details || details.open) return;
+    details.open = true;
+    target.scrollIntoView({block:'start'});
+  }
+  revealTopic();
+  window.addEventListener('hashchange',revealTopic);
+</script>

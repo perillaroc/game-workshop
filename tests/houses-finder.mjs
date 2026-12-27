@@ -21,10 +21,14 @@ await browserTest(async open=>{
     for (const [term,person,id] of requests) {
       const target=rows.find(r=>r.id===person).builds.find(b=>b.id===id);
       await q.fill(term);
-      const link=page.locator('[data-member='+person+'] [data-route-card][href="'+target.url+'"]:visible');
+      const link=page.locator('[data-member='+person+'] [data-route-card][href*="'+target.url+'?"]:visible');
       await link.waitFor();
+      const destination=new URL(await link.getAttribute('href'));
+      assert.equal(destination.pathname,target.url);
+      assert.equal(destination.searchParams.get('name'),term);
+      assert.equal(destination.searchParams.get('via'),'roster');
       if (person==='petra') {
-        assert.equal(await page.locator('[data-hits] a').getAttribute('href'),target.url);
+        assert.equal(await page.locator('[data-hits] a').getAttribute('href'),destination.href);
       }
       await fits(page);
       await activate(link);

@@ -48,12 +48,17 @@ export function chapterQuery(state, detail = false) {
   return q;
 }
 
-export function chapterBack(teams, state) {
+export function chapterLabel(state) {
   const { n, house, route } = state;
   const label = n <= 12 ? (house === 'be' && route ? wars[route] : schools[house] || '学院') : wars[route];
+  return label + ' · ' + chapterName(n);
+}
+
+export function chapterBack(teams, state) {
+  const { n, route } = state;
   return {
     href: teams + '?' + chapterQuery(state) + '#' + (n <= 12 ? 'academy' : route),
-    text: '← 返回' + label + ' · ' + chapterName(n),
+    text: '← 返回' + chapterLabel(state),
   };
 }
 

@@ -65,18 +65,25 @@ export function updateLinks(root: ParentNode, state: Progress) {
   }
 }
 
-export function fromChapter(panel: HTMLElement) {
-  const q = new URLSearchParams(location.search);
+export function readChapter(q:URLSearchParams, detail = false) {
   const state = progress(q);
   const { n, house, route } = state;
   if (n === null || !validChapter(state)) return;
   const academy = n <= 12;
-  if (q.has('from') && (q.getAll('from').length !== 1 || q.get('from') !== (academy ? 'academy' : 'teams'))) return;
-  if (q.has('house') && q.get('house') && !house) return;
-  if (panel.matches('[data-officer]')) {
-    if (!q.has('from')) return;
-    if (!academy && !panel.querySelector('[data-route-state="' + route + '"][data-available=yes]')) return;
-  }
+  if (['from','route','house','dlc'].some(key=>q.getAll(key).length>1)) return;
+  if ((detail || q.has('from')) && q.get('from') !== (academy ? 'academy' : 'teams')) return;
+  if (q.get('house') && (!house || !academy)) return;
+  if (q.get('route') && route !== q.get('route')) return;
+  if (q.get('dlc') && !['0','1'].includes(q.get('dlc')!)) return;
+  return state;
+}
+
+export function fromChapter(panel: HTMLElement) {
+  const q = new URLSearchParams(location.search);
+  const detail = panel.matches('[data-officer], .build-page');
+  if (detail && (q.has('battle') || q.has('step'))) return;
+  const state = readChapter(q,detail);
+  if (!state) return;
   const back = panel.querySelector<HTMLAnchorElement>('[data-back]')!;
   const link = chapterBack(teams, state);
   back.href = link.href;

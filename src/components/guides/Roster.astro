@@ -74,19 +74,39 @@ const { rows, routes } = Astro.props.data;
   [data-route-card]:hover strong, [data-route-card]:focus-visible strong { text-decoration:underline; }
 </style>
 <script>
-  import { fromChapter, keepChapter, setChapterLink, queryTerms, matchesTerms } from '../../lib/houses-reader';
+  import { fromChapter, keepChapter, queryTerms, matchesTerms } from '../../lib/houses-reader';
+  import { chapterQuery } from '../../lib/houses.mjs';
+  import { filterOrigin, setReadingLink } from '../../lib/houses-origin';
   for (const root of document.querySelectorAll<HTMLElement>('[data-roster]')) {
     const state = fromChapter(root);
     const q = new URLSearchParams(location.search);
     const form = root.querySelector<HTMLFormElement>(':scope > form')!;
-    if (state) keepChapter(form, state);
+    const story = form.querySelector<HTMLSelectElement>('[name=route]')!;
+    if (state) {
+      story.name = 'story';
+      keepChapter(form, state);
+    } else if (q.has('story')) q.set('route',q.get('story')!);
     for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')) input.value = q.get(input.name) ?? '';
-    function update() {
-      const filter = new FormData(form);
-      const terms = queryTerms(String(filter.get('name') ?? ''));
+    function update(changed = false) {
+      const filter = new URLSearchParams({via:'roster'});
+      for (const field of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')) {
+        if (field.value) filter.set(field===story?'story':field.name,field.value);
+      }
+      const origin = filterOrigin(filter,state);
+      const params = origin?.q ?? (state ? chapterQuery(state,true) : new URLSearchParams());
+      if (changed && ['','#journal','#build-results'].includes(location.hash)) {
+        const url = new URL(location.href);
+        for (const key of ['name','group','edition','story']) {
+          if (filter.has(key)) url.searchParams.set(key,filter.get(key)!);
+          else url.searchParams.delete(key);
+        }
+        if (!state) url.searchParams.delete('route');
+        history.replaceState(history.state,'',url);
+      }
+      const terms = queryTerms(filter.get('name') ?? '');
       const group = filter.get('group');
       const version = filter.get('edition');
-      const route = String(filter.get('route') ?? '');
+      const route = story.value;
       let found = 0;
       for (const el of root.querySelectorAll<HTMLElement>('[data-member]')) {
         const d = el.dataset;
@@ -100,9 +120,9 @@ const { rows, routes } = Astro.props.data;
         el.hidden = !visible || (!!group && group !== d.group);
         if (!el.hidden) found++;
         for (const info of el.querySelectorAll<HTMLElement>('[data-enlist]')) info.hidden = route !== info.dataset.enlist;
-        const a = el.querySelector('a')!;
-        if (state) setChapterLink(a, state);
-        else a.search = route ? '?route=' + route : '';
+        if (el.hidden) continue;
+        setReadingLink(el.querySelector('h3 a')!, params);
+        for (const card of cards) if (!card.hidden) setReadingLink(card,params);
       }
       const hits = root.querySelector('[data-hits]')!;
       hits.textContent = found ? found + ' / ' + root.querySelectorAll('[data-member]').length + ' 人' : '没有匹配的人物。清除筛选可恢复完整名册。';
@@ -115,7 +135,7 @@ const { rows, routes } = Astro.props.data;
         hits.append('　',jump);
       }
     }
-    form.oninput = update;
+    form.oninput = () => update(true);
     update();
   }
 </script>
