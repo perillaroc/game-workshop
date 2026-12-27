@@ -203,6 +203,7 @@ export function buildBook(data: Handbook, extra: Notes = notes) {
     check(route.start.length === 2 && route.learn.length === 5 && new Set(order).size === 7, id + ' 需要两项起步战技与五项新增战技');
     const ownSkills = learnedSkills(data, id);
     check(ownSkills.length === 7 && order.every(s => ownSkills.includes(s)), id + ' 学习路线与自有战技不符');
+    check(route.start.every((name, i) => name === ownSkills[i]), id + ' 起步战技与技能表前两项不符');
     if (!companion) required([route.transfer!], id + ' 转职');
     if (route.emptyKit) {
       check(route.storySkills && !route.active.length && !route.passive.length, id + ' 临时同行不应套用成型配置');

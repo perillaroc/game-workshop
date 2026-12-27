@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import data from '../src/data/octopath-handbook.json' with { type: 'json' };
 import { buildBook, kitId } from '../src/lib/octopath-builds.ts';
 
@@ -75,6 +76,25 @@ const el = book.profiles.get('c35');
 assert.ok(el.storySkills && el.emptyKit && el.noMastery);
 assert.deepEqual([...el.active, ...el.passive, ...el.give], []);
 assert.match(book.profiles.get('c24').give[0].why, /健全化.*药师主角/);
+assert.equal(data.jobs.length, 8);
+assert.equal(book.profiles.size, 43);
+const jobGuide = readFileSync(new URL('../src/content/docs/games/octopath-traveler-0/guide/protagonist/training-route.md', import.meta.url), 'utf8');
+assert.deepEqual(data.jobs.filter(j => !j.openingPositions.length).map(j => j.identity), ['apothecary', 'cleric']);
+for (const { identity: id, openingPositions, name } of data.jobs) {
+  const job = book.profiles.get(id);
+  assert.ok(jobGuide.includes('#route-' + id + ')　' + job.learn.slice(0, 3).map(s => s.name).join(' → ')), name + ' 起步顺序');
+  assert.match(job.transfer, /转|换/);
+  assert.match(job.stop, /430 JP/);
+  if (!openingPositions.length) {
+    assert.equal(job.windows[0].number, '1.2.2');
+    assert.match(job.windows[0].label, /转职/);
+    assert.ok(book.teams.get('1.2.2').formation.adjustments.includes(name.slice(2) + '主角'));
+    continue;
+  }
+  assert.ok(job.windows.some(w => book.teams.get(w.number).members.some(m => m.identity === id)));
+}
+assert.equal(book.profiles.get('hunter').windows.find(w => w.number === '1.5.6').label, '战前制作');
+assert.equal(book.teams.get('1.5.6').members[0].identity, 'dancer');
 assert.ok(!book.teams.has('1.4.5') && !book.teams.has('1.7.5'));
 for (const t of teams) {
   assert.equal(t.members.length, t.formation.columns.flat().filter(Boolean).length, t.formation.number);

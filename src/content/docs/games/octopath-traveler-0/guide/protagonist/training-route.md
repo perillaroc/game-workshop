@@ -19,7 +19,7 @@ sidebar:
 
 ## 4.1.1　开局选职与第一次换职
 
-**转职前的职责交接**。 三四人开荒，剑士用剑枪、舞娘帮助弗恩打物理首领、学者补区域属性，三种起步都能继续推进。缺独立整排治疗就优先看神官；想让主角帮队友供 BP、兼顾探索，再看商人。[按剧情看实际四列](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E)
+**转职前的职责交接**　三四人开荒，剑士用剑枪、舞娘帮助弗恩打物理首领、学者补区域属性，三种起步都能继续推进。缺独立整排治疗就优先看神官；想让主角帮队友供 BP、兼顾探索，再看商人。[按剧情看实际四列](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E)
 
 | 当前职业 | 武器与这次上场的理由 | 转职条件 |
 |---|---|---|
@@ -32,11 +32,11 @@ sidebar:
 | [4.8　学者](/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8) | 书、杖；属性清场、双段属性破盾 | 阿蕾可西雅接清杂，但原生属性换成雷暗；赛拉斯可接火系等弱点，逐战对照。 |
 | [4.9　舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9) | 扇、短剑；提高主攻输出、调速或降压 | 普里姆萝洁或后期利夏尔能接攻击增益。只有弗恩承担物理主攻时，确保接手人比他更早行动。 |
 
-**从剑士转商人，按这三步做**。
+**剑士转商人的三步交接**
 
-1. **确认旧职责有人接**。 七人有维阿特鲁时让他接剑，弗恩继续削盾。无钥匙时可用凯路扎斯的剑或短剑去打已知弱点。主角转商人仍可用枪，剑士的天地斩随换职退出。下一战只吃剑、队友剑伤又不够时，先打完再转。
-2. **分清这笔 JP 的用途**。 当前职在初始两技之外再学三项，累计花 30＋100＋300＝430 JP，解锁下一个职业。单职学完五项新增战技共 2,730 JP。只为了转职可先停在三项；真有队友或新职业要用某项精粹，再为学满、制作和开槽付费。[学习、制作与开槽费用](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2) · [转职实录](https://lushgreengame.com/octora0-jobchange/) · [费用与槽位](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4)
-3. **检查转职后的第一格**。 商人自带[稍作休息](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%A8%8D%E4%BD%9C%E4%BC%91%E6%81%AF)，学出 BP 传递后支援主攻。想把剑士的蓄力带来，要实际取得该精粹并装进主动槽；想保留[浑身解数](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%B5%91%E8%BA%AB%E8%A7%A3%E6%95%B0)则占支援槽。只需供 BP 时可两者都暂缓。需要剑的招式不会随已学记录或额外槽跨过武器限制。[商人用法](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3) · [返回七人站位](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2)
+1. **确认旧职责有人接**　七人有维阿特鲁时让他接剑，弗恩继续削盾。无钥匙时可用凯路扎斯的剑或短剑去打已知弱点。主角转商人仍可用枪，剑士的天地斩随换职退出。下一战只吃剑、队友剑伤又不够时，先打完再转。
+2. **分清这笔 JP 的用途**　当前职在初始两技之外再学三项，累计花 30＋100＋300＝430 JP，解锁下一个职业。单职学完五项新增战技共 2,730 JP。只为了转职可先停在三项；真有队友或新职业要用某项精粹，再为学满、制作和开槽付费。[学习、制作与开槽费用](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2) · [转职实录](https://lushgreengame.com/octora0-jobchange/) · [费用与槽位](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4)
+3. **检查转职后的第一格**　商人自带[稍作休息](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%A8%8D%E4%BD%9C%E4%BC%91%E6%81%AF)，学出 BP 传递后支援主攻。想把剑士的蓄力带来，要实际取得该精粹并装进主动槽；想保留[浑身解数](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%B5%91%E8%BA%AB%E8%A7%A3%E6%95%B0)则占支援槽。只需供 BP 时可两者都暂缓。需要剑的招式不会随已学记录或额外槽跨过武器限制。[商人用法](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3) · [返回七人站位](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2)
 
 <a id="section-4-1-2"></a>
 <a id="section_C01_05"></a>
@@ -71,7 +71,7 @@ sidebar:
 
 主角的搭档不是永久固定人选。剑士主角需要其他列提供回复和属性覆盖；商人主角要与需要BP传递的输出分列；盗贼若负责先手减防，应与当回合要爆发的角色分列；药师则适合与平时攻击、危险时退后的队员轮换。
 
-早期可以围绕斯蒂娅、弗恩及后续加入的治疗和法术伙伴补齐能力。斯蒂娅与弗恩已有斧等覆盖时，剑士主角的剑枪更容易扩宽武器范围；若已加入专职物理输出，主角改为商人或辅助也很自然。不要把同列八人都视为每回合能同时完成所有工作，队伍仍然要按四次常规行动分配。
+早期可以围绕斯蒂娅、弗恩及后续加入的治疗和法术伙伴补齐能力。斯蒂娅与弗恩已有斧等覆盖时，剑士主角的剑枪更容易扩宽武器范围；若已加入专职物理输出，主角改为商人或辅助也很自然。不要把前后排八人都视为每回合能同时完成所有工作，队伍仍然要按四次常规行动分配。
 
 **（3）换职后的第一场**
 
@@ -86,16 +86,16 @@ sidebar:
 
 ## 4.1.4　全部自有战斗技能的阅读与学习方法
 
-八职业各有七项战斗技能，逐项消耗、效果、优先级和实际应用分别在以下八篇完整说明；总论不再重复列五十六项同文说明：
+**430 JP 的前三招**　以下按初始两招已经会、准备再开一职来排。按敌人弱点和缺少的职责调换顺序。点职业名可查后两招、换装和转职交接。各职都能用已经取得的[八种戒指必杀](#section-4-1-5)，换职后保留，量表和剧情条件仍要满足。
 
-- [剑士](/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2)：剑枪输出、自身物攻提升与物防降低
-- [商人](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3)：弓枪攻击、职业点积累、整排SP与增幅点支援
-- [盗贼](/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4)：短剑多段、吸收回复、暗属性与减益维持
-- [药师](/games/octopath-traveler-0/guide/protagonist/apothecary/#section-4-5)：单体急救、复活、异常预防、整排持续恢复
-- [猎人](/games/octopath-traveler-0/guide/protagonist/hunter/#section-4-6)：弓斧多段、行动顺序控制与轮换
-- [神官](/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7)：即时整排回复、光属性与防护
-- [学者](/games/octopath-traveler-0/guide/protagonist/scholar/#section-4-8)：火风光覆盖、调查与属性输出
-- [舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9)：按队伍需要提供能力提升，兼顾扇与短剑
+- [4.2　剑士](/games/octopath-traveler-0/guide/protagonist/warrior/#route-warrior)　破盔一爪 → 天地斩 → 一番枪。需要连续用枪时把一番枪提到天地斩前。
+- [4.3　商人](/games/octopath-traveler-0/guide/protagonist/merchant/#route-merchant)　神秘之箭 → 幸运之箭 → BP传递。缺送点手时先学 BP传递。
+- [4.4　盗贼](/games/octopath-traveler-0/guide/protagonist/thief/#route-thief)　吸魔匕首 → 三刃 → 影法师。不缺暗伤、需要控速时先用影缚。
+- [4.5　药师](/games/octopath-traveler-0/guide/protagonist/apothecary/#route-apothecary)　健全化 → 全体治愈 → 复活处理。已经常有人倒下，先学复活处理。
+- [4.6　猎人](/games/octopath-traveler-0/guide/protagonist/hunter/#route-hunter)　五月雨之箭 → 黏着捕网 → 波状射击。敌人先动会减员，先学黏着捕网。
+- [4.7　神官](/games/octopath-traveler-0/guide/protagonist/cleric/#route-cleric)　奇迹轻纱 → 审判之光 → 天灵击。自带恢复魔法，补杖扇弱点就提早学天灵击。
+- [4.8　学者](/games/octopath-traveler-0/guide/protagonist/scholar/#route-scholar)　大火焰魔法 → 风尘魔法 → 大风尘魔法。敌人弱光就把风系两招换为光明魔法和大光明魔法。
+- [4.9　舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/#route-dancer)　白兔之舞 → 三连旋 → 孔雀之舞。物理主攻先用自带的狮子之舞，法术主攻先补孔雀之舞。
 
 每个职业初始有两项技能；新增五项所需职业点依次为30、100、300、800、1500，完整学习共2730点。开新职业与学满职业是不同目标：前者通常只要在新职业额外学习三项，即累计430点；后者关系到完整辅助技能和制作精粹。[学习费用](https://www.gamersky.com/handbook/202512/2055058.shtml)、[连续解锁职业的实玩记录](https://lushgreengame.com/octora0-jobchange/)
 
