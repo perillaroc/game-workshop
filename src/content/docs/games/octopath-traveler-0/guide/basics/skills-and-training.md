@@ -45,7 +45,7 @@ sidebar:
 | 给接收者开额外槽 | 已有可装备的精粹，核对主动或支援位置，武器技还要核对当前职业武器 | 五个位置对应 0、200、500、1,000、2,000。开满合计三个主动、两个支援。宝箱拿到的成品也占对应槽。 |
 | 解锁同伴必杀 | 训练所二级，同伴学全自有战技 | 另花 2,000。主角按剧情取得[戒指共用必杀](/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-5)。 |
 
-**先停在哪一步**　只想从剑士转商人，可按[430 JP 换职算例](/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-1)停手。队友已经可以从本职送 BP 时，也可把首份制作费留给必杀。平时将之后会上场的候补放入训练所，出发前检查训练名单。[设施建造](https://gamecap.jp/octopathtraveler0/gokui.html) · [战技与槽位](https://monogamer.net/games/ot0-skills/) · [同一角色制作八份的记录](https://www.reddit.com/r/octopathtraveler/comments/1pf7fh1/the_training_ground_makes_teambuilding_extremely/) · [必杀学习条件](https://monogamer.net/games/ot0-ultimate/) · [官方培养说明](https://www.square-enix.com/asia/newsportal/en/topics/octopathtraveler0/post04.html)
+**暂停投入的时机**　只想从剑士转商人，可按[430 JP 换职算例](/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-1)停手。队友已经可以从本职送 BP 时，也可把首份制作费留给必杀。平时将之后会上场的候补放入训练所，出发前检查训练名单。[设施建造](https://gamecap.jp/octopathtraveler0/gokui.html) · [战技与槽位](https://monogamer.net/games/ot0-skills/) · [同一角色制作八份的记录](https://www.reddit.com/r/octopathtraveler/comments/1pf7fh1/the_training_ground_makes_teambuilding_extremely/) · [必杀学习条件](https://monogamer.net/games/ot0-ultimate/) · [官方培养说明](https://www.square-enix.com/asia/newsportal/en/topics/octopathtraveler0/post04.html)
 
 <a id="section-2-4-3"></a>
 <a id="section_M03_03"></a>

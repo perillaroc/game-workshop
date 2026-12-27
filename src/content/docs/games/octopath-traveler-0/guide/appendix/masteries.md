@@ -203,7 +203,7 @@ sidebar:
 
 **效果与取得**　支援精粹。装备者进战时必杀量表增加一格。「授予一切之人」第 8 章进入神界，走到虚荣辉空，从地图左侧落回享欲沙楼，开该区域宝箱取得成品。[精粹效果](https://game8.jp/octopathtraveler0/753039) · [享欲沙楼宝箱图](https://game8.jp/octopathtraveler0/755934) · [虚荣辉空落点](https://appmedia.jp/octopathtraveler0/79523345) · [中文分区地图](https://www.gamersky.com/handbook/202511/2049773_122.shtml)
 
-**首枚给谁**　[祖龙猎人队](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4)先给西尔莎。训练所二级、已学必杀，先在普通战蓄好能带入的一格，进场再加一格，确认菜单可选二级「圣者之律动」，且她能在猎人前行动。实际持有第二枚时才给利夏尔。若进战只能开一级，按一级持续时间重排补放轮次。[祖龙队的开场实战](https://bozumemo.jp/octopathtraveler0/ot0-ura-boss/)
+**首枚归属**　[祖龙猎人队](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4)先给西尔莎。训练所二级、已学必杀，先在普通战蓄好能带入的一格，进场再加一格，确认菜单可选二级「圣者之律动」，且她能在猎人前行动。实际持有第二枚时才给利夏尔。若进战只能开一级，按一级持续时间重排补放轮次。[祖龙队的开场实战](https://bozumemo.jp/octopathtraveler0/ot0-ura-boss/)
 
 <a id="section-神秘之箭"></a>
 
@@ -801,11 +801,13 @@ sidebar:
 
 <a id="section-6-1-8"></a>
 
-## 6.1.8　只有一份该给谁
+<a id="618只有一份该给谁"></a>
+
+## 6.1.8　首枚精粹的分配顺序
 
 先看谁能在本场兑现效果。「接二连三」优先给能对已破防敌人连续攻击的成员，「突破伤害界限」给确实触顶的主攻。角色自带的支援继续生效，只需为第二人分配已经制作的一枚。战前若雷梅与赛拉斯交换主攻职责，也可以交换这一枚；无需为了全员同时成型重复制作。[回到后期整队](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-3)
 
-| 当前队伍 | 第一枚交给谁 | 还没有第二枚时 |
+| 当前队伍 | 首枚归属 | 还没有第二枚时 |
 |---|---|---|
 | [挑战雷梅](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-6) | [后方射击](#section-%E5%90%8E%E6%96%B9%E5%B0%84%E5%87%BB)给会在回合末留后的梅西，先选斧。 | 戴莉蒂娅做弱化。梅西上前救人时，这轮也要从预算中扣掉她的追击。 |
 | [剑、法、短剑三列推进](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4) | 雷梅自有「接二连三」。她能制作后，把成品给能在破防窗口打「三刃」的巴鲁杰罗。 | 若本场他专司降防，而别人才是多段主攻，可在战前换接收者。 |

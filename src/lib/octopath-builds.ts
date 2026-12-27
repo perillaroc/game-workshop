@@ -5,7 +5,7 @@ import variants from '../data/octopath/variants.json' with { type: 'json' };
 interface Section { number: string; parent?: string; href: string; type: string; markdown: string }
 interface Member { identity: string; name: string; href: string }
 interface Formation {
-  number: string; id: string; href: string; label: string; columns: (Member | null)[][];
+  number: string; id: string; stage: string; href: string; label: string; columns: (Member | null)[][];
   variants: number[];
 }
 interface Handbook {

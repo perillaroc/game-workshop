@@ -1,5 +1,5 @@
 ---
-title: "第三篇　现阶段能招谁、缺岗换谁"
+title: "第三篇　分阶段招募与替补人选"
 description: "按任务日志找同伴，按职责筛选替补，比较不同进度的培养投入。"
 gameId: octopath-traveler-0
 draft: false

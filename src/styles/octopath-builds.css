@@ -59,6 +59,17 @@
 .ot-build .build-rows dt { font-weight: 650; font-size: .89rem; color: var(--manual-copper); }
 .ot-build .build-rows dd { padding: 0; }
 .ot-build .seat-links { border-top: 1px solid var(--manual-line); }
+.ot-build.source-context { margin-block: .6rem; padding: .7rem .9rem .15rem; background: var(--manual-tint); border-left: 3px solid var(--manual-copper); }
+.ot-build.source-context[hidden], training-navigation:has(.source-context:not([hidden])) ~ .manual-decisions { display: none; }
+.ot-build .route-stop { margin-block: .65rem; padding-inline-start: .75rem; border-inline-start: 3px solid var(--manual-copper); }
+.ot-build .learn-steps { list-style: none; padding: 0; margin: .45rem 0 .95rem; }
+.ot-build .learn-steps li { padding-block: .6rem; border-block-start: 1px dashed var(--manual-line); }
+.ot-build .learn-steps li:last-child { border-block-end: 1px dashed var(--manual-line); }
+.ot-build .learn-steps li > div { display: flex; gap: .1rem .6rem; align-items: baseline; flex-wrap: wrap; font-weight: 650; }
+.ot-build .learn-steps small { font-size: .81rem; color: var(--manual-muted); }
+.ot-build .jp-total { font-size: .84rem; min-width: 7.8rem; font-variant-numeric: tabular-nums; }
+.ot-build .fold-body > strong { display: block; padding-top: .45rem; color: var(--sl-color-white); }
+.sl-markdown-content:has(training-navigation[data-has-source]) .training-route :is([id], summary) { scroll-margin-top: 5rem; }
 stage-guide .ot-build :is(.seat-body, .fold-body)[id] { scroll-margin-block-start: 3.65rem; }
 html:has(.handbook-heading) .sl-markdown-content .ot-build table {
   display: table; table-layout: fixed; border-collapse: collapse; width: 100%; overflow: visible; font-size: .86rem;

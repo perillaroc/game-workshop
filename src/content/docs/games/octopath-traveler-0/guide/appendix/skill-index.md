@@ -21,7 +21,7 @@ sidebar:
 
 ## 6.3.1　自有战技（213 项，按名称查持有人）
 
-| 技能 | 自带的职业或同伴 | 从谁制作与其他来源 |
+| 技能 | 自带的职业或同伴 | 制作者与其他来源 |
 |---|---|---|
 | BP传递 | [商人](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-4)、[斯蒂娅](/games/octopath-traveler-0/guide/characters/c02/#section-5-1-3)、[特蕾莎](/games/octopath-traveler-0/guide/characters/c20/#section-5-19-3) | 主角商人、斯蒂娅可制，特蕾莎自有、不可制。 [查BP传递](/games/octopath-traveler-0/guide/appendix/masteries/#section-bp%E4%BC%A0%E9%80%92) |
 | SP传递 | [斯蒂娅](/games/octopath-traveler-0/guide/characters/c02/#section-5-1-3)、[梅西](/games/octopath-traveler-0/guide/characters/c06/#section-5-5-3) | 列出的持有人均可制。 [查SP传递](/games/octopath-traveler-0/guide/appendix/masteries/#section-sp%E4%BC%A0%E9%80%92) |
@@ -241,7 +241,7 @@ sidebar:
 
 ## 6.3.2　自有支援（94 项，按名称查持有人）
 
-| 技能 | 自带的职业或同伴 | 从谁制作与其他来源 |
+| 技能 | 自带的职业或同伴 | 制作者与其他来源 |
 |---|---|---|
 | BP交易 | [商人](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3-5) | 主角商人可制。 [查BP交易](/games/octopath-traveler-0/guide/appendix/masteries/#section-bp%E4%BA%A4%E6%98%93) |
 | BP强化 | [舞娘](/games/octopath-traveler-0/guide/protagonist/dancer/#section-4-9-5) | 主角舞娘可制。 |

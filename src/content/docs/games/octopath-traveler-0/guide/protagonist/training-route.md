@@ -19,9 +19,9 @@ sidebar:
 
 ## 4.1.1　开局选职与第一次换职
 
-**先看队里能接哪一个动作**。 三四人开荒，剑士用剑枪、舞娘帮助弗恩打物理首领、学者补区域属性，三种起步都能继续推进。缺独立整排治疗就优先看神官；想让主角帮队友供 BP、兼顾探索，再看商人。[按剧情看实际四列](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E)
+**转职前的职责交接**。 三四人开荒，剑士用剑枪、舞娘帮助弗恩打物理首领、学者补区域属性，三种起步都能继续推进。缺独立整排治疗就优先看神官；想让主角帮队友供 BP、兼顾探索，再看商人。[按剧情看实际四列](/games/octopath-traveler-0/guide/teams/#section-%E7%AC%AC%E4%B8%80%E7%AF%87-%E6%8C%89%E8%BF%9B%E5%BA%A6%E9%85%8D%E9%98%9F-%E4%BB%8E%E5%BA%8F%E7%AB%A0%E5%9B%9B%E5%88%97%E5%88%B0%E9%80%9A%E5%85%B3%E5%90%8E)
 
-| 当前职业 | 武器与这次上场的理由 | 什么时候有条件转走 |
+| 当前职业 | 武器与这次上场的理由 | 转职条件 |
 |---|---|---|
 | [4.2　剑士](/games/octopath-traveler-0/guide/protagonist/warrior/#section-4-2) | 剑、枪；剑系主攻、降物防 | 凯路扎斯补剑、商人仍持枪。若维阿特鲁已加入，可把强剑给他；仍依赖天地斩的首领留在剑士。 |
 | [4.3　商人](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3) | 枪、弓；探索赚 JP、送 BP 或弓削盾 | 弗恩接弓削盾，斯蒂娅接送 BP；若短期还要靠幸运之箭养其他职业，先留商人。 |
@@ -44,7 +44,7 @@ sidebar:
 
 ## 4.1.2　跨职业学习与精粹继承
 
-**（1）该为哪项能力学满**　只想换职业时，在当前职多学三项就能停手。确实要把某招留给新职业或队友，才继续学全并核对技能板的制作标记。当前职业的自有支援随职业改变，跨职带走要有实际持有的精粹、对应额外槽，以及招式需要的武器。[费用与训练所前置](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2)
+**（1）优先学满的职业**　只想换职业时，在当前职多学三项就能停手。确实要把某招留给新职业或队友，才继续学全并核对技能板的制作标记。当前职业的自有支援随职业改变，跨职带走要有实际持有的精粹、对应额外槽，以及招式需要的武器。[费用与训练所前置](/games/octopath-traveler-0/guide/basics/skills-and-training/#section-2-4-2)
 
 **（2）三种常见选择**　探索想保留商人自己的幸运之箭，就继续让商人持弓。主角要转盗贼打短剑，可先让斯蒂娅接 BP 供给。敌人需要频繁整排急救，先确定皮乌斯能独立行动，再从神官转出。[商人](/games/octopath-traveler-0/guide/protagonist/merchant/#section-4-3) · [盗贼](/games/octopath-traveler-0/guide/protagonist/thief/#section-4-4) · [神官](/games/octopath-traveler-0/guide/protagonist/cleric/#section-4-7)
 
@@ -59,7 +59,7 @@ sidebar:
 
 ## 4.1.3　换职后的装备与站位
 
-**（1）换掉谁的武器**
+**（1）武器分配**
 
 前期先为正在使用的主职业升级关键武器：剑士可考虑克拉古斯比亚士兵持有的[巨剑](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%B7%A8%E5%89%91)，商人可从利布尔泰德的弓类装备起步，学者需要属攻方向的书或杖。不要因为以后可能转八职业，就提前买齐八类昂贵武器。[前期武器来源](https://monogamer.net/games/ot0-best-weapons/)
 

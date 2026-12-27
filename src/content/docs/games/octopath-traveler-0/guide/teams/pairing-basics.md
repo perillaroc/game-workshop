@@ -1,5 +1,5 @@
 ---
-title: "1.0　第一次排四列：怎么看搭档、装备和精粹"
+title: "1.0　初排四列的搭档、装备与精粹"
 description: "按当前进度核对可用队员、前后排站位、装备与精粹，以及开战后的调整顺序。"
 gameId: octopath-traveler-0
 draft: false
@@ -19,7 +19,7 @@ sidebar:
 <a id="section-p00-02"></a>
 <a id="section_P00_02"></a>
 
-**搭档能怎样配合。** 法师与短剑手同列，可以按弱点轮换。增益者与主攻同列，可以分两个回合准备、爆发。后排也有少数一直生效的支援，例如斯蒂娅已学黄金绿叶时保护同列前卫。主动治疗、传 BP 都需要轮到该列出手。[自有支援](/games/octopath-traveler-0/guide/characters/c02/#section-5-1-4)
+**搭档配合。** 法师与短剑手同列，可以按弱点轮换。增益者与主攻同列，可以分两个回合准备、爆发。后排也有少数一直生效的支援，例如斯蒂娅已学黄金绿叶时保护同列前卫。主动治疗、传 BP 都需要轮到该列出手。[自有支援](/games/octopath-traveler-0/guide/characters/c02/#section-5-1-4)
 
 <a id="section-p00-03"></a>
 <a id="section_P00_03"></a>

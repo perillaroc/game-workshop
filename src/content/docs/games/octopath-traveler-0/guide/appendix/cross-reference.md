@@ -91,7 +91,7 @@ sidebar:
 
 ## 6.4.3　从整队找到缺人替代
 
-| 正在缺谁或缺什么 | 当下怎么补 |
+| 当前缺口 | 补位办法 |
 |---|---|
 | 没钥匙，要七人过渡 | 皮乌斯已到就进[无钥匙七人队](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2)。若第七人是特蕾莎，该节给了第四列由梅西与斯蒂娅救援的变阵。只有六人则看[六人清杂](/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-1)。 |
 | 西尔莎、戴莉蒂娅只招到一位 | [名望先行](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-3)用西尔莎维持恢复，[权力先行](/games/octopath-traveler-0/guide/teams/opening-stories/#section-1-3-2)用戴莉蒂娅弓击后退，交还前排给弗恩。 |

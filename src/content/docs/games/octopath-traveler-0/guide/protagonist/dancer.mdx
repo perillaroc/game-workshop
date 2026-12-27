@@ -2,21 +2,44 @@
 title: "4.9　主角舞娘"
 description: "查阅职业起手、各阶段技能装备、战斗用法与可跨职业保留的投入。"
 gameId: octopath-traveler-0
+handbook:
+  title: "主角舞娘"
+  section: 主角职业
+  anchor: job-dancer
+  descriptionInBody: true
 draft: false
 sidebar:
   order: 90
 ---
 
+import TrainingNavigation from '../../../../../../components/octopath/TrainingNavigation.astro';
+
+import TrainingRoute from '../../../../../../components/octopath/TrainingRoute.astro';
+
+import CharacterParties from '../../../../../../components/octopath/CharacterParties.astro';
+
 <a id="section-4-9"></a>
 <a id="chapter_J08"></a>
 
+
+<TrainingNavigation memberId="dancer" skills="#section-4-9-4" />
+
+<TrainingRoute memberId="dancer" />
+
+<CharacterParties memberId="dancer">
+
+选择阵容查看本职在各列的行动和资源分配。
+
+</CharacterParties>
 
 <a id="section-4-9-1"></a>
 <a id="section_J08_01"></a>
 <a id="section_J08_02"></a>
 <a id="section_J08_11"></a>
 
-## 4.9.1　入职先做什么
+<a id="491入职先做什么"></a>
+
+## 4.9.1　入职起步与转职准备
 
 **适合现在用**。 提高主攻输出、调速或降压。可用武器为扇、短剑。
 
@@ -26,7 +49,7 @@ sidebar:
 
 **转职前**。 普里姆萝洁或后期利夏尔能接攻击增益。只有弗恩承担物理主攻时，确保接手人比他更早行动。 [换职与继承](/games/octopath-traveler-0/guide/protagonist/training-route/#section-4-1-1) · [技能图表](https://www.gamersky.com/handbook/202512/2055058_9.shtml)
 
-**在队里怎样用**　主角以舞娘出战，起步看[先强化弗恩再打物理](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2)。到[雷梅挑战](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-6)改为守住反击回合、让留后队员用当前武器追击。
+**队伍用法**　主角以舞娘出战，起步看[先强化弗恩再打物理](/games/octopath-traveler-0/guide/teams/prologue/#section-1-1-2)。到[雷梅挑战](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-6)改为守住反击回合、让留后队员用当前武器追击。
 
 增益给本轮真正要出手的人。舞娘比主攻慢时，提前一轮施舞，强化仍有效的空档用扇或短剑补盾。
 
@@ -43,7 +66,7 @@ sidebar:
 
 不应为了“舞娘要把舞跳全”平均使用所有强化。决定技能价值的是敌人压力和队伍实际出手。进攻窗口前优先准备进攻强化，危险窗口前优先生存，不要在敌人即将恢复行动时只顾补伤害。
 
-**（2）额外槽怎么用**
+**（2）额外槽分配**
 
 **主推：强化与资源辅助**。自有核心为对应主攻的攻击舞、防护舞与三连旋。额外主动一[BP传递之精粹](/games/octopath-traveler-0/guide/appendix/masteries/#section-bp%E4%BC%A0%E9%80%92)，为其他列主攻补给；主动二[恢复魔法之精粹](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%81%A2%E5%A4%8D%E9%AD%94%E6%B3%95)，补应急整排治疗；主动三[稍作休息之精粹](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%A8%8D%E4%BD%9C%E4%BC%91%E6%81%AF)，安全时补自身资源。额外支援一[消耗SP下降之精粹](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%B6%88%E8%80%97sp%E4%B8%8B%E9%99%8D)，降低持续辅助消耗；支援二[战斗后恢复之精粹](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E6%88%98%E6%96%97%E5%90%8E%E6%81%A2%E5%A4%8D)，支持探索。
 

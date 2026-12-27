@@ -126,7 +126,7 @@ sidebar:
 
 海德内与猎人主角有玩家配对记录。其余变阵按技能条件推演。临时拆列还可在各队的轮换说明中查找。
 
-| 前排／后排 | 去哪里看 | 什么时候用 |
+| 前排／后排 | 对应阵容 | 适用时机 |
 |---|---|---|
 | 梅西／皮乌斯 | [1.5.1 ④ 轮换](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-1) | 梅西借群疗续强化，皮乌斯退后支援 |
 | 海德内／猎人主角 | [1.5.5.2 三职业摆法](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-5-2) | 保留猎人职业，想让海德内吃戒指增益 |

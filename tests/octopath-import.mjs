@@ -99,7 +99,7 @@ export async function verifyImport(project, copy, manuscript) {
   const table = source.match(/^#### 5\.5\.3[^\n]*\n([\s\S]*?)(?=^#### )/m)[1];
   const reformatted = source.replace(/(^#### 5\.1\.3[^\n]*\n)[\s\S]*?(?=^#### )/m, (_, heading) => heading + table);
   assert.equal(compile(reformatted).companions[0].format, 'table', '导入器应识别原稿里实际使用的战技格式');
-  const broken = path.join(directory, 'protagonist/warrior.md');
+  const broken = path.join(directory, 'protagonist/warrior.mdx');
   const page = await readFile(broken, 'utf8');
   try {
     await writeFile(broken, page.replace('id="section-4-2"', 'id="missing-4-2"'));

@@ -3,6 +3,33 @@ import { slug } from 'github-slugger';
 
 const components = '../../../../../../components/octopath/';
 
+// Keep manuscript section numbers and bookmarks stable when shortening an online label.
+const labels = new Map([
+  ['序章后只有两三人，第四列先让谁上场', '序章后补齐四列的入队顺序'],
+  ['初始三城跑完，先补整排治疗还是 BP', '初始三城后的整排治疗与 BP 补给'],
+  ['临时剑手离队时换谁', '临时剑手离队后的接替人选'],
+  ['授予一切之人第 1～4 章，谁加入就换哪一列', '授予一切之人第 1～4 章的入队与换列'],
+  ['通关后怎样补另一结局，怎样打祖龙', '通关后的另一结局与祖龙打法'],
+  ['入队先做什么', '入队起步与上场条件'],
+  ['同列怎样轮换', '同列轮换'],
+  ['已招到谁', '已招募成员'],
+  ['哪一列行动', '行动列'],
+  ['如何安排', '行动安排'],
+  ['一把强弓给谁', '首把强弓的分配'],
+  ['第三列随剧情换谁', '第三列的剧情换人'],
+  ['追击什么时候生效', '追击生效条件'],
+  ['祖龙选哪队', '祖龙队伍选择'],
+  ['首破怎么赶上', '首次破防的准备'],
+  ['唯一装备怎么分', '唯一装备分配'],
+]);
+function readerLabels(text) {
+  return text.split('\n').map(line => {
+    if (line.startsWith('<a id=')) return line;
+    for (const [from, to] of labels) line = line.replaceAll(from, to);
+    return line;
+  }).join('\n');
+}
+
 function frontmatter(title, subtitle, description, section, number, order, { label, hideToc, descriptionInBody } = {}) {
   return [
     '---', '# 本文由攻略原稿生成。编辑方式见仓库 README。', 'title: ' + JSON.stringify(number + '　' + title),
@@ -20,6 +47,7 @@ const legacyTraining = {
 };
 function heading({ level, number, title, aliases = [] }, older = []) {
   const ids = [sectionId(number), ...older, ...aliases];
+  if (readerLabels(title) !== title) ids.push(slug(number + '　' + title));
   return bookmarks(ids).join('\n') + '\n\n' + '#'.repeat(level - 2) + ' ' + number + '　' + title;
 }
 
@@ -118,7 +146,7 @@ function companionPage(data, actor, order) {
   const page = actor.href.split('#')[0];
   const oldId = actor.identity.toUpperCase();
   const root = data.sections[actor.number];
-  const shortcuts = '<TrainingNavigation skills="#' + sectionId(actor.training.battleSkills) + '" />';
+  const shortcuts = '<TrainingNavigation memberId="' + actor.identity + '" skills="#' + sectionId(actor.training.battleSkills) + '" />';
   const decision = (label, value) => ['<div>', '<dt>' + label + '</dt>', '<dd>', value, '</dd>', '</div>'].join('\n\n');
   const summary = ['<dl class="manual-decisions not-content">', decision('上场时机', actor.when), decision('第一笔 JP', actor.firstJP), '</dl>'].join('\n\n');
   const body = Object.entries(actor.training).map(([key, number]) => {
@@ -138,14 +166,15 @@ function companionPage(data, actor, order) {
   const description = actor.when.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   return [frontmatter(actor.name, actor.name, description, '同伴培养手册', actor.number, order, { label: actor.name, descriptionInBody: true }),
     "import CharacterParties from '" + components + "CharacterParties.astro';",
+    "import TrainingRoute from '" + components + "TrainingRoute.astro';",
     "import TrainingNavigation from '" + components + "TrainingNavigation.astro';", ...bookmarks(['chapter_' + oldId, ...(root.aliases ?? [])]),
-    shortcuts, summary, localText(root, page), ...body].filter(Boolean).join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
+    shortcuts, summary, '<TrainingRoute memberId="' + actor.identity + '" />', localText(root, page), ...body].filter(Boolean).join('\n\n').replace(/ {2,}\n/g, '<br />\n') + '\n';
 }
 
 export function handbookPages(data) {
   const pages = new Map();
   const byHref = new Map(Object.values(data.sections).map(part => [part.href, part]));
-  data.stages.forEach((stage, i) => pages.set(stage.href, stagePage(data, stage, (i + 2) * 10, byHref)));
-  data.companions.forEach((actor, i) => pages.set(actor.href.split('#')[0], companionPage(data, actor, (i + 2) * 10)));
+  data.stages.forEach((stage, i) => pages.set(stage.href, readerLabels(stagePage(data, stage, (i + 2) * 10, byHref))));
+  data.companions.forEach((actor, i) => pages.set(actor.href.split('#')[0], readerLabels(companionPage(data, actor, (i + 2) * 10))));
   return pages;
 }

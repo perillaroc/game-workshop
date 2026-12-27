@@ -62,7 +62,9 @@ sidebar:
 <a id="section-2-5-5"></a>
 <a id="section_M04_05"></a>
 
-## 2.5.5　用一场战斗检查培养是否奏效
+<a id="255用一场战斗检查培养是否奏效"></a>
+
+## 2.5.5　一场战斗中的培养效果检查
 
 换装或调整精粹后，找一场风险可控、敌人弱点已知的战斗检查：削盾是否按预期完成，关键增益是否先于输出，连续两轮行动后是否还有足够SP，换到后排的成员能否在需要时接班。只看第一回合的最高数字，很容易错过第二轮无法继续的缺陷。
 
@@ -70,4 +72,4 @@ sidebar:
 
 出发前最终检查：四组搭档是否冲突，弱点与回复是否齐全，自身被动是否启用，精粹份数与武器资格是否满足，方案中的技能是否已真正学会。进入首领战后再看行动顺序、剩余护盾、生命值、SP和增幅点，决定本回合如何花资源以及下一轮由谁接手。
 
-**这场战决定换哪件**　削弱总是落在主攻之后，就给削弱者试[高速头盔](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E9%AB%98%E9%80%9F%E5%A4%B4%E7%9B%94)或[元素轻甲](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%85%83%E7%B4%A0%E8%BD%BB%E7%94%B2)，下一场看行动条。皮乌斯撑得住横扫却放不出下一次群疗，再给他[银发饰](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E9%93%B6%E5%8F%91%E9%A5%B0)。要是先被打倒，优先换生命或属防装备。[按症状查第一件装备](/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-1)
+**按战况换装**　削弱总是落在主攻之后，就给削弱者试[高速头盔](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E9%AB%98%E9%80%9F%E5%A4%B4%E7%9B%94)或[元素轻甲](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E5%85%83%E7%B4%A0%E8%BD%BB%E7%94%B2)，下一场看行动条。皮乌斯撑得住横扫却放不出下一次群疗，再给他[银发饰](/games/octopath-traveler-0/guide/appendix/equipment/#section-%E9%93%B6%E5%8F%91%E9%A5%B0)。要是先被打倒，优先换生命或属防装备。[按症状查第一件装备](/games/octopath-traveler-0/guide/appendix/equipment/#section-6-2-1)

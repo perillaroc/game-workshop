@@ -17,7 +17,9 @@ sidebar:
 
 <a id="section-6-2-1"></a>
 
-## 6.2.1　刚入队先换哪一件
+<a id="621刚入队先换哪一件"></a>
+
+## 6.2.1　入队换装优先级
 
 - 先被击倒，优先 [气势额带](#section-%E6%B0%94%E5%8A%BF%E9%A2%9D%E5%B8%A6)。主要怕法术，先穿 [毛皮长袍](#section-%E6%AF%9B%E7%9A%AE%E9%95%BF%E8%A2%8D)，再考虑 [元素长袍](#section-%E5%85%83%E7%B4%A0%E9%95%BF%E8%A2%8D)。
 - 放不完两轮技能，早期选 [银发饰](#section-%E9%93%B6%E5%8F%91%E9%A5%B0) 或 [精神别扣](#section-%E7%B2%BE%E7%A5%9E%E5%88%AB%E6%89%A3)；法师手里的武器属攻太低，则从 [奥鲁斯特拉的历史](#section-%E5%A5%A5%E9%B2%81%E6%96%AF%E7%89%B9%E6%8B%89%E7%9A%84%E5%8E%86%E5%8F%B2) 起步。
@@ -530,7 +532,7 @@ sidebar:
 
 雷梅负责破防爆发时先拿 [历战之剑](#section-%E5%8E%86%E6%88%98%E4%B9%8B%E5%89%91)，利夏尔用 [月之刃](#section-%E6%9C%88%E4%B9%8B%E5%88%83) 即可施放强化。赛拉斯负责主法术时先拿 [历战之书](#section-%E5%8E%86%E6%88%98%E4%B9%8B%E4%B9%A6)，帮忙削盾或减防的第二法师先用已有书。能否再取得同名道具见各条来源，当场能装备几份仍取决于库存。[后期队的四列分配](/games/octopath-traveler-0/guide/teams/finale/#section-1-7-1-3)
 
-**同一件速度装备怎样换人**　可用[高速头盔](#section-%E9%AB%98%E9%80%9F%E5%A4%B4%E7%9B%94)或[元素轻甲](#section-%E5%85%83%E7%B4%A0%E8%BD%BB%E7%94%B2)调整行动条。[后期主线推进](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4)要利夏尔第一个使用技能时，先给他试穿。转去[打祖龙](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4)时，先确保西尔莎快过猎人，再看利夏尔还缺多少速度。穿上后若已经先动，另一位沿用旧装。武器仍按本场主攻分配，升级预算可查[八类武器的过渡节点](#section-6-2-2)。
+**速度装备交接**　可用[高速头盔](#section-%E9%AB%98%E9%80%9F%E5%A4%B4%E7%9B%94)或[元素轻甲](#section-%E5%85%83%E7%B4%A0%E8%BD%BB%E7%94%B2)调整行动条。[后期主线推进](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/#section-1-6-4)要利夏尔第一个使用技能时，先给他试穿。转去[打祖龙](/games/octopath-traveler-0/guide/teams/postgame/#section-1-8-4)时，先确保西尔莎快过猎人，再看利夏尔还缺多少速度。穿上后若已经先动，另一位沿用旧装。武器仍按本场主攻分配，升级预算可查[八类武器的过渡节点](#section-6-2-2)。
 
 <a id="section-6-2-13"></a>
 

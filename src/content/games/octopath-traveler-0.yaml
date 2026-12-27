@@ -11,7 +11,7 @@ guideGroups:
     label: 第二篇　战斗与培养规则
     order: 30
   - id: rankings
-    label: 第三篇　现阶段能招谁、缺岗换谁
+    label: 第三篇　分阶段招募与替补人选
     order: 40
   - id: protagonist
     label: 第四篇　主角开局与转职

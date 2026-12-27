@@ -1,11 +1,33 @@
 ---
-interface Props { skills: string }
+import { builds, columnLabels } from '../../lib/octopath-formation';
+interface Props { skills: string; memberId: string }
+const { memberId } = Astro.props;
+const rows = [...builds.teams.values()].flatMap(t => {
+  const seat = t.members.find(m => m.identity === memberId);
+  return seat ? [{ f: t.formation, seat }] : [];
+});
 ---
 <training-navigation>
   <nav class="training-shortcuts not-content" aria-label="培养速查" data-pagefind-ignore>
     <a href={Astro.props.skills}>战斗技能</a>
     <a href="#party-index-title" data-return>阵容与搭档</a>
   </nav>
+  <div class="source-context ot-build not-content" hidden data-pagefind-ignore></div>
+  {rows.map(({ f, seat }) => <template data-from={f.id}>
+    <div class="seat-source">
+      <strong>{f.number} · {columnLabels[seat.column - 1]}{seat.rank}</strong>
+      <span>{seat.partner ? '同列' + seat.partner.name : '后排空位'}</span>
+    </div>
+    <dl class="build-rows">
+      <div><dt>本队职责</dt><dd>{seat.role}。{seat.swap}</dd></div>
+      <div><dt>下一笔 JP</dt><dd>{seat.jp}</dd></div>
+      <div><dt>优先换装</dt><dd>{seat.gear}</dd></div>
+    </dl>
+    <nav class="seat-links" aria-label="本队速查">
+      <a href={seat.href}>回到 {f.number} {columnLabels[seat.column - 1]}</a>
+      <a href={f.href.split('#')[0] + '#action-' + f.id}>实战要点</a>
+    </nav>
+  </template>)}
 </training-navigation>
 
 <script>
@@ -26,6 +48,18 @@ interface Props { skills: string }
         link.href = destination.href;
         link.textContent = '返回' + destination.textContent.trim();
         this.dataset.hasSource = '';
+        const group = source.closest('details');
+        if (group) {
+          for (const stage of document.querySelectorAll<HTMLDetailsElement>('.party-stage')) stage.open = stage === group;
+          source.setAttribute('aria-current', 'location');
+        }
+        const record = [...this.querySelectorAll<HTMLTemplateElement>('template[data-from]')]
+          .find(template => template.dataset.from === origins[0]);
+        if (record) {
+          const context = this.querySelector<HTMLElement>('.source-context')!;
+          context.replaceChildren(record.content.cloneNode(true));
+          context.hidden = false;
+        }
       }
       watchHandbookFragment(this.events.signal);
     }
