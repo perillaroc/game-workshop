@@ -61,7 +61,11 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   background: #10372d; border: 1px solid #173b30; border-radius: 5px; color: #fcf3da;
 }
 .hero-print { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 67%; height: 100%; object-fit: cover; object-position: 69% center; }
-.home-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #10372d 0%, #10372d 33%, rgb(16 55 45 / 94%) 39%, rgb(16 55 45 / 21%) 57%, transparent 69%); }
+.home-hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  /* Keep the copy shaded on tablets and let the sunset show on wider screens. */
+  background: linear-gradient(90deg, #10372d 33%, rgb(16 55 45 / 94%) max(38%, 18.5rem), rgb(16 55 45 / 14%) max(53%, 26rem), transparent max(65%, 32rem));
+}
 .hero-copy { padding: clamp(36px, 4vw, 70px); position: relative; }
 .home-hero h1 { font-size: clamp(46px, 4.65vw, 76px); line-height: 1.16; letter-spacing: .01em; color: #fff7e0; }
 .home-hero h1 em { font-style: normal; color: #f7dfad; }
@@ -174,7 +178,6 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .brand-cn { font-size: 14px; }
   .site-nav { gap: 13px; }
   .hero-print { width: 72%; }
-  .home-hero::before { background: linear-gradient(90deg, #10372d 0%, #10372d 30%, rgb(16 55 45 / 88%) 43%, rgb(16 55 45 / 20%) 72%, transparent 100%); }
   .hero-copy { padding: 30px; }
   .game-banner { grid-template-columns: 1.2fr 1fr; }
   .game-banner h1 { font-size: clamp(32px, 5.5vw, 38px); }
@@ -191,8 +194,9 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 @media (max-width: 575px) {
   .main-content { padding-top: 18px; }
   .home-hero { display: flex; align-items: flex-end; min-height: 447px; }
-  .hero-print { inset: 0 0 auto; width: 100%; height: 54%; object-position: 70% 49%; }
-  .home-hero::before { background: linear-gradient(0deg, #10372d 0 39%, rgb(16 55 45 / 98%) 48%, rgb(16 55 45 / 12%) 72%, transparent 85%); }
+  /* Keep both the sun and the lighthouse in frame on narrow phones. */
+  .hero-print { inset: 0 0 auto; width: 100%; height: min(54%, 74vw); object-position: 60% 49%; }
+  .home-hero::before { background: linear-gradient(180deg, transparent 15%, rgb(16 55 45 / 12%) 28%, #10372d min(52%, 74vw)); }
   .hero-copy { width: 100%; padding: 25px; }
   .home-hero h1 { font-size: clamp(35px, 10.5vw, 49px); }
   .home-hero p { font-size: 14px; margin: 12px 0 17px; }
@@ -205,10 +209,11 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 @media (max-width: 390px) {
   .header-tools .trigger { width: 2.75rem; min-height: 2.75rem; }
   .header-tools .trigger span { display: none; }
+  .hero-copy { padding-inline: 18px; }
 }
 @media (max-width: 365px) {
   .hero-break { display: none; }
-  .hero-copy { padding-inline: 18px; }
+  .home-hero p { text-wrap: balance; }
 }
 @media (max-width: 350px) {
   .masthead-inner .workshop-brand { gap: 6px; }
