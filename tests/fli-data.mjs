@@ -70,9 +70,12 @@ for (const [code, t] of all) {
           [101, 109].some((i) => db[i].rows.some((r) => r[1] === arg && (!q || r[0] === q))),
           note
         );
-      else if (kind === 'calc')
+      else if (kind === 'calc') {
         assert(['age', 'tablet', 'forge', 'fuel', 'settle', 'shop', 'luck', 'supply', 'craft'].includes(arg), note);
-      else assert.fail(note);
+        const [table, index] = q.split('.').map(Number);
+        assert.equal(db[table].origin, code, note);
+        assert.equal(index, j, note);
+      } else assert.fail(note);
     }
   });
   assert.deepEqual(totals, catalog.counts[code]);

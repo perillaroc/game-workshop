@@ -53,6 +53,7 @@ function relation([kind, id, value, mode, label], from) {
   if (kind === 'pack') return link(toTool('craft', { pack: id }), '整单备料 · ' + id);
   if (kind === 'recipe') return link(toTool('craft', { recipe: id }), value || '试算用料 · ' + id);
   if (kind === 'map') return link(toTool('atlas', { area: id, pick: value, from }), mode || '查看地图');
+  if (kind === 'calc') return link(toTool('expedition', { tool: id, entry: value, from }), '带入远征试算');
   if (kind === 'points') return link(toTool('skills', { job: id }), '试算配点');
   if (kind === 'read') return link(chapter(id), value);
   if (kind === 'figure') return link(chapter('fig-' + id), '在正文查看这张图纸');

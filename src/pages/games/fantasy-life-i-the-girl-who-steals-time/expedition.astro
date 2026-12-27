@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="远征试算" part="13 — 14　通关后" summary="九项试算各自保留本页的输入。可切换工具核对结果，离开前请另存清单。">
+  <section id="fli-expedition"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('13.04')}>阅读 13.04 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { expedition } from '../../../lib/fli/expedition.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-expedition'), expedition);
+</script>

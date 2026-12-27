@@ -8,6 +8,7 @@ export const tools = [
   ['craft', '工坊备料', '六职配方与库存'],
   ['atlas', '地图与图册', '按区域查图标、楼层与路线'],
   ['collection', '单人收集', '4,237 条物号与二十组口径'],
+  ['expedition', '远征试算', '祭坛、装备、梦境与试炼'],
   ['library', '随篇附表', '完整记录与出处'],
 ];
 
@@ -39,6 +40,20 @@ export function starters(key) {
     related.push([toTool('atlas', { area }), '地图与图册']);
   }
   if (['12', '15'].includes(part)) related.push([toTool('library', { t: 'F01', scope: 'solo' }), '单人收集']);
+  if (['13', '14'].includes(part)) {
+    const tool =
+      {
+        13.04: 'age',
+        13.07: 'tablet',
+        13.09: 'forge',
+        14.05: 'fuel',
+        14.07: 'settle',
+        14.08: 'luck',
+        14.09: 'supply',
+        14.11: 'craft',
+      }[key] || (part === '13' ? 'age' : 'settle');
+    related.push([toTool('expedition', { tool }), '远征试算']);
+  }
   return related.map(([href, title]) => [
     href + (href.includes('?') ? '&' : '?') + 'from=S' + key.replace('.', ''),
     title,

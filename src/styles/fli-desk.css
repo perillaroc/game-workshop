@@ -333,6 +333,7 @@
   color: var(--muted);
 }
 .folio-grid {
+  position: relative;
   margin-block: 1.15rem;
   max-height: min(65rem, 72dvh);
   overflow: auto;
@@ -615,5 +616,51 @@
   }
   .atlas-list button small {
     grid-column: 2;
+  }
+}
+
+.expedition-sheet .sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.expedition-sheet .folio-grid input[type='number'] {
+  width: 5.5rem;
+}
+.exp-search .folio-tools {
+  grid-template-columns: minmax(10rem, 1fr) minmax(12rem, 2fr) auto;
+}
+.exp-result h3,
+.exp-lines h3 {
+  margin-top: 1.4rem;
+}
+.expedition-sheet small {
+  display: block;
+  color: var(--muted);
+}
+.exp-result p,
+.exp-lines p {
+  margin-block: 0.85rem;
+}
+.exp-warning {
+  border-left: 0.25rem solid var(--rust);
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+}
+@container (width < 40rem) {
+  .exp-search .folio-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .expedition-sheet .folio-grid input[type='number'] {
+    width: 4.4rem;
+  }
+}
+
+@container (width > 48rem) {
+  .exp-controls .folio-tools .exp-wide {
+    grid-column: span 2;
   }
 }
