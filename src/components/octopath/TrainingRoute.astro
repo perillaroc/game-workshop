@@ -4,6 +4,7 @@ import handbook from '../../data/octopath-handbook.json';
 import { capabilities } from '../../lib/octopath-builds';
 import { builds, columnLabels } from '../../lib/octopath-formation';
 import GearText from './GearText.astro';
+import BuildShare from './BuildShare.astro';
 import '../../styles/octopath-builds.css';
 
 interface Props { memberId: string }
@@ -34,10 +35,17 @@ const windows = (route?.windows ?? []).map(w => {
 ---
 {route && <section class="training-route ot-build not-content" aria-label={actor.name + ' 培养路线'} id={'route-' + id}>
   <div class="build-title"><strong>培养路线</strong><span>可用武器 · {weapons.join('、')}</span></div>
+  <nav class="route-sections" aria-label="培养分项" data-pagefind-ignore>
+    <a href={'#learn-' + id}>{route.storySkills ? '技能取舍' : '学习顺序'}</a>
+    <a href={'#gear-' + id}>换装</a>
+    <a href={'#mastery-' + id}>精粹</a>
+    {route.transfer && <a href={'#transfer-' + id}>转职</a>}
+    <a href={'#windows-' + id}>{actor.openingPositions.length ? '配队' : '替补'}</a>
+  </nav>
   <p class="route-stop">{route.stop}</p>
   <details class="build-fold" open>
     <summary>{route.storySkills ? '同行期间的技能取舍' : '技能学习顺序与 JP'}</summary>
-    <div class="fold-body" id={'learn-' + id}>
+    <div class="fold-body" id={'learn-' + id} tabindex="-1">
       {route.storySkills && <p>{route.storySkills}</p>}
       <p>{route.storySkills ? '先在菜单确认' : '以已会'}{route.start.map((name, i) => <>{i > 0 && '、'}<a href={skillUrl(name)}>{name}</a></>)}
         {route.storySkills ? '是否已开放。其余招式按下面的用途选择。' : '起步。已学其他战技时跳过重复项，按技能板的下一笔实际费用计算。'}</p>
@@ -56,18 +64,22 @@ const windows = (route?.windows ?? []).map(w => {
         : route.storySkills ? '剧情同行先检查必杀是否开放、量表是否足够。' : '同伴学全自有战技且训练所达到二级后，另花 2,000 JP 学必杀。'}
         <a href={base + 'basics/skills-and-training/#section-2-4-2'}>JP 与设施条件</a> · <a href="https://monogamer.net/games/ot0-skills/">支援解锁进度</a>
       </p>
+      <BuildShare label="复制技能链接" />
     </div>
   </details>
   <details class="build-fold">
     <summary>阶段装备与逐格换装</summary>
-    <div class="fold-body" id={'gear-' + id}>
+    <div class="fold-body" id={'gear-' + id} tabindex="-1">
       <dl class="build-rows">{route.equipment.map(s => <div><dt>{s.name}</dt><dd><GearText text={s.why} /></dd></div>)}</dl>
-      <a class="up-link" href={base + 'appendix/equipment/#section-6-2'}>装备与获取条件 →</a>
+      <div class="seat-links">
+        <a href={base + 'appendix/equipment/#section-6-2'}>装备与获取条件 →</a>
+        <BuildShare label="复制换装链接" />
+      </div>
     </div>
   </details>
   <details class="build-fold">
     <summary>精粹借用、换槽与制作</summary>
-    <div class="fold-body" id={'mastery-' + id}>
+    <div class="fold-body" id={'mastery-' + id} tabindex="-1">
       {route.emptyKit ? <p>{route.emptyKit}</p> : <p class="build-hint">按各类槽内的推荐先后排列。开槽依次花 0、200、500、1,000、2,000 JP，开满三战技和两支援共 3,700 JP。先查已有空槽，缺成品时先用自有技能。</p>}
       {(['active', 'passive', 'give'] as const).filter(kind => route[kind].length).map(kind => <>
         <strong>{kind === 'active' ? '自己装 · 额外战技' : kind === 'passive' ? '自己装 · 额外支援' : '制给队友或留作转职'}</strong>
@@ -81,11 +93,12 @@ const windows = (route?.windows ?? []).map(w => {
         <p>{route.noMastery}</p>
         <a href={base + 'basics/skills-and-training/#section-2-4-2'}>精粹来源与开槽费用</a>
       </> : <p class="build-hint">建成训练所，制作者学全自有战技并确认可制作。学齐加首次制作共 2,730 ＋ 500 ＝ 3,230 JP。以后按同一制作者的制作次数计费，接收者开槽另算。<a href={base + 'basics/skills-and-training/#section-2-4-2'}>费用明细</a></p>}
+      <BuildShare label="复制精粹链接" />
     </div>
   </details>
   {route.transfer && <details class="build-fold">
     <summary>转职与武器交接</summary>
-    <div class="fold-body" id={'transfer-' + id}>
+    <div class="fold-body" id={'transfer-' + id} tabindex="-1">
       <p><GearText text={route.transfer} /></p>
       <a class="up-link" href={base + 'protagonist/training-route/#section-4-1-1'}>八职业转换条件 →</a>
       <nav class="seat-links" aria-label="转职后的培养路线" data-pagefind-ignore>
@@ -93,17 +106,21 @@ const windows = (route?.windows ?? []).map(w => {
           <a href={j.href.split('#')[0] + '#route-' + j.identity}>{j.name.replace(/^主角/, '')}</a>
         )}
       </nav>
+      <BuildShare label="复制转职链接" />
     </div>
   </details>}
   <details class="build-fold">
     <summary>{actor.openingPositions.length ? '队伍变化与实战取舍' : job ? '转职后的替补方案' : '替补与同行时机'}（含后续队员）</summary>
-    <div class="fold-body" id={'windows-' + id}>
+    <div class="fold-body" id={'windows-' + id} tabindex="-1">
       <dl class="build-rows">{windows.map(w => <div>
         <dt><a href={w.href}>{w.number}<br />{w.label}</a></dt>
         <dd>{w.text} {w.action && <a href={w.action}>{w.opening ? '实战要点' : '原队实战要点'}</a>}</dd>
       </div>)}</dl>
       {route.storySkills && <p><a href={refs.get('1.4.5')}>临时同行与离队交接（含剧透）</a></p>}
-      <a class="up-link" href="#party-index-title">全部阵容与搭档 →</a>
+      <div class="seat-links">
+        <a href="#party-index-title">全部阵容与搭档 →</a>
+        <BuildShare label="复制配队链接" />
+      </div>
     </div>
   </details>
 </section>}

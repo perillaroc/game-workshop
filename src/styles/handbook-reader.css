@@ -62,6 +62,7 @@ stage-guide [data-stage-panel] :is([id], .sl-heading-wrapper) { scroll-margin-bl
 .training-shortcuts { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 0 .8rem; }
 /* Keep the sticky controls out of Starlight's observed top-level reading blocks. */
 training-navigation { display: contents; }
+.sl-markdown-content:has(training-navigation) { container: training-page / inline-size; }
 training-navigation[data-has-source] .training-shortcuts {
   position: sticky; inset-block-start: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
   z-index: 2; background: var(--sl-color-bg);
@@ -73,6 +74,12 @@ training-navigation[data-has-source] [data-return]::before { content: '←'; mar
 .training-shortcuts a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .9rem; border: 1px solid var(--manual-line); border-radius: .3rem; background: var(--manual-surface); color: var(--sl-color-white); font-size: .92rem; font-weight: 650; text-decoration: none; }
 .training-shortcuts a:first-child { color: #fff9e9; background: var(--manual-forest); border-color: var(--manual-forest); }
 .training-shortcuts a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+@container training-page (max-width: 16rem) {
+  training-navigation[data-has-source] .training-shortcuts, .training-shortcuts {
+    position: static; display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem;
+  }
+  .training-shortcuts a { padding-inline: .4rem; }
+}
 .manual-decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; margin: 0; }
 .manual-decisions > div { margin: 0; padding: .85rem 1rem; background: var(--manual-surface); border: 1px solid var(--manual-line); border-top: 3px solid var(--manual-copper); border-radius: .25rem; }
 .manual-decisions dt { color: var(--manual-copper); font-size: .8rem; font-weight: 650; }

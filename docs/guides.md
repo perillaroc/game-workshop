@@ -109,3 +109,5 @@
 ### 更新《歧路旅人0》攻略手册
 
 在《歧路旅人0 角色培养与队伍攻略》原稿中保留章节编号。配队页的开战站位和同伴页的出场阵容来自同一份站位表，修改后运行 `pnpm handbook:import` 即可同步两处。
+
+逐人配置、技能学习、装备更换与精粹取舍另见[配队与培养维护](octopath-builds.md)。修改后运行 `pnpm test:octopath-builds`，构建后用 `pnpm test:octopath-reader` 核对人物、队伍与附录之间的往返。

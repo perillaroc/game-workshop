@@ -86,7 +86,7 @@ html:has(meta[data-pagefind-filter][content="13-sentinels-aegis-rim"]) .sl-markd
 
 @media (max-width: 48rem) {
   /* Keep party and equipment columns readable in the Octopath guide. */
-  html:has(meta[data-pagefind-filter][content="octopath-traveler-0"]) .sl-markdown-content table:has(thead th:nth-child(4)) {
+  html:has(meta[data-pagefind-filter][content="octopath-traveler-0"]) .sl-markdown-content table:has(thead th:nth-child(4)):not(.ot-build table) {
     th { min-width: 9em; white-space: nowrap; }
     td:first-child a { display: inline-block; padding-block: .5em; white-space: nowrap; }
   }

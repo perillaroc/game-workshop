@@ -64,12 +64,15 @@
 .ot-build.source-context { margin-block: .6rem; padding: .7rem .9rem .15rem; background: var(--manual-tint); border-left: 3px solid var(--manual-copper); }
 .ot-build.source-context[hidden], training-navigation:has(.source-context:not([hidden])) ~ .manual-decisions { display: none; }
 .ot-build .route-stop { margin-block: .65rem; padding-inline-start: .75rem; border-inline-start: 3px solid var(--manual-copper); }
+.ot-build .route-sections { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.1rem; border-block: 1px solid var(--manual-line); }
+.ot-build .route-sections a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .88rem; font-weight: 650; }
 .ot-build .learn-steps { list-style: none; padding: 0; margin: .45rem 0 .95rem; }
 .ot-build .learn-steps li { padding-block: .6rem; border-block-start: 1px dashed var(--manual-line); }
 .ot-build .learn-steps li:last-child { border-block-end: 1px dashed var(--manual-line); }
 .ot-build .learn-steps li > div { display: flex; gap: .1rem .6rem; align-items: baseline; flex-wrap: wrap; font-weight: 650; }
 .ot-build .learn-steps small { font-size: .81rem; color: var(--manual-muted); }
-.ot-build .jp-total { font-size: .84rem; min-width: 7.8rem; font-variant-numeric: tabular-nums; }
+.ot-build .jp-total { font-size: .84rem; min-width: min(100%, 7.8rem); font-variant-numeric: tabular-nums; }
+.training-route .fold-body[id] { scroll-margin-block-start: 3.5rem; }
 .ot-build .fold-body > strong { display: block; padding-top: .45rem; color: var(--sl-color-white); }
 .sl-markdown-content:has(training-navigation[data-has-source]) .training-route :is([id], summary) { scroll-margin-top: 5rem; }
 stage-guide .ot-build :is(.seat-body, .fold-body)[id] { scroll-margin-block-start: 3.65rem; }
@@ -110,4 +113,12 @@ html:has(.handbook-heading) .sl-markdown-content .ot-build table tbody th {
   .ot-build .seat-body, .ot-build .fold-body { padding-inline: .75rem; }
   .ot-build .build-links { gap: .28rem; }
   .ot-build .build-links a { font-size: .84rem; padding-inline: .25rem; }
+}
+@container (max-width: 16rem) {
+  .ot-build :is(.seat-body, .fold-body, .resources, summary) { padding-inline: .4rem; }
+  .ot-build .seat > summary { grid-template-columns: minmax(0, 1fr) .55rem; }
+  .ot-build .seat > summary::after { grid-column: 2; }
+  .ot-build .seat-role { grid-column: 1 / -1; }
+  .ot-build .build-links a { flex-basis: 100%; }
+  .ot-build .build-rows > div { grid-template-columns: minmax(0, 1fr); }
 }

@@ -17,5 +17,6 @@
 `src/lib/octopath-builds.ts` 在写入快照前和页面渲染时使用同一套校验。逐个检查成员与阵容、重复记录、缺项、精粹类别、槽数、学习路线与制作资格。修改双表栏目或精粹写法时同步修改解析器及失败用例，保留原章节锚点。
 
 1. 运行 `pnpm handbook:import` 与 `pnpm test:octopath-builds`。重复导入应无额外变化。
-2. 运行 `pnpm check`、`pnpm build` 后检查配队页、同伴、职业、技能与附录的双向链接。
+2. 运行 `pnpm check`、`pnpm build` 和 `pnpm test:octopath-reader`。检查站位、个人配置与全队清单是否对应，培养分项、分享地址、搜索与附录是否可往返。换标题时在 `src/lib/octopath-labels.mjs` 维护网站用语，保留原稿编号和历史链接。
 3. 对导入器、站位或书签的变动运行 `pnpm test:handbook`。本测试在临时目录中检查原稿、独立快照、换位和错误恢复。
+4. 运行 `pnpm test:publication`、`pnpm test:stages`、`pnpm test:companions`、`pnpm test:navigation` 和 `pnpm test:guide-search` 检查历史入口、不同屏宽和站内搜索。

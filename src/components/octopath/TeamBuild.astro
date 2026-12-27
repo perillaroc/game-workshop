@@ -4,6 +4,7 @@ import { capabilities, masteryName } from '../../lib/octopath-builds';
 import { columnLabels, trainingHref } from '../../lib/octopath-formation';
 import handbook from '../../data/octopath-handbook.json';
 import GearText from './GearText.astro';
+import BuildShare from './BuildShare.astro';
 import '../../styles/octopath-builds.css';
 
 interface Props { team: TeamBuild; plan: NonNullable<TeamBuild['plan']> }
@@ -55,6 +56,7 @@ const special = f.stage === '1.8';
         <a href={board}>↑ 返回站位</a>
         {m.partner && <a href={'#' + members.find(p => p.identity === m.partner!.identity)!.id}>同列 · {m.partner.name}</a>}
         <a href={'#action-' + id}>实战要点</a>
+        <BuildShare label="复制配置链接" />
       </nav>
     </div>
   </details>)}
@@ -76,7 +78,7 @@ const special = f.stage === '1.8';
           </td>
         </tr>)}</tbody>
       </table>
-      <a class="up-link" href={board}>↑ 返回站位</a>
+      <div class="seat-links"><a href={board}>↑ 返回站位</a><BuildShare label="复制清单链接" /></div>
     </div>
   </details>
   <details class="build-fold" open={!special}>
@@ -85,7 +87,7 @@ const special = f.stage === '1.8';
       {plan.record && <p class="build-hint">{plan.record} <a href={'#sources-' + id}>查看出处</a></p>}
       <dl class="build-rows">{plan.action.map(step =>
         <div><dt>{step.label}</dt><dd>{step.text}</dd></div>)}</dl>
-      <a class="up-link" href={board}>↑ 返回站位</a>
+      <div class="seat-links"><a href={board}>↑ 返回站位</a><BuildShare label="复制实战链接" /></div>
     </div>
   </details>
   <details class="build-fold">

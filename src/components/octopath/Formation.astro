@@ -43,4 +43,8 @@ const team = builds.teams.get(formation.number)!;
   @container (min-width: 35rem) {
     ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
+  @container (max-width: 16rem) {
+    ol { grid-template-columns: minmax(0, 1fr); }
+    .rank { flex-wrap: wrap; }
+  }
 </style>

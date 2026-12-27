@@ -1,0 +1,47 @@
+---
+interface Props { label: string }
+---
+<build-share hidden data-pagefind-ignore>
+  <button type="button">{Astro.props.label}</button>
+  <span role="status"></span>
+</build-share>
+
+<script>
+  // The reader can open a disclosure without ever following a fragment link.
+  class BuildShare extends HTMLElement {
+    connectedCallback() {
+      const section = this.closest('.seat-body[id], .fold-body[id]');
+      if (!section) return;
+      const button = this.querySelector('button')!;
+      const status = this.querySelector('span')!;
+      this.hidden = false;
+      button.onclick = async () => {
+        const url = new URL(location.href);
+        url.hash = section.id;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          this.querySelector('input')?.remove();
+          status.textContent = '已复制';
+        } catch {
+          const field = this.querySelector('input') ?? document.createElement('input');
+          field.readOnly = true;
+          field.setAttribute('aria-label', '本条分享地址');
+          field.value = url.href;
+          this.append(field);
+          field.focus();
+          field.select();
+          status.textContent = '请复制地址';
+        }
+      };
+    }
+  }
+  if (!customElements.get('build-share')) customElements.define('build-share', BuildShare);
+</script>
+
+<style>
+  build-share:not([hidden]) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; max-width: 100%; }
+  button { padding: 0; min-height: 2.75rem; cursor: pointer; border: none; background: none; font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: .22em; color: var(--manual-copper); }
+  button:focus-visible { outline: 2px solid var(--manual-copper); outline-offset: -2px; }
+  span { color: var(--manual-muted); font-size: .8rem; }
+  build-share :global(input) { width: 100%; min-width: 0; font: inherit; padding: .25rem; }
+</style>
