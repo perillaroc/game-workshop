@@ -72,6 +72,16 @@
 
 每篇使用 `#路线标识-projects` 定位全部项目。科目、职业、战技、魔法、属性、队伍六组分别用 `study`、`classes`、`moves`、`magic`、`stats`、`team`。例如 `#grappler-projects-moves-list` 直接展开综合格斗家的战技。目录多词须在同一人物的同一条路线匹配。岗位按实际可用的能力匹配，战例里的敌人不计。
 
+#### 检索、配件与出击示例
+
+专区与名册共用[路线关键词](../scripts/guides/route-keywords.mjs)和[分词规则](../src/lib/houses-reader.ts)。一组词必须同时命中一条练法。人物、配件、招式、外传各自成组，跨学级的外传需主动查全部路线。全文搜索仍覆盖原文及独立页面。修改后至少核对「雷欧妮 猎箭齐发」「佩托拉 引敌」「主教 传送」「雷欧妮 法师」四组词。
+
+[回程参数](../src/lib/houses-origin.ts)保留在链接里。人物和练法从学院篇进入时用 `from=academy`，从战争篇进入时用 `from=teams`。直接从任务打开人物前先核对所属路线。快查的 `via=quick` 和名册的 `via=roster` 分别恢复原词和筛选，允许跨线查阅。名册的 `story` 只控制显示的去留信息，`route` 指向原章。有效的 `battle=gd-01` 与 `step` 优先返回[原战役段落](../src/lib/houses-walkthrough.ts)。
+
+配件的效果、出处、推荐、替代、依据和分段提示来自 §9 开头的两张表。章节范围从序章 0 连续到 22。[配件导入器](../scripts/guides/accessories.mjs)按「出击装备」、配件详解和其他提及区分用途。每人同一时间只戴一件，使用练法数与人物数分列。配置和装备详解用 `owner`、`build` 和 `part` 返回原段。反查时 `at`、`catalog` 分别表示查阅章节和版本，均独立于原章。
+
+翠风第 19～22 章的首发、缺员和交接表位于 §9.5 的 `vw` 小节。[逐章校验](../scripts/guides/verdant.mjs)把新增人选接到同一组八人核心后，主角与库罗德只占两个席位。每个缺员情形只替一人。修改时核对部署上限、入队条件、截止外传、配件持有人和难度。第 19、20 章为连战，第 20 章只能查外传条件。[日历](../src/lib/houses.mjs)和[邀请条件](../src/lib/houses-enlist.mjs)共用无自由日判断。
+
 #### 全员路线发布核对
 
 1. 在人物原稿中维护简介、首选、菜单和正文。每条路线都要有独立的稳定标识。同一终职的两种打法按行动命名，例如佩托拉的 dragon-strike 与 dragon-lure。
@@ -80,7 +90,7 @@
 4. 构建后运行 pnpm test:houses-finder 检查目录及搜索。pnpm test:houses-audit 核对 40 人和 77 条路线的来源、职业限制、链接、槽数、战例、搜索收录与 320 像素大字阅读。需要导出核对表时将 GUIDE_AUDIT_TSV 设为已有目录下的文件名。pnpm test:houses-builds 从总览逐条走读后回程。
 5. 在隔离副本运行 pnpm test:guide-recovery、pnpm test:guide-standalone 与 pnpm test:guide-rollback。独立站以 HOUSES_GUIDE_MODE=snapshot 读取站内快照。回退时一并恢复已改写的保留页，并检查另一部作品及重新恢复后的新版地址。
 
-运行 `pnpm exec node tests/houses-print.mjs` 检查全员禁图、无脚本、200% 字号和打印布局。指定 `GUIDE_SCREENSHOTS` 目录可导出菲力克斯与莉丝缇亚的打印样例。
+运行 `pnpm test:houses-reading` 检查 375 × 812 下的 77 条配置首行、同项对照、回程焦点、原稿阅读与打印。来源经校验后，详情小节和项目书签沿用页首的返回链接。直接查阅的书签保持原状。指定 `GUIDE_FIRST_ROW` 可写出测量 JSON，指定 `GUIDE_SCREENSHOTS` 目录可导出菲力克斯与莉丝缇亚的打印样例。详见[发布前核对与上线复查](houses-release.md)。
 
 网页测试只证明公开查阅可用。英谷莉特「一击即离」、巴鲁塔札尔「天使」「休息」、杜笃外传的 C 支援条件和银雪「分隔世界的墙壁」截止时间仍待实机核对。武僧已学圣疗时的次数按减半与职业自带的同名加成推算，另待实机复点。
 
