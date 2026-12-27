@@ -113,7 +113,17 @@ for (const key of ['sky','houses']) {
       assert.equal(digest(read(snapshot(key))),digest(read(path.join(root,'src/data/houses-guide.json'))));
       assert.deepEqual(published(revert),published(locations(key)));
       assert.equal(digest(read(snapshot(other))),retained);
-      console.log('同一副本已从初始版本恢复至 40 人、77 条培养路线。');
+      await browserTest(async open=>{
+        const page=await open([375,812]);
+        await page.goto(revert.guide+'summary/teams/?chapter=19#vw');
+        const plan=page.locator('[data-lineup]:visible');
+        assert.equal(await plan.locator('[data-seat] a:visible').count(),11);
+        await activate(plan.getByRole('link',{name:'知识宝珠',exact:true}));
+        await page.locator('[data-gear-page=knowledge-gem]').waitFor();
+        await activate(page.locator('[data-back]:visible'));
+        assert(page.url().endsWith('?chapter=19#vw'));
+      },base);
+      console.log('同一副本已从初始版本恢复至 40 人、77 条培养路线，翠风阵容与配件往返通过。');
     }
     console.log('回退验证通过',key,restored.length,'篇恢复，保留',other,'的原快照、搜索与往返');
   } finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }

@@ -41,6 +41,8 @@ try {
       // A complete, valid block can still silently break published links.
       reject(source.replaceAll('build-leonie-sniper','build-leonie-renamed'),/缺少已发布路线 leonie sniper/);
       reject(source.replace(/<!-- builds:petra -->[\s\S]*?<!-- \/builds -->/,''),/缺少已发布路线 petra/);
+      reject(source.replace('| 19 | 拉斐尔、芙莲、西提司 |','| 19 | 拉斐尔、芙莲、库罗德 |'),/首发不足、超员或重名/);
+      reject(source.replace('| 知识宝珠 | 0–7 |','| 知识宝珠 | 0–8 |'),/配件日期有重叠或空缺/);
     }
     const rawSnapshot = readFileSync(snapshot);
     const broken = JSON.parse(read(snapshot));

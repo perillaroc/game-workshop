@@ -10,7 +10,9 @@ import { games, locations, read, digest } from '../scripts/guides/files.mjs';
 import { published } from '../scripts/guides/urls.mjs';
 
 const base = isolatedProject();
-const env = { ...process.env, OCTOPATH_GUIDE_MODE: 'snapshot', AZUMA_GUIDE_MODE:'snapshot' };
+// Exercise the publishing path even when the local preview has no site URL.
+const origin = 'https://preview.invalid';
+const env = { ...process.env, SITE_URL:origin, OCTOPATH_GUIDE_MODE: 'snapshot', AZUMA_GUIDE_MODE:'snapshot' };
 delete env.AZUMA_GUIDE_SOURCE;
 try {
   assert(!existsSync(path.join(base,'dist')));
@@ -25,6 +27,8 @@ try {
   }
   const result = spawnSync(process.execPath,[process.env.npm_execpath,'run','build'],{ cwd:base, env, stdio:'inherit' });
   assert.equal(result.status,0);
+  const xml = load(read(path.join(base,'dist','sitemap-0.xml')), { xml:true });
+  const sitemap = xml('url > loc').toArray().map(node=>xml(node).text());
   let pageCount=0;
   for (const key of Object.keys(games)) {
     const real = locations(key), copy = locations(key,base);
@@ -34,12 +38,18 @@ try {
     for (const url of Object.keys(actual.pages)) {
       const signature = site => {
         const $ = load(read(path.join(site.dist,url.slice(site.hub.length),'index.html')));
+        if (key==='houses' && site===copy) {
+          const target = new URL(url,origin).href;
+          assert.deepEqual($('link[rel=canonical]').toArray().map(node=>node.attribs.href),[target],url);
+          assert.equal(sitemap.filter(loc=>loc===target).length,1,'站点地图 '+url);
+        }
         const links = $('main a[href]').toArray().map(el => $(el).attr('href'));
         $('main script, main style').remove();
         return digest($('main').text().replace(/\s+/g,'') + JSON.stringify(links));
       };
       assert.equal(signature(real), signature(copy), url);
     }
+    if (key==='houses') console.log('风花雪月独立构建',Object.keys(actual.pages).length,'个内容页的完整规范地址与站点地图逐一一致。');
   }
   await verifyAzumaMirror(base);
   await browserTest(async open => {
@@ -55,13 +65,23 @@ try {
       if (key === 'houses') {
         await page.keyboard.press('Escape');
         await page.getByRole('dialog').waitFor({ state:'hidden' });
-        await page.getByRole('searchbox',{name:'查人物、外传或招式'}).fill('希尔凡');
+        await page.getByRole('searchbox',{name:'查人物、练法、外传、招式或配件'}).fill('希尔凡');
         await page.locator('[aria-label=外传结果] a:visible').filter({hasText:'不被眷顾的人们'}).click();
         await page.locator('[data-event=sylvain]:visible').waitFor();
         await page.goto(site.guide+'golden-deer/leonie/builds/sniper/#sniper-example');
         assert.match(await page.locator(':target').innerText(),/拉斐尔/);
         await page.goto(site.guide+'ashen-wolves/hapi/builds/valkyrie/');
         assert.match(await page.locator('h1').innerText(),/哈琵/);
+        await page.goto(site.guide+'summary/teams/?chapter=21#vw');
+        const plan=page.locator('[data-lineup]:visible');
+        await plan.getByRole('button',{name:'没招萨米亚'}).click();
+        assert.equal(await plan.locator('[data-seat] a:visible').count(),12);
+        assert.equal(await plan.locator('[data-handoff] dd').first().innerText(),'锥里尔');
+        await plan.getByRole('link',{name:'命中戒指',exact:true}).click();
+        await page.locator('[data-gear-page=accuracy-ring]').waitFor();
+        assert.equal(await page.locator('[data-used-by]').count(),77);
+        await page.locator('[data-back]').click();
+        await page.waitForURL(url=>url.hash==='#vw' && url.search==='?chapter=21');
       }
     }
   },base);

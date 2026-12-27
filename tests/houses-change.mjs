@@ -11,10 +11,14 @@ try {
   const source = read(locations('houses').source);
   const marker = '复仇【仅杜笃核对】';
   const changed = source.replace(/^(\| \[杜笃\]\(#dedue\) \| 枪 C\+ )复仇/m, '$1' + marker)
+    .replace('| 知识宝珠 | 0–7 | ', '| 知识宝珠 | 0–7 | 【配件试改】')
+    .replace('| 21 | 萨米亚 | 洛廉兹 | ', '| 21 | 萨米亚 | 洛廉兹 | 【配队试改】')
     .replace('| 第 7～11 章 | 希尔凡在队且存活即可打', '| 第 8～11 章 | 【日历试改】希尔凡在队且存活即可打')
     .replace('主角基础等级要求为 15，支援可降低门槛','主角基础等级要求为 20，支援可降低门槛');
   assert.equal(changed.split(marker).length, 2);
   assert.equal(changed.split('【日历试改】').length, 2);
+  assert.equal(changed.split('【配件试改】').length, 2);
+  assert.equal(changed.split('【配队试改】').length, 2);
   const file = path.join(base, 'houses-copy.md');
   writeFileSync(file, changed);
   const result = spawnSync(process.execPath, [process.env.npm_execpath, 'run', 'build'], {
@@ -24,6 +28,12 @@ try {
   const site = locations('houses', base);
   const html = route => load(read(path.join(site.dist, 'guide', route, 'index.html')));
   const lookup = html('reference/learnsets');
+  const teams = html('summary/teams');
+  const gem = html('equipment/knowledge-gem');
+  assert.match(gem('[data-first="0"]').text(),/【配件试改】/);
+  assert.doesNotMatch(gem('[data-first="8"]').text(),/【配件试改】/);
+  assert.match(teams('[data-limit="21"]').siblings('[data-lineup]').text(),/【配队试改】/);
+  assert.doesNotMatch(teams('[data-limit="22"]').siblings('[data-lineup]').text(),/【配队试改】/);
   for (const route of ['church/alois','reference/recruitment']) {
     const $ = html(route);
     const values = $('[data-requirement=alois] [data-need]').toArray().map(n=>Number($(n).attr('data-need')));
@@ -52,5 +62,5 @@ try {
     }
   }
   assert.equal(read(locations('houses').source), source);
-  console.log('临时改稿同步更新希尔凡窗口、阿罗伊斯六档公开招募表及杜笃复仇反查，未影响其他习得者。');
+  console.log('临时改稿同步更新希尔凡窗口、阿罗伊斯招募表、杜笃复仇反查、宝珠提示与翠风第 21 章。相邻阶段及其他习得者不变。');
 } finally { rmSync(base, { recursive:true, force:true, maxRetries:3 }); }
