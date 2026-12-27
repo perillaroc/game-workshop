@@ -61,7 +61,8 @@ export function connectReading(panel:HTMLElement) {
     back.hidden = false;
   }
   if (!q.size) return state;
-  for (const next of panel.querySelectorAll<HTMLAnchorElement>('[data-build-card],.build-tabs a,.build-path a,article nav a')) {
+  for (const next of panel.querySelectorAll<HTMLAnchorElement>('[data-build-card],.build-tabs a,.build-path a,article nav a,[data-gear-link],[data-used-by]')) {
+    if (next.getAttribute('href')?.startsWith('#')) continue;
     if (next.pathname === hub) {
       if (results && results.via==='quick') next.href=results.href;
     } else if (next.pathname === roster) {

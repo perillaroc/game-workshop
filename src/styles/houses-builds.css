@@ -78,7 +78,9 @@
   & nav a:hover { text-decoration:underline; }
   & [data-topic] { margin-top:2.45rem; scroll-margin-top:1.5rem; }
   & .build-quick { background:var(--sheet); border:1px solid var(--rule); border-top:4px solid var(--pine); padding:1.2rem; margin-top:1.4rem; }
-  & .build-quick a { padding:.75rem 0; color:var(--text); display:grid; gap:.25rem; border-top:1px solid var(--rule); text-decoration:none; }
+  & .build-quick > a { padding:.75rem 0; color:var(--text); display:grid; gap:.25rem; border-top:1px solid var(--rule); text-decoration:none; scroll-margin-top:1rem; }
+  & .gear-links { display:flex; flex-wrap:wrap; gap:0 .9rem; margin:0 0 .4rem; font-size:.92rem; }
+  & .gear-links a { display:inline-flex; align-items:center; min-height:2.75rem; }
   & .build-quick b { color:var(--pine); }
   & .build-quick a:hover b { text-decoration:underline; }
   & dl div { padding:1rem 0; border-top:1px solid var(--rule); }
@@ -100,7 +102,7 @@
 .build-page .build-path { font-size:.92rem; margin-block:0 .25rem; }
 .build-page .build-path a + a::before { content:'›'; margin-inline-end:.65em; color:var(--soft); }
 @media (min-width:44rem) {
-  .build-page .build-quick a { grid-template-columns:8rem minmax(0,1fr); }
+  .build-page .build-quick > a { grid-template-columns:8rem minmax(0,1fr); }
 }
 @media (min-width:58rem) {
   .build-page .build-layout { grid-template-columns:11rem minmax(0,1fr); gap:2rem; margin-top:1.25rem; }
@@ -117,7 +119,7 @@
   .build-page .build-lead { font-size:1.08rem; }
   .build-page .build-trait { padding:.65rem .85rem; line-height:1.65; }
   .build-page .build-quick { margin-top:1.1rem; padding:0; border:0; background:none; line-height:1.65; }
-  .build-page .build-quick a { padding:.56rem 0; }
+  .build-page .build-quick > a { padding:.56rem 0; }
   .build-page figure { padding:.55rem; margin-inline:0; }
 }
 .build-page [data-tile="落"], .build-page [data-tile="目"] { color:var(--pine); outline:1px dashed currentColor; }
@@ -136,7 +138,7 @@
 
 .build-page .project-jump { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; font-size:.96rem; }
 @media print {
-  .build-page :is(nav, .sample-link, .build-directory, .project-jump) { display:none !important; }
+  .build-page :is(nav, .sample-link, .gear-links, .build-directory, .project-jump) { display:none !important; }
   .build-page .build-layout { display:block; }
   .build-page details::details-content { display:block; content-visibility:visible; }
   .build-page details > :not(summary) { display:block; }

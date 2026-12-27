@@ -8,6 +8,7 @@ const { guide, title, start } = Astro.props;
 const teams = guide + 'summary/teams/';
 const groups = school?.routes.academy.groups ?? [];
 const people = school?.characters.rows ?? [];
+const gear = school?.routes.gear ?? [];
 const events = school?.recruitment.calendar ?? [];
 const counts = [people.length + ' 名角色', people.reduce((n,p) => n + p.builds.length,0) + ' 条培养路线',
   events.filter(e => e.kind === '外传').length + ' 场外传'];
@@ -23,10 +24,10 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         {school && <p class="counts">{counts.map(count => <span>{count}</span>)}</p>}
         <form data-pagefind-ignore data-quick action={guide + 'reference/recruitment/#events'} role="search" aria-label="攻略快查">
           <div class="bar">
-            <input name="person" type="search" aria-label="查人物、练法、外传或招式" placeholder="人物、练法、外传、招式…" required />
+            <input name="person" type="search" aria-label="查人物、练法、外传、招式或配件" placeholder="人物、练法、外传、配件…" required />
             <button>查找</button>
           </div>
-          <div class="examples">{['雷欧妮 猎箭齐发','主教 传送','佩托拉 引敌'].map(q =>
+          <div class="examples">{['雷欧妮 猎箭齐发','知识宝珠','主教 传送'].map(q =>
             <button type="button" data-example>{q}</button>)}</div>
           <div class="toggles" hidden>
             <label><input type="checkbox" name="scope" value="all" />查全部路线</label>
@@ -37,6 +38,13 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     </div>
     <div data-pagefind-ignore class="suggestions" hidden>
       <p role="status"></p>
+      <nav aria-label="配件结果"><h3>配件出处与期限</h3>{gear.map(item=>
+        <a data-quick-gear data-term={item.name+' 配件 装备 '+item.effect+' '+item.obtain+' '+item.id.replaceAll('-',' ')}
+          href={item.url}>
+          <strong>{item.name} · {item.effect}</strong>
+          <span data-default-hint>{item.obtain}</span>
+          {item.periods.map(p=><span hidden data-first={p.first} data-last={p.last}>{p.hint}</span>)}
+        </a>)}</nav>
       <nav aria-label="练法结果"><h3>培养路线</h3>{people.flatMap(p => p.builds.map(b =>
         <a data-quick-build data-term={buildKeywords(p.id,b.id)} data-paid={b.condition.includes('扩展票') ? '1' : '0'} href={b.url}>
           <strong>{p.name} · {b.title}</strong><span>{b.condition.includes('扩展票') && '扩展票 · '}{b.signature}</span>
@@ -120,6 +128,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         <a data-hub-tool href={guide + 'characters/#roles'}>同岗位推荐 <span>按缺口选人 →</span></a>
         <a data-hub-tool href={guide + 'characters/#bow-pair'}>弓手对比 <span>亚修与萨米亚 →</span></a>
         <a href={guide + 'reference/learnsets/'}>战技与魔法 <span>手册 §12 →</span></a>
+        {gear.map(g=><a data-hub-tool href={g.url}>{g.name} <span>出处与换装 →</span></a>)}
         <a href={guide + 'reference/scenarios/'}>典型打法 <span>手册 §14 →</span></a>
       </nav>
     </aside>
@@ -228,12 +237,18 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
           if (locked || outside) continue;
           a.hidden = false;
           const url = new URL(a.dataset.originalLink ??= a.href);
-          if (origin && a.matches('[data-quick-build],[data-quick-person]')) setReadingLink(a,origin.q);
+          if (origin && a.matches('[data-quick-build],[data-quick-person],[data-quick-gear]')) setReadingLink(a,origin.q);
           else if (hasDate) setChapterLink(a, state);
           else a.href = url.href;
           if (!hasDate && a.hasAttribute('data-move-result')) {
             url.searchParams.set('dlc', paid ? '1' : '0');
             a.href = url.href;
+          }
+          if (a.hasAttribute('data-quick-gear')) {
+            a.querySelector<HTMLElement>('[data-default-hint]')!.hidden = state.n!==null;
+            for (const t of a.querySelectorAll<HTMLElement>('[data-first]')) {
+              t.hidden = state.n===null || state.n<Number(t.dataset.first) || state.n>Number(t.dataset.last);
+            }
           }
           if (date) {
             const q = new URLSearchParams(a.search);
@@ -338,6 +353,8 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
   .suggestions h3 { width:100%; }
   .suggestions a { flex:none; }
   .suggestions [data-quick-build] { flex-wrap:wrap; flex:1 1 26rem; }
+  .suggestions [data-quick-gear] { display:grid; flex:1 1 28rem; line-height:1.55; }
+  .suggestions [data-quick-gear] span { color:var(--ink); font-size:.94rem; font-weight:400; }
   .suggestions [data-fulltext] { margin-top:.75rem; }
   .toggles { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; width:100%; }
   .toggles label { display:inline-flex; align-items:center; gap:.38rem; font-size:.9rem; cursor:pointer; padding:.35rem 0; }

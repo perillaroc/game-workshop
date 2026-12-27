@@ -62,7 +62,7 @@ for (const person of rows) {
     const $=dom(b.url);
     assert.equal($('.build-tabs [aria-current=page]').attr('href'),b.url);
     assert.equal($('.build-tabs a').length,expected[id]+1);
-    assert.equal($('.build-quick a').length,5);
+    assert.equal($('.build-quick > a').length,5);
     const header=$('[data-build-text] header').text();
     for (const field of [b.condition,b.plan,b.signature,b.goal,b.cost]) assert(header.includes(field),b.url+' '+field);
     assert($('.build-reason').text().includes(b.reason),b.url);

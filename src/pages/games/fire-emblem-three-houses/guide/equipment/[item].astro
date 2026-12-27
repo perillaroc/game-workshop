@@ -1,0 +1,186 @@
+---
+import Portal from '../../../../../layouts/Portal.astro';
+import BattleReturn from '../../../../../components/guides/BattleReturn.astro';
+import { school } from '../../../../../lib/field-guides';
+import { guide } from '../../../../../lib/houses-reader';
+import { range, uses, type Gear, type Use } from '../../../../../lib/houses-gear';
+import { chapterName } from '../../../../../lib/houses.mjs';
+import '../../../../../styles/houses-builds.css';
+
+interface Props { gear:Gear }
+export function getStaticPaths() {
+  return (school?.routes.gear ?? []).map(gear=>({params:{item:gear.id},props:{gear}}));
+}
+const { gear:g } = Astro.props;
+const title=g.name+' · 出处、期限与换装';
+const gameId='fire-emblem-three-houses';
+const categories=(Object.keys(uses) as Use[]).map(key=>({
+  key, entries:g.uses.filter(r=>r.usage===key),
+})).filter(group=>group.entries.length);
+---
+<Portal title={title} description={g.effect+g.obtain} active="games" gameId={gameId} index={{kind:'guide',games:[gameId]}}>
+  <meta slot="head" data-pagefind-meta="title[content]" content={title}/>
+  <div class="build-page gear-page" data-gear-page={g.id} data-pagefind-body>
+    <nav class="build-path" aria-label="攻略位置" data-pagefind-ignore>
+      <a href="/games/fire-emblem-three-houses/">风花雪月</a>
+      <a href={guide+'characters/#journal'}>培养目录</a>
+      <a href="#uses">使用路线 ↓</a>
+    </nav>
+    <div class="returns" data-pagefind-ignore>
+      <BattleReturn />
+      <a class="sample-link" hidden data-gear-back></a>
+      <a class="sample-link" hidden data-back></a>
+      <a class="sample-link" hidden data-results-back></a>
+    </div>
+    <header data-pagefind-weight="8">
+      <small>配件　/　学院篇可取得</small>
+      <h1>{g.name}</h1>
+      <p class="build-lead">{g.effect}</p>
+    </header>
+    <div class="columns">
+      <section class="facts">
+        <h2>在哪里拿</h2>
+        <p>{g.obtain}</p>
+        <div class="timing">
+          <label hidden data-picker>按章查机会
+            <select name="at">
+              <option value="">全部章节</option>
+              {Array.from({length:23},(_,n)=><option value={n}>{chapterName(n)}</option>)}
+            </select>
+          </label>
+          <div aria-live="polite">
+            {g.periods.map(p=><div data-first={p.first} data-last={p.last}>
+              <b>{range(p.first,p.last)}</b><p>{p.hint}</p>
+            </div>)}
+          </div>
+        </div>
+        {g.id==='knowledge-gem' && <a data-related href={guide+'reference/recruitment/?person=赤红谷冒险故事&time=all#events'}>查赤红谷外传条件 →</a>}
+        <h2>优先给谁</h2><p>{g.priority}</p>
+        <h2>没有{g.name}时</h2><p>{g.alternative}</p>
+        <details id="sources" data-pagefind-ignore>
+          <summary>资料与核对范围</summary>
+          <p>原稿第 {g.line} 行。关卡来源用于核对取得条件。Triangle Attack 的主线地图按超难记录，敌人数值以当前难度为准。换装与代替方案为攻略建议。</p>
+          <ul>{g.sources.map(s=><li><a href={s.href}>{s.label}</a></li>)}</ul>
+        </details>
+      </section>
+      <section id="uses" data-pagefind-ignore>
+        <h2>哪些练法会用到</h2>
+        <p>按练法统计。同一人切换练法只需一份，同一时间只能装备一件配件。</p>
+        <label hidden data-edition><input type="checkbox" name="include" />含扩展票</label>
+        <p class="version" role="status"></p>
+        {categories.map(({key,entries})=>
+          <details data-usage={key} open={key==='recommended'}>
+            <summary>{uses[key]} <span>{entries.length} 条</span></summary>
+            {key==='mention' && <p>这些练法只在说明或资料中提到{g.name}，不计入推荐。</p>}
+            {key==='training' && <p>练精通时临时换上，正式出击可按原配置换回。</p>}
+            <ul class="entries">
+              {entries.map(u=>
+                <li data-paid={u.paid?'1':'0'}>
+                  <a data-used-by data-owner={u.owner} data-build={u.build}
+                    href={u.url+'?item='+g.id+'#'+(key==='mention'?'sources':u.build+(key==='training'?'-kit':'-quick-gear'))}>
+                    <b>{u.name}</b> <span>{u.title}{u.paid && !u.title.includes('扩展票') && '（扩展票）'} →</span>
+                  </a>
+                </li>)}
+            </ul>
+          </details>)}
+      </section>
+    </div>
+  </div>
+</Portal>
+
+<script>
+  import { connectReading } from '../../../../../lib/houses-origin';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gear-page]')) {
+    const state=connectReading(root);
+    const q=new URLSearchParams(location.search);
+    const get=(key:string)=>q.getAll(key).length===1 ? q.get(key) : '';
+    const select=root.querySelector<HTMLSelectElement>('[name=at]')!;
+    const pass=root.querySelector<HTMLInputElement>('[name=include]')!;
+    const rows=[...root.querySelectorAll<HTMLAnchorElement>('[data-used-by]')];
+    const source=rows.find(a=>a.dataset.owner===get('owner') && a.dataset.build===get('build'));
+    const part=get('part');
+    if (source && !source.closest('[data-usage=mention]') && (part==='quick' || part==='kit')) {
+      const back=root.querySelector<HTMLAnchorElement>('[data-gear-back]')!;
+      const url=new URL(source.href);
+      url.searchParams.delete('item');
+      url.hash=source.dataset.build+(part==='kit'?'-kit':'-quick-gear');
+      back.href=url.href;
+      back.textContent='← 返回'+source.querySelector('b')!.textContent+(part==='kit'?' · 装备详解':' · 出击装备');
+      back.hidden=false;
+    }
+    const at=get('at');
+    select.value=at==='all' ? '' : at && /^(?:[0-9]|1\d|2[0-2])$/.test(at) ? at : String(state?.n ?? '');
+    pass.checked=get('catalog')==='all' || (get('catalog')!=='base' &&
+      (get('dlc')==='1' || get('edition')==='paid' || source?.closest('li')?.dataset.paid==='1'));
+    root.querySelector<HTMLElement>('[data-picker]')!.hidden=false;
+    root.querySelector<HTMLElement>('[data-edition]')!.hidden=false;
+    function update() {
+      const n=Number(select.value);
+      for (const el of root.querySelectorAll<HTMLElement>('[data-first]')) {
+        el.hidden=select.value!=='' && (n<Number(el.dataset.first) || n>Number(el.dataset.last));
+      }
+      for (const link of rows) {
+        const entry=link.closest('li')!;
+        entry.hidden=!pass.checked && entry.dataset.paid==='1';
+        const url=new URL(link.href);
+        url.searchParams.set('catalog',pass.checked?'all':'base');
+        url.searchParams.set('at',select.value || 'all');
+        link.href=url.href;
+      }
+      let recommended='';
+      for (const group of root.querySelectorAll<HTMLDetailsElement>('[data-usage]')) {
+        const links=[...group.querySelectorAll<HTMLAnchorElement>('li:not([hidden]) a')];
+        const people=new Set(links.map(a=>a.dataset.owner));
+        const count=people.size+' 人 · '+links.length+' 条';
+        group.querySelector('summary span')!.textContent=count;
+        group.hidden=!links.length;
+        if (group.dataset.usage==='recommended') recommended=count;
+      }
+      root.querySelector('.version')!.textContent=(pass.checked?'含扩展票':'无需扩展票')+' · 出击推荐 '+recommended;
+    }
+    function change() {
+      const url=new URL(location.href);
+      url.searchParams.set('at',select.value||'all');
+      url.searchParams.set('catalog',pass.checked?'all':'base');
+      history.replaceState(history.state,'',url);
+      update();
+    }
+    select.onchange=pass.onchange=change;
+    update();
+  }
+</script>
+
+<style>
+  .gear-page { container:gear / inline-size; }
+  .gear-page [hidden] { display:none !important; }
+  .columns { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:2.4rem; }
+  header { margin-block:.8rem 1.35rem; }
+  .columns > section { padding-top:1.1rem; border-top:3px solid var(--pine); scroll-margin-top:1rem; }
+  h2:not(:first-child) { margin-top:1.65rem; }
+  .gear-page h2 { margin-bottom:.46rem; }
+  .gear-page p { margin-block:.35rem .65rem; }
+  .gear-page .build-lead { text-wrap:balance; }
+  .timing { margin:1.2rem 0 .66rem; padding:.7rem 1rem; background:var(--sheet); border-left:.22rem solid var(--pine); }
+  .timing b { color:var(--clay); }
+  label { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; font-weight:650; min-height:2.75rem; margin-bottom:.45rem; }
+  select { font:inherit; max-width:100%; line-height:1.5; background:var(--surface); padding:.46rem; color:var(--ink); border:1px solid var(--rule); border-radius:.26rem; }
+  input { accent-color:var(--pine); width:1.12rem; height:1.12rem; }
+  details { margin-top:1rem; }
+  summary { padding:.28rem 0; }
+  summary span { color:var(--clay); margin-left:.45rem; font-weight:500; font-size:.94rem; }
+  #sources ul { margin-left:1.3rem; }
+  .entries { list-style:none; margin:0; padding:0; }
+  .entries a { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.18rem .6rem; padding:.65rem 0; border-top:1px solid var(--rule); text-decoration:none; }
+  .entries b { color:var(--text); }
+  .entries a:hover span, .entries a:focus-visible span { text-decoration:underline; }
+  .entries span { font-size:.93rem; }
+  @container gear (max-width:48rem) {
+    .columns { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  }
+  @media print {
+    .gear-page label, .returns, .version { display:none; }
+    .columns { display:block; }
+    .timing [hidden] { display:block !important; }
+  }
+</style>

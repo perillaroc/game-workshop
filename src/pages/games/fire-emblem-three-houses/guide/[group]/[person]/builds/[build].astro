@@ -3,6 +3,7 @@ import Portal from '../../../../../../../layouts/Portal.astro';
 import { school } from '../../../../../../../lib/field-guides';
 import { chapters } from '../../../../../../../../scripts/guides/builds.mjs';
 import type { Builds, Build, BodyKey } from '../../../../../../../lib/houses-builds';
+import { routeGear, uses } from '../../../../../../../lib/houses-gear';
 import BuildProjects from '../../../../../../../components/guides/BuildProjects.astro';
 import BattleReturn from '../../../../../../../components/guides/BattleReturn.astro';
 import '../../../../../../../styles/houses-builds.css';
@@ -20,6 +21,8 @@ export function getStaticPaths() {
   });
 }
 const {name,home,data,build:b,trait}=Astro.props;
+const items = school?.routes.gear ?? [];
+const gear = routeGear(items,b.url);
 const title=name+' · '+b.title+'培养攻略';
 const topics:BodyKey[]=['train','skills','arts','kit','example'];
 const references:Partial<Record<BodyKey,string[][]>>={
@@ -42,6 +45,7 @@ const anchor=(s:string)=>b.id+'-'+s;
     <BattleReturn />
     <a class="sample-link" hidden data-back></a>
     <a class="sample-link" hidden data-results-back></a>
+    {items.map(item=><a class="sample-link" hidden data-gear-link data-item-return={item.id} href={item.url+'#uses'}>← 返回{item.name}反查</a>)}
     <div class="build-layout">
       <details class="build-directory" data-pagefind-ignore>
         <summary>本页目录</summary>
@@ -74,7 +78,12 @@ const anchor=(s:string)=>b.id+'-'+s;
         </header>
         <section id={anchor('quick')} data-topic class="build-quick">
           <h2>成型配置</h2>
-          {b.body.quick.map((row,i)=><a href={'#'+anchor(topics[i])}><b>{row.label} ↓</b><span>{row.text}</span></a>)}
+          {b.body.quick.map((row,i)=><>
+            <a id={row.label==='出击装备'?anchor('quick-gear'):undefined} href={'#'+anchor(topics[i])}><b>{row.label} ↓</b><span>{row.text}</span></a>
+            {row.label==='出击装备' && <p class="gear-links" data-pagefind-ignore>
+              {gear.map(g=><a data-gear-link href={g.href+'&part=quick'}>{uses[g.usage]} · {g.name} →</a>)}
+            </p>}
+          </>)}
         </section>
         {b.projects && <BuildProjects build={b} routes={data.routes} actor={Astro.params.person!} />}
         {topics.map((key,i)=><section id={anchor(key)} data-topic>
@@ -93,6 +102,9 @@ const anchor=(s:string)=>b.id+'-'+s;
           <dl>{b.body[key].map(({label,text})=><div class:list={{side:label.startsWith('◇')}}>
             <dt>{label.replace(/^◇ /,'')}</dt><dd>{text}</dd>
           </div>)}</dl>
+          {key==='kit' && <p class="gear-links" data-pagefind-ignore>
+            {gear.map(g=><a data-gear-link href={g.href+'&part=kit'}>查{g.name}的出处与替代 →</a>)}
+          </p>}
           {data.routes.length>1 && <nav aria-label={'对照其他路线的'+chapters[key]} data-pagefind-ignore>
             {data.routes.filter(r=>r.id!==b.id).map(r=><a href={r.url+'#'+r.id+'-'+key}>对照{r.title}的{chapters[key]} →</a>)}
           </nav>}
@@ -124,6 +136,18 @@ const anchor=(s:string)=>b.id+'-'+s;
 <script>
   import { connectReading } from '../../../../../../../lib/houses-origin';
   for (const panel of document.querySelectorAll<HTMLElement>('.build-page')) connectReading(panel);
+
+  const params = new URLSearchParams(location.search);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-item-return]')) {
+    if (params.getAll('item').length!==1 || params.get('item')!==link.dataset.itemReturn) continue;
+    const url = new URL(link.href);
+    for (const key of ['at','catalog']) {
+      const value=params.get(key);
+      if (value && (key==='at'? /^(?:all|[0-9]|1\d|2[0-2])$/.test(value) : ['base','all'].includes(value))) url.searchParams.set(key,value);
+    }
+    link.href=url.href;
+    link.hidden=false;
+  }
 
   const directory = document.querySelector<HTMLDetailsElement>('.build-directory')!;
   const wide = matchMedia('(min-width:58rem)');

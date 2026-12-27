@@ -15,7 +15,10 @@ interface SkyHub {
   stops: { name: string; title: string; question: string; key: string; url: string; timing?: string; quick: {name:string; href:string}[] }[];
 }
 interface HousesPanels {
-  routes: { academy: { groups: { id:string; name:string; team:string[]; duty:string; next:string }[] } };
+  routes: {
+    academy: { groups: { id:string; name:string; team:string[]; duty:string; next:string }[] };
+    gear:import('./houses-gear').Gear[];
+  };
   characters: { rows:{ id:string; name:string; url:string; paid:boolean; builds:import('./houses-builds').BuildCard[] }[] };
   recruitment: { calendar:import('./houses-reader').CalendarItem[]; profiles:import('./houses-reader').RecruitProfile[] };
   learnsets: { people:{ groups:{ skills:{ name:string; english:string }[] }[] }[] };
