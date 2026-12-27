@@ -3,45 +3,39 @@ import { buildKeywords, school } from '../../lib/field-guides';
 import { battleLink } from '../../lib/houses-walkthrough';
 import { finalChapters, schools, wars } from '../../lib/houses.mjs';
 import { dateData } from '../../lib/houses-reader';
-interface Props { guide:string }
-const { guide } = Astro.props;
+interface Props { guide:string; title:string; start:string }
+const { guide, title, start } = Astro.props;
 const teams = guide + 'summary/teams/';
 const groups = school?.routes.academy.groups ?? [];
 const people = school?.characters.rows ?? [];
 const events = school?.recruitment.calendar ?? [];
+const counts = [people.length + ' 名角色', people.reduce((n,p) => n + p.builds.length,0) + ' 条培养路线',
+  events.filter(e => e.kind === '外传').length + ' 场外传'];
 const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g => g.skills.map(s => [s.name,s.english] as const))));
 ---
-<section class="school" data-pagefind-ignore>
-  <section class="starting">
-    <header><h2>一周目起步</h2><small>无继承 · 无付费扩展票</small></header>
-    <div class="tabs" role="group" aria-label="第一战学级">
-      {groups.map((g,i) => <button type="button" data-start={g.id} aria-pressed={i === 0}>{g.name}</button>)}
-    </div>
-    {groups.map((g,i) => <article data-starter={g.id} hidden={i !== 0}>
-      <ol>
-        <li><h3>第 1 章模拟战 <small>建议 5 人</small></h3><p>{g.team.join('、')}</p></li>
-        <li><h3>第一轮分工 <small>{g.name}</small></h3><p>{g.duty}</p></li>
-        <li><h3>第 2 章带齐本班</h3><p>{g.next}</p></li>
-      </ol>
-      {g.id==='gd' && <a class="resume battle" href={battleLink()}>打第 1 章模拟战 <span>普通经典 →</span></a>}
-      <a class="resume" href={teams + '?house=' + g.id + '&chapter=2#academy'}>继续查{g.name}第 2 章 <span>→</span></a>
-    </article>)}
-  </section>
-  <a class="resume build-door" href={guide + 'characters/#journal'}>
-    <strong>角色培养攻略</strong>
-    <span>{people.length} 人 · {people.reduce((n,p)=>n+p.builds.length,0)} 条路线　→</span>
-  </a>
-  <aside id="school-search">
-    <header><h2>查人物、练法和外传</h2><small>可同时输入角色与招式</small></header>
-    <form data-quick action={guide + 'reference/recruitment/#events'}>
-      <input name="person" type="search" aria-label="查人物、练法、外传或招式" placeholder="试试「雷欧妮 猎箭齐发」" required />
-      <button>查询</button>
-      <div class="toggles" hidden>
-        <label><input type="checkbox" name="scope" value="all" />查全部路线</label>
-        <label><input type="checkbox" name="dlc" value="1" />含扩展票</label>
+<section class="school">
+  <section id="school-search">
+    <div class="cover">
+      <img src="/images/fire-emblem-three-houses.webp" fetchpriority="high" width="960" height="640" alt="" />
+      <div class="lookup">
+        <small>SWITCH　/　VER. 1.2.0</small>
+        <h1>{title}</h1>
+        {school && <p class="counts">{counts.map(count => <span>{count}</span>)}</p>}
+        <form data-pagefind-ignore data-quick action={guide + 'reference/recruitment/#events'} role="search" aria-label="攻略快查">
+          <div class="bar">
+            <input name="person" type="search" aria-label="查人物、练法、外传或招式" placeholder="人物、练法、外传、招式…" required />
+            <button>查找</button>
+          </div>
+          <div class="examples">{['雷欧妮 猎箭齐发','主教 传送','佩托拉 引敌'].map(q =>
+            <button type="button" data-example>{q}</button>)}</div>
+          <div class="toggles" hidden>
+            <label><input type="checkbox" name="scope" value="all" />查全部路线</label>
+            <label><input type="checkbox" name="dlc" value="1" />含扩展票</label>
+          </div>
+        </form>
       </div>
-    </form>
-    <div class="suggestions" hidden>
+    </div>
+    <div data-pagefind-ignore class="suggestions" hidden>
       <p role="status"></p>
       <nav aria-label="练法结果"><h3>培养路线</h3>{people.flatMap(p => p.builds.map(b =>
         <a data-quick-build data-term={buildKeywords(p.id,b.id)} data-paid={b.condition.includes('扩展票') ? '1' : '0'} href={b.url}>
@@ -56,48 +50,80 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         <a data-move-result data-term={name + ' ' + en} href={guide + 'reference/learnsets/?skill=' + encodeURIComponent(name) + '#skill-match'}>{name}</a>)}</nav>
       <button type="button" data-fulltext aria-haspopup="dialog">查本游戏全文</button>
     </div>
-    <nav class="indexes" aria-label="随手查">
-      <a href={battleLink()}>逐章实战 <span>金鹿第 1 章 →</span></a>
-      <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
-      <a href={guide + 'reference/recruitment/#events'}>招募与外传 <span>手册 §11 →</span></a>
-      <a data-hub-tool href={guide + 'reference/recruitment/#trial'}>招募条件表 <span>查门槛 →</span></a>
-      <a data-hub-tool href={guide + 'characters/#compare'}>人物对比 <span>任选两人 →</span></a>
-      <a data-hub-tool href={guide + 'characters/#roles'}>同岗位推荐 <span>按缺口选人 →</span></a>
-      <a data-hub-tool href={guide + 'characters/#bow-pair'}>弓手对比 <span>亚修与萨米亚 →</span></a>
-      <a href={guide + 'reference/learnsets/'}>战技与魔法 <span>手册 §12 →</span></a>
-      <a href={guide + 'reference/scenarios/'}>典型打法 <span>手册 §14 →</span></a>
-    </nav>
-  </aside>
-  <section class="continue" id="school-dates">
-    <header><h2>学院日历</h2><small>序章至第 12 章</small></header>
-    <form action={teams + '#academy'} data-school-form>
-      <select name="house" aria-label="选择学级"><option value="">共通</option>
-        {Object.entries(schools).map(([id,name]) => <option value={id}>{name}</option>)}
-      </select>
-      <select name="chapter" aria-label="学院章节">{Array.from({length:13}, (_, n) =>
-        <option value={n}>{n === 0 ? '序章' : '第 ' + n + ' 章'}</option>)}</select>
-      <select name="route" aria-label="黑鹫第 12 章走向" disabled hidden>
-        <option value="">暂不选走向</option><option value="cf">红花</option><option value="ss">银雪</option>
-      </select>
-      <button>查本章 →</button>
-    </form>
-    <p>查招募、支援和限时外传。黑鹫第 12 章可按走向查备装。</p>
-  </section>
-  <section class="war">
-    <header><h2>战争篇出击</h2><small>含本线剧情</small></header>
-    <form action={teams + '#cf'} data-battle-form>
-      <select data-war-route aria-label="战争路线">
-        {Object.entries(wars).map(([id,name]) => <option value={id}>{name}</option>)}
-      </select>
-      <select name="chapter" data-battle aria-label="战争章节">{Array.from({length:finalChapters.cf - 12}, (_, n) =>
-        <option value={n+13}>第 {n+13} 章</option>)}</select>
-      <button>查出击 →</button>
-    </form>
-    <nav aria-label="直接查看第 13 章">
-      <small>第 13 章</small>
-      {Object.entries(wars).map(([id,name]) => <a data-war={id} href={teams + '?chapter=13#' + id}>{name}</a>)}
+    <nav class="shortcuts" aria-label="专区导航" data-pagefind-ignore>
+      <a href="#school-dates">按章查</a>
+      <a href={guide + 'characters/#journal'}>查角色</a>
+      <a href="#school-start">一周目起步</a>
+      <a href={start}>从头读</a>
+      <a href="#guide-index">目录 ↓</a>
     </nav>
   </section>
+  <div class="handbook" data-pagefind-ignore>
+    <section class="continue" id="school-dates">
+      <header><h2>学院日历</h2><small>序章至第 12 章</small></header>
+      <form action={teams + '#academy'} data-school-form>
+        <select name="house" aria-label="选择学级"><option value="">共通</option>
+          {Object.entries(schools).map(([id,name]) => <option value={id}>{name}</option>)}
+        </select>
+        <select name="chapter" aria-label="学院章节">{Array.from({length:13}, (_, n) =>
+          <option value={n}>{n === 0 ? '序章' : '第 ' + n + ' 章'}</option>)}</select>
+        <select name="route" aria-label="黑鹫第 12 章走向" disabled hidden>
+          <option value="">暂不选走向</option><option value="cf">红花</option><option value="ss">银雪</option>
+        </select>
+        <button>查本章 →</button>
+      </form>
+      <p>查招募、支援和限时外传。黑鹫第 12 章可按走向查备装。</p>
+    </section>
+    <section class="war">
+      <header><h2>战争篇出击</h2><small>含本线剧情</small></header>
+      <form action={teams + '#cf'} data-battle-form>
+        <select data-war-route aria-label="战争路线">
+          {Object.entries(wars).map(([id,name]) => <option value={id}>{name}</option>)}
+        </select>
+        <select name="chapter" data-battle aria-label="战争章节">{Array.from({length:finalChapters.cf - 12}, (_, n) =>
+          <option value={n+13}>第 {n+13} 章</option>)}</select>
+        <button>查出击 →</button>
+      </form>
+      <nav aria-label="直接查看第 13 章">
+        <small>第 13 章</small>
+        {Object.entries(wars).map(([id,name]) => <a data-war={id} href={teams + '?chapter=13#' + id}>{name}</a>)}
+      </nav>
+    </section>
+    <section class="starting" id="school-start">
+      <header><h2>一周目起步</h2><small>无继承 · 无付费扩展票</small></header>
+      <p class="sequence">选学级 → 排第一场模拟战 → 按月查招募、支援和外传 → 第 11～12 章分线与备装 → 进入所选路线</p>
+      <div class="tabs" role="group" aria-label="第一战学级">
+        {groups.map((g,i) => <button type="button" data-start={g.id} aria-pressed={i === 0}>{g.name}</button>)}
+      </div>
+      {groups.map((g,i) => <article data-starter={g.id} hidden={i !== 0}>
+        <ol>
+          <li><h3>第 1 章模拟战 <small>建议 5 人</small></h3><p>{g.team.join('、')}</p></li>
+          <li><h3>第一轮分工 <small>{g.name}</small></h3><p>{g.duty}</p></li>
+          <li><h3>第 2 章带齐本班</h3><p>{g.next}</p></li>
+        </ol>
+        {g.id==='gd' && <a class="resume battle" href={battleLink()}>打第 1 章模拟战 <span>普通经典 →</span></a>}
+        <a class="resume" href={teams + '?house=' + g.id + '&chapter=2#academy'}>继续查{g.name}第 2 章 <span>→</span></a>
+      </article>)}
+    </section>
+    <aside>
+      <header><h2>角色与资料</h2><small>随手查</small></header>
+      <a class="resume build-door" href={guide + 'characters/#journal'}>
+        <strong>角色培养攻略</strong>
+        <span>{people.length} 人 · {people.reduce((n,p)=>n+p.builds.length,0)} 条路线　→</span>
+      </a>
+      <nav class="indexes" aria-label="随手查">
+        <a href={battleLink()}>逐章实战 <span>金鹿第 1 章 →</span></a>
+        <a href={guide + 'characters/'}>人物名册 <span>40 人 →</span></a>
+        <a href={guide + 'reference/recruitment/#events'}>招募与外传 <span>手册 §11 →</span></a>
+        <a data-hub-tool href={guide + 'reference/recruitment/#trial'}>招募条件表 <span>查门槛 →</span></a>
+        <a data-hub-tool href={guide + 'characters/#compare'}>人物对比 <span>任选两人 →</span></a>
+        <a data-hub-tool href={guide + 'characters/#roles'}>同岗位推荐 <span>按缺口选人 →</span></a>
+        <a data-hub-tool href={guide + 'characters/#bow-pair'}>弓手对比 <span>亚修与萨米亚 →</span></a>
+        <a href={guide + 'reference/learnsets/'}>战技与魔法 <span>手册 §12 →</span></a>
+        <a href={guide + 'reference/scenarios/'}>典型打法 <span>手册 §14 →</span></a>
+      </nav>
+    </aside>
+  </div>
 </section>
 
 <script>
@@ -192,6 +218,11 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       results.scrollTop = 0;
     }
     academy.addEventListener('change', () => { if (house.value) show(house.value); search(); });
+    for (const button of quick.querySelectorAll<HTMLButtonElement>('[data-example]')) button.onclick = () => {
+      input.value = button.textContent!.trim();
+      search();
+      input.focus();
+    };
     quick.oninput = search;
     quick.onsubmit = e => {
       if (!input.value.trim()) return;
@@ -206,33 +237,54 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
 
 <style>
   .school {
-    display: grid; grid-template-columns: minmax(0,1.24fr) minmax(18rem,1fr); gap: 1.6rem 2rem;
-    margin-top: 1.65rem; color: var(--ink); --gold: light-dark(#805022,#f2ca8d);
+    container:school / inline-size;
+    color:var(--ink); --gold:light-dark(#805022,#f2ca8d); overflow-wrap:anywhere;
   }
   .school [hidden] { display:none !important; }
-  .school > * { min-width:0; scroll-margin-top:5rem; }
+  .handbook { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+  .handbook > *, #school-search { min-width:0; scroll-margin-top:5rem; }
   header { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1rem; justify-content:space-between; margin-bottom:.7rem; }
   h2 { font-size:1.38rem; line-height:1.4; }
   h3 { font-size:1.06rem; line-height:1.5; }
   small, a span { color:var(--gold); font-size:.86rem; font-weight:600; }
   li small { margin-inline-start:.36rem; }
   form, .tabs, nav { display:flex; flex-wrap:wrap; gap:.5rem; }
-  .school :is(select,button,a,input[type=search]) {
+  .school :where(select,button,a,input[type=search]) {
     display:flex; align-items:center; border:1px solid var(--line); color:inherit; background:var(--surface); border-radius:.26rem;
     min-height:2.8rem; max-width:100%; min-width:0; padding:.43rem .8rem; font:inherit; cursor:pointer; text-decoration:none; flex:1 1 auto;
   }
-  .school input[type=search] { flex-basis:10rem; cursor:text; }
-  .school input::placeholder { color:inherit; opacity:.8; }
+  .cover { display:grid; grid-template-columns:minmax(0,1.17fr) minmax(0,1fr); background:#163d3a; color:white; border-radius:.5rem; --gold:#f9d99b; }
+  .cover img { grid-column:2; grid-row:1; width:100%; height:100%; min-height:0; object-fit:cover; border-radius:0 .5rem .5rem 0; }
+  .lookup { padding:clamp(1rem,3.8cqi,3rem); align-self:center; }
+  .lookup small { letter-spacing:.08em; }
+  .counts { display:flex; flex-wrap:wrap; column-gap:.55em; }
+  .counts span + span::before { content:'·'; margin-inline-end:.55em; }
+  h1 { font-size:clamp(1.35rem,3.9cqi,2.85rem); line-height:1.35; margin:.38rem 0; text-wrap:balance; }
+  .lookup form { margin-top:1.35rem; }
+  .bar { display:flex; width:100%; padding:.25rem; color:#163d3a; background:#fffdf5; border-radius:.3rem; color-scheme:light; }
+  .bar input[type=search] { flex:1; background:none; border:none; padding-inline:.6rem; cursor:text; }
+  .bar input::placeholder { color:#546564; }
+  .school .bar button { flex:none; color:inherit; background:#f5ca75; padding-inline:1rem; }
+  .bar:focus-within { outline:2px solid var(--gold); outline-offset:3px; }
+  .school .bar :focus-visible { outline-color:#1a574e; outline-offset:-2px; }
+  .examples { display:flex; flex-wrap:wrap; column-gap:1rem; }
+  .school .examples button, .school .shortcuts a {
+    background:none; padding:.3rem 0; font-size:.92rem; color:inherit; font-weight:500;
+    text-decoration:underline; text-underline-offset:.28em; border:none; flex:none;
+  }
+  .school .examples button:hover, .school .shortcuts a:hover { color:var(--gold); }
+  .school .shortcuts { margin:.35rem 0 .9rem; gap:0 1.5rem; }
   .school a { justify-content:space-between; gap:.5rem; font-weight:650; }
   .school :is(a,button):hover { text-decoration:underline; text-underline-offset:.25em; }
   .school :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
   .school button { background:light-dark(var(--deep),#365a83); color:white; font-weight:650; justify-content:center; border-color:transparent; }
-  .school .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:.28rem; padding:.22rem; border:1px solid var(--line); border-radius:.35rem; }
+  .school .tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.28rem; padding:.22rem; border:1px solid var(--line); border-radius:.35rem; }
   .school .tabs button { background:transparent; color:inherit; }
   .school button[data-start=be][aria-pressed=true] { background:#773b42; color:white; }
   .school button[data-start=bl][aria-pressed=true] { background:#285884; color:white; }
   .school button[data-start=gd][aria-pressed=true] { background:#f2d48f; color:#302719; }
-  article { margin-top:.76rem; border:1px solid var(--line); background:var(--surface); border-radius:.35rem; overflow:hidden; }
+  article { margin-top:.76rem; border:1px solid var(--line); background:var(--surface); border-radius:.35rem; }
+  .sequence { margin:0 0 .75rem; text-wrap:pretty; }
   ol { list-style:none; padding:0; margin:0; counter-reset:step; }
   li { padding:.72rem .9rem .72rem 3.4rem; position:relative; counter-increment:step; border-bottom:1px solid var(--line); }
   li::before { content:counter(step,decimal-leading-zero); position:absolute; left:.82rem; top:.75rem; width:1.8rem; height:1.8rem;
@@ -241,34 +293,48 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
   .school .build-door { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:space-between; grid-column:1 / -1; }
   .school .resume { border:none; background:var(--tint); padding:.65rem 1rem; }
   .school .resume.battle { background:light-dark(#f9e9bf,#403924); }
-  .indexes { display:grid; grid-template-columns:1fr; margin-top:.85rem; }
-  .indexes a { padding:.9rem; }
+  .indexes { display:grid; grid-template-columns:minmax(0,1fr); margin-top:.45rem; gap:0; }
+  .indexes a { padding:.67rem .2rem; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; flex-wrap:wrap; }
   .suggestions { margin:.75rem 0; max-height:24rem; overflow:auto; border:1px solid var(--line); padding:.75rem; border-radius:.3rem; }
   .suggestions nav { align-items:center; margin-top:.5rem; }
   .suggestions h3 { width:100%; }
   .suggestions a { flex:none; }
-  .suggestions [data-quick-build] { flex-wrap:wrap; flex-basis:100%; }
+  .suggestions [data-quick-build] { flex-wrap:wrap; flex:1 1 26rem; }
   .suggestions [data-fulltext] { margin-top:.75rem; }
   .toggles { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; width:100%; }
   .toggles label { display:inline-flex; align-items:center; gap:.38rem; font-size:.9rem; cursor:pointer; padding:.35rem 0; }
   .toggles input { width:1rem; height:1rem; }
-  .war, .continue { border-top:3px solid var(--gold); padding-top:.9rem; }
+  .handbook > * { border-top:3px solid currentColor; padding-top:.9rem; }
   .continue p { margin-top:.75rem; }
   .war nav { align-items:center; margin-top:.65rem; }
   .war nav a { min-height:2.6rem; padding:.3rem .48rem; justify-content:center; font-size:.94rem; }
-  @media (max-width:51rem) {
-    .school { grid-template-columns:minmax(0,1fr); gap:1.45rem; margin-top:1.1rem; }
-    .school .build-door { grid-row:2; }
-    .continue { grid-row:3; }
-    .war { grid-row:4; }
+  @container school (max-width:46rem) {
+    .handbook { grid-template-columns:minmax(0,1fr); gap:1.45rem; }
+    .cover { grid-template-columns:minmax(0,1fr); }
+    .cover img { grid-column:1; height:clamp(5rem,31cqi,12rem); border-radius:.5rem .5rem 0 0; }
+    .lookup { padding-bottom:.62rem; }
+    .lookup small { display:none; }
+    h1 { font-size:clamp(1.36rem,7cqi,2.1rem); margin:0 0 .22rem; }
+    .lookup p, .school .examples button, .school .shortcuts a { font-size:.84rem; }
+    .lookup form { margin-top:.85rem; gap:.16rem; }
+    .school .shortcuts { justify-content:space-between; gap:0 .58rem; margin:.17rem 0 .52rem; }
+    .examples { column-gap:.65rem; }
     .school :is(button,select) { padding-inline:.58rem; }
     .school .tabs button { padding:.35rem .3rem; }
     li { padding-left:2.95rem; }
     li::before { left:.56rem; }
     .indexes a { padding-block:.65rem; }
   }
+  @container school (max-width:17rem) {
+    .bar { flex-direction:column; }
+    .bar input[type=search] { width:100%; flex:auto; }
+    .school .tabs { grid-template-columns:minmax(0,1fr); }
+    .school .resume { flex-wrap:wrap; }
+    li { padding:.6rem; }
+    li::before { position:static; margin-bottom:.25rem; }
+  }
   @media (scripting:none) {
-    .school .tabs, .school [data-battle-form] { display:none; }
+    .school .tabs, .school [data-quick], .school [data-battle-form] { display:none; }
     .school article[data-starter][hidden] { display:block !important; }
   }
 </style>

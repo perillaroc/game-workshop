@@ -48,7 +48,7 @@ function measure() {
     theme:document.documentElement.dataset.theme, px:getComputedStyle(document.documentElement).fontSize,
     overflow:document.documentElement.scrollWidth - innerWidth, clipped,
     save:box('[data-save]'), invitation:box('[data-task=alois] h3 a'), story:box('[data-branch-story] summary'),
-    search:box('.field-banner a[href="#school-search"]'), back:box('[data-back]'),
+    search:box('[data-quick] [type=search]'), academy:box('[data-school-form]'), back:box('[data-back]'),
     gates:box('#trial summary'), result:box('[data-verdict]'), comparison:box('[data-advice-title]'), tip:box('[data-match-note]'),
     cyril:box('[data-learn=cyril]'), leonie:box('[data-learn=leonie]'),
   };
@@ -94,7 +94,7 @@ if (dir) writeFileSync(path.join(dir, '布局结果.json'), JSON.stringify(resul
 const issues = results.filter(r => r.overflow > 0 || r.clipped.length);
 assert.deepEqual(issues.slice(0, 3), [], '版面存在溢出或裁切，共 ' + issues.length + ' 组');
 for (const row of results.filter(r => r.font === 100 && r.w >= 375)) {
-  const keys = { 招募阿罗伊斯:['result'], 支援门槛:['gates'], 固定到场:['comparison'], 连射反查:['tip','cyril','leonie'] };
+  const keys = { 专区:['search','academy'], 招募阿罗伊斯:['result'], 支援门槛:['gates'], 固定到场:['comparison'], 连射反查:['tip','cyril','leonie'] };
   for (const key of keys[row.label] ?? []) {
     const rect = row[key];
     assert(rect && rect[0] >= 0 && rect[1] <= row.h, key + ' 超出首屏 ' + JSON.stringify(row));

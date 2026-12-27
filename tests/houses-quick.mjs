@@ -30,7 +30,21 @@ await browserTest(async open => {
     const results = page.locator('.suggestions');
     const builds = results.locator('[data-quick-build]:visible');
     const status = results.getByRole('status');
-    await q.fill(terms[0]);
+    const calendar = page.locator('[data-school-form]');
+    const branch = calendar.locator('[name=route]');
+    assert.equal(await calendar.locator('[name=house]').inputValue(), '');
+    assert(!await branch.isVisible());
+    await calendar.locator('[name=house]').selectOption('be');
+    await calendar.locator('[name=chapter]').selectOption('12');
+    assert.deepEqual(await branch.locator('option').evaluateAll(options=>options.map(o=>o.value)),['','cf','ss']);
+    assert.equal(await branch.inputValue(),'');
+    await branch.selectOption('cf');
+    await calendar.locator('[name=chapter]').selectOption('11');
+    assert(await branch.isDisabled());
+    assert.equal(await branch.inputValue(),'');
+    await calendar.locator('[name=house]').selectOption('');
+    await activate(page.getByRole('button',{name:terms[0]}));
+    assert.equal(await q.inputValue(),terms[0]);
     assert.deepEqual(await paths(builds), [houses.guide + 'golden-deer/leonie/builds/sniper/']);
     for (const paid of [false,true]) {
       await page.locator('[data-quick] [name=dlc]').setChecked(paid);
