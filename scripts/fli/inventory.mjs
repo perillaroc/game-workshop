@@ -72,7 +72,7 @@ function readBook(root) {
     }
     return nodes;
   }
-  return { $, supplement, tables, counts, ids: indexById($), reviewIds: indexById(supplement) };
+  return { $, supplement, tables, audit: sheet, counts, ids: indexById($), reviewIds: indexById(supplement) };
 }
 
 export function landmarks({ $, supplement: second, ids, reviewIds }, plan) {
@@ -233,7 +233,7 @@ export function inventory(root = sourceRoot(), { planCheck = false } = {}) {
     }
   }
   const baseline = { edition: digest(JSON.stringify(edition)), hashes, chapters, data: book.counts };
-  return { baseline, book, entries, refs, review, reviewText, plan, visits, walks };
+  return { baseline, book, audit: book.audit, entries, refs, review, reviewText, plan, visits, walks };
 }
 
 export const cover = work + '合订源/归航.svg';

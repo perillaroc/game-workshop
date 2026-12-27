@@ -1,0 +1,13 @@
+{"name":"物品分类与计数","group":"物品与制作","hd":["类号","类别","候选行数","不同检索名","详表","不同对照号","节号","处理分布","计数规则","名录","对照"],"cols":[1,0,2,3,4,5,6,8,7],"facets":[1],"origin":"F02","rows":[
+["P30","武器","218","113","D37","113","12.13","本篇 162、终局 16、试炼 16、外部条件 8、过渡与剧情 16","烤玉米另有料理和摆设。棍棒从隐藏取得线索起查","https://fantasylife-i.mtwildwood.net/zh-CN/items/weapons/","https://fantasylife-i.mtwildwood.net/items/weapons/"],
+["P31","防具","670","653","D37","654","12.13","梦境 80、本篇 549、外观 7、外部条件 13、终局 7、留档 3、更新 7、试炼 2、过渡与剧情 2","同名异类看英名和部位。透明装备按外观菜单认","https://fantasylife-i.mtwildwood.net/zh-CN/items/armor/","https://fantasylife-i.mtwildwood.net/items/armor/"],
+["P32","职业工具","280","140","D37","140","12.13","过渡与剧情 20、本篇 180、终局 40、试炼 40","同一件有不同档。保留、升真、研磨分别核","https://fantasylife-i.mtwildwood.net/zh-CN/items/life-tools/","https://fantasylife-i.mtwildwood.net/items/life-tools/"],
+["P33","素材","486","486","F03","486","08.06","本篇 445、局内 28、梦境 6、触发用 7","七行隐藏素材分流到单品、套装或公告栏。梦中材料另查","https://fantasylife-i.mtwildwood.net/zh-CN/items/materials/","https://fantasylife-i.mtwildwood.net/items/materials/"],
+["P34","可使用的物品","331","322","F04","331","03.08","本篇 179、品质档 142、联机取得 10","药食按普通与极品两档，枝条另列联机条件","https://fantasylife-i.mtwildwood.net/zh-CN/items/consumables/","https://fantasylife-i.mtwildwood.net/items/consumables/"],
+["P35","家具与建设","1482","797","D39","797","12.14","本篇 1067、梦境 244、试炼 4、交往 49、设施与设计 106、终局 10、留档 2","同名组从陈列号看尺寸、配色、图纸与交往奖励","https://fantasylife-i.mtwildwood.net/zh-CN/items/furniture-and-building/","https://fantasylife-i.mtwildwood.net/items/furniture-and-building/"],
+["P36","坐骑","32","31","D36","31","12.12","本篇 16、外部条件 3、同名合并 1、更新 1、梦境 11","两条独角兽资料合并到同一资格，不重复领取","https://fantasylife-i.mtwildwood.net/zh-CN/items/mounts/","https://fantasylife-i.mtwildwood.net/items/mounts/"],
+["P37","宝物","124","124","D41","124","14.07","局内 124","只按本次宝物栏折算。与同名普通物分开","https://fantasylife-i.mtwildwood.net/zh-CN/items/treasures/","https://fantasylife-i.mtwildwood.net/items/treasures/"],
+["P38","建造工具组","154","10","F05","154","06.07","工程同名 146、工程 8","建造、搬迁、农田各按动工对象记录","https://fantasylife-i.mtwildwood.net/zh-CN/items/kits/","https://fantasylife-i.mtwildwood.net/items/kits/"],
+["P39","强化","50","1","F05","50","04.18","强化同名 50","全部同名，不按原号顺序套伙伴姓名","https://fantasylife-i.mtwildwood.net/zh-CN/items/power-ups/","https://fantasylife-i.mtwildwood.net/items/power-ups/"],
+["P40","重要物品","410","409","D42","410","12.15","本篇 12、外观 213、终局 8、设施与设计 3、留档 4、梦境 32、伙伴 99、过渡与剧情 39","剧情物会交出或转化。岛建、造型按菜单实有记录","https://fantasylife-i.mtwildwood.net/zh-CN/items/key-items/","https://fantasylife-i.mtwildwood.net/items/key-items/"]
+]}

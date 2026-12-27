@@ -1,0 +1,283 @@
+import catalog from '../../data/fli/tables.json';
+import {
+  data,
+  btn,
+  block,
+  content,
+  el,
+  field,
+  grid,
+  p,
+  link,
+  check,
+  strong,
+  select,
+  facts,
+  total,
+  num,
+  saveTsv,
+  retry,
+  integerField,
+} from './ui.mjs';
+import { home, tableUrl, tableCode, selection, isSpoiler, normalize, rowText } from './shared.mjs';
+
+const lookup = new Map(catalog.tables.map((t) => [t.code, t]));
+const size = 25;
+const collator = new Intl.Collator('zh-CN', { numeric: true });
+const chapter = (id) => (Object.hasOwn(catalog.anchors, id) ? catalog.anchors[id] : undefined);
+const stable = new Set(['t', 'q', 'c', 'from']);
+const source = (params) => (/^S\d{4}$/.test(params.get('from')) ? params.get('from') : undefined);
+
+function picker(current) {
+  const picker = select('table-select', []);
+  const groups = new Map();
+  for (const { group, code, name, count } of catalog.tables) {
+    if (!groups.has(group)) {
+      const optgroup = el('optgroup', { label: group });
+      groups.set(group, optgroup);
+      picker.append(optgroup);
+    }
+    groups.get(group).append(new Option(code + '　' + name + ' · ' + total(count), code, false, code === current));
+  }
+  picker.onchange = () => location.assign(tableUrl(picker.value));
+  return field('选择附表', picker);
+}
+
+function relation([kind, id, value, mode, label], from) {
+  if (kind === 'table') {
+    const code = tableCode(id);
+    return link(tableUrl(code, value, mode, from), label || lookup.get(code).name);
+  }
+  if (kind === 'read') return link(chapter(id), value);
+  if (kind === 'figure') return link(chapter('fig-' + id), '在正文查看这张图纸');
+  return null;
+}
+
+function profession(table, row) {
+  if (!table.jobs) return '';
+  const names = new Set((row[11].match(/R\d\d-\d{3}/g) ?? []).map((code) => table.jobs[code]).filter(Boolean));
+  return names.size ? ' · ' + [...names].join('、') : '';
+}
+
+async function details(root, table, index, params) {
+  const t = table.origin,
+    row = table.rows[index];
+  const args = new URLSearchParams([...params].filter(([k]) => stable.has(k)));
+  const back = link(home + 'library/?' + args.toString(), '← 返回' + table.name);
+  const box = block('folio-panel');
+  root.replaceChildren(block('folio-line', back), box);
+  async function open() {
+    const name = [row[0], row[table.cols[0]], row[table.cols[1]]]
+      .filter((s, i, all) => s && s !== '—' && all.indexOf(s) === i)
+      .slice(0, 2);
+    const caption = el('h2', { tabindex: -1 }, name.join('　') + profession(table, row));
+    const related = block('folio-actions');
+    const codes =
+      t === 'F09'
+        ? [11, 7, 6, 13, 15, 0, 1, 2, 3, 4, 12, 16, 21, 5, 22, 8, 19, 9, 10, 14, 17, 20, 18]
+        : table.hd.map((_, i) => i);
+    const fields = facts(codes.filter((n) => row[n] && row[n] !== '—').map((n) => [table.hd[n], content(row[n])]));
+    box.replaceChildren(caption, related, fields);
+    if (isSpoiler(row)) caption.focus();
+    async function load() {
+      try {
+        const targets = (await data('links/' + t))[index];
+        const items = targets.map((a) => relation(a, source(params))).filter(Boolean);
+        if (t === 'F09') items.unshift(link(chapter(row[0]), '阅读物品考证'));
+        related.replaceChildren(...items);
+        related.hidden = items.length === 0;
+      } catch {
+        retry(related, load, '关联资料加载失败，当前记录仍可阅读。');
+      }
+    }
+    await load();
+  }
+  if (isSpoiler(row)) {
+    box.append(el('h2', {}, '这条记录涉及后期剧情'), btn('展开记录', open));
+  } else await open();
+}
+
+export async function library(params) {
+  const t = lookup.has(params.get('t')) ? params.get('t') : 'F01';
+  const table = await data(t);
+  const from = source(params);
+  const query = params.get('q') || '';
+  const mode = Number(params.get('c') ?? -1);
+  const preset = selection(table, query, mode);
+  const current = params.get('row');
+  const rows = table.rows;
+  return (root) => {
+    const top = block('folio-tools', picker(t));
+    if (from && chapter(from.toLowerCase()))
+      top.append(link(chapter(from.toLowerCase()), '回到 ' + from.slice(1, 3) + '.' + from.slice(3) + ' 正文'));
+    const target = block('folio-library');
+    root.replaceChildren(top, target);
+    if (current && /^\d+$/.test(current) && rows[+current]) {
+      details(target, table, +current, params);
+      return;
+    }
+
+    const old = history.state?.fliTable;
+    const state = old?.t === t ? old : { t, text: '', page: 1, sort: -1, direction: 1, facets: {} };
+    const search = el('input', {
+      type: 'search',
+      id: 'fli-query',
+      placeholder: '输入名称、异名或编号',
+      value: state.text,
+    });
+    const reveal = check('fli-show', '显示后期剧情', false, () => {
+      state.facets = {};
+      filters();
+      refresh();
+    });
+    const hasHidden = rows.some(isSpoiler);
+    const canShow = () => reveal.querySelector('input').checked;
+    const controls = block('folio-tools');
+    const clear = link(tableUrl(t, '', -1, from), '清除全部筛选');
+    clear.onclick = () => history.replaceState({ ...history.state, fliTable: null }, '');
+    const bar = block('folio-line', el('h2', {}, t + ' · ' + table.name), clear);
+    const status = el('p', { role: 'status' });
+    const results = block('folio-results');
+    const pager = block('folio-actions');
+    const intro = query ? p(strong('从原文带入　'), query.replaceAll('+', '、')) : null;
+    const headings = Array.from(new Set([table.cols[0], 0, ...table.cols])).slice(0, 6);
+    const texts = rows.map(rowText);
+    const download = btn('导出筛选结果', () => saveTsv(t, [table.hd, ...found.map((i) => rows[i])]));
+    target.append(bar);
+    if (intro) target.append(intro);
+    const refine = el(
+      'details',
+      { open: Object.values(state.facets).some(Boolean) },
+      el('summary', {}, '按字段筛选'),
+      controls
+    );
+    target.append(
+      block('folio-find', field('在表内查找', search), table.facets.length ? refine : null),
+      block('folio-line', status, hasHidden ? reveal : null),
+      results,
+      pager,
+      download
+    );
+    let found = [];
+    function filters() {
+      controls.replaceChildren();
+      for (const c of table.facets) {
+        const values = [
+          ...new Set(
+            rows
+              .filter((r) => canShow() || !isSpoiler(r))
+              .map((r) => r[c])
+              .filter(Boolean)
+          ),
+        ];
+        const f = select('facet-' + c, [['', '全部'], ...values], state.facets[c] ?? '');
+        f.onchange = () => {
+          state.facets[c] = f.value;
+          refresh();
+        };
+        controls.append(field(table.hd[c], f));
+      }
+    }
+    function refresh(reset = true) {
+      if (reset) state.page = 1;
+      state.text = search.value;
+      const terms = normalize(state.text).split(/\s+/);
+      found = [];
+      let hidden = 0;
+      rows.forEach((r, i) => {
+        if (
+          !preset(r, i) ||
+          !terms.every((s) => texts[i].includes(s)) ||
+          Object.entries(state.facets).some(([n, v]) => v && r[n] !== v)
+        )
+          return;
+        if (!canShow() && isSpoiler(r)) {
+          hidden++;
+          return;
+        }
+        found.push(i);
+      });
+      const c = state.sort;
+      if (c >= 0) found.sort((i, j) => collator.compare(rows[i][c], rows[j][c]) * state.direction);
+      if (c < 0 && (state.text || (query && mode === -1)))
+        found.sort((a, b) => {
+          const rank = (i) => (rows[i].some((v) => normalize(v) === normalize(state.text || query)) ? 0 : 1);
+          return rank(a) - rank(b);
+        });
+      status.textContent =
+        total(found.length) +
+        ' / ' +
+        total(rows.length) +
+        ' 条' +
+        (hidden ? '　另有 ' + hidden + ' 条涉及剧情' : '');
+      download.disabled = !found.length;
+      draw();
+    }
+    function draw(scroll = false) {
+      const pages = Math.ceil(found.length / size) || 1;
+      state.page = num(state.page, 1, pages);
+      // Preserve the browser Back destination without adding notes or typed
+      // filters to the URL, referrer, or requests.
+      try {
+        history.replaceState({ ...history.state, fliTable: state }, '');
+      } catch {}
+      if (!found.length) {
+        results.replaceChildren(p('没有符合条件的公开记录。可减少筛选条件，或检查剧情范围。'));
+        pager.replaceChildren();
+        return;
+      }
+      const index = (state.page - 1) * size;
+      const head = headings.map((c) =>
+        btn(table.hd[c] + (c === state.sort ? (state.direction === 1 ? ' ↑' : ' ↓') : ' ↕'), () => {
+          state.direction = state.sort === c ? -state.direction : 1;
+          state.sort = c;
+          refresh();
+          results.querySelectorAll('th button')[headings.indexOf(c)]?.focus({ preventScroll: true });
+        })
+      );
+      const view = grid(
+        '选择首列查看完整资料',
+        head,
+        found
+          .slice(index, index + size)
+          .map((n) =>
+            headings.map((c, i) =>
+              i === 0
+                ? link(
+                    tableUrl(t, query, mode, from, n),
+                    (rows[n][c] || rows[n][0] || '详情') + profession(table, rows[n])
+                  )
+                : content(rows[n][c])
+            )
+          )
+      );
+      if (state.sort >= 0)
+        view
+          .querySelectorAll('thead th')
+          [headings.indexOf(state.sort)]?.setAttribute(
+            'aria-sort',
+            state.direction === 1 ? 'ascending' : 'descending'
+          );
+      results.replaceChildren(view);
+      const page = integerField('fli-page', state.page, 1, pages);
+      const go = (n) => {
+        state.page = n;
+        draw(true);
+      };
+      page.onchange = () => go(page.value);
+      pager.replaceChildren(
+        btn('上一页', () => go(state.page - 1), { disabled: state.page === 1 }),
+        field('页码', page),
+        p('/ ' + pages + ' 页'),
+        btn('下一页', () => go(state.page + 1), { disabled: state.page === pages })
+      );
+      if (scroll) {
+        view.focus();
+        view.scrollIntoView({ block: 'start' });
+      }
+    }
+    search.oninput = () => refresh();
+    filters();
+    refresh(false);
+  };
+}

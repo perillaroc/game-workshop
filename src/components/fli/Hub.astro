@@ -1,6 +1,8 @@
 ---
 import type { getGuideNavigation } from '../../lib/navigation';
 import { fliHref, fliPages, fliVolumes, fliWalks } from '../../lib/fli';
+import tables from '../../data/fli/tables.json';
+import { tableUrl } from '../../lib/fli/shared.mjs';
 import Icon from '../Icon.astro';
 import '../../styles/fli-hub.css';
 
@@ -78,6 +80,11 @@ const features = [
             {j < 9 && <a class="fli-next" href={'#route-' + (i+1) + '-' + (j+2)}>下一段　{walk.stages[j+1].title} →</a>}
           </li>)}</ol>
       </details>)}</div>
+  </section>
+  <section class="fli-reference" data-pagefind-ignore>
+    <h2>随篇附表</h2>
+    <p>查阅 222 张附表的完整记录、资料依据与相关章节。</p>
+    <nav aria-label="常用附表">{tables.nav.map(([code,label]) => <a href={tableUrl(code)}>{label} <span>{code}</span></a>)}</nav>
   </section>
   <section id="reading" class="fli-reading">
     <h2>版本与资料范围</h2>

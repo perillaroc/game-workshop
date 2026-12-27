@@ -5,13 +5,15 @@ import { digest, read } from '../guides/files.mjs';
 import { assets, edition, game, gameFile, id, pageFile, pages, sourceRoot } from './catalog.mjs';
 import { cover, differences, inventory, loadBaseline, readImage, sourcePath } from './inventory.mjs';
 import { artName, render } from './render.mjs';
+import { home } from '../../src/lib/fli/shared.mjs';
+import { fileSet, exportTables } from './tables.mjs';
 import { summaries } from './reading.mjs';
 
 const baseline = loadBaseline();
 const prefix = 'src/data/fli/';
 export const manifestPath = prefix + 'manifest.json';
 const imageName = name => 'public' + assets + name;
-export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg')]);
+export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg'), ...fileSet(baseline)]);
 for (const page of pages) {
   managed.add(pageFile(page));
   for (const img of baseline.chapters[page.sid].assets) managed.add(imageName(artName(img)));
@@ -84,7 +86,7 @@ function verifyPage(page, result, art, targets, links) {
   for (const el of $('a')) {
     const href = el.attribs.href;
     assert(href && !href.includes('\\') && !href.includes('file:'), page.key + ' 非网页链接');
-    if (href.startsWith('https://')) continue;
+    if (href.startsWith('https://') || href.startsWith(home + 'library/?')) continue;
     if (href.startsWith(assets)) assert(art.has(href.slice(assets.length)), href);
     else links.push([page.url, href]);
   }
@@ -127,6 +129,7 @@ export function compile({ input, texts, art }) {
     const target = targets.get(dest || url);
     assert(target && (!hash || target.has(hash)), `链接没有对应章节或落点 ${url} → ${link}`);
   }
+  exportTables(input, result);
   const files = Object.fromEntries([...result].map(([name, content]) => [name, digest(content)]));
   const walks = [...new Set(input.visits.map(row => row[1]))].map(label => {
     const stages = input.walks.filter(row => row[1] === label).map(([id, , title, start, action, choice, done, , , n, , next]) => {

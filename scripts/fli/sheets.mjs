@@ -1,28 +1,14 @@
 import assert from 'node:assert/strict';
+import { isSpoiler, selection, tableUrl } from '../../src/lib/fli/shared.mjs';
 
 export const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const norm = value => value.normalize('NFKC').toLowerCase().trim();
-const spoiler = row => row[0] === 'B50' || /^E1(?:3\d|4\d|5[01])$/.test(row[0]) || row.some(v => v.includes('尤利娅'));
-
-// Reproduce the book's selection, including its preset and exact-code modes.
-// W03 publishes just a few rows of public display columns, never the raw dataset.
+// A small static extract stays readable without JavaScript. The link opens
+// the complete list with precisely the same preset and spoiler boundary.
 export function selectRows(table, entry) {
   const [sid, serial, query, column, shown, hidden, total] = entry;
-  const mode = Number(column);
-  const preset = mode === -3 ? new Set(table.presets?.[query]) : null;
-  const words = norm(query).split(/\s+/);
-  const match = (row, index) => {
-    if (query === '全表') return true;
-    if (preset) return preset.has(index);
-    if (mode <= -10) return row[-mode - 10] === query;
-    if (mode >= 0) return row[mode] === query;
-    if (mode === -2) return norm(row[table.cols[0]]) === norm(query);
-    const text = norm(row.filter(x => !x.startsWith('http')).join(' '));
-    return words.every(word => text.includes(word));
-  };
-  const hits = table.rows.filter(match);
-  const visible = hits.filter(row => !spoiler(row));
+  const hits = table.rows.filter(selection(table, query, Number(column)));
+  const visible = hits.filter(row => !isSpoiler(row));
   assert.deepEqual([visible.length, hits.length - visible.length, hits.length],
     [+shown, +hidden, +total], `${sid} 附表 ${serial} / ${query} 预选结果变化`);
   return { visible, hits };
@@ -31,7 +17,8 @@ export function selectRows(table, entry) {
 export function sheetPreview(entry, table, label, guarded) {
   const { visible, hits } = selectRows(table, entry);
   const rows = guarded ? hits : visible;
-  const [, , query, , , hidden] = entry;
+  const [sid, , query, column, , hidden] = entry;
+  const href = tableUrl(table.origin, query, +column, sid);
   const scope = query === '全表' ? '' : query.replaceAll('+', '、');
   const title = label || table.name;
   const name = [table.origin, title, title.endsWith(' · ' + scope) ? '' : scope].filter(Boolean).join(' · ');
@@ -45,7 +32,7 @@ export function sheetPreview(entry, table, label, guarded) {
     return `<div><dt>${escape(table.hd[i])}</dt><dd>${escape(text)}</dd></div>`;
   }).join('') + '</dl></li>').join('');
   return `<details class="fli-sheet" data-pagefind-ignore data-sheet="${table.origin}" data-count="${hits.length}">` +
-    `<summary>${escape(name)}</summary><p>${note}${suffix}。试读仅列主要字段。</p>` +
+    `<summary>${escape(name)}</summary><p>${note}${suffix}。<a class="fli-open" href="${escape(href)}">查看完整附表与关联条目 →</a></p>` +
     (records ? '<ol>' + records + '</ol>' : '') + '</details>';
 }
 
@@ -65,6 +52,6 @@ export function sheetsFor(input, page) {
     const html = groups.get(owner);
     if (!html) return '';
     groups.delete(owner);
-    return `<div data-pagefind-ignore class="fli-sheets"><p>${owner === 'end' ? '随篇查阅' : '人物资料'} · 附表试读</p>${html}</div>`;
+    return `<div data-pagefind-ignore class="fli-sheets"><p>${owner === 'end' ? '随篇查阅' : '人物资料'} · 相关记录</p>${html}</div>`;
   };
 }

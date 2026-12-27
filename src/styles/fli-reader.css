@@ -45,7 +45,7 @@
 }
 .fli-reader :is(.fli-segment, figure):focus-visible { outline: 2px solid var(--accent); outline-offset: .35rem; }
 .fli-reader .fli-note { margin-block: 0 1.4rem; font-size: .87rem; color: var(--muted); }
-.fli-reader .fli-citation { color: var(--muted); font-size: .94em; }
+.fli-reader .fli-open { display: inline-block; padding: .4rem 0; font-weight: 650; }
 .fli-reader a:not(.fli-art) { color: var(--accent); text-underline-offset: .25em; }
 .fli-reader .fli-choices, .fli-reader .fli-more { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
 .fli-reader .fli-choices { margin-top: 1.1rem; }

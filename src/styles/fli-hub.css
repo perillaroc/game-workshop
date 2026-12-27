@@ -92,6 +92,12 @@
 .fli-walks small { float: right; font-weight: 400; }
 .fli-walks ol { margin: 0 1rem .6rem 0; font-size: .95rem; }
 .fli-walks a { display: inline-block; padding-block: .55rem; }
+.fli-reference { margin: 2.5rem 0; }
+.fli-reference p { color: var(--muted); margin-block: .45rem .85rem; }
+.fli-reference nav { display:flex; flex-wrap:wrap; gap:.55rem; }
+.fli-reference a { padding:.68rem .85rem; background: var(--surface); text-decoration:none; font-weight:600; border:1px solid var(--line); }
+.fli-reference a:hover { background: var(--tint); }
+.fli-reference span { font-size:.8rem; color:var(--rust); margin-left:.25rem; }
 .fli-reading { border-inline-start: .22rem solid var(--green); padding: 1.1rem 1.4rem; background: var(--soft); }
 .fli-reading h2 { font-size: 1.2rem; }
 .fli-reading p { margin-top: .45rem; font-size: .94rem; }

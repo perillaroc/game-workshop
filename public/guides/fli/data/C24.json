@@ -1,0 +1,14 @@
+{"name":"剧情队与清障","group":"培养卷 · 单人队伍","hd":["序","章","节点","事件","清障人数","这一步增加","路线人数","路线成员","行动","节点页"],"cols":[2,1,4,5,6,7,8],"facets":[1],"origin":"C24","rows":[
+["1","一","E004","赶跑蜥蜴","—","—","0","—","拾取树枝，等选执照再按职业换武器","https://fantasylife-i.mtwildwood.net/zh-CN/quests/chase-off-the-lizards/"],
+["2","二","E026","大陆教学","—","—","0","—","奈克只算幻影，离开大陆不保留","https://fantasylife-i.mtwildwood.net/quests/speak-to-the-phantom-buddy/"],
+["3","二","E038","衣柜恢复","—","—","0","—","阿栎已恢复，暂不作随行成员","https://fantasylife-i.mtwildwood.net/zh-CN/quests/go-to-the-ruined-square/"],
+["4","三","E050","工会落成","—","阿栎","1","阿栎","首次正式编队，也能在工作台选择","https://fantasylife-i.mtwildwood.net/zh-CN/quests/return-to-the-present/"],
+["5","三","E057","破岩","—","德古达斯","2","阿栎、德古达斯","去深坑前带上采矿师","https://fantasylife-i.mtwildwood.net/zh-CN/quests/smash-the-boulder/"],
+["6","四","E084","妖怪蔬菜","—","皮诺","3","阿栎、德古达斯、皮诺","解锁农民后观察收获","https://fantasylife-i.mtwildwood.net/zh-CN/quests/pull-out-the-polturnip/"],
+["7","五","E105","修复达佐尔","—","桔梗","4","阿栎、德古达斯、皮诺、桔梗","确认岛民栏再去瓦砾处","https://fantasylife-i.mtwildwood.net/zh-CN/quests/restore-clefton/"],
+["8","五","E106","六人清障","6","库库、杰克南","6","阿栎、德古达斯、皮诺、桔梗、库库、杰克南","固定地点补两人，已有他人可抵","https://fantasylife-i.mtwildwood.net/quests/delve-deeper-into-the-depths-2/"],
+["9","六","E117","大赛后","—","—","6","阿栎、德古达斯、皮诺、桔梗、库库、杰克南","持有屠龙者巨剑并恢复，暂不增加","https://fantasylife-i.mtwildwood.net/zh-CN/quests/help-glenn-return-to-normal/"],
+["10","六","E128","现代守卫者战后","—","格伦","7","阿栎、德古达斯、皮诺、桔梗、库库、杰克南、格伦","确认正式加入再计入","https://fantasylife-i.mtwildwood.net/zh-CN/quests/defeat-guardian-hagram/"],
+["11","六","E129","十人清障","10","希娅、莫妮卡、艾萨克","10","阿栎、德古达斯、皮诺、桔梗、库库、杰克南、格伦、希娅、莫妮卡、艾萨克","前者露天，后两位分别战斗、伐木挑战","https://fantasylife-i.mtwildwood.net/quests/delve-deeper-into-the-depths-4/"],
+["12","七","E143","时间齿轮","—","—","10","阿栎、德古达斯、皮诺、桔梗、库库、杰克南、格伦、希娅、莫妮卡、艾萨克","按材料换采集搭档，定下终战再换战斗队","https://fantasylife-i.mtwildwood.net/quests/gather-eternian-fleece/"]
+]}

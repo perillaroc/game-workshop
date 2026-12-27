@@ -1,0 +1,18 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import catalog from '../../../data/fli/tables.json';
+---
+<Desk title="随篇附表" part="五卷资料 · 222 张表"
+  summary="从章节带入的筛选可以随时清除。选择条目查看完整记录、资料依据与相关章节。">
+  <section id="library"></section>
+  <noscript>
+    <h2>离线查阅</h2>
+    <p>启用脚本可筛选并逐条回查。以下文件可用表格软件打开，包含后期剧情。</p>
+    <ul>{catalog.tables.map(t => <li><a href={'/guides/fli/download/' + t.code + '.tsv'} download>{t.code}　{t.name}（{t.count} 条）</a></li>)}</ul>
+  </noscript>
+</Desk>
+<script>
+  import { library } from '../../../lib/fli/library.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('library'), library);
+</script>

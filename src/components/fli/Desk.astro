@@ -1,0 +1,27 @@
+---
+import Portal from '../../layouts/Portal.astro';
+import { fliHub, fliId } from '../../lib/fli';
+import Icon from '../Icon.astro';
+import '../../styles/fli-desk.css';
+interface Props { title: string; summary: string; part: string; }
+const {title, summary, part} = Astro.props;
+---
+<Portal title={title + ' · 幻想生活ｉ'} description={summary} active="games" gameId={fliId}>
+  <div class="folio" data-pagefind-ignore>
+    <nav class="crumbs" aria-label="攻略位置">
+      <a href={fliHub}>幻想生活ｉ</a><Icon name="chevron" size={12} />
+      <a href={fliHub + '#guide-index'}>五卷目录</a><Icon name="chevron" size={12} />
+      <span aria-current="page">{title}</span>
+    </nav>
+    <header class="folio-heading">
+      <div><p>{part}</p><h1>{title}</h1></div>
+      <p>{summary}</p>
+    </header>
+    <slot />
+    <nav class="folio-footer" aria-label="更多资料">
+      <a href={fliHub + '#tools'}>返回培养与建设</a>
+      <a href={fliHub + '#guide-index'}>按书序阅读</a>
+      <a href={fliHub + 'library/'}>查阅附表</a>
+    </nav>
+  </div>
+</Portal>

@@ -1,0 +1,17 @@
+{"name":"商人时段与组别","group":"培养卷 · 资源与经济","hd":["区域","地区","货组","时段","普通货物候选","核对","依据"],"cols":[1,2,3,4,5],"facets":[2],"origin":"C59","rows":[
+["R01","干涸沙漠西部","—","不出现","0","不计入十三处","https://flitabibito.com/fantasylife-i/shops/"],
+["R02","干涸沙漠东部","A","仅夜间","65","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R03","绿意台地","B","昼夜","64","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R04","巨腹大平原南部","C","昼夜","66","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R05","巨腹大平原西部","C","昼夜","66","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R06","巨腹大平原东部","B","昼夜","64","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R07","蜿蜒山峰","C","昼夜","66","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R08","落羽之森","D","昼夜","65","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R09","龙瞳山地","F","昼夜","66","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R10","龙鼻山地","F","昼夜","66","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R11","龙牙群岛","F","昼夜","66","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R12","龙稠熔岩地带","E","仅白昼","64","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R13","赤热山地","—","不出现","0","不计入十三处","https://flitabibito.com/fantasylife-i/shops/"],
+["R14","翼尖峡谷","D","昼夜","65","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"],
+["R15","菇菇秘境","D","昼夜","65","先查图标，货架同时受生成时区域等级与抽选影响","https://flitabibito.com/fantasylife-i/shops/"]
+]}

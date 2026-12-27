@@ -1,0 +1,13 @@
+{"name":"异常与试攻次序","group":"职业与技能","hd":["编号","对象","分类","交战信号","应对","恢复物","物号","对应技能","详读","依据","参照"],"cols":[1,0,2,3,4,5,6,7,8],"facets":[2],"origin":"F17","rows":[
+["状01","中毒","异常","按间隔损失 HP","退出预警范围，先稳住血量","解毒药水","P34-0123","K062 附加中毒、K083 中毒附加率、K084 中毒耐性","03.06","https://fantasylife-i.mtwildwood.net/zh-CN/guide/battle/","https://flitabibito.com/fantasylife-i/wiki-c0efc6aea5e9a5a4a5d5/"],
+["状02","麻痹","异常","暂时无法行动","恢复动作先撤出攻击线","解麻药水","P34-0125","K061 附加麻痹、K079 麻痹附加率、K080 麻痹耐性","03.06","https://fantasylife-i.mtwildwood.net/zh-CN/guide/battle/","https://flitabibito.com/fantasylife-i/wiki-c0efc6aea5e9a5a4a5d5/"],
+["状03","冻伤","异常","受伤、移动和攻击变慢","缩短一轮连招，提早换位","冻伤疗剂","P34-0127","K051 冻伤附加率、K052 冻伤耐性、K060 附加冻伤","03.06","https://fantasylife-i.mtwildwood.net/zh-CN/guide/battle/","https://flitabibito.com/fantasylife-i/wiki-c0efc6aea5e9a5a4a5d5/"],
+["状04","烧伤","异常","物防与魔防下降","尽早解除，给队友留退路","烧伤疗剂","P34-0129","K010 烧伤附加率、K011 烧伤耐性、K059 附加烧伤","03.06","https://fantasylife-i.mtwildwood.net/zh-CN/guide/battle/","https://flitabibito.com/fantasylife-i/wiki-c0efc6aea5e9a5a4a5d5/"],
+["状05","睡眠","异常","短暂停止行动","睡着的敌人留给高威力单击，野外入睡分开记","—","—","K063 附加睡眠、K091 睡眠附加率","03.06","https://fantasylife-i.mtwildwood.net/zh-CN/guide/battle/","https://flitabibito.com/fantasylife-i/wiki-c0efc6aea5e9a5a4a5d5/"],
+["属01","火","试攻","优先用火属性攻击地属性目标","按敌号读六抗性，取同阶段非暴击作对照","—","—","K017 转为火属性","03.06","https://game-shinden.com/fantasy-life-i-element-compatibility-guide/","https://fantasylife-i.mtwildwood.net/mechanics/damage/"],
+["属02","地","试攻","优先用地属性攻击风属性目标","按敌号读六抗性，取同阶段非暴击作对照","—","—","K016 转为地属性","03.06","https://game-shinden.com/fantasy-life-i-element-compatibility-guide/","https://fantasylife-i.mtwildwood.net/mechanics/damage/"],
+["属03","风","试攻","优先用风属性攻击水属性目标","按敌号读六抗性，取同阶段非暴击作对照","—","—","K020 转为风属性","03.06","https://game-shinden.com/fantasy-life-i-element-compatibility-guide/","https://fantasylife-i.mtwildwood.net/mechanics/damage/"],
+["属04","水","试攻","优先用水属性攻击火属性目标","按敌号读六抗性，取同阶段非暴击作对照","—","—","K019 转为水属性","03.06","https://game-shinden.com/fantasy-life-i-element-compatibility-guide/","https://fantasylife-i.mtwildwood.net/mechanics/damage/"],
+["属05","光","试攻","优先用光属性攻击暗属性目标","按敌号读六抗性，取同阶段非暴击作对照","—","—","K018 转为光属性","03.06","https://game-shinden.com/fantasy-life-i-element-compatibility-guide/","https://fantasylife-i.mtwildwood.net/mechanics/damage/"],
+["属06","暗","试攻","优先用暗属性攻击光属性目标","按敌号读六抗性，取同阶段非暴击作对照","—","—","—","03.06","https://game-shinden.com/fantasy-life-i-element-compatibility-guide/","https://fantasylife-i.mtwildwood.net/mechanics/damage/"]
+]}

@@ -67,6 +67,7 @@ for (const [i, p] of pages.entries()) {
   }
   assert.equal($('.fli-reader .fli-scroll[role=region][tabindex="0"][aria-label] table').length, ch.tables);
   assert.equal($('.fli-sheet').length, ch.entries);
+  assert.equal($('.fli-sheet a.fli-open').length, ch.entries);
   assert.equal($('.fli-refs a').length, ch.references);
   assert.equal($('.fli-spoiler').length, ch.spoilers);
   assert.equal($('.fli-spoiler [id],.fli-spoiler[open]').length, 0);
