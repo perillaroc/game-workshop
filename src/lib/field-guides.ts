@@ -1,3 +1,6 @@
+import { routeKeywords } from '../../scripts/guides/route-keywords.mjs';
+import type { Builds } from './houses-builds';
+
 export const fieldGuides = {
   'trails-in-the-sky-1st-chapter': 'sky',
   'fire-emblem-three-houses': 'houses',
@@ -21,6 +24,14 @@ interface HousesPanels {
 const snapshots = import.meta.glob<{ default: { hub: SkyHub; panels: HousesPanels } }>('../data/*-guide.json', { eager: true });
 export const itinerary = snapshots['../data/sky-guide.json']?.default.hub;
 export const school = snapshots['../data/houses-guide.json']?.default.panels;
+
+// Resolve keywords at build time so the two finders never need the full handbook in the browser.
+export function buildKeywords(person: string, id: string): string {
+  const entry = (school as unknown as Record<string, { builds: Builds }>)[person];
+  const route = entry.builds.routes.find(b => b.id === id);
+  if (!route) throw new Error('培养路线缺少正文 ' + person + '/' + id);
+  return routeKeywords(entry, route);
+}
 
 export function shortcuts(edition: Edition, path = ''): [string, string][] {
   if (edition === 'sky' && itinerary) {

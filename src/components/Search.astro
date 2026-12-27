@@ -281,20 +281,26 @@ const { gameId } = Astro.props;
         }, 120);
       };
 
-      open.addEventListener('click', () => {
+      let returnTo: HTMLElement = open;
+      const show = (term:string, source:HTMLElement) => {
         if (dialog.open) return;
-        const previous = this.dataset.game === azumaId ? input.value : '';
+        returnTo = source;
         form.reset();
-        input.value = previous;
+        input.value = term;
         schedule();
         dialog.showModal();
         input.focus();
         input.select();
+      };
+      open.addEventListener('click', () => show(this.dataset.game === azumaId ? input.value : '',open));
+      this.addEventListener('search-game', event => {
+        const {term, source} = (event as CustomEvent).detail;
+        show(term, source);
       });
       dialog.addEventListener('close', () => {
         window.clearTimeout(timer);
         revision++;
-        open.focus({ preventScroll: true });
+        returnTo.focus({ preventScroll: true });
       });
       dialog.addEventListener('click', event => {
         if (event.target === dialog) dialog.close();

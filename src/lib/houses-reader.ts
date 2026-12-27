@@ -19,6 +19,15 @@ export function dateData({ kind, paid, ranges, verify }:Dates) {
 export const guide = '/games/fire-emblem-three-houses/guide/';
 const teams = guide + 'summary/teams/';
 
+export function queryTerms(text:string) {
+  return text.toLowerCase().trim().split(/\s+/).filter(Boolean);
+}
+
+export function matchesTerms(terms:string[], keywords:string) {
+  const text = keywords.toLowerCase();
+  return terms.every(term => text.includes(term));
+}
+
 export function setChapterLink(a: HTMLAnchorElement, state: Progress) {
   const url = new URL(a.dataset.originalLink ??= a.href);
   if (url.origin !== location.origin || !url.pathname.startsWith(guide)) return;

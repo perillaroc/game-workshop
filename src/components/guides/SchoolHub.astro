@@ -1,5 +1,5 @@
 ---
-import { school } from '../../lib/field-guides';
+import { buildKeywords, school } from '../../lib/field-guides';
 import { battleLink } from '../../lib/houses-walkthrough';
 import { finalChapters, schools, wars } from '../../lib/houses.mjs';
 import { dateData } from '../../lib/houses-reader';
@@ -32,9 +32,9 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     <span>{people.length} 人 · {people.reduce((n,p)=>n+p.builds.length,0)} 条路线　→</span>
   </a>
   <aside id="school-search">
-    <header><h2>查人物与外传</h2><small>也可输入战技或魔法</small></header>
+    <header><h2>查人物、练法和外传</h2><small>可同时输入角色与招式</small></header>
     <form data-quick action={guide + 'reference/recruitment/#events'}>
-      <input name="person" type="search" aria-label="查人物、外传或招式" placeholder="希尔凡、破裂之枪、传送…" />
+      <input name="person" type="search" aria-label="查人物、练法、外传或招式" placeholder="试试「雷欧妮 猎箭齐发」" required />
       <button>查询</button>
       <div class="toggles" hidden>
         <label><input type="checkbox" name="scope" value="all" />查全部路线</label>
@@ -43,6 +43,10 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     </form>
     <div class="suggestions" hidden>
       <p role="status"></p>
+      <nav aria-label="练法结果"><h3>培养路线</h3>{people.flatMap(p => p.builds.map(b =>
+        <a data-quick-build data-term={buildKeywords(p.id,b.id)} data-paid={b.condition.includes('扩展票') ? '1' : '0'} href={b.url}>
+          <strong>{p.name} · {b.title}</strong><span>{b.condition.includes('扩展票') && '扩展票 · '}{b.signature}</span>
+        </a>))}</nav>
       <nav aria-label="人物结果"><h3>人物</h3>{people.map(p =>
         <a data-term={p.name} data-paid={p.paid ? '1' : '0'} href={p.url}>{p.name}</a>)}</nav>
       <nav aria-label="外传结果"><h3>外传与行动</h3>{events.map(e =>
@@ -50,6 +54,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
           href={guide + 'reference/recruitment/?person=' + encodeURIComponent(e.title) + '#events'}>{e.title}</a>)}</nav>
       <nav aria-label="招式结果"><h3>战技与魔法</h3>{[...skills].map(([name,en]) =>
         <a data-move-result data-term={name + ' ' + en} href={guide + 'reference/learnsets/?skill=' + encodeURIComponent(name) + '#skill-match'}>{name}</a>)}</nav>
+      <button type="button" data-fulltext aria-haspopup="dialog">查本游戏全文</button>
     </div>
     <nav class="indexes" aria-label="随手查">
       <a href={battleLink()}>逐章实战 <span>金鹿第 1 章 →</span></a>
@@ -97,7 +102,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
 
 <script>
   import { calendarStatus, finalChapters, progress } from '../../lib/houses.mjs';
-  import { bindBranch, setChapterLink } from '../../lib/houses-reader';
+  import { bindBranch, matchesTerms, queryTerms, setChapterLink } from '../../lib/houses-reader';
 
   for (const root of document.querySelectorAll<HTMLElement>('.school')) {
     const academy = root.querySelector<HTMLFormElement>('[data-school-form]')!;
@@ -131,8 +136,12 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
     const input = quick.querySelector<HTMLInputElement>('[type=search]')!;
     const results = root.querySelector<HTMLElement>('.suggestions')!;
     const toggles = quick.querySelector<HTMLElement>('.toggles')!;
+    const full = results.querySelector<HTMLButtonElement>('[data-fulltext]')!;
+    full.onclick = () => document.querySelector('workshop-search')?.dispatchEvent(
+      new CustomEvent('search-game', { detail:{ term:input.value.trim(), source:full } })
+    );
     function search() {
-      const term = input.value.toLowerCase().trim();
+      const terms = queryTerms(input.value);
       const all = quick.querySelector<HTMLInputElement>('[name=scope]')!.checked;
       const paid = quick.querySelector<HTMLInputElement>('[name=dlc]')!.checked;
       const state = progress(new URLSearchParams({ house:house.value, chapter:academy.querySelector<HTMLSelectElement>('[name=chapter]')!.value,
@@ -141,16 +150,22 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         if (house.value) setChapterLink(link,state);
         else if (link.dataset.originalLink) link.href = link.dataset.originalLink;
       }
-      results.hidden = toggles.hidden = !term;
-      if (!term) return;
+      results.hidden = toggles.hidden = !terms.length;
+      if (!terms.length) return;
       let total = 0;
+      let needsPass = false, otherRoute = false;
       for (const section of results.querySelectorAll('nav')) {
         let count = 0;
         for (const a of section.querySelectorAll<HTMLAnchorElement>('[data-term]')) {
-          const date = a.dataset.date;
-          a.hidden = !a.dataset.term!.toLowerCase().includes(term) || (!paid && a.dataset.paid === '1') ||
-            (!!date && !calendarStatus(JSON.parse(date), state, all));
-          if (a.hidden) continue;
+          a.hidden = true;
+          if (!matchesTerms(terms, a.dataset.term!)) continue;
+          const date = a.dataset.date && JSON.parse(a.dataset.date);
+          const locked = !paid && (a.dataset.paid === '1' || date?.paid);
+          const outside = date && !calendarStatus(date,{...state, paid:true},all);
+          if (locked) needsPass = true;
+          if (outside) otherRoute = true;
+          if (locked || outside) continue;
+          a.hidden = false;
           const url = new URL(a.dataset.originalLink ??= a.href);
           if (house.value) setChapterLink(a, state);
           else a.href = url.href;
@@ -169,8 +184,12 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
         section.hidden = !count;
         total += count;
       }
-      results.querySelector('p')!.textContent = (total ? total + ' 项结果' : '没有结果，可缩短名称或放宽范围')
-        + ' · ' + (all ? '全部路线' : house.selectedOptions[0]?.textContent || '共通');
+      const tips = [total ? total + ' 项结果' : '没有匹配的结果'];
+      if (otherRoute) tips.push('其他学级或路线有结果，勾选「查全部路线」查看');
+      if (needsPass) tips.push('勾选「含扩展票」查看付费内容');
+      if (!total && !needsPass && !otherRoute) tips.push('可缩短关键词，或查本游戏全文');
+      results.querySelector('p')!.textContent = tips.join('。');
+      results.scrollTop = 0;
     }
     academy.addEventListener('change', () => { if (house.value) show(house.value); search(); });
     quick.oninput = search;
@@ -178,7 +197,7 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
       if (!input.value.trim()) return;
       e.preventDefault();
       search();
-      results.querySelector<HTMLAnchorElement>('a:not([hidden])')?.focus();
+      (results.querySelector<HTMLAnchorElement>('a:not([hidden])') ?? full).focus();
     };
     if (house.value) show(house.value);
     search();
@@ -228,6 +247,8 @@ const skills = new Map(school?.learnsets.people.flatMap(p => p.groups.flatMap(g 
   .suggestions nav { align-items:center; margin-top:.5rem; }
   .suggestions h3 { width:100%; }
   .suggestions a { flex:none; }
+  .suggestions [data-quick-build] { flex-wrap:wrap; flex-basis:100%; }
+  .suggestions [data-fulltext] { margin-top:.75rem; }
   .toggles { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; width:100%; }
   .toggles label { display:inline-flex; align-items:center; gap:.38rem; font-size:.9rem; cursor:pointer; padding:.35rem 0; }
   .toggles input { width:1rem; height:1rem; }
