@@ -7,15 +7,15 @@ import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { parse } from 'yaml';
 import { read, root } from '../scripts/guides/files.mjs';
-import { id, samples, sourceRoot } from '../scripts/fli/catalog.mjs';
+import { id, pages, pageFile, sourceRoot } from '../scripts/fli/catalog.mjs';
 import { loadBaseline } from '../scripts/fli/inventory.mjs';
-import { compile, loadSamples, managed, manifestPath, overlay, verifyManifest } from '../scripts/fli/compile.mjs';
+import { compile, loadBook, managed, manifestPath, verifyManifest } from '../scripts/fli/compile.mjs';
 import { selectMode, syncFli } from '../scripts/fli/import.mjs';
 
 const source = { ...process.env, FLI_GUIDE_MODE: 'source' };
 const isolated = { FLI_GUIDE_MODE: 'snapshot', FLI_GUIDE_SOURCE: 'unused' };
-const first = 'src/data/fli/guide/start/version-and-solo.md';
-const png = 'src/data/fli/art/0111b.png';
+const first = pageFile(pages[0]);
+const png = 'public/guides/fli/0111b.png';
 function revise(book) {
   const other = new Map(book.texts);
   other.set('S0001', other.get('S0001').replace('在码头上', '在登船的码头上'));
@@ -23,7 +23,7 @@ function revise(book) {
 }
 
 if (process.argv[2] === '--crash') {
-  const input = revise(loadSamples());
+  const input = revise(loadBook());
   syncFli({ base: process.argv[3], env: source, exporter: () => input, afterWrite() { process.exit(73); } });
   throw new Error('中断测试没有触发');
 }
@@ -36,12 +36,12 @@ assert.throws(() => selectMode({ FLI_GUIDE_MODE: 'invalid' }, false), /FLI_GUIDE
 assert.throws(() => sourceRoot({ FLI_GUIDE_SOURCE: '' }), /不能为空/);
 const never = () => { throw new Error('独立构建不应读取原稿'); };
 const current = syncFli({ env: isolated, exporter: never });
-assert.equal(current.manifest.pages.length, 18);
+assert.equal(current.manifest.pages.length, 235);
 const baseLine = loadBaseline();
-const urls = new Set(samples.map(p => p.url));
+const urls = new Set(pages.map(p => p.url));
 const counts = [0, 0, 0, 0, 0];
-for (const item of samples) {
-  const name = 'src/data/fli/guide/' + item.file + '.md';
+for (const item of pages) {
+  const name = pageFile(item);
   const [, frontmatter, content] = read(path.join(root, name)).split(/^---\n/m);
   const meta = parse(frontmatter);
   assert.equal(meta.gameId, id);
@@ -64,12 +64,12 @@ for (const item of samples) {
   $('[data-pagefind-ignore]').remove();
   assert.doesNotMatch($.text(), /尤利娅|黑暗巨龙|破坏时间齿轮/);
 }
-assert.deepEqual(counts, [51, 116, 176, 174, 11]);
-assert.equal(new Set(overlay.values()).size, managed.size - 1);
+assert.deepEqual(counts, [385, 713, 1505, 2001, 42]);
+assert.equal(Object.keys(current.manifest.files).length, managed.size - 1);
 const tampered = structuredClone(current.manifest);
 tampered.pages[0].url = '/test/';
 assert.throws(() => verifyManifest(tampered), /快照摘要/);
-console.log('18 节试读、图文数量、176 个附表选项、公开摘要和独立快照校验通过。');
+console.log('235 节攻略、图文数量、1505 个附表选项、公开摘要和独立快照校验通过。');
 
 function integration(book) {
   const folder = realpathSync(tmpdir());
@@ -148,5 +148,5 @@ function integration(book) {
 }
 if (process.env.FLI_GUIDE_MODE !== 'snapshot' &&
     (process.env.FLI_GUIDE_SOURCE !== undefined || existsSync(path.join(sourceRoot(), 'index.html')))) {
-  integration(loadSamples());
+  integration(loadBook());
 }

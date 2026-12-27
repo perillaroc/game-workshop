@@ -11,16 +11,14 @@ const docs = new Map(navigation.chapters.map(doc => ['/' + doc.id + '/', doc.dat
 const features = [
   { key: '02.02', label: '职业培养', info: '升级与配点',
     art: 'M13 3 4 13h6l-1 8 11-12h-7l1-6Z' },
-  { key: '04.03', label: '伙伴同行', info: '取得与配队',
+  { key: '04.01', label: '伙伴同行', info: '取得与配队',
     art: 'M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m2 3q5 0 5 6' },
   { key: '06.07', label: '据点建设', info: '住宅与岛屿布局',
     art: 'M2 11 12 3l10 8M5 10v11h14V10M10 21v-7h4v7' },
-  { key: '08.09', label: '采集制作', info: '备料与木工',
+  { key: '08.01', label: '采集制作', info: '采集与备料',
     art: 'M5 4h9l5 5-4 4-5-5H5ZM11 10 3 19l2 2 9-9M17 11l3 3 2-2-3-3' },
 ];
-const other = [
-  { id: '03', name: '战斗与装备' }, { id: '09', name: '资源与经济' }, { id: '10', name: '王国与深坑' },
-];
+
 ---
 <div class="fli-hub">
   <section class="fli-cover">
@@ -44,34 +42,58 @@ const other = [
   </nav>
 
   <section id="guide-index" class="fli-index">
-    <div class="section-heading"><h2>五卷试读目录</h2><span class="section-total">全书 235 节 · 本次选读 {navigation.chapters.length} 节</span></div>
-    <p class="fli-preface">按原书顺序翻页，或<a href="#routes">沿六条路线选读</a>。单人游玩包含游戏内伙伴，后期身份与结局默认收起。</p>
+    <div class="section-heading"><h2>五卷全书目录</h2><span class="section-total">16 篇 · {navigation.chapters.length} 节</span></div>
+    <p class="fli-preface">从卷首按书序翻页，或<a href="#routes">沿六条路线选读</a>。单人游玩包含游戏内伙伴，后期身份与结局默认收起。</p>
     {fliVolumes.map(vol => {
       const chapters = fliPages.filter(p => p.volume === vol.id);
+      const parts = [...new Set(chapters.map(c => c.key.slice(0, 2)))];
       return <div class="fli-volume">
-        <div class="fli-vol-name"><span>卷{vol.number}</span><h3>{vol.name}</h3><p>{vol.aside}</p></div>
-        <ol>
-          {chapters.map((p, i) => <li id={chapters[i-1]?.key.slice(0,2) === p.key.slice(0,2) ? undefined : 'part-' + p.key.slice(0,2)}>
-            <a href={p.url}><span class="fli-number">{p.key}</span><span>{docs.get(p.url)}
-              {p.key === '01.28' && <small>含结局</small>}</span><Icon name="chevron" size={14} /></a>
-          </li>)}
-        </ol>
+        <div class="fli-vol-name"><span>卷{vol.number}　{chapters.length} 节</span><h3>{vol.name}</h3><p>{vol.aside}</p></div>
+        <div class="fli-parts">{parts.map(part => {
+          const items = chapters.filter(c => c.key.startsWith(part + '.'));
+          return <details id={'part-' + part} open={part === '00'}>
+            <summary>{part}　{items[0].partName}<small>{items.length} 节</small></summary>
+            <ol>{items.map(p => <li>
+              <a href={p.url}><span class="fli-number">{p.key}</span><span>{docs.get(p.url)}
+                {p.key === '01.25' && <small>以下进入终章</small>}</span><Icon name="chevron" size={16} /></a>
+            </li>)}</ol>
+          </details>;
+        })}</div>
       </div>;
     })}
-    <p class="fli-remaining">本次未选入的篇目有{other.map((part, i) => <span id={'part-' + part.id}>{i ? '、' : ''}{part.id} {part.name}</span>)}。</p>
   </section>
 
-  <section id="routes" class="fli-routes">
-    <div class="section-heading"><h2>沿旅程选读</h2></div>
-    <p>保留各条路线在原书中的先后顺序，只列这次能打开的章节。</p>
-    <div class="fli-walks">{fliWalks.map(walk =>
-      <details><summary>{walk.label}<small>{walk.keys.length} 节</small></summary>
-        <ol>{walk.keys.map(key => <li><a href={fliHref(key)}>{key}　{docs.get(fliHref(key))}</a></li>)}</ol>
+  <section id="routes" class="fli-routes" data-pagefind-ignore>
+    <h2>沿旅程选读</h2>
+    <p>每条路线分十段。按需换线，章节底部的上下页始终按书序排列。</p>
+    <div class="fli-walks">{fliWalks.map((walk, i) =>
+      <details id={'route-' + (i + 1)}>
+        <summary>{walk.label}<small>{walk.stages.reduce((s,t) => s + t.keys.length, 0)} 次到达</small></summary>
+        <ol>{walk.stages.map((stage, j) =>
+          <li id={'route-' + (i+1) + '-' + (j+1)}>
+            <h3>{stage.title}</h3>
+            <p>{stage.start}　·　{stage.action}</p>
+            <p class="fli-advice">{stage.choice}。{stage.done}。</p>
+            <div>{stage.keys.map(key => <a href={fliHref(key)}>{key}　{docs.get(fliHref(key))}</a>)}</div>
+            {j < 9 && <a class="fli-next" href={'#route-' + (i+1) + '-' + (j+2)}>下一段　{walk.stages[j+1].title} →</a>}
+          </li>)}</ol>
       </details>)}</div>
   </section>
   <section id="reading" class="fli-reading">
-    <h2>关于本次试读</h2>
+    <h2>版本与资料范围</h2>
     <p>依据 Nintendo Switch 2 Edition 简中 2.2.0 整理，资料截至 2026 年 12 月 26 日。原稿已做资料复核，17 组主机实测尚未执行。图中格数、按键与触发时机请以实际存档为准。</p>
-    <p>附表每个入口最多展示五条记录。12 月 27 日补订的<a href={fliHref('15.05') + '#item-review'}>九条物品考证</a>可按原物号对照，均不计入单人收集目标。</p>
+    <p>12 月 27 日补订的<a href={fliHref('15.05') + '#item-review'}>九条物品考证</a>可按原物号对照，均不计入单人收集目标。</p>
   </section>
 </div>
+<script>
+  function openSection() {
+    const node = document.getElementById(location.hash.slice(1));
+    const part = node?.closest('details');
+    if (node && part && part.closest('.fli-hub')) {
+      part.open = true;
+      node.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', openSection);
+  openSection();
+</script>

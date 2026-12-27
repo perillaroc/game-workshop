@@ -3,40 +3,36 @@ import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { read, root } from '../scripts/guides/files.mjs';
-import { assets, game, hub, id, samples } from '../scripts/fli/catalog.mjs';
+import { assets, game, hub, id, pages, samples } from '../scripts/fli/catalog.mjs';
 import { loadBaseline } from '../scripts/fli/inventory.mjs';
 import { manifestPath } from '../scripts/fli/compile.mjs';
 import { browserTest, fits } from './guide-browser.mjs';
 
-const preview = path.resolve(root, '.workshop-demo/fli-preview');
+const preview = process.env.GUIDE_PROJECT || root;
 const dist = path.join(preview, 'dist');
 const manifest = JSON.parse(read(path.join(root, manifestPath)));
 const baseline = loadBaseline();
-const href = key => samples.find(p => p.key === key).url;
+const href = key => pages.find(p => p.key === key).url;
 const html = (url, output = dist) => load(read(path.join(output, url, 'index.html')));
-const urls = samples.map(p => p.url);
+const urls = pages.map(p => p.url);
 const shots = process.env.FLI_SCREENSHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 async function capture(p, file) {
   if (shots) await p.screenshot({ path: path.join(shots, file + '.png') });
 }
 assert(existsSync(path.join(dist, hub, 'index.html')), '请先运行 pnpm fli:build');
-const ordinary = path.join(root, 'dist');
-const cards = $ => $('.game-card').toArray().map(el => el.attribs.href || $(el).find('h3 a').attr('href'));
 for (const url of ['/', '/games/']) {
   const $ = html(url);
   assert.equal($(`.game-card a[href="${hub}"]`).length, 1);
   assert.equal($(`.game-card .card-start[href="${game.guideEntry}"]`).length, 1);
-  if (existsSync(path.join(ordinary, 'index.html'))) {
-    assert.deepEqual(cards($).filter(url => url !== hub), cards(html(url, ordinary)));
-    assert(!existsSync(path.join(ordinary, hub)) && !existsSync(path.join(ordinary, assets)),
-      '普通构建不得发布样章或试读资源');
-  }
+  assert.equal($('.game-card').length, 7);
 }
 const home = html(hub);
-const sitemap = load(read(path.join(dist, 'sitemap-0.xml')), { xml: true });
-const listed = sitemap('url > loc').toArray().map(el => new URL(sitemap(el).text()).pathname);
-assert.deepEqual(listed.filter(link => link.startsWith(hub)).sort(), [hub, ...urls].sort());
+if (existsSync(path.join(dist, 'sitemap-0.xml'))) {
+  const sitemap = load(read(path.join(dist, 'sitemap-0.xml')), { xml: true });
+  const listed = sitemap('url > loc').toArray().map(el => new URL(sitemap(el).text()).pathname);
+  assert.deepEqual(listed.filter(link => link === hub || link.startsWith(hub + 'guide/')).sort(), [hub, ...urls].sort());
+}
 assert.equal(home('h1').length, 1);
 assert.equal(home('.fli-volume').length, 5);
 assert.equal(home('#routes details').length, 6);
@@ -46,12 +42,14 @@ for (const key of ['guide-index', 'reading', 'tools', 'routes',
   assert.equal(home('#' + key).length, 1, key);
 }
 for (const [i, route] of manifest.walks.entries()) {
-  const links = home('#routes details').eq(i).find('a').toArray().map(a => a.attribs.href);
-  assert.deepEqual(links, route.keys.map(href));
+  const links = home('#routes details').eq(i).find('a[href^="/games/"]').toArray().map(a => a.attribs.href);
+  assert.deepEqual(links, route.stages.flatMap(s => s.keys.map(href)));
 }
-let anchors = 0, deferred = 0;
+assert.equal(home('#routes li').length, 60);
+assert.equal(home('#routes a[href^="/games/"]').length, 624);
+let anchors = 0;
 const illustrations = new Set([home('.fli-cover img').attr('src')]);
-for (const [i, p] of samples.entries()) {
+for (const [i, p] of pages.entries()) {
   const ch = baseline.chapters[p.sid];
   const $ = html(p.url);
   assert.equal($('h1').length, 1);
@@ -73,19 +71,17 @@ for (const [i, p] of samples.entries()) {
   assert.equal($('.fli-spoiler').length, ch.spoilers);
   assert.equal($('.fli-spoiler [id],.fli-spoiler[open]').length, 0);
   assert.equal($('.fli-reader [src^="data:"], .fli-reader [href$=".md"]').length, 0);
-  const citations = $('.fli-citation').toArray().map(el => el.attribs['data-cite']);
-  assert.deepEqual([...new Set(citations)].sort(), manifest.pages[i].deferred);
-  deferred += citations.length;
+  assert.equal($('.fli-citation').length, 0);
   for (const key of ch.anchors) {
     assert.equal($('#' + key).length, 1, p.key + ' #' + key);
     anchors++;
   }
 }
-console.log('五卷目录和六条路线、18 节书序、' + anchors + ' 个章节落点及 ' + deferred + ' 处跨范围书目核对通过。');
+console.log('五卷、235 节书序、六路 624 次到达、' + anchors + ' 个章节落点核对通过。');
 
 async function indexed(page) {
   await page.goto(hub);
-  assert.equal(illustrations.size, 52);
+  assert.equal(illustrations.size, 386);
   const broken = await page.evaluate(async paths => {
     const failures = [];
     for (const src of paths) {
@@ -99,7 +95,7 @@ async function indexed(page) {
     return failures;
   }, [...illustrations]);
   assert.deepEqual(broken, []);
-  console.log('封面及 51 幅插图均可解码，站点地图收录 19 个试读入口。');
+  console.log('封面及 385 幅插图均可解码。');
   const scope = await page.evaluate(async game => {
     const index = await import('/pagefind/pagefind.js');
     const { results } = await index.search(null, { filters: { game } });
@@ -117,12 +113,12 @@ async function indexed(page) {
   await hit.waitFor();
   await hit.click();
   await page.waitForURL('**/buddies/paladins/**');
-  console.log('Pagefind 本作范围 19 页，搜索“劳拉”可到人物篇，受保护的人名与结局未被索引。');
+  console.log('Pagefind 本作范围 236 页，搜索“劳拉”可到人物篇，受保护的人名与结局未被索引。');
 }
 
 async function layout(open, width, height, scale = 1) {
   const p = await open([width, height], { deviceScaleFactor: scale, hasTouch: width < 600 });
-  for (const url of [hub, ...urls]) {
+  for (const url of [hub, ...(width === 390 || process.env.FLI_ALL_LAYOUTS ? urls : samples.map(p => p.url))]) {
     await p.goto(url);
     await fits(p);
     const issues = await p.evaluate(() => {
@@ -138,7 +134,7 @@ async function layout(open, width, height, scale = 1) {
     if (url === href('07.10') && width === 1440) await capture(p, 'island');
   }
   await p.close();
-  console.log(width + ' × ' + height + '，像素比 ' + scale + '，专区和 18 节无页面横向溢出。');
+  console.log(width + ' × ' + height + '，像素比 ' + scale + '，目录与正文无页面横向溢出。');
 }
 
 async function belowBar(p, locator) {

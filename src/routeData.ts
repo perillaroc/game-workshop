@@ -65,17 +65,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       ...headings.map(h => ({ ...h, children: [] })),
     ] };
   } else if (game && gameId === fliId) {
-    const sample = fliPages.find(p => p.url === path);
-    if (!sample) throw new Error('未登记的试读章节 ' + path);
+    const chapter = fliPages.find(p => p.url === path);
+    if (!chapter) throw new Error('未登记的全书章节 ' + path);
     route.sidebar = [
       link('返回幻想生活ｉ专区', fliHub),
-      link('五卷试读目录', fliHub + '#guide-index'),
+      link('五卷全书目录', fliHub + '#guide-index'),
       link('沿旅程选读', fliHub + '#routes'),
       ...tree.map(sidebar),
     ];
     // The reader has already assigned stable IDs and removed closed-section
     // headings from the public outline during conversion.
-    const headings = sample.toc.map(([slug, text]) => ({ depth: 2, slug, text }));
+    const headings = chapter.toc.map(([slug, text]) => ({ depth: 2, slug, text }));
     route.headings = headings;
     route.toc = headings.length ? { minHeadingLevel: 2, maxHeadingLevel: 3, items: [
       { depth: 1, slug: '_top', text: '本节开头', children: [] },

@@ -1,0 +1,56 @@
+# 由书稿生成，更新方法见 scripts/fli/README.md。
+title: 幻想生活ｉ 转圈圈的龙和偷取时间的少女
+summary: 跟随七章旅程，培养十四种职业与五十位伙伴，分三期建设岛屿。以 Switch 2 简体中文单人游玩为主。
+published: true
+order: 70
+guideEntry: /games/fantasy-life-i-the-girl-who-steals-time/guide/start/version-and-solo/
+guideGroups:
+  - id: start
+    label: 00　卷首
+    order: 10
+  - id: story
+    label: 01　本篇旅程
+    order: 20
+  - id: lives
+    label: 02　主角与职业
+    order: 30
+  - id: combat
+    label: 03　战斗与装备
+    order: 40
+  - id: buddies
+    label: 04　伙伴全传
+    order: 50
+  - id: party
+    label: 05　单人队伍
+    order: 60
+  - id: base
+    label: 06　据点建设
+    order: 70
+  - id: island
+    label: 07　岛屿设计
+    order: 80
+  - id: crafting
+    label: 08　采集与制作
+    order: 90
+  - id: economy
+    label: 09　资源与经济
+    order: 100
+  - id: world
+    label: 10　王国与深坑
+    order: 110
+  - id: ginormosia
+    label: 11　无垠大陆
+    order: 120
+  - id: collections
+    label: 12　任务与收集
+    order: 130
+  - id: postgame
+    label: 13　通关后
+    order: 140
+  - id: snoozaland
+    label: 14　呼噜大陆
+    order: 150
+  - id: reference
+    label: 15　附录
+    order: 160
+cover: /guides/fli/voyage.svg

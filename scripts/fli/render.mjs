@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { markdownToHtml } from 'satteri';
-import { assets, bySection, samples } from './catalog.mjs';
+import { assets, bySection, pages } from './catalog.mjs';
 import { bodyOf } from './inventory.mjs';
 import { escape as e, sheetsFor } from './sheets.mjs';
 import { related } from './reading.mjs';
 
 export const artName = image => image.code + path.posix.extname(image.path);
-const inPreview = new Map(samples.map(p => [p.key, p]));
+const byNumber = new Map(pages.map(p => [p.key, p]));
 const labelFor = (page, number) => page.key + ' · 表 ' + number;
 
 function diagram(image, raw, alt, eager) {
@@ -42,8 +42,8 @@ function guard(content, label) {
 }
 
 function linkTo(key, label, target) {
-  const page = inPreview.get(key);
-  assert(page, '关联章节不在试读范围 ' + key);
+  const page = byNumber.get(key);
+  assert(page, '关联章节不存在 ' + key);
   return `<a href="${page.url}${target ? '#' + target : ''}">${e(label)}</a>`;
 }
 
@@ -114,7 +114,6 @@ export function render(page, input, raw, art) {
   const ch = input.baseline.chapters[sid];
   const lookup = new Map(Object.entries(input.baseline.chapters).map(([k, c]) => [c.file, bySection.get(k)]));
   const sheets = sheetsFor(input, page);
-  const deferred = new Set();
   const end = page.level === '终章折叠';
   const toc = [];
   let nHeading = 0, nFigure = 0;
@@ -141,13 +140,7 @@ export function render(page, input, raw, art) {
       const rel = path.posix.join(path.posix.dirname(ch.file), decodeURIComponent(el.attribs.href));
       const target = lookup.get(rel);
       assert(target, `${key} 未登记的链接 ${rel}`);
-      if (target.sample) $(el).attr('href', target.url);
-      else {
-        deferred.add(target.key);
-        const title = $(el).text();
-        const caption = title.includes(target.key) ? title : target.key + ' ' + title;
-        $(el).replaceWith(`<span class="fli-citation" data-cite="${target.key}">${e(caption)}</span>`);
-      }
+      $(el).attr('href', target.url);
     }
     for (const el of $('img')) {
       const image = ch.assets[nFigure++];
@@ -167,13 +160,18 @@ export function render(page, input, raw, art) {
     }
     const owner = buddy ?? paper;
     if (owner === 'Bp17') $('h2').first().after('<p class="fli-join"><a href="#night">已完成制作，跳到第一晚 →</a></p>');
-    const body = $.html() + (buddy ? sheets(buddy) : '') + paperBreaks(page, i, owner);
+    const body = $.html() + (buddy ? sheets(buddy) : sid === 'S1306' && warning ? sheets('B50') : '') + paperBreaks(page, i, owner);
     const block = owner ? `<div class="fli-segment" tabindex="-1" id="${owner}">${body}</div>` : body;
     return warning ? guard(block, warning) : block;
   });
   let area = parts.join('\n') + sheets('end') + references(input.refs.filter(row => row[0] === sid));
-  if (end) area = guard(area, '第七章后段与片尾');
+  if (end) area = guard(area, page.title);
   const $ = load(area, null, false);
+  // The antagonist is also named in the prologue and reference rows. Keep
+  // those passages intact, but do not turn them into search previews.
+  for (const el of $('p,tr,figcaption')) {
+    if ($(el).text().includes('黑暗巨龙')) $(el).attr('data-pagefind-ignore', '');
+  }
   decorateTables($, page);
   if (sid === 'S1505') {
     const ids = new Set(input.review.map(r => r[0]));
@@ -191,9 +189,8 @@ export function render(page, input, raw, art) {
     $('#B01 h2').first().after(`<p>${linkTo('11.18', '查看悲伤神祠的路线图 →', 'shrine-02')}</p>`);
   }
   const named = related[key] ?? [];
-  const more = named.length ? '<nav class="fli-more" data-pagefind-ignore aria-label="相关试读章节"><strong>接着读</strong>' +
+  const more = named.length ? '<nav class="fli-more" data-pagefind-ignore aria-label="相关章节"><strong>接着读</strong>' +
     named.map(args => linkTo(...args)).join('') + '</nav>' : '';
-  const hint = deferred.size ? '<p class="fli-note" data-pagefind-ignore>带篇号的灰色书目收录于全书，本次试读可打开带下划线的章节。</p>' : '';
-  const body = `<div class="fli-reader" data-fli="${key}">\n${hint}${$.html()}${more}\n</div>`.replace(/\n\s*\n/g, '\n');
-  return { body, toc, deferred: [...deferred].sort() };
+  const body = `<div class="fli-reader" data-fli="${key}">\n${$.html()}${more}\n</div>`.replace(/\n\s*\n/g, '\n');
+  return { body, toc };
 }

@@ -23,7 +23,7 @@ const Card = direct ? 'article' : 'a';
     <p>{game.data.summary}</p>
     {(guideCount > 0 || toolCount > 0) && <div class="card-meta">
       {guideCount > 0 && <span><Icon name="book" size={15} />{guideCount} 篇攻略</span>}
-      {direct && <a class="card-start" href={direct}>{isFli ? '从卷首试读' : '一周目从这里开始'} →</a>}
+      {direct && <a class="card-start" href={direct}>{isFli ? '从卷首开始' : '一周目从这里开始'} →</a>}
       {toolCount > 0 && <span><Icon name="wrench" size={15} />{toolCount} 个工具</span>}
     </div>}
   </div>

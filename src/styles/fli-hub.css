@@ -62,14 +62,28 @@
 .fli-volume { display: grid; grid-template-columns: 24% 1fr; gap: 2cqi; padding: 1.7rem 0; border-top: 1px solid var(--line); }
 .fli-vol-name > span { font-size: .86rem; letter-spacing: .1em; color: var(--rust); font-weight: 650; }
 .fli-vol-name h3 { font: 700 clamp(1.23rem, .94rem + .75cqi, 1.6rem)/1.55 var(--display); }
-.fli-vol-name p, .fli-remaining { font-size: .89rem; color: var(--muted); }
+.fli-vol-name p { font-size: .89rem; color: var(--muted); }
 .fli-volume ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); list-style: none; gap: .35rem 1rem; padding: 0; margin: 0; align-content: start; }
 .fli-volume li { display: flex; }
-.fli-volume li:target a { box-shadow: inset 4px 0 var(--rust); background: var(--soft); }
 .fli-volume a { padding: .9rem 1rem; text-decoration: none; background: var(--surface); display: flex; gap: .8rem; align-items: center; width: 100%; min-height: 3.6rem; font-weight: 600; }
 .fli-volume small { font-size: .78rem; display: inline-block; color: var(--rust); margin-left: .6rem; }
 .fli-number { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--green); }
-.fli-remaining { padding-top: 1rem; border-top: 1px solid var(--line); }
+.fli-parts { min-width: 0; }
+.fli-parts details { border-bottom: 1px solid var(--line); }
+.fli-parts details:last-child { border: none; }
+.fli-parts summary { padding: .93rem .3rem; font-weight: 650; cursor: pointer; }
+.fli-parts details:target > summary { color: var(--rust); }
+.fli-parts summary small { float: right; color: var(--muted); font-size: .88rem; font-weight: 400; }
+.fli-parts ol { margin-block-end: 1rem; }
+.fli-parts details, .fli-walks li { scroll-margin-top: 6rem; }
+.fli-walks details[open] { grid-column: 1 / -1; }
+.fli-walks li { margin: 0 0 0 1.5rem; padding: 1rem .25rem; border-top: 1px solid var(--line); }
+.fli-walks li:target { background: var(--soft); }
+.fli-walks li h3 { font: 650 1.06rem/1.6 var(--sans); }
+.fli-walks li p { margin-block: .35rem; }
+.fli-walks .fli-advice { color: var(--muted); }
+.fli-walks li div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem,100%),1fr)); gap: .25rem 1rem; }
+.fli-walks .fli-next { color: var(--green); font-weight: 650; }
 .fli-routes { margin: 3rem 0 2rem; }
 .fli-walks { display: grid; gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .fli-walks details { border: 1px solid var(--line); background: var(--surface); }

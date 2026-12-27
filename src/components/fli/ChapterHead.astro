@@ -6,21 +6,21 @@ import '../../styles/fli-reader.css';
 const { entry } = Astro.locals.starlightRoute;
 const { description, handbook } = entry.data;
 const page = fliPages.find(p => p.url === '/' + entry.id + '/');
-if (!page || !handbook) throw new Error('试读页未登记 ' + entry.id);
+if (!page || !handbook) throw new Error('章节未登记 ' + entry.id);
 const volume = fliVolumes.find(vol => vol.id === page.volume)!;
 ---
 <div class="handbook-heading fli-head" id={handbook.anchor}>
   <nav aria-label="攻略位置" data-pagefind-ignore>
     <a href={fliHub}>幻想生活ｉ</a><Icon name="chevron" size={12} />
-    <a href={fliHub + '#guide-index'}>五卷试读目录</a><Icon name="chevron" size={12} />
+    <a href={fliHub + '#guide-index'}>五卷全书目录</a><Icon name="chevron" size={12} />
     <a href={fliHub + '#part-' + page.key.slice(0, 2)}>{handbook.section}</a>
   </nav>
   <div class="fli-chapter-label" data-pagefind-ignore>
     <span>卷{volume.number}　{volume.name}</span>
-    <span>试读 {fliPages.indexOf(page) + 1} / {fliPages.length}</span>
+    <span>全书 {fliPages.indexOf(page) + 1} / {fliPages.length}</span>
   </div>
   <h1 id="_top"><span>{page.key}</span> {handbook.title}</h1>
-  <p>{description}</p>
+  {!handbook.descriptionInBody && <p>{description}</p>}
 </div>
 <dialog class="fli-viewer" aria-label="查看插图" data-pagefind-ignore>
   <div class="fli-controls">

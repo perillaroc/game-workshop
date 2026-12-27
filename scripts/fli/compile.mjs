@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { load } from 'cheerio';
 import { stringify } from 'yaml';
 import { digest, read } from '../guides/files.mjs';
-import { assets, edition, game, gameFile, id, pageFile, samples, sourceRoot } from './catalog.mjs';
+import { assets, edition, game, gameFile, id, pageFile, pages, sourceRoot } from './catalog.mjs';
 import { cover, differences, inventory, loadBaseline, readImage, sourcePath } from './inventory.mjs';
 import { artName, render } from './render.mjs';
 import { summaries } from './reading.mjs';
@@ -10,22 +10,16 @@ import { summaries } from './reading.mjs';
 const baseline = loadBaseline();
 const prefix = 'src/data/fli/';
 export const manifestPath = prefix + 'manifest.json';
-const docName = p => prefix + 'guide/' + p.file + '.md';
-const imageName = name => prefix + 'art/' + name;
-export const overlay = new Map([[prefix + 'game.yaml', gameFile]]);
-for (const page of samples) {
-  overlay.set(docName(page), pageFile(page));
-  for (const img of baseline.chapters[page.sid].assets) {
-    const name = artName(img);
-    overlay.set(imageName(name), 'public' + assets + name);
-  }
+const imageName = name => 'public' + assets + name;
+export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg')]);
+for (const page of pages) {
+  managed.add(pageFile(page));
+  for (const img of baseline.chapters[page.sid].assets) managed.add(imageName(artName(img)));
 }
-overlay.set(imageName('voyage.svg'), 'public' + assets + 'voyage.svg');
-export const managed = new Set([...overlay.keys(), manifestPath]);
 
-// Keep the preview portable. No absolute paths, offline HTML or unpublished
-// manuscripts are copied into the snapshot.
-export function loadSamples(root = sourceRoot()) {
+// The generated pages and artwork are the snapshot. There is no second set
+// to copy into the content collection, and no dependency on an offline book.
+export function loadBook(root = sourceRoot()) {
   const input = inventory(root);
   const changes = differences(baseline, input.baseline);
   assert(!changes.length, '请先核对原稿变化并更新输入基线\n' + changes.join('\n'));
@@ -35,7 +29,7 @@ export function loadSamples(root = sourceRoot()) {
     assert.equal(digest(data), hash, '读取期间图片有变化 ' + relative);
     art.set(name, data);
   };
-  for (const page of samples) {
+  for (const page of pages) {
     const ch = input.baseline.chapters[page.sid];
     const text = read(sourcePath(root, ch.file));
     assert.equal(digest(text), ch.sha256, '读取期间正文有变化 ' + ch.file);
@@ -46,12 +40,12 @@ export function loadSamples(root = sourceRoot()) {
   return { input, art, texts };
 }
 
-export function frontmatter(p) {
+export function frontmatter(p, toc) {
   const data = {
-    title: p.title, description: summaries[p.key], gameId: id, draft: false,
+    title: p.title, description: summaries[p.key] ?? [p.section, p.title, ...toc.slice(0, 3).map(([, text]) => text)].join(' · ').slice(0, 134), gameId: id, draft: false,
     gameVersion: edition.platform + ' · ' + edition.language + ' · ' + edition.version,
     sidebar: { order: p.order, label: p.key + '　' + p.title },
-    handbook: { title: p.title, section: p.section, anchor: p.sid.toLowerCase() },
+    handbook: { title: p.title, section: p.section, anchor: p.sid.toLowerCase(), descriptionInBody: !summaries[p.key] },
   };
   assert(data.description, '请填写无剧透摘要 ' + p.key);
   return '---\n# 由书稿生成，更新方法见 scripts/fli/README.md。\n' + stringify(data, { lineWidth: 0 }) + '---\n\n';
@@ -104,44 +98,45 @@ const seal = object => ({ ...object, integrity: digest(JSON.stringify(object)) }
 export function verifyManifest(manifest, updating = false) {
   const { integrity, ...payload } = manifest;
   assert.equal(seal(payload).integrity, integrity, '幻想生活ｉ快照摘要错误');
-  assert(manifest.gameId === id && manifest.schema === 1 && manifest.kind === 'pilot', '未知样章快照');
+  assert(manifest.gameId === id && manifest.schema === 2 && manifest.kind === 'book', '未知全书快照');
   const names = Object.keys(manifest.files);
-  assert(names.length === overlay.size && names.every(file => overlay.has(file)),
+  assert((updating || names.length === managed.size - 1) && names.every(file => file !== manifestPath && managed.has(file)),
     '生成路径发生变化，请复核迁移清单，旧文件已保留');
   if (!updating) {
-    assert.equal(manifest.inputs, digest(JSON.stringify(baseline)), '输入已更新，请重新导入样章');
-    assert.deepEqual(manifest.pages.map(p => p.url), samples.map(p => p.url), '样章目录有变化');
-    assert.deepEqual(manifest.pages.map(p => p.key), samples.map(p => p.key), '样章节次有变化');
+    assert.equal(manifest.inputs, digest(JSON.stringify(baseline)), '输入已更新，请重新导入');
+    assert.deepEqual(manifest.pages.map(p => p.url), pages.map(p => p.url), '网站目录有变化');
+    assert.deepEqual(manifest.pages.map(p => p.key), pages.map(p => p.key), '网站节次有变化');
   }
   return manifest;
 }
 
 export function compile({ input, texts, art }) {
   const result = new Map(), links = [], targets = new Map(), entries = [];
-  const config = { ...game, cover: assets + 'voyage.svg',
-    summary: '从第一份职业执照出发，找伙伴、盖房子、布置岛屿。Switch 2 简中单人攻略，五卷精选 18 节试读。' };
-  result.set(prefix + 'game.yaml', '# 仅供隔离试读。\n' + stringify(config, { lineWidth: 0 }));
+  const config = { ...game, cover: assets + 'voyage.svg' };
+  result.set(gameFile, '# 由书稿生成，更新方法见 scripts/fli/README.md。\n' + stringify(config, { lineWidth: 0 }));
   for (const [name, value] of art) result.set(imageName(name), value);
-  for (const page of samples) {
+  for (const page of pages) {
     const { key, sid, url } = page;
     const output = render(page, input, texts.get(sid), art);
     verifyPage(page, output, art, targets, links);
-    result.set(docName(page), frontmatter(page) + output.body + '\n');
-    entries.push({ key, url, volume: baseline.chapters[sid].volume, toc: output.toc, deferred: output.deferred });
+    result.set(pageFile(page), frontmatter(page, output.toc) + output.body + '\n');
+    entries.push({ key, url, volume: baseline.chapters[sid].volume, toc: output.toc, title: page.title, partName: page.section });
   }
   for (const [url, link] of links) {
     const [dest, hash] = link.split('#');
     const target = targets.get(dest || url);
-    assert(target && (!hash || target.has(hash)), `链接没有对应样章或落点 ${url} → ${link}`);
+    assert(target && (!hash || target.has(hash)), `链接没有对应章节或落点 ${url} → ${link}`);
   }
   const files = Object.fromEntries([...result].map(([name, content]) => [name, digest(content)]));
-  const sampleKeys = new Map(samples.map(p => [p.sid, p.key]));
   const walks = [...new Set(input.visits.map(row => row[1]))].map(label => {
-    const visits = input.visits.filter(row => row[1] === label);
-    const keys = new Set(visits.map(row => sampleKeys.get(row[4])).filter(Boolean));
-    return { label, keys: [...keys] };
+    const stages = input.walks.filter(row => row[1] === label).map(([id, , title, start, action, choice, done, , , n, , next]) => {
+      const keys = input.visits.filter(v => v[0] === id).map(v => v[4].slice(1, 3) + '.' + v[4].slice(3));
+      assert.equal(keys.length, +n, id);
+      return { id, title, start, action, choice, done, next, keys };
+    });
+    return { label, stages };
   });
-  const manifest = seal({ schema: 1, kind: 'pilot', gameId: id, version: edition.version,
+  const manifest = seal({ schema: 2, kind: 'book', gameId: id, version: edition.version,
     inputs: digest(JSON.stringify(baseline)), pages: entries, walks, files });
   verifyManifest(manifest);
   result.set(manifestPath, JSON.stringify(manifest, null, 2) + '\n');

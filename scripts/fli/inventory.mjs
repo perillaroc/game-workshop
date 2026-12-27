@@ -199,7 +199,8 @@ export function inventory(root = sourceRoot(), { planCheck = false } = {}) {
   const walks = sheet('15-六路走读'), visits = sheet('16-逐次到达'), entries = sheet('17-全书附表入口');
   const f50 = sheet('数据/50-全书节次与六路阅读记录'), review = sheet('数据/09-候选保留与复查');
   const deliveries = sheet('28-成品清单');
-  hashes['九项物品考证.md'] = digest(read(path.join(root, '九项物品考证.md')));
+  const reviewText = read(path.join(root, '九项物品考证.md'));
+  hashes['九项物品考证.md'] = digest(reviewText);
   hashes[cover] = digest(readImage(root, cover));
   if (planCheck) for (const [file, , , size, expected] of deliveries) {
     const data = readFileSync(sourcePath(root, file));
@@ -232,7 +233,7 @@ export function inventory(root = sourceRoot(), { planCheck = false } = {}) {
     }
   }
   const baseline = { edition: digest(JSON.stringify(edition)), hashes, chapters, data: book.counts };
-  return { baseline, book, entries, refs, review, plan, visits };
+  return { baseline, book, entries, refs, review, reviewText, plan, visits, walks };
 }
 
 export const cover = work + '合订源/归航.svg';

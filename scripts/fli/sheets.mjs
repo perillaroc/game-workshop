@@ -55,7 +55,7 @@ export function sheetsFor(input, page) {
   const buttons = input.book.ids.get(page.sid.toLowerCase()).find('button[data-table]').toArray();
   for (const [i, entry] of entries.entries()) {
     const [, serial, query] = entry;
-    const owner = /^B\d\d$/.test(query) && input.baseline.chapters[page.sid].anchors.includes(query) ? query : 'end';
+    const owner = /^B\d\d$/.test(query) && (input.baseline.chapters[page.sid].anchors.includes(query) || (page.sid === 'S1306' && query === 'B50')) ? query : 'end';
     const guarded = page.level === '终章折叠' || owner === 'B50';
     const label = input.book.$(buttons[i]).text();
     const html = sheetPreview(entry, input.book.tables[serial], label, guarded);

@@ -13,6 +13,6 @@ export const fliVolumes = [
 ];
 export function fliHref(key: string) {
   const page = fliPages.find(p => p.key === key);
-  if (!page) throw new Error('找不到试读章节 ' + key);
+  if (!page) throw new Error('找不到章节 ' + key);
   return page.url;
 }
