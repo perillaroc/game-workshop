@@ -1,4 +1,4 @@
-import { calendarStatus, chapterName, chapterQuery, eventLabels, finalChapters, progress, schools, wars } from './houses.mjs';
+import { calendarStatus, chapterName, chapterQuery, eventLabels, finalChapters, noFreeDay, progress, schools, wars } from './houses.mjs';
 import { fromChapter, type CalendarItem } from './houses-reader';
 
 const labels:Record<string,string> = { ...schools, ...wars };
@@ -66,7 +66,7 @@ export function setupCalendar(root:HTMLElement) {
   if (!all && n !== null && n > 12 && !route) help.textContent = '请先选战争路线，或勾选「查全部路线」。';
   else if (!all && n !== null && route && n > finalChapters[route as keyof typeof finalChapters]) {
     help.textContent = labels[route] + '只到第 ' + finalChapters[route as keyof typeof finalChapters] + ' 章，请重选。';
-  } else if (n === 13 && route && route !== 'cf' && !all) help.textContent = '本章没有自由出击日。这里只列跨期条件，下一章再排。';
+  } else if (route && noFreeDay(route,n) && !all) help.textContent = '本章没有自由出击日。这里只列跨期条件，下一章再排。';
   else if (!house && !route && !all) help.textContent = '只列学院共通事项。选定章节与学级，或选路线后，可查专属外传。';
   let hits = 0, events = 0, battles = 0;
   for (const person of root.querySelectorAll<HTMLElement>('[data-person]')) {

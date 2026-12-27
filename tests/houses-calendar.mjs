@@ -36,7 +36,8 @@ for (const e of battles) {
     for (let n = 0; n <= 22; n++) {
       const range = dates[e.title].all ?? dates[e.title][route];
       const status = check(e.id, { chapter:n, route, dlc:1 });
-      const inRange = Boolean(range && range[0] <= n && n <= range[1] && (n !== 13 || route === 'cf'));
+      const inRange = Boolean(range && range[0] <= n && n <= range[1] && (n !== 13 || route === 'cf') &&
+        !(n===20 && route==='vw'));
       assert.equal(['active','starting','deadline','recommended'].includes(status), inRange, [e.title,route,n,status].join(' '));
       if (e.paid) assert(!check(e.id, { chapter:n, route }));
     }
@@ -58,6 +59,10 @@ assert.equal(check('hilda', 'house=gd&chapter=10'), 'starting');
 assert.equal(check('invite-hilda', 'house=be&chapter=12'), undefined);
 assert.equal(check('invite-hilda', 'house=be&route=ss&chapter=12'), 'deadline');
 assert.equal(check('hilda', 'route=ss&chapter=13'), 'blocked');
+assert.equal(check('claude', 'route=vw&chapter=20'), 'blocked');
+assert.equal(check('claude', 'route=vw&chapter=21'), 'deadline');
+assert.equal(check('leonie', 'route=vw&chapter=20'), 'blocked');
+assert.equal(check('leonie', 'route=am&chapter=20'), 'active');
 assert.equal(check('hilda', 'route=ss&chapter=18'), 'check');
 assert.equal(check('hilda', 'route=cf&chapter=12'), undefined);
 assert.equal(check('anna', 'house=be&chapter=11&dlc=1'), undefined);

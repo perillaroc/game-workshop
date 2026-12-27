@@ -62,6 +62,10 @@ export function chapterBack(teams, state) {
   };
 }
 
+export function noFreeDay(route, n) {
+  return (n === 13 && route !== 'cf') || (route === 'vw' && n === 20);
+}
+
 /** A record may be a preparatory action, not itself a paralogue.
  * A disputed month is searchable but never reported as playable.
  * Without a route only common dates and the selected class apply. */
@@ -82,14 +86,16 @@ export function calendarStatus(event, state, allRoutes = false) {
     const passed = matches.filter(key => event.ranges[key][1] < n);
     return { status:passed.length === matches.length ? 'expired' : 'upcoming', keys:matches };
   }
-  if (n === 13 && event.kind === '外传' && !active.includes('cf')) return { status:'blocked', keys:active };
-  const first = Math.min(...active.map(k => event.ranges[k][0]));
-  const last = Math.max(...active.map(k => event.ranges[k][1]));
-  const status = n === last && active.some(k => event.verify?.[k]) ? 'recommended'
+  // A calendar window may span two consecutive missions without a free day.
+  const playable = event.kind === '外传' ? active.filter(k=>!noFreeDay(k==='all' ? route : k,n)) : active;
+  if (!playable.length) return { status:'blocked', keys:active };
+  const first = Math.min(...playable.map(k => event.ranges[k][0]));
+  const last = Math.max(...playable.map(k => event.ranges[k][1]));
+  const status = n === last && playable.some(k => event.verify?.[k]) ? 'recommended'
     : n === last && event.kind !== '建议' ? 'deadline'
     : event.kind === '前置' || event.kind === '建议' ? 'prepare'
     : n === first ? 'starting' : 'active';
-  return { status, keys:active, first, last };
+  return { status, keys:playable, first, last };
 }
 
 export const eventLabels = {

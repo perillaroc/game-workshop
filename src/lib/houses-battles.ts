@@ -34,7 +34,8 @@ export function showBattles(list: HTMLElement, state: Progress) {
   }
   list.hidden = !total;
   if (!total) return;
-  list.querySelector('[data-battle-total]')!.textContent = total + ' 场' + (due ? ' · ' + due + ' 场本章截止' : '');
+  list.querySelector('[data-battle-total]')!.textContent = blocked ? '本章无自由出击日' :
+    total + ' 场' + (due ? ' · ' + due + ' 场本章截止' : '');
   const note = list.querySelector<HTMLElement>('[data-free-day]')!;
   note.textContent = blocked
     ? '本章没有自由出击日。跨期外传可先查条件，下章再排。'

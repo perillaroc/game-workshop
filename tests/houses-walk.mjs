@@ -48,6 +48,15 @@ await browserTest(async open => {
     assert.equal(await page.locator('[data-limit]:visible').count(),0);
     assert.equal(await page.locator('[data-chapter]:visible').count(),6);
   }
+  await go('summary/teams/?chapter=20#vw');
+  const blocked = route('vw').locator('[data-battle-list]');
+  assert.match(await blocked.locator('[data-free-day]').innerText(),/没有自由出击日/);
+  assert.equal(await blocked.locator('[data-battle-id][data-status=blocked]:not([hidden])').count(),4);
+  await activate(blocked.locator('header a'));
+  assert.match(await page.locator('[data-dates-help]').innerText(),/没有自由出击日/);
+  assert.equal(await page.locator('[data-event][data-status=blocked]:visible').count(),4);
+  await activate(page.locator('[data-recruitment] [data-back]'));
+  assert(page.url().endsWith('?chapter=20#vw'));
   await go('summary/teams/?house=be&chapter=11#academy');
   const academy = page.locator('[data-academy]');
   assert.match(await academy.innerText(), /存档[\s\S]*阿罗伊斯/);
