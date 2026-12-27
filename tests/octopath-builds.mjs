@@ -45,6 +45,24 @@ invalid((_, m) => m.passive = ['战斗后恢复', '战斗后恢复（赶路）']
 invalid((_, m) => m.active = ['紧急回避', '格挡', '稍作休息', '治疗'], /超限/);
 invalid(n => n.variants.push({ number: '1.5.4', members: ['c24'], note: '错误的替补关系' }), /未登记/);
 const seats = teams.flatMap(t => t.members);
+const explorers = book.teams.get('1.2.3');
+assert.equal(explorers.members.length, 8);
+assert.ok(explorers.members.every(m => !m.active.length && !m.passive.length && m.slots));
+assert.match(explorers.members.find(m => m.name === '弗恩').gear, /首把狼弓/);
+assert.match(explorers.members.find(m => m.name === '特蕾莎').gear, /旧弓/);
+assert.match(explorers.members.find(m => m.name === '维阿特鲁').gear, /物防/);
+assert.match(explorers.members.find(m => m.name === '斯蒂娅').swap, /弗恩.*不能再送 BP/);
+assert.match(explorers.plan.action.map(s => s.text).join(''), /连射.*命中.*天地斩.*漏一箭/);
+const guard = book.teams.get('1.7.1'), dual = book.teams.get('1.7.2');
+assert.deepEqual(new Set(guard.members.map(m => m.identity)), new Set(dual.members.map(m => m.identity)));
+assert.deepEqual(guard.members.filter(m => m.column === 3).map(m => m.identity), ['c14', 'c27']);
+assert.deepEqual(dual.members.filter(m => ['c14','c27'].includes(m.identity)).map(m => m.column), [1, 2]);
+assert.match(guard.alternatives[0].note, /先驱/);
+for (const t of [guard, dual]) {
+  assert.deepEqual(t.members.filter(m => m.passive.includes('接二连三')).map(m => m.identity), ['c27']);
+  assert.equal(t.members.filter(m => m.passive.some(p => p.startsWith('突破伤害界限'))).length, 1);
+  assert.equal(t.compare.number, t === guard ? '1.7.2' : '1.7.1');
+}
 for (const seat of seats) {
   const actor = [...data.jobs, ...data.companions].find(m => m.identity === seat.identity);
   assert.ok(actor.openingPositions.some(p => p.column === seat.column && p.rank === seat.rank &&
