@@ -6874,7 +6874,7 @@
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/guild.md": "02f7e25a7efd88fc860402a5021a1152c35daecf7af2438245dcbdf78631b4f2",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/bulletin-board.md": "7195c89449897164c0847ca1585562b1c4b1f027a27f65903ea1d1f8ba8a3f6b",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/goddess.md": "7ec839d821a0ec002bbf0ab81e86b92477305269f4f9872b53c9e17af7914a0b",
-    "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/residences.md": "d767ef45959d0bceb42cbd1242b3d9dfdd9cd5e5c7cbc4270e13622f9bd240b1",
+    "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/residences.md": "a997e3818824403381bfce8514c757db9ac6cb116f6e5510845bd1c73ea8e344",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/moving-in.md": "d8b84f0e9028f5936fd28b5ac63740cb778447d0661d5e3377640a444953ef98",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/visits.md": "eba1e4c1ad79061c2450e9b62027cc053bb17a3e524ff9ac64c22fcf3e48bf92",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/base/bridges.md": "f333a6fa0dac860c1b7bf7b53b3a7a1427a3cd80d108475699ccba8e8ff76aab",
@@ -6887,7 +6887,7 @@
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/zoning.md": "e766d44d74e160d78894856e5dd55c57151b09b457a1674ebfc8ee5588505cbf",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/terrain.md": "2bd594493b1933578891485a9f3d13f6ded607ec619da102121dfeaee6dbe72e",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/connections.md": "588162b81018b14dc45482f1025fe4acdd96c39a608633efc55e2f984c214f5b",
-    "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/phase-one.md": "107f11f0c647c53337915c4215239d603c1886db1c956786cce70b3ad0c74525",
+    "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/phase-one.md": "86c7d85ac5bdc2c6a2ccb10fd514432120704fe4b7527b9e33392fc71367453c",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/phase-two.md": "7c889ef7fa52c9a1cff0ec2d1dcd82c52c0ca919b1d3df7895abfbd54a80a126",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/phase-three.md": "2f6cf46ab12838e75f9fda481edd3d5810be8daeb0cf3b97e09ae4305a871add",
     "src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/guide/island/interiors.md": "25fa43c9bb79bb0dd8e60c69c23adca7c0b082e4168a5feb39e182dc0615a1a6",
@@ -7516,5 +7516,5 @@
     "public/guides/fli/find/63.json": "8a6cce1a715767d14a9d516bd936bbd69c66fc62d9559c6db45ec116c8b2cd56",
     "src/data/fli/tables.json": "f8791543334e4ebded39a45e2c9c4486d36e2a32e4bb03128c903121cd798b2d"
   },
-  "integrity": "66ad4338262ee6f64d3cc1591244a70dae1a4d74ba6532cdc359ead851ce49aa"
+  "integrity": "f46b8f0c8ee4fbd57ac68e46b9c26dbdb4b361e323f8ee0d78f66d9dd681aa84"
 }

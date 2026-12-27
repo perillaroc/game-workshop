@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="分期建设与岛屿规划" part="06 — 07　建设" summary="从首栋住宅走到十户街区，比较三套成岛布局的通路、增建量与预算。">
+  <section id="fli-island"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('07.05')}>阅读 07.05 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { island } from '../../../lib/fli/island.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-island'), island);
+</script>

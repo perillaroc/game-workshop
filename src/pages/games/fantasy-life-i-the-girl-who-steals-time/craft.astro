@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="工坊备料" part="08　制作" summary="六职 2,006 条配方。按单件、图纸或整套清单安排库存、制作批次和采买。">
+  <section id="fli-craft"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('08.09')}>阅读 08.09 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { craft } from '../../../lib/fli/craft.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-craft'), craft);
+</script>

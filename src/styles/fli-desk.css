@@ -209,7 +209,8 @@
   cursor: default;
 }
 .folio button:is(:enabled:hover, [aria-pressed='true'], .solid),
-.folio a.solid {
+.folio .folio-actions a.solid,
+.folio a.solid:is(:hover, :focus-visible) {
   color: #fff8e4;
   background: #184e3f;
   border-color: #397865;
@@ -427,5 +428,72 @@
   .folio-line,
   .folio-footer {
     gap: 0.6rem;
+  }
+}
+
+.island-split {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+  gap: 1rem 2rem;
+  margin-block: 1.5rem;
+}
+.island-split img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.island-split figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+.craft-list,
+.craft-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.2rem 1rem;
+}
+.craft-columns {
+  grid-template-columns: repeat(auto-fill, minmax(min(27rem, 100%), 1fr));
+  gap: 0.9rem;
+  margin-block: 1rem 2rem;
+}
+.craft-line {
+  padding: 0.9rem 1.15rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.32rem;
+}
+.craft-line .folio-line {
+  margin-top: 0;
+}
+.craft-line .folio-actions {
+  align-items: end;
+  gap: 0.85rem;
+}
+.craft-line .folio-actions .folio-field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.craft-line p,
+.craft-description [role='status'] {
+  margin-top: 0.5rem;
+}
+.craft-description [role='status'] {
+  display: block;
+}
+.craft-cart {
+  margin-block: 0.65rem 1.5rem;
+}
+.craft-line .folio-field {
+  margin-top: 0.55rem;
+}
+@container (width < 48rem) {
+  .island-split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

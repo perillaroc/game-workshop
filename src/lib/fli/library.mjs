@@ -49,6 +49,8 @@ function relation([kind, id, value, mode, label], from) {
     const code = tableCode(id);
     return link(tableUrl(code, value, mode, from), label || lookup.get(code).name);
   }
+  if (kind === 'pack') return link(toTool('craft', { pack: id }), '整单备料 · ' + id);
+  if (kind === 'recipe') return link(toTool('craft', { recipe: id }), value || '试算用料 · ' + id);
   if (kind === 'points') return link(toTool('skills', { job: id }), '试算配点');
   if (kind === 'read') return link(chapter(id), value);
   if (kind === 'figure') return link(chapter('fig-' + id), '在正文查看这张图纸');
@@ -87,6 +89,8 @@ async function details(root, table, index, params) {
         const items = targets.map((a) => relation(a, source(params))).filter(Boolean);
         if (['C19', 'C20', 'C23', 'F19', 'F20'].includes(t) && /^B\d\d$/.test(row[0]))
           items.unshift(link(toTool('buddies', { id: row[0] }), '人物与配队'));
+        if (['F22', 'F25', 'C40'].includes(t) && /^(P[123]|[ABC])$/.test(row[0]))
+          items.unshift(link(toTool('island', { plan: row[0] }), '查看施工图与本期预算'));
         if (t === 'F09') items.unshift(link(chapter(row[0]), '阅读物品考证'));
         related.replaceChildren(...items);
         related.hidden = items.length === 0;
