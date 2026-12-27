@@ -136,6 +136,9 @@ function integration(book) {
     assert(existsSync(file('.workshop-demo/pending-fli/journal.json')));
     check();
     assert(!existsSync(file('.workshop-demo/pending-fli')));
+    assert(!existsSync(file(manifestPath + '.lock')), '快照目录不应留下构建锁');
+    assert(!existsSync(file('.workshop-demo/fli-import.lock')), '恢复后应释放写入锁');
+    assert.deepEqual(run().changed, []);
     console.log('首次导入、幂等、单章更新、资源缺失、手改保护、写入异常和进程中断恢复通过。');
   } finally {
     const target = realpathSync(base);

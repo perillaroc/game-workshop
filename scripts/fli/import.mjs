@@ -21,7 +21,6 @@ function checkTree(base, updating, manifest) {
   const folder = path.dirname(path.join(base, manifestPath));
   for (const item of readdirSync(folder, { withFileTypes: true, recursive: true })) {
     if (item.isDirectory()) continue;
-    if (item.parentPath === folder && /^manifest\.json\.lock(?:\.[0-9a-f-]+\.tmp)?$/.test(item.name)) continue;
     const name = path.relative(base, path.join(item.parentPath, item.name)).replaceAll('\\', '/');
     assert(item.isFile() && managed.has(name), '未登记文件或路径已变更，停止写入 ' + name);
   }
@@ -43,7 +42,11 @@ export function syncFli({ base = root, env = process.env, prepare = false, expor
   const file = path.join(base, manifestPath);
   mkdirSync(path.dirname(file), { recursive: true });
   const allowed = new Set(Array.from(managed, name => path.join(base, name)));
-  return withWriter(file, () => {
+  // A killed writer may leave its temporary PID ticket behind. Never put
+  // transient writer files in the tracked preview content.
+  const workspace = path.join(base, '.workshop-demo');
+  mkdirSync(workspace, { recursive: true });
+  return withWriter(path.join(workspace, 'fli-import'), () => {
     transaction(base, site, null, allowed);
     const previous = existsSync(file) ? verifyManifest(JSON.parse(read(file)), updating) : undefined;
     assert(previous || updating, '缺少幻想生活ｉ试读快照，请运行 pnpm fli:import');
