@@ -21,9 +21,11 @@ const windows = (route?.windows ?? []).map(w => {
   const pos = actor.openingPositions.find(p => p.formation === team.formation.id);
   const alt = team.alternatives.find(v => v.members.includes(id));
   const href = team.formation.href;
+  const adjustment = !job && team.formation.adjustments.includes(actor.name);
+  const reserve = adjustment ? href + '-替补与拆列' : href;
   return { ...w, action: team.plan && href.split('#')[0] + '#action-' + team.formation.id,
-    label: pos ? columnLabels[pos.column - 1] + pos.rank : w.label ?? '战前调整',
-    href: seat?.href ?? (alt && team.plan ? href.split('#')[0] + '#' + alt.id : href) };
+    label: pos ? columnLabels[pos.column - 1] + pos.rank : w.label ?? (alt ? '战前变阵' : adjustment ? '队内替补' : '战前调整'),
+    href: seat?.href ?? (alt && team.plan ? href.split('#')[0] + '#' + alt.id : reserve) };
 });
 ---
 {route && <section class="training-route ot-build not-content" aria-label={actor.name + ' 培养路线'} id={'route-' + id}>
@@ -90,6 +92,7 @@ const windows = (route?.windows ?? []).map(w => {
         <dt><a href={w.href}>{w.number}<br />{w.label}</a></dt>
         <dd>{w.text} {w.action && <a href={w.action}>实战要点</a>}</dd>
       </div>)}</dl>
+      {route.storySkills && <p><a href={refs.get('1.4.5')}>临时同行与离队交接（含剧透）</a></p>}
       <a class="up-link" href="#party-index-title">全部阵容与搭档 →</a>
     </div>
   </details>

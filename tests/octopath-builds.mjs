@@ -56,6 +56,25 @@ assert.equal(teams.length, 36);
 assert.equal(seats.length, 276);
 assert.equal(new Set(seats.map(s => s.id)).size, seats.length);
 assert.equal(seats.filter(s => s.identity === 'c02').length, 32);
+assert.equal(data.companions.length, 35);
+assert.equal(data.companions.flatMap(c => c.skills).length, 245);
+const reserves = data.companions.filter(c => !c.openingPositions.length);
+assert.deepEqual(reserves.map(c => c.identity), ['c04', 'c23', 'c24', 'c35', 'c36']);
+for (const actor of data.companions) {
+  const route = book.profiles.get(actor.identity);
+  assert.deepEqual(route.start, actor.skills.slice(0, 2).map(s => s.name), actor.name);
+  if (actor.openingPositions.length) continue;
+  assert.ok(!seats.some(s => s.identity === actor.identity));
+  for (const w of route.windows) {
+    const t = book.teams.get(w.number);
+    if (actor.identity === 'c35') assert.match(w.label, /同行推演/);
+    else assert.ok(t.formation.adjustments.includes(actor.name) || t.alternatives.some(v => v.members.includes(actor.identity)));
+  }
+}
+const el = book.profiles.get('c35');
+assert.ok(el.storySkills && el.emptyKit && el.noMastery);
+assert.deepEqual([...el.active, ...el.passive, ...el.give], []);
+assert.match(book.profiles.get('c24').give[0].why, /健全化.*药师主角/);
 assert.ok(!book.teams.has('1.4.5') && !book.teams.has('1.7.5'));
 for (const t of teams) {
   assert.equal(t.members.length, t.formation.columns.flat().filter(Boolean).length, t.formation.number);

@@ -6,7 +6,7 @@ interface Section { number: string; parent?: string; href: string; type: string;
 interface Member { identity: string; name: string; href: string }
 interface Formation {
   number: string; id: string; stage: string; href: string; label: string; columns: (Member | null)[][];
-  variants: number[];
+  variants: number[]; adjustments: string;
 }
 interface Handbook {
   sections: Record<string, Section>;
