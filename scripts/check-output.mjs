@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { load } from 'cheerio';
+import { siteUrl } from './site-url.mjs';
 
 const directory = path.resolve('dist');
 const files = new Set();
@@ -18,9 +19,29 @@ await collect('');
 const pages = new Map();
 const base = new URL('https://local.invalid');
 const errors = [], fragments = [];
+const site = siteUrl();
+if (site) {
+  const origin = new URL(site).origin;
+  for (const [file, query, expected] of [
+    ['sitemap-index.xml', 'sitemap > loc', origin + '/sitemap-0.xml'],
+    ['sitemap-0.xml', 'url > loc', origin + '/'],
+  ]) {
+    if (!files.has(file)) {
+      errors.push('Missing ' + file);
+      continue;
+    }
+    const xml = load(await readFile(path.join(directory, file), 'utf8'), { xml: true });
+    if (!xml(query).toArray().some(node => xml(node).text() === expected)) {
+      errors.push(file + ' is missing ' + expected);
+    }
+  }
+}
 for (const file of files) {
   if (!file.endsWith('.html')) continue;
   const $ = load(await readFile(path.join(directory, file), 'utf8'));
+  if (site && file === 'index.html' && $('link[rel="canonical"]').attr('href') !== new URL('/', site).href) {
+    errors.push('Incorrect canonical URL on the home page');
+  }
   const ids = new Set();
   for (const node of $('[id], a[name]')) {
     if (node.attribs.id) ids.add(node.attribs.id);

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import { load } from 'cheerio';
 import { browserTest, fits } from './guide-browser.mjs';
+import { siteUrl } from '../scripts/site-url.mjs';
 import { read, root, digest } from '../scripts/guides/files.mjs';
 import { id, hub, pages, assets } from '../scripts/fli/catalog.mjs';
 import { tools, toolHome } from '../src/lib/fli/routes.mjs';
@@ -11,7 +12,8 @@ import { asTsv } from '../src/lib/fli/shared.mjs';
 
 const project = process.env.GUIDE_PROJECT || root;
 const dist = path.resolve(project, 'dist');
-const origin = process.env.SITE_URL && new URL(process.env.SITE_URL).origin;
+const site = siteUrl();
+const origin = site && new URL(site).origin;
 const relative = (p) => p.split(path.sep).join('/');
 const files = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile())
@@ -62,10 +64,10 @@ assert.deepEqual(
 const printed = path.join(dist, 'sitemap-0.xml');
 if (origin) assert(existsSync(printed), '缺少站点地图');
 if (existsSync(printed)) {
-  const site = load(read(printed), { xml: true });
-  const listed = site('url > loc')
+  const sitemap = load(read(printed), { xml: true });
+  const listed = sitemap('url > loc')
     .toArray()
-    .map((el) => new URL(site(el).text()))
+    .map((el) => new URL(sitemap(el).text()))
     .filter((u) => u.pathname.startsWith(hub));
   assert.deepEqual(listed.map((u) => u.pathname).sort(), pageUrls.slice().sort());
   if (origin) assert(listed.every((u) => u.origin === origin));

@@ -21,7 +21,7 @@
 
 ## Cloudflare Workers
 
-[wrangler.jsonc](../wrangler.jsonc) 指定目标 Worker 和静态资源目录 `dist/`。构建时将 `SITE_URL` 设为站点的完整 HTTPS 地址，供站点地图和规范链接使用。
+[wrangler.jsonc](../wrangler.jsonc) 指定目标 Worker 和静态资源目录 `dist/`。用 `SITE_URL` 设置站点地图和规范链接的完整站点地址。`SITE_URL` 优先于 `URL`。两者都未设置时，[站点配置](../scripts/site-url.mjs)只在 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) 构建 `main` 时使用 `https://game-workshop.perillaroc.workers.dev`。本地和其他分支保持按需配置。更换正式域名时同步更新该默认值。
 
 - **自动部署**　[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) 使用仓库根目录，生产分支为 `main`，构建命令为 `pnpm build`，部署命令为 `pnpm exec wrangler deploy`。
 - **本机部署**　用 `pnpm exec wrangler login` 登录，通过 `pnpm run deploy --dry-run` 核对配置和产物。确认目标账户和 Worker 后，运行 `pnpm run deploy` 构建并发布。

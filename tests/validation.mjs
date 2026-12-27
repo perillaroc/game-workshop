@@ -2,9 +2,18 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { siteUrl } from '../scripts/site-url.mjs';
 
 /** Exercise the same preflight that runs before every build in the isolated fixture project. */
 export async function testValidation(project) {
+  const production = { WORKERS_CI: '1', WORKERS_CI_BRANCH: 'main' };
+  assert.equal(siteUrl({}), undefined);
+  assert.equal(siteUrl({ WORKERS_CI_BRANCH: 'main' }), undefined);
+  assert.equal(siteUrl({ ...production, WORKERS_CI_BRANCH: 'preview' }), undefined);
+  assert.equal(siteUrl(production), 'https://game-workshop.perillaroc.workers.dev');
+  assert.equal(siteUrl({ ...production, URL: 'https://host.example' }), 'https://host.example');
+  assert.equal(siteUrl({ ...production, SITE_URL: 'https://site.example', URL: 'https://host.example' }), 'https://site.example');
+
   function validate(expectedCode, ...diagnostics) {
     const result = spawnSync(process.execPath, ['scripts/validate-content.mjs'], {
       cwd: project,

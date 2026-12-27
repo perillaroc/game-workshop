@@ -1,13 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
+import { siteUrl } from './scripts/site-url.mjs';
 import { guideRedirects } from './scripts/guide-redirects.mjs';
 import { syncOctopathHandbook } from './scripts/octopath-handbook.mjs';
 import { syncGuide } from './scripts/guides/sync.mjs';
 import { syncSentinels } from './scripts/guides/sentinels.mjs';
 
 export default defineConfig({
-  site: process.env.SITE_URL || process.env.URL || undefined,
+  site: siteUrl(),
   output: 'static',
   cacheDir: './.astro/cache',
   vite: { cacheDir: './.astro/vite' },
