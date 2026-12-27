@@ -13,6 +13,38 @@ assert.match(book.teams.get('1.2.3').original.get('c03').gear, /狼弓/);
 assert.deepEqual(book.teams.get('1.7.1').original.get('thief').passive, ['战斗后恢复（赶路）']);
 assert.equal(teams.flatMap(t => t.alternatives).length, 5);
 assert.equal(teams.find(t => t.formation.number === '1.5.4').alternatives[0].people[1].name, '亚芬');
+const pairs = new Map(Object.values(data.sections).filter(s => s.type === 'pair-guide').map(s => [s.href, s]));
+assert.equal(pairs.size, 19);
+const usedPairs = new Set();
+for (const { formation: f, members, alternatives, plan } of teams) {
+  assert.equal(f.columns.length, 4);
+  assert.equal(f.pairGuides.length, 4);
+  for (const [i, column] of f.columns.entries()) {
+    const assigned = members.filter(m => m.column === i + 1);
+    assert.deepEqual(assigned.map(m => m.identity), column.filter(Boolean).map(m => m.identity));
+    for (const m of assigned) {
+      assert.equal(m.partner?.identity, assigned.find(other => other !== m)?.identity);
+      assert.ok(m.swap.trim());
+    }
+    const url = f.pairGuides[i];
+    if (!url) continue;
+    const pair = pairs.get(url);
+    assert.ok(pair, url);
+    assert.equal(assigned.length, 2);
+    for (const m of assigned) assert.ok(pair.title.includes(m.name), f.number + ' ' + pair.title);
+    usedPairs.add(url);
+  }
+  for (const v of alternatives) {
+    assert.ok(v.note.trim() && v.condition.trim());
+    assert.equal(v.people.length, 2);
+    assert.ok(v.targets.some(t => t.formation === f.id));
+  }
+  if (plan.action.some(a => a.label.includes('玩家记录'))) assert.ok(plan.record, f.number);
+}
+assert.equal(usedPairs.size, pairs.size);
+assert.equal(teams.filter(t => t.plan.record).length, 10);
+assert.match(data.sections['1.5.4.1'].markdown, /SP 恢复道具.*缺 BP 时才用石榴/);
+assert.match(book.teams.get('1.8.4').plan.action[1].text, /第二轮起第三列才能换赛卢克/);
 assert.deepEqual(buildBook(data), book);
 
 const sample = number => ({
@@ -38,6 +70,7 @@ const invalid = (mutate, pattern) => {
   assert.throws(() => buildBook(data, edit), pattern);
 };
 invalid(n => n.teams.push(sample('1.1.1')), /重复/);
+invalid(n => n.teams[1].record = '未经引用的玩家记录', /缺少出处/);
 invalid(n => n.teams[0].members.pop(), /人数/);
 invalid((_, m) => m.actor = 'c24', /缺少开战配置/);
 invalid((_, m) => m.active = ['BP传递'], /重复自有战技/);

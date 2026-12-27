@@ -92,11 +92,13 @@ function stagePage(data, stage, order, byHref) {
       // Keep the combat table visible without revealing the ending below it.
       const tactics = local(f.inBattle).replace(/^\*\*(收尾提示（剧情剧透）)\*\*\s*(.+)$/m,
         (_, title, text) => fold(part.number, title, text));
+      const adjustments = local(f.adjustments).replace(/^\*\*资料与实战\*\*/m,
+        '<a id="sources-' + f.id + '"></a>\n\n$&');
       content.push('<div class="stage-condition">\n<strong>适用情况</strong>\n\n' + local(f.condition) + '\n\n</div>',
         '<Formation id="' + f.id + '" />',
         '<div class="stage-tactics">\n<strong>回合安排与破防</strong>\n\n' + tactics + '\n\n</div>',
         fold(part.number, '招募与开战准备', local(preparation)), fold(part.number, '技能、装备与精粹', local(f.equipment)),
-        fold(part.number, '替补与拆列', local(f.adjustments), part.number === '1.8.1' ? '替补与拆列（含试炼后剧情）' : undefined),
+        fold(part.number, '替补与拆列', adjustments, part.number === '1.8.1' ? '替补与拆列（含试炼后剧情）' : undefined),
         fold(part.number, '搭档详解', references(part, 'pair-guide', f.details)),
         fold(part.number, '逐人配装', references(part, 'loadout', f.loadouts)));
     }

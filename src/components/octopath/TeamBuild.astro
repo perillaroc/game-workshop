@@ -80,8 +80,9 @@ const special = f.stage === '1.8';
     </div>
   </details>
   <details class="build-fold" open={!special}>
-    <summary>实战要点{special && '（含通关后内容）'}</summary>
+    <summary>实战要点 · {plan.record ? '参考玩家记录' : '按技能推演'}{special && '（含通关后内容）'}</summary>
     <div id={'action-' + id} class="fold-body" tabindex="-1">
+      {plan.record && <p class="build-hint">{plan.record} <a href={'#sources-' + id}>查看出处</a></p>}
       <dl class="build-rows">{plan.action.map(step =>
         <div><dt>{step.label}</dt><dd>{step.text}</dd></div>)}</dl>
       <a class="up-link" href={board}>↑ 返回站位</a>

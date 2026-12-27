@@ -98,8 +98,8 @@ sidebar:
 | 12 月 2 日 | 第一篇修订为八个进度节点、36 张四列开战表与 19 组搭档详解，按招募时点选择。[按存档进度选队](/games/octopath-traveler-0/guide/introduction/#party-progress) |
 | 12 月 3 日 | 订正享欲沙楼宝箱与三处神界地名。补全招募、八职业及 35 张人物卡通往队表或替补的入口，复核技能反查的逐人制作资格。[宝箱与首枚分配](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E7%AA%81%E7%84%B6%E5%BF%85%E6%9D%80%E5%85%85%E8%83%BD) · [按技能名反查](/games/octopath-traveler-0/guide/appendix/skill-index/#section-6-3) |
 
-**（1）猎人「一之箭」**　说明写下次攻击必定暴击。2026 年 1 月 14 日收录的中文玩家记录报告数次未触发，文中没有给出平台、补丁号或逐次所用招式。截至 12 月 3 日，当前版本的实机结果仍待补。排盾时用[五月雨之箭](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E4%BA%94%E6%9C%88%E9%9B%A8%E4%B9%8B%E7%AE%AD)的保底段数或让另一列补最后一盾。[技能说明](https://game8.jp/octopathtraveler0/753372) · [玩家的测试记录](https://www.gamersky.com/handbook/202601/2075428_9.shtml)
+**（1）猎人「一之箭」**　说明写下次攻击必定暴击。2026 年 1 月 14 日收录的中文玩家记录报告数次未触发，文中没有给出平台、补丁号或逐次所用招式。现有记录不足以确认更新后的触发方式。排盾时用[五月雨之箭](/games/octopath-traveler-0/guide/appendix/masteries/#section-%E4%BA%94%E6%9C%88%E9%9B%A8%E4%B9%8B%E7%AE%AD)的保底段数或让另一列补最后一盾。[技能说明](https://game8.jp/octopathtraveler0/753372) · [玩家的测试记录](https://www.gamersky.com/handbook/202601/2075428_9.shtml)
 
 复测时记下日期、平台、界面显示的补丁号与敌人。同一目标先记录普通弓击作为对照，再用「一之箭」，分别记录同一角色下一次普通攻击、下一次弓战技的实际暴击提示。每组写出次数、是否换排、是否有额外攻击插入，方便判断是哪一次行动消耗了效果。
 
-**（2）周年竞技场强敌**　官方预告北京时间 **2026 年 12 月 4 日 09:00** 推出免费更新，内容包括城镇居民和一名魔物竞技场隐藏强敌。居民按城镇系统记录。12 月 3 日的祖龙攻略适用于原有隐藏战。新强敌实装后分别补平台和版本、解锁条件、逐阶段弱点、行动顺序与胜利奖励，再据实战决定是否增列通关后方案。[官方发布时间](https://x.com/HD2DGames/status/2127251534220251424) · [公告原文及时间换算依据](https://www.nintendolife.com/news/2026/12/octopath-traveler-0-free-update-launches-this-week-adds-new-residents-and-secret-boss) · [居民与竞技场预告](https://www.rpgsite.net/news/21648-december-update-coming-to-octopath-traveler-0-adds-wishvale-residents-new-monster-arena-superboss)
+**（2）周年魔物斗技场**　Steam 版 1.0.9.0 于 2026 年 12 月 4 日加入捕获战与强化后的再战。先击败斗技场第七只魔物和神界的指定头目，回维舒贝尔入口附近与斯蒂娅对话，再找主办者亚德里安。获胜可得装备与装饰品。1.8 的祖龙队按原有隐藏战设计，29 盾和四组弱点不能照搬到这两场。同期修复了「最后行动」中触发「破防追击」时的异常，两招都按实际触发追加行动。[Steam 更新公告](https://steamcommunity.com/games/3014320/announcements/detail/695402262914140494) · [简中补丁说明](https://news.17173.com/content/12042026/190130343.shtml)

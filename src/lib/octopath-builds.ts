@@ -38,6 +38,7 @@ interface Team {
   number: string;
   entry: string;
   resources: string[];
+  record?: string;
   action: { label: string; text: string }[];
   reserve: string;
   compare?: string;
@@ -214,6 +215,10 @@ export function buildBook(data: Handbook, extra: Notes = notes) {
       required([plan.entry, plan.reserve, ...plan.resources], f.number);
       check(plan.action.length && plan.resources.length, f.number + ' 缺少实战或资源说明');
       for (const step of plan.action) required([step.label, step.text], f.number);
+      if (plan.record !== undefined) {
+        required([plan.record], f.number);
+        check(/^\*\*资料与实战\*\*.*\]\(https?:\/\//m.test(f.adjustments), f.number + ' 玩家记录缺少出处');
+      }
       check(!plan.compare || (formations.has(plan.compare) && plan.compare !== f.number), f.number + ' 换队目标无效');
       check(choices.size === roster.length, f.number + ' 开战人数与配置数不符');
     }
