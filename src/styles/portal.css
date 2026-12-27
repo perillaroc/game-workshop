@@ -82,11 +82,10 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .game-grid, .resource-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 32px); }
 .game-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; transition: border-color .18s ease; }
 .game-card:hover { border-color: #738373; }
-.card-art { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
-.card-art img { width: 100%; height: 100%; object-fit: cover; }
-/* Keep the bridge and the street in view when the covers crop vertically. */
-.card-art img[src="/images/octopath-traveler-0.webp"] { object-position: 52% 35%; }
-.card-art img[src="/images/13-sentinels-aegis-rim.webp"] { object-position: 50% 60%; }
+.card-art { aspect-ratio: 8 / 5; overflow: hidden; border-bottom: 1px solid var(--line); }
+.card-art img, .game-banner > img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+/* The panoramic harbor fits both the sailboat and the clock tower in a wide card. */
+.card-art img[src="/guides/fli/voyage.svg"] { object-position: 29% center; }
 .art-fallback { display: grid; place-items: center; color: light-dark(#49705a, #a0c6ac); background: repeating-linear-gradient(-45deg, transparent 0 7px, light-dark(#17392a09, #ebf5dc0c) 7px 8px), light-dark(#e4e6d4, #263e32); }
 .card-copy { padding: clamp(17px, 1.85vw, 28px); }
 .card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -119,7 +118,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 .game-banner-copy { padding: clamp(30px, 4vw, 64px); align-self: center; }
 .game-banner p { margin: 13px 0; color: #e0e4cf; }
 .game-banner .button { margin-top: 10px; }
-.game-banner > img { width: 100%; height: 100%; min-height: 230px; object-fit: cover; }
+.game-banner > img { min-height: 230px; }
 .guide-tree { margin: 0; padding: 0; list-style: none; }
 .guide-tree li { border-top: 1px solid var(--line); }
 .guide-tree > li:last-child { border-bottom: 1px solid var(--line); }
@@ -161,6 +160,9 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
 @media (min-width: 1080px) {
   .game-card { display: grid; grid-template-columns: 40% minmax(0, 1fr); }
   .card-art { align-self: stretch; min-height: 176px; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  /* Keep the sailboat and the shrine gate in view on narrow, side-by-side covers. */
+  .card-art img[src="/guides/fli/voyage.svg"] { object-position: 12% center; }
+  .card-art img[src="/guides/azuma/cover.svg"] { object-position: 80% center; }
   .card-copy { align-self: center; padding: clamp(17px, 1.55vw, 24px); }
   .card-copy p { line-height: 1.7; }
 }
@@ -195,7 +197,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   .home-hero h1 { font-size: clamp(35px, 10.5vw, 49px); }
   .home-hero p { font-size: 14px; margin: 12px 0 17px; }
   .game-grid, .resource-list, .game-banner { grid-template-columns: 1fr; }
-  .game-banner > img { order: -1; max-height: 240px; min-height: 0; }
+  .game-banner > img { order: -1; max-height: 300px; min-height: 0; }
   .site-footer nav { gap: 12px; }
   .empty-state { gap: 12px; }
   .tool-facts { padding: 18px; }
