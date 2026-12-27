@@ -15,6 +15,10 @@
 | `pnpm build` | 生成 `dist/` 和搜索索引，检查站内链接、锚点与资源 |
 | `pnpm preview` | 预览构建结果，使用全文搜索 |
 
+## 幻想生活ｉ上线前复核
+
+常规构建包含[五卷全书与随身册](fli.md)。使用正式 `SITE_URL` 运行 `pnpm test:fli-publication`，核对已构建站点的规范网址、站点地图、搜索范围、无脚本下载、首屏请求和最大静态文件。独立检出与回退说明见[本次验收记录](fli-acceptance.md)。本地验收不触发部署。
+
 ## Cloudflare Workers
 
 [wrangler.jsonc](../wrangler.jsonc) 指定目标 Worker 和静态资源目录 `dist/`。构建时将 `SITE_URL` 设为站点的完整 HTTPS 地址，供站点地图和规范链接使用。

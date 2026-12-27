@@ -12,6 +12,7 @@
 | [空之轨迹 the 1st](https://game-workshop.perillaroc.workers.dev/games/trails-in-the-sky-1st-chapter/) | 各地区的队伍配装、回路与魔法搭配、宝箱和委托 |
 | [十三机兵防卫圈](https://game-workshop.perillaroc.workers.dev/games/13-sentinels-aegis-rim/) | 低剧透剧情分支、机兵培养、各波次的任务与奖励、文件及事件编号反查 |
 | [符文工房 龙之天地](docs/azuma.md) | 一周目顺序、33 人培养、20 套队伍、收集地图、备料与建设预算、技能点和本地手账 |
+| [幻想生活ｉ](docs/fli.md) | 五卷完整攻略、十四职配点、伙伴与同行、分期岛建、工坊备料、区域地图和三份本地旅程 |
 
 点击页头的放大镜，或按 `Ctrl + K`（macOS 用 `⌘ + K`）搜索角色、技能或物品。专区和攻略页默认只搜当前游戏，切换到「全站」即可跨游戏搜索。
 
