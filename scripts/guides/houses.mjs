@@ -2,6 +2,7 @@ import { pageModel, snapshot } from './pages.mjs';
 import { attachBuilds, buildCards } from './builds.mjs';
 import { people } from './roster.mjs';
 import { ordersPage } from './orders.mjs';
+import { attachVerdant } from './verdant.mjs';
 import { accessories, attachAccessories } from './accessories.mjs';
 import { recruitmentPage } from './calendar.mjs';
 import { recruitmentProfiles } from './recruits.mjs';
@@ -60,6 +61,7 @@ export function housesSnapshot(book) {
   const enlist = recruitmentPage(book, rows);
   enlist.data.profiles = recruitmentProfiles(book, rows, orders.data.routes);
   orders.data.gear = accessories(book,enlist.data.calendar);
+  attachVerdant(book,orders.data.routes.find(r=>r.id==='vw'),enlist.data);
   attachAccessories(book,rows,orders.data.gear);
   return snapshot(book, [orders, enlist, learnsetsPage(book, skills),
     pageModel(book, 'characters', 'Roster', '人物名册', { rows:roster, routes:Object.entries(war) }),

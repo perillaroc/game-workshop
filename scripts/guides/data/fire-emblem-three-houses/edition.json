@@ -1,9 +1,9 @@
 {
-  "sha256LF": "0be720598c366e3aa5f2c41e7977d25e3f5402eae50332ef8c8d6ef115cff039",
+  "sha256LF": "557ca016588eb4d75e8fc818dcf66c24021b13d94baaa38ef1c4dc16bdb238de",
   "totals": {
     "links": 705,
-    "sources": 925,
-    "tables": 137
+    "sources": 932,
+    "tables": 140
   },
   "addedTables": [
     {
@@ -34,6 +34,38 @@
         "配件",
         "章节范围",
         "此时要查什么"
+      ]
+    },
+    {
+      "route": "summary/teams/",
+      "anchor": "vw",
+      "header": [
+        "翠风章节",
+        "核心外的首发",
+        "出击前先查",
+        "本战行动",
+        "核对资料"
+      ]
+    },
+    {
+      "route": "summary/teams/",
+      "anchor": "vw",
+      "header": [
+        "翠风缺员章节",
+        "缺口",
+        "缺席",
+        "换上",
+        "如何接手"
+      ]
+    },
+    {
+      "route": "summary/teams/",
+      "anchor": "vw",
+      "header": [
+        "翠风装备章节",
+        "命中戒指",
+        "知识宝珠",
+        "交接与替代"
       ]
     }
   ],

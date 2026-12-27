@@ -23,7 +23,9 @@ export function ordersPage(book, people, arrivals) {
     const source = book.index[id];
     const end = Number(source.title.match(/13–(\d+)/)?.[1]);
     const fixed = id === 'cf' ? [] : arrivals[id];
-    const rows = source.tables.at(-1).rows.map(row => ({
+    const schedule = source.tables.find(t=>t.header[0]==='章节、人数');
+    if (!schedule) book.fail(source.line, '缺少逐章人数 ' + name);
+    const rows = schedule.rows.map(row => ({
       line: row.line, range: row.cells[0], text: brief(row.cells[1]), limits: limits(book, row),
     }));
     const chapters = rows.flatMap(r => r.limits);

@@ -1,3 +1,5 @@
+import { sourceLinks } from './house-text.mjs';
+
 const items = new Map([['知识宝珠','knowledge-gem'],['命中戒指','accuracy-ring']]);
 
 function classify(route, name) {
@@ -19,8 +21,7 @@ export function accessories(book, calendar) {
     const record = catalog.rows.find(r=>r.cells[0]===name);
     if (!record || !record.cells.every(Boolean)) fail(catalog.line,'缺少配件资料 '+name);
     const [,effect,obtain,priority,alternative,raw] = record.cells;
-    const sources = [...raw.matchAll(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g)].map(([,label,href])=>({label,href}));
-    if (sources.length<2 || sources.map(s=>'['+s.label+']('+s.href+')').join(' · ')!==raw) fail(record.line,'配件来源格式不完整');
+    const sources = sourceLinks(book,record.line,raw);
     let start = 0;
     const periods = dates.rows.filter(r=>r.cells[0]===name).map(({line,cells})=>{
       const [,range,hint]=cells;
