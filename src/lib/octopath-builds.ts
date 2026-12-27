@@ -53,6 +53,8 @@ export interface Route {
   passive: Step[];
   give: Step[];
   noMastery?: string;
+  storySkills?: string;
+  emptyKit?: string;
   windows: { number: string; text: string; label?: string }[];
   transfer?: string;
 }
@@ -202,7 +204,11 @@ export function buildBook(data: Handbook, extra: Notes = notes) {
     const ownSkills = learnedSkills(data, id);
     check(ownSkills.length === 7 && order.every(s => ownSkills.includes(s)), id + ' 学习路线与自有战技不符');
     if (!companion) required([route.transfer!], id + ' 转职');
-    check(route.active.length === 3 && route.passive.length === 2, id + ' 未列齐成型五格');
+    if (route.emptyKit) {
+      check(route.storySkills && !route.active.length && !route.passive.length, id + ' 临时同行不应套用成型配置');
+    } else {
+      check(route.active.length === 3 && route.passive.length === 2, id + ' 未列齐成型五格');
+    }
     required([route.stop, route.support, ...order], id);
     for (const step of [...route.learn, ...route.equipment, ...route.active, ...route.passive, ...route.give]) required([step.name, step.why], id);
     for (const step of route.give) {
