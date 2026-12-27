@@ -47,4 +47,4 @@ pnpm preview --host 127.0.0.1 --port 4372
 - 常规验收运行 `pnpm check`、`pnpm exec tsc --noEmit`、`pnpm build` 和 `pnpm preview`。本作测试入口为 `pnpm test:fli`。设置 `FLI_ALL_LAYOUTS=1` 后五种视口都覆盖全书，设置 `FLI_SCREENSHOTS` 为绝对目录可保留测试截图。浏览器使用 Playwright Chromium，Windows 可回退至 Edge，也可指定 `CHROMIUM_PATH`。
 - 全站依次运行 `pnpm test:guide-links`、`pnpm test:guide-search`、`pnpm test:guide-layout`、`pnpm test:guide-recovery`、`pnpm test:guide-standalone` 和 `pnpm test:guide-rollback`。本作另运行 `pnpm test:fli-rollback`。回退演练需要旧提交和 Git、tar，仅在独立副本中进行。
 - 回退到 W03 时，使用 `48ee71ea30aa33e2cb2ce7f673f16484358bbe56` 的完整站点代码和数据重新构建，或恢复同版本的整套静态产物。此时常规站保留原六个专区。若后续已有其他游戏的改动，先在维护分支逆序撤回本作改动，复测后再发布。保留本地存储和 JSON 备份。恢复新版时先检查旧旅程，再用空旅程验证备份。
-- 生产分支 `main` 可触发自动部署。发布目标和范围单独确认。详见[本次验收记录](fli-acceptance.md)。
+- 推送到生产分支 `main` 会触发自动部署。发布配置和复核步骤见[构建与部署](site.md)。
