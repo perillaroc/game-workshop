@@ -1,9 +1,9 @@
 {
-  "sha256LF": "99bb87e591cd8545368905ed58c1be6766ff6ad1d502564e7dd75792a5627de8",
+  "sha256LF": "0be720598c366e3aa5f2c41e7977d25e3f5402eae50332ef8c8d6ef115cff039",
   "totals": {
     "links": 705,
-    "sources": 916,
-    "tables": 135
+    "sources": 925,
+    "tables": 137
   },
   "addedTables": [
     {
@@ -13,6 +13,27 @@
         "科目",
         "习得等级与特技",
         "谁用得上，没学会时怎么办"
+      ]
+    },
+    {
+      "route": "summary/teams/",
+      "anchor": "routes",
+      "header": [
+        "配件",
+        "作用",
+        "取得条件",
+        "优先给谁",
+        "缺少时",
+        "查证"
+      ]
+    },
+    {
+      "route": "summary/teams/",
+      "anchor": "routes",
+      "header": [
+        "配件",
+        "章节范围",
+        "此时要查什么"
       ]
     }
   ],
