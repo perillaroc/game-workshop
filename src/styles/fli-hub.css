@@ -1,3 +1,9 @@
+.fli-work { margin: 1.3rem 0 2.6rem; }
+.fli-work nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap: .6rem; margin-top:.9rem; }
+.fli-work a { display:grid; grid-template-columns: 1fr auto; gap:.25rem .75rem; text-decoration:none; background:var(--tint); padding:.85rem 1.1rem; border-radius:.25rem; }
+.fli-work svg { grid-area:1 / 2 / 3; align-self:center; color:var(--rust); }
+.fli-work small { color:var(--muted); font-size:.86rem; }
+.fli-work a:hover strong { text-decoration:underline; text-underline-offset:.24em; }
 .fli-hub {
   container-type: inline-size;
   --water: #123e37;

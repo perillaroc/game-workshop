@@ -71,6 +71,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       link('返回幻想生活ｉ专区', fliHub),
       link('五卷全书目录', fliHub + '#guide-index'),
       link('沿旅程选读', fliHub + '#routes'),
+      link('规划与查阅', fliHub + '#workshop'),
       ...tree.map(sidebar),
     ];
     // The reader has already assigned stable IDs and removed closed-section

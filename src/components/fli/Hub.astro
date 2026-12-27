@@ -1,6 +1,7 @@
 ---
 import type { getGuideNavigation } from '../../lib/navigation';
 import { fliHref, fliPages, fliVolumes, fliWalks } from '../../lib/fli';
+import { tools, toolHome } from '../../lib/fli/routes.mjs';
 import tables from '../../data/fli/tables.json';
 import { tableUrl } from '../../lib/fli/shared.mjs';
 import Icon from '../Icon.astro';
@@ -43,6 +44,11 @@ const features = [
     </a>)}
   </nav>
 
+  <section class="fli-work" id="workshop" data-pagefind-ignore>
+    <h2>规划与查阅</h2>
+    <nav aria-label="随书工具">{tools.map(([route,name,desc])=>
+      <a href={toolHome(route)}><strong>{name}</strong><small>{desc}</small><Icon name="arrow" size={16} /></a>)}</nav>
+  </section>
   <section id="guide-index" class="fli-index">
     <div class="section-heading"><h2>五卷全书目录</h2><span class="section-total">16 篇 · {navigation.chapters.length} 节</span></div>
     <p class="fli-preface">从卷首按书序翻页，或<a href="#routes">沿六条路线选读</a>。单人游玩包含游戏内伙伴，后期身份与结局默认收起。</p>

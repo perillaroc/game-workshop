@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="伙伴与配队" part="04 — 05　同行" summary="50 人的入队条件、信赖和轮住。按剧情进度与手头任务，比较常用队、替补和独行安排。">
+  <section id="fli-buddies"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('04.01')}>阅读 04.01 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { buddies } from '../../../lib/fli/buddies.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-buddies'), buddies);
+</script>

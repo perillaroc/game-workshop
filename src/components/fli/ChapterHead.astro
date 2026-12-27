@@ -1,5 +1,6 @@
 ---
 import { fliHub, fliPages, fliVolumes } from '../../lib/fli';
+import { starters } from '../../lib/fli/routes.mjs';
 import Icon from '../Icon.astro';
 import '../../styles/fli-reader.css';
 
@@ -7,6 +8,7 @@ const { entry } = Astro.locals.starlightRoute;
 const { description, handbook } = entry.data;
 const page = fliPages.find(p => p.url === '/' + entry.id + '/');
 if (!page || !handbook) throw new Error('章节未登记 ' + entry.id);
+const actions = starters(page.key);
 const volume = fliVolumes.find(vol => vol.id === page.volume)!;
 ---
 <div class="handbook-heading fli-head" id={handbook.anchor}>
@@ -21,6 +23,8 @@ const volume = fliVolumes.find(vol => vol.id === page.volume)!;
   </div>
   <h1 id="_top"><span>{page.key}</span> {handbook.title}</h1>
   {!handbook.descriptionInBody && <p>{description}</p>}
+  {actions.length > 0 && <nav class="fli-context" aria-label="本节工具" data-pagefind-ignore>{actions.map(([href,label])=>
+    <a href={href}>{label} →</a>)}</nav>}
 </div>
 <dialog class="fli-viewer" aria-label="查看插图" data-pagefind-ignore>
   <div class="fli-controls">

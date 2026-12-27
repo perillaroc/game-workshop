@@ -1,3 +1,4 @@
+import { toTool } from './shared.mjs';
 import catalog from '../../data/fli/tables.json';
 import {
   data,
@@ -48,6 +49,7 @@ function relation([kind, id, value, mode, label], from) {
     const code = tableCode(id);
     return link(tableUrl(code, value, mode, from), label || lookup.get(code).name);
   }
+  if (kind === 'points') return link(toTool('skills', { job: id }), '试算配点');
   if (kind === 'read') return link(chapter(id), value);
   if (kind === 'figure') return link(chapter('fig-' + id), '在正文查看这张图纸');
   return null;
@@ -83,6 +85,8 @@ async function details(root, table, index, params) {
       try {
         const targets = (await data('links/' + t))[index];
         const items = targets.map((a) => relation(a, source(params))).filter(Boolean);
+        if (['C19', 'C20', 'C23', 'F19', 'F20'].includes(t) && /^B\d\d$/.test(row[0]))
+          items.unshift(link(toTool('buddies', { id: row[0] }), '人物与配队'));
         if (t === 'F09') items.unshift(link(chapter(row[0]), '阅读物品考证'));
         related.replaceChildren(...items);
         related.hidden = items.length === 0;

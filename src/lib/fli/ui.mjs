@@ -1,3 +1,4 @@
+import catalog from '../../data/fli/tables.json';
 import { asTsv, resources, tableCode, tableUrl, home } from './shared.mjs';
 
 export function el(tag, attrs = {}, ...children) {
@@ -10,6 +11,22 @@ export function el(tag, attrs = {}, ...children) {
   for (const v of children.flat(Infinity)) if (v !== null && v !== undefined && v !== false) node.append(v);
   return node;
 }
+export const chapterUrl = (key) => {
+  const anchor = /^S\d{4}$/.test(key)
+    ? key.toLowerCase()
+    : /^\d\d\.\d\d$/.test(key)
+      ? 's' + key.replace('.', '')
+      : key;
+  if (!Object.hasOwn(catalog.anchors, anchor)) throw new Error('无对应章节 ' + key);
+  return catalog.anchors[anchor];
+};
+export const chapterLink = (key, name) => link(chapterUrl(key), name);
+export const stats = (pairs) =>
+  el(
+    'dl',
+    { class: 'folio-stats' },
+    pairs.map(([label, value]) => el('div', {}, el('dt', {}, label), el('dd', {}, value)))
+  );
 export const block = (name, ...children) => el('div', { class: name }, children);
 export const p = (...text) => el('p', {}, text);
 export const strong = (text) => el('strong', {}, text);

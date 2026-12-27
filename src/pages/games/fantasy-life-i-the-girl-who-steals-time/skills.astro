@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="职业配点" part="培养 · 十四种职业" summary="按等级和阶级试走原书路线。也可以清空盘面，按自己的顺序选格。">
+  <section id="fli-skills"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('02.02')}>阅读 02.02 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { skills } from '../../../lib/fli/skills.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-skills'), skills);
+</script>
