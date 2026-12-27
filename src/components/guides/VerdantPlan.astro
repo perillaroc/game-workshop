@@ -109,14 +109,14 @@ const holders=gear.map(item=>({item,name:item.id==='knowledge-gem'?plan.gear.gem
     & li strong { color:var(--ink); background:var(--manual-tint); padding:.08rem .3rem; font-size:.76rem; }
     & .choices button { padding-inline:.65rem; }
     & .choices button[aria-pressed="true"]::before { content:"✓ " / ""; }
-    & [data-handoff] { margin-block:.45rem; }
+    & dl.deployment[data-handoff] { margin-block:.45rem; }
     & details { border-block-start:1px solid var(--rule); }
     @container squad (min-width: 34rem) {
       & ol { grid-template-columns:repeat(4,minmax(0,1fr)); }
     }
     @container squad (max-width: 15.75rem) {
       & ol { grid-template-columns:1fr; }
-      & [data-handoff] { grid-template-columns:1fr; gap:.1rem; }
+      & dl.deployment[data-handoff] { grid-template-columns:minmax(0,1fr); gap:.1rem; }
     }
   }
 </style>

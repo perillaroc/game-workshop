@@ -62,4 +62,49 @@ await browserTest(async open => {
     await page.close();
     console.log(size[0],'目录、同项对照与章节回程，佩托拉同职分工与芙莲版本通过');
   }
+
+  for (const mode of ['关脚本','关图片','禁用存储']) {
+    const page=await open([375,812],{javaScriptEnabled:mode!=='关脚本'});
+    if (mode==='关图片') await page.route('**/*',r=>r.request().resourceType()==='image'?r.abort():r.continue());
+    if (mode==='禁用存储') await page.addInitScript(()=>{
+      for (const key of ['localStorage','sessionStorage']) Object.defineProperty(window,key,{
+        get(){throw new DOMException('disabled','SecurityError');},
+      });
+    });
+    for (const [url,text] of [['summary/teams/?chapter=21#vw','翠风缺员章节'],
+      ['reference/recruitment/#events','不朽之守护者'],['golden-deer/leonie/#leonie','雷欧妮']]) {
+      await page.goto(houses.guide+url);
+      const original=page.locator('details.guide-original');
+      if (!await original.evaluate(el=>el.open)) await activate(original.locator(':scope > summary'));
+      await original.locator('table:visible').first().waitFor();
+      assert((await original.innerText()).includes(text),mode+' '+url);
+      await fits(page);
+    }
+    await page.goto(houses.guide+'equipment/knowledge-gem/');
+    assert.match(await page.locator('[data-gear-page]').innerText(),/宝箱钥匙/);
+    await page.goto(houses.guide+'golden-deer/leonie/builds/sniper/');
+    assert.match(await page.locator('#sniper-example').innerText(),/拉斐尔/);
+    await page.close();
+    console.log(mode,'可读原稿、外传、人物、配件与练法');
+  }
+
+  const narrow=await open([320,740],{javaScriptEnabled:false});
+  await narrow.goto(houses.guide+'summary/teams/?chapter=21#vw');
+  await narrow.evaluate(()=>{
+    document.documentElement.style.setProperty('font-size','200%','important');
+    document.querySelector('details.guide-original').open=true;
+  });
+  const received=narrow.locator('.guide-original table').filter({hasText:'翠风缺员章节'});
+  const width=await received.evaluate(table=>{
+    table.scrollLeft=table.scrollWidth;
+    const cells=table.rows[0].cells;
+    const last=cells[cells.length-1].getBoundingClientRect();
+    const area=table.getBoundingClientRect();
+    return { pinned:getComputedStyle(cells[0]).position==='sticky',
+      visible:last.left>=area.left-1 && last.right<=area.right+1 };
+  });
+  assert.deepEqual(width,{pinned:false,visible:true});
+  await fits(narrow);
+  await narrow.close();
+  console.log('320 宽、两倍字号、无脚本，原稿长表末列可完整阅读');
 });

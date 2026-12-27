@@ -15,6 +15,12 @@ const pages = {
   金鹿10:teams + '?house=gd&chapter=10#academy',
   红花12:teams + '?house=be&route=cf&chapter=12#academy',
   红花17:teams + '?chapter=17#cf',
+  翠风19:teams + '?chapter=19#vw',
+  翠风20:teams + '?chapter=20#vw',
+  翠风21:teams + '?chapter=21#vw',
+  翠风22:teams + '?chapter=22#vw',
+  知识宝珠:houses.guide+'equipment/knowledge-gem/?from=academy&house=gd&chapter=10',
+  命中戒指:houses.guide+'equipment/accuracy-ring/?from=teams&route=vw&chapter=21',
   外传查询:houses.guide + 'reference/recruitment/?house=be&chapter=9&person=不被眷顾的人们#events',
   阿罗伊斯:houses.guide + 'church/alois/?from=academy&house=be&chapter=11#alois',
   手册开头:houses.guide + 'introduction/',
@@ -39,7 +45,7 @@ function measure() {
     if (rect?.height) return [Math.round(rect.y), Math.round(rect.bottom)];
   };
   // Tables and the chapter rail are allowed to scroll inside their own boxes.
-  const area = document.querySelector('.guide-reader') ?? document.querySelector('.field') ?? document.querySelector('.sl-markdown-content');
+  const area = document.querySelector('.guide-reader, .field, .gear-page') ?? document.querySelector('.sl-markdown-content');
   const elements = area.querySelectorAll('article,button,summary,select,form,nav,h2,h3,.agenda,header,p,.tool-actions,.planner,fieldset,.tool-check,.slots a,output');
   const clipped = Array.from(elements)
     .filter(el => el.getBoundingClientRect().height && el.clientWidth > 10 && el.scrollWidth > el.clientWidth + 3)

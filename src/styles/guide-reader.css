@@ -81,3 +81,15 @@ html[data-theme="light"]:has(.guide-reader.houses), html[data-theme="light"] .gu
 .sl-markdown-content .guide-original > summary {
   margin: 0; padding: .85rem; color: var(--ink); background: var(--manual-tint); font-weight: 650; cursor: pointer;
 }
+/* Keep a whole data column readable when the pinned heading would cover it. */
+.sl-markdown-content .guide-reader.houses ~ .guide-original {
+  container: manuscript / inline-size;
+}
+@container manuscript (width < 17rem) {
+  .sl-markdown-content details.guide-original table :is(td, th):first-child { position: static; }
+  .sl-markdown-content details.guide-original table :is(td, th):not(:first-child) {
+    min-width: min(12rem, 100cqi - 2px);
+    max-width: calc(100cqi - 2px);
+    overflow-wrap: anywhere;
+  }
+}

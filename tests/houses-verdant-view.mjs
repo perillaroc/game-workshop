@@ -77,4 +77,13 @@ await browserTest(async open=>{
     console.log(size.join('×'),'四章 46 席、10 种缺员、配件随人交接、跨页回程及后章战法隐藏通过');
     await page.close();
   }
+  const narrow=await open([320,740],{colorScheme:'dark'});
+  await narrow.goto(teams+'?chapter=21#vw');
+  await narrow.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
+  const plan=narrow.locator('[data-lineup]:visible');
+  await activate(plan.getByRole('button',{name:'没招萨米亚'}));
+  await fits(narrow);
+  assert.deepEqual(await plan.locator('ol, li, dt, dd, p, button').evaluateAll(els=>els
+    .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)),[]);
+  console.log('320 宽、200% 字号下首发、换人与配件分栏无局部裁切');
 });

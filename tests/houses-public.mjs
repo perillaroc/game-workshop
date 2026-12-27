@@ -4,6 +4,7 @@ import { capture } from './houses-planner-utils.mjs';
 
 const urls = [houses.hub, ...['characters/#journal','characters/?house=gd&chapter=1&lineup=old#team','golden-deer/leonie/','reference/recruitment/#events',
   'summary/teams/?house=gd&chapter=1#academy','summary/teams/?chapter=13#am',
+  'summary/teams/?chapter=21#vw','equipment/accuracy-ring/?from=teams&route=vw&chapter=21','equipment/knowledge-gem/',
   'characters/?left=leonie&right=cyril&chapter=7&house=gd#compare',
   'reference/learnsets/?skill=传送#skill-match','reference/scenarios/',
   'golden-deer/leonie/builds/sniper/#sniper-example','black-eagles/petra/builds/dragon-lure/',
@@ -38,6 +39,11 @@ await browserTest(async open => {
       await page.waitForLoadState();
       assert.equal(await page.locator('input[type=file],[data-open-journal],[data-log-person],[data-team-list],[data-team-add],[data-missions],[data-value],[data-training-stage],[data-forecast]').count(),0);
       if (url.endsWith('#compare')) await page.locator('#compare [data-study]').nth(1).waitFor();
+      if (url.endsWith('#vw')) {
+        const plan=page.locator('[data-lineup]:visible');
+        await activate(plan.getByRole('button',{name:'没招萨米亚'}));
+        assert.equal(await plan.locator('[data-handoff] dd').first().innerText(),'锥里尔');
+      }
       const main = await page.locator('main').first().innerText();
       assert.doesNotMatch(main,/个人游玩手账|记录入队|记录到手账|导入备份|private-sentinel|加入编队|保存或恢复本章编队/);
       if (mode==='empty') baseline[i]=main;
