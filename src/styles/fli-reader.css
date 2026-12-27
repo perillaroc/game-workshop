@@ -248,3 +248,9 @@ html:has(.handbook-heading) .sl-markdown-content .fli-reader table tr:nth-child(
   .fli-controls :is(a, button) { font-size: .86rem; padding-inline: .45rem; }
   .fli-viewer .fli-caption { font-size: .85rem; text-align: start; }
 }
+
+.fli-travel { display:flex;align-items:center;gap:.4rem .85rem;flex-wrap:wrap;margin-top:.8rem;font-size:.9rem; }
+.fli-travel :is(button,a){ color:var(--manual-copper); padding:.5rem .15rem; font-size:inherit;min-height:2.5rem; }
+.fli-travel button { background:none; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:.25rem; }
+.fli-travel button[aria-pressed=true]{color:var(--sl-color-white); font-weight:650; }
+.fli-travel [hidden]{display:none}

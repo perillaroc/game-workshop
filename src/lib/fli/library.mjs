@@ -24,6 +24,7 @@ import {
 import { home, tableUrl, tableCode, selection, isSpoiler, normalize, rowText } from './shared.mjs';
 
 const lookup = new Map(catalog.tables.map((t) => [t.code, t]));
+let ledgerTitles = new Map();
 const size = 25;
 const collator = new Intl.Collator('zh-CN', { numeric: true });
 const chapter = (id) => (Object.hasOwn(catalog.anchors, id) ? catalog.anchors[id] : undefined);
@@ -54,6 +55,8 @@ function relation([kind, id, value, mode, label], from) {
   if (kind === 'recipe') return link(toTool('craft', { recipe: id }), value || '试算用料 · ' + id);
   if (kind === 'map') return link(toTool('atlas', { area: id, pick: value, from }), mode || '查看地图');
   if (kind === 'calc') return link(toTool('expedition', { tool: id, entry: value, from }), '带入远征试算');
+  if (kind === 'notes')
+    return link(toTool('journal', { book: id, item: value, from }), '登记 · ' + (ledgerTitles.get(id) || id));
   if (kind === 'points') return link(toTool('skills', { job: id }), '试算配点');
   if (kind === 'read') return link(chapter(id), value);
   if (kind === 'figure') return link(chapter('fig-' + id), '在正文查看这张图纸');
@@ -89,6 +92,8 @@ async function details(root, table, index, params) {
     async function load() {
       try {
         const targets = (await data('links/' + t))[index];
+        if (!ledgerTitles.size && targets.some((x) => x[0] === 'notes'))
+          ledgerTitles = new Map((await data('journal/catalog')).map((b) => [b.key, b.title]));
         const items = targets.map((a) => relation(a, source(params))).filter(Boolean);
         if (['C19', 'C20', 'C23', 'F19', 'F20'].includes(t) && /^B\d\d$/.test(row[0]))
           items.unshift(link(toTool('buddies', { id: row[0] }), '人物与配队'));

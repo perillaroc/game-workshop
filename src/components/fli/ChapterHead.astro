@@ -25,6 +25,12 @@ const volume = fliVolumes.find(vol => vol.id === page.volume)!;
   {!handbook.descriptionInBody && <p>{description}</p>}
   {actions.length > 0 && <nav class="fli-context" aria-label="本节工具" data-pagefind-ignore>{actions.map(([href,label])=>
     <a href={href}>{label} →</a>)}</nav>}
+  <div class="fli-travel" data-pagefind-ignore data-sid={handbook.anchor.toUpperCase()}>
+    <a href={fliHub+'journal/?book=sections&item='+handbook.anchor.toUpperCase()+'&from='+handbook.anchor.toUpperCase()} data-slot-name>随身册</a>
+    <button type="button" data-read hidden>标记已读</button>
+    <button type="button" data-bookmark hidden>下次从这里读</button>
+    <span role="status"></span>
+  </div>
 </div>
 <dialog class="fli-viewer" aria-label="查看插图" data-pagefind-ignore>
   <div class="fli-controls">
@@ -38,6 +44,8 @@ const volume = fliVolumes.find(vol => vol.id === page.volume)!;
   <p class="fli-caption"></p>
 </dialog>
 <script>
+  import { readingLog } from '../../lib/fli/reading-log.mjs';
+  readingLog(document.querySelector('.fli-travel'));
   import { setupReader } from '../../lib/fli-reader';
   const reader = document.querySelector<HTMLElement>('.fli-reader');
   const viewer = document.querySelector<HTMLDialogElement>('.fli-viewer');

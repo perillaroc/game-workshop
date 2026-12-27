@@ -45,7 +45,10 @@ const features = [
   </nav>
 
   <section class="fli-work" id="workshop" data-pagefind-ignore>
-    <h2>规划与查阅</h2>
+    <div class="section-heading"><h2>规划与查阅</h2><span class="fli-resume">
+      <a href={toolHome('journal')} data-slot-name>随身册</a>
+      <a href="#guide-index" data-resume hidden>继续阅读</a>
+    </span></div>
     <nav aria-label="随书工具">{tools.map(([route,name,desc])=>
       <a href={toolHome(route)}><strong>{name}</strong><small>{desc}</small><Icon name="arrow" size={16} /></a>)}</nav>
   </section>
@@ -62,7 +65,7 @@ const features = [
           return <details id={'part-' + part} open={part === '00'}>
             <summary>{part}　{items[0].partName}<small>{items.length} 节</small></summary>
             <ol>{items.map(p => <li>
-              <a href={p.url}><span class="fli-number">{p.key}</span><span>{docs.get(p.url)}
+              <a href={p.url} data-chapter={'S'+p.key.replace('.','')}><span class="fli-number">{p.key}</span><span>{docs.get(p.url)}
                 {p.key === '01.25' && <small>以下进入终章</small>}</span><Icon name="chevron" size={16} /></a>
             </li>)}</ol>
           </details>;
@@ -109,4 +112,9 @@ const features = [
   }
   window.addEventListener('hashchange', openSection);
   openSection();
+</script>
+
+<script>
+  import { readingLog } from '../../lib/fli/reading-log.mjs';
+  readingLog(document.querySelector('.fli-resume'));
 </script>

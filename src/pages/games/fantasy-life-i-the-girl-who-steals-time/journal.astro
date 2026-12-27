@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="旅程随身册" part="15　个人记录" summary="三份独立旅程，91 本随身册。记录只留在当前浏览器，无需账号，不读取主机存档。">
+  <section id="fli-journal"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('15.11')}>阅读 15.11 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { journal } from '../../../lib/fli/journal.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-journal'), journal);
+</script>
