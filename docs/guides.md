@@ -19,6 +19,9 @@
 | 歧路旅人0 | `pnpm handbook:import` | `OCTOPATH_GUIDE_SOURCE` | [octopath-handbook.json](../src/data/octopath-handbook.json) |
 | 十三机兵防卫圈 | `pnpm sentinels:import` | `SENTINELS_GUIDE_SOURCE` | [sentinels-guide.json](../src/data/sentinels-guide.json) |
 | 符文工房 龙之天地 | `pnpm azuma:import` | `AZUMA_GUIDE_SOURCE` | [分章与资源清单](../src/data/azuma/manifest.json) |
+| 幻想生活ｉ（本地试读） | `pnpm fli:import` | `FLI_GUIDE_SOURCE` | [试读快照清单](../src/data/fli/manifest.json) |
+
+[幻想生活ｉ试读与验收](fli.md)说明如何从仓库快照构建 18 节样章。试读使用独立预览目录，普通构建保留现有专区。
 
 [龙之天地维护与验收](azuma.md)说明多文件导入、独立构建和旧版手账编号的处理。该作默认验证仓库快照，导入时使用整个游戏项目目录。
 

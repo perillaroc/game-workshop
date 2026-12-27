@@ -31,3 +31,7 @@ Nintendo Switch 2 Edition，简体中文 2.2.0。默认单人，可带游戏内�
 `pnpm dev`、`pnpm check`、`pnpm build` 默认校验快照，正式网站不加载试读入口。显式设置 `FLI_GUIDE_SOURCE` 或 `FLI_GUIDE_MODE=source` 时先读原稿。`FLI_GUIDE_MODE=snapshot` 优先级最高，包含显式导入命令在内都不读取本地书稿。站点构建不需要 Python。
 
 源文件由 `inputs.json` 登记。导入按路径清单保护手改文件和待迁移的旧页，使用仓库共用的单写入锁和事务日志。写入过程中断时，下一次执行先核对并恢复上一版，再尝试新操作。遇到未登记文件、摘要变化或旧路径冲突，先核对并另存人工修改，修订原稿或落实网址迁移后再导入，切勿直接删除恢复日志。
+
+## W03　试读与验收
+
+运行 `pnpm fli:build`，再用 `pnpm fli:preview` 打开本地试读站。执行 `pnpm test:fli` 会重新构建试读并走读全部 18 节。启动地址、浏览器依赖和人工复核路线见[试读与验收](../../docs/fli.md)。

@@ -54,6 +54,8 @@
     "fli:build": "node scripts/fli/build.mjs",
     "fli:preview": "astro preview --config scripts/fli/preview.config.mjs",
     "test:fli-import": "node tests/fli-import.mjs",
+    "test:fli-reader": "node tests/fli-reader.mjs",
+    "test:fli": "pnpm test:fli-catalog && pnpm test:fli-import && pnpm fli:build --check && pnpm test:fli-reader",
     "test:fli-catalog": "node tests/fli-catalog.mjs",
     "test:azuma": "node tests/azuma.mjs",
     "test:azuma-import": "node tests/azuma-catalog.mjs && node tests/azuma-import.mjs",
