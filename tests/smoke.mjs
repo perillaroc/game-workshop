@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 import { testValidation } from './validation.mjs';
@@ -21,6 +22,10 @@ try {
     'tide-atlas': ['first-chart', 'survey/harbor', 'survey/return'],
     'ember-relay': ['departure', 'trail/lanterns', 'trail/handover'],
   };
+  const gameDirectories = readdirSync(path.join(project, 'dist/games'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  assert.deepEqual(gameDirectories, Object.keys(games).sort(), 'Unexpected game pages in the demo');
+  assert(!existsSync(path.join(project, 'dist/guides/fli')), 'Production resources in the demo');
   const chapter = (id, name) => '/games/' + id + '/guide/' + name + '/';
   for (const [id, names] of Object.entries(games)) {
     const zone = '/games/' + id + '/';

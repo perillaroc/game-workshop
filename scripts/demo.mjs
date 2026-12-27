@@ -25,13 +25,19 @@ function run(command, args) {
   });
 }
 
+// Only generic routes belong to the fixture catalog. A game's standalone
+// pages and downloads still build when its content collection is absent.
+function includeDemoFile(source) {
+  const rel = path.relative(root, source).split(path.sep).join('/');
+  if (['src/content', 'src/pages/guides', 'public/guides'].includes(rel)) return false;
+  return !/^src\/pages\/games\/[a-z0-9-]+$/.test(rel);
+}
+
 let keep = false;
 try {
   for (const file of ['src', 'public', 'scripts', 'package.json', 'astro.config.mjs', 'tsconfig.json']) {
-    await cp(path.join(root, file), path.join(project, file), { recursive: true });
+    await cp(path.join(root, file), path.join(project, file), { recursive: true, filter: includeDemoFile });
   }
-  // Isolate the fixture catalog, including when real content is added to the main project.
-  await rm(path.join(project, 'src/content'), { recursive: true, force: true });
   await cp(path.join(root, 'tests/fixtures/content'), path.join(project, 'src/content'), { recursive: true });
   await cp(path.join(root, 'tests/fixtures/public'), path.join(project, 'public'), { recursive: true });
   await symlink(path.join(root, 'node_modules'), path.join(project, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
