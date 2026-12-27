@@ -83,7 +83,12 @@ for (const [actor,job] of [['hubert','dark-knight'],['hapi','valkyrie'],['flayn'
   assert(moves.some(s=>s.label.includes('Fading Blow') && s.text.includes('仍不能戴手甲')));
 }
 const heal=book('balthus','monk').find(g=>g.key==='magic').rows.find(s=>s.label.startsWith('圣疗'));
-assert.match(heal.text,/本职 10 次（计入职业自带）/);
+assert.match(heal.text,/本职 10 次（计入职业自带） · 规则推算，待实机核对/);
+const monk=panels.balthus.builds.routes.find(r=>r.id==='monk');
+assert.match(monk.signature,/信仰 D 已学圣疗.+推算 10 次/);
+assert.match(monk.reason,/基础 10 次先减半.+加倍.+推算.+10 次.+待实机核对/);
+assert(monk.body.arts.some(a=>/减半后 5 次.+加倍.+10 次.+规则推算/.test(a.text)));
+assert(monk.body.sources.some(s=>s.href==='https://www.fe3h.com/abilities/heal'));
 const all=panels.characters.rows.flatMap(({id})=>panels[id].builds.routes.map(b=>[panels[id],b]));
 for (const [person,b] of all) audit(person,b);
 assert.equal(all.length,77);

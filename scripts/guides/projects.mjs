@@ -77,7 +77,8 @@ function spell(s,job) {
   const total=Math.ceil(base*(doubled||granted?2:1)/(on.includes('魔法减半')?2:1));
   const reach=job==='瓦尔基里'&&kind!=='白'?range.replace(/\d+$/,n=>String(Number(n)+1)):range;
   const distance=reach.replace('Magic/','魔力 ÷ ')+(reach.includes('/')?'（舍去小数）':'')+' 格';
-  const count=can?'本职 '+total+' 次'+(granted?'（计入职业自带）':''):'本职不能施放';
+  const estimate=granted && on.includes('魔法减半') ? ' · 规则推算，待实机核对' : '';
+  const count=can?'本职 '+total+' 次'+(granted?'（计入职业自带）':'')+estimate:'本职不能施放';
   return {kind,count,text:kind+'魔法 · '+distance+' · 基础 '+base+' 次 → '+count};
 }
 function art(s,job) {
