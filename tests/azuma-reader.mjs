@@ -18,7 +18,7 @@ const shows = async (p, selector) => p.waitForFunction(sel => {
 await browserTest(async open => {
   const p = await open([1366, 900]);
   await p.goto('/');
-  await p.locator('a.card-start').click();
+  await p.locator(`a.card-start[href^="${hub}"]`).click();
   await title(p, '0.3');
   assert(await p.locator('starlight-toc a[href^="#sec-v2-0-3"]').count() >= 3);
   await p.locator('.az-related a[href$="/story/prologue/"]').click();

@@ -31,9 +31,18 @@ await browserTest(async open => {
         assert.equal(await mobile.evaluate(() => scrollX),0);
       }
       if (route.includes('/edelgard/')) {
-        await activate(mobile.locator('[data-goal="2"]'));
-        assert.equal(await mobile.locator('[data-column="1"]:visible').count(),0);
-        assert(await mobile.locator('[data-column="2"]:visible').count());
+        // Each training route now has a dedicated page. Check both the
+        // selected tab and the actual project sections after switching.
+        assert.equal(await mobile.locator('[data-build-card]').count(), 2);
+        await activate(mobile.locator('[data-build-card][href$="/builds/emperor/"]'));
+        for (const [selected, other] of [['emperor','dragon'], ['dragon','emperor']]) {
+          if (selected === 'dragon') await activate(mobile.locator('.build-tabs a[href$="/dragon/"]'));
+          const tab = mobile.locator('.build-tabs [aria-current="page"]');
+          assert.equal(await tab.getAttribute('href'), route + 'builds/' + selected + '/');
+          assert(await mobile.locator('#' + selected + '-projects').isVisible());
+          assert.equal(await mobile.locator('#' + other + '-projects:visible').count(), 0);
+          await fits(mobile);
+        }
       }
     }
     await mobile.close();
