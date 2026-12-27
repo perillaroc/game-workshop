@@ -9,6 +9,7 @@ import { importTraining } from './octopath-training.mjs';
 import { handbookPages } from './octopath-pages.mjs';
 import { guideRedirects } from './guide-redirects.mjs';
 import { readOctopathData } from './guides/files.mjs';
+import { buildBook } from '../src/lib/octopath-builds.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
@@ -88,6 +89,8 @@ function publish(directory, snapshot, compiled) {
       }
     }
   }
+  // Validate the editorial supplement against the incoming roster, before writing any files.
+  buildBook(data);
   const pages = handbookPages(data);
   const changes = new Map();
   function filename(route) {

@@ -1,0 +1,211 @@
+import teams from '../data/octopath/teams.json' with { type: 'json' };
+import routes from '../data/octopath/routes.json' with { type: 'json' };
+import variants from '../data/octopath/variants.json' with { type: 'json' };
+
+interface Section { number: string; parent?: string; href: string; type: string; markdown: string }
+interface Member { identity: string; name: string; href: string }
+interface Formation {
+  number: string; id: string; href: string; label: string; columns: (Member | null)[][];
+  variants: number[];
+}
+interface Handbook {
+  sections: Record<string, Section>;
+  formations: Formation[];
+  companions: (Member & { skills: { name: string; mastery: { canCreate: boolean } }[] })[];
+  jobs: Member[];
+  variants: { members: string[]; targets: { formation: string }[]; condition: string; href: string }[];
+}
+
+interface Kit {
+  skills: string;
+  support: string;
+  gear: string;
+  active: string[];
+  passive: string[];
+}
+interface Choice extends Partial<Kit> {
+  actor: string;
+  role: string;
+  jp: string;
+  change: string;
+  slots: string;
+  swap: string;
+}
+interface Team {
+  number: string;
+  entry: string;
+  resources: string[];
+  action: { label: string; text: string }[];
+  reserve: string;
+  compare?: string;
+  members: Choice[];
+}
+interface Variant { number: string; members: string[]; note: string }
+interface Step { name: string; why: string }
+export interface Route {
+  actor: string;
+  start: string[];
+  learn: Step[];
+  stop: string;
+  support: string;
+  equipment: Step[];
+  active: Step[];
+  passive: Step[];
+  give: Step[];
+  windows: { number: string; text: string }[];
+  transfer?: string;
+}
+interface Notes { teams: Team[]; routes: Route[]; variants: Variant[] }
+const notes: Notes = { teams, routes, variants };
+
+function check(condition: unknown, context: string): asserts condition {
+  if (!condition) throw new Error('攻略配装数据 · ' + context);
+}
+
+function unique<T>(items: T[], key: (item: T) => string, label: string) {
+  const map = new Map<string, T>();
+  for (const item of items) {
+    const id = key(item);
+    check(id && !map.has(id), label + ' 标识缺失或重复 ' + id);
+    map.set(id, item);
+  }
+  return map;
+}
+
+function required(values: string[], context: string) {
+  check(values.every(value => value?.trim()), context + ' 缺少说明');
+}
+
+// The two original tables share the same first column. Link by identity, never
+// array index: the order of either table can change independently of the board.
+function originalKit(section: Section, members: Member[]) {
+  const byName = new Map(members.map(m => [m.name, m.identity]));
+  const result = new Map<string, Kit>();
+  const rows = section.markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('**', '')
+    .split('\n').filter(line => /^\|\s*[①②③④]/.test(line));
+  check(rows.length === members.length * 2, section.number + ' 双表行数与站位不符');
+  for (const [index, row] of rows.entries()) {
+    const [name, one, two] = row.split('|').slice(1, -1).map(cell => cell.trim());
+    const actor = byName.get(name.slice(1).trim());
+    const context = section.number + ' ' + name;
+    check(actor && one && two, context + ' 双表成员或内容缺失');
+    if (index < members.length) {
+      check(!result.has(actor), context + ' 战技重复');
+      result.set(actor, { skills: one, support: two, gear: '', active: [], passive: [] });
+    } else {
+      const kit = result.get(actor);
+      check(kit && !kit.gear, context + ' 装备缺失或重复');
+      kit.gear = two;
+      if (one === '留空') continue;
+      for (const group of one.split('。')) {
+        const [, type, text] = /^(战技|支援)\s+(.+)$/.exec(group) ?? [];
+        check(text, context + ' 未识别的额外精粹 ' + group);
+        for (const item of text.split('、')) {
+          const name = item.replace(/之?精粹(?=（|$)/, '');
+          check(name !== item, context + ' 未识别的精粹 ' + item);
+          kit[type === '战技' ? 'active' : 'passive'].push(name);
+        }
+      }
+    }
+  }
+  return result;
+}
+
+export function masteryName(item: string) {
+  return item.replace(/（(?:赶路|单段触顶后)）$/, '');
+}
+
+function verifySlots(data: Handbook, actor: string, kit: Pick<Kit, 'active' | 'passive'>, context: string) {
+  const own = data.companions.find(c => c.identity === actor)?.skills;
+  for (const kind of ['active', 'passive'] as const) {
+    const slots = kit[kind].map(masteryName);
+    const type = kind === 'active' ? '主动' : '支援';
+    check(slots.length <= (kind === 'active' ? 3 : 2) && new Set(slots).size === slots.length, context + ' ' + type + '槽超限或重复');
+    for (const name of slots) {
+      const section = data.sections[name];
+      check(section?.href.includes('/appendix/masteries/') &&
+        (section.markdown.startsWith('**' + type) || (kind === 'passive' && name === '突然必杀充能')),
+        context + ' ' + type + '精粹类别或出处有误 ' + name);
+      check(!own?.some(skill => skill.name === name), context + ' 重复自有战技 ' + name);
+    }
+  }
+}
+
+export const kitId = (number: string, actor: string) => 'kit-' + number.replaceAll('.', '-') + '-' + actor;
+export const variantId = (number: string, members: string[]) => 'reserve-' + number.replaceAll('.', '-') + '-' + members.join('-');
+
+export function buildBook(data: Handbook, extra: Notes = notes) {
+  const actors = new Map([...data.companions, ...data.jobs].map(a => [a.identity, a]));
+  const formations = new Map(data.formations.map(f => [f.number, f]));
+  const tables = unique(Object.values(data.sections).filter(s => s.type === 'loadout'), s => s.parent!, '原稿双表');
+  const plans = unique(extra.teams, t => t.number, '配队');
+  const profiles = unique(extra.routes, r => r.actor, '培养路线');
+  const changes = unique(extra.variants, v => variantId(v.number, v.members), '变阵');
+  for (const number of [...plans.keys(), ...tables.keys()]) check(formations.has(number), '阵容不存在 ' + number);
+  const seen = new Set<string>();
+  const entries = data.formations.map(f => {
+    const table = tables.get(f.number);
+    const plan = plans.get(f.number);
+    const roster = f.columns.flat().filter((m): m is Member => !!m);
+    const original = table ? originalKit(table, roster) : new Map<string, Kit>();
+    const choices = unique(plan?.members ?? [], m => m.actor, f.number);
+    if (plan) {
+      required([plan.entry, plan.reserve, ...plan.resources], f.number);
+      check(plan.action.length && plan.resources.length, f.number + ' 缺少实战或资源说明');
+      for (const step of plan.action) required([step.label, step.text], f.number);
+      check(!plan.compare || (formations.has(plan.compare) && plan.compare !== f.number), f.number + ' 换队目标无效');
+      check(choices.size === roster.length, f.number + ' 开战人数与配置数不符');
+    }
+    const members = f.columns.flatMap((pair, column) => pair.flatMap((member, rank) => {
+      if (!member) return [];
+      const key = member.identity;
+      const context = f.number + ' ' + member.name;
+      const choice = choices.get(key);
+      const base = original.get(key);
+      if (base) verifySlots(data, key, base, context + ' 原稿');
+      if (!plan) return [];
+      check(choice, context + ' 缺少开战配置');
+      const { skills, support, gear, active, passive } = { ...base, ...choice };
+      check(skills && support && gear && active && passive, context + ' 缺少技能、装备或精粹');
+      required([choice.role, choice.jp, choice.change, choice.slots, choice.swap, skills, support, gear], context);
+      verifySlots(data, key, { active, passive }, context);
+      const id = kitId(f.number, key);
+      return [{ ...member, ...choice, skills, support, gear, active, passive, id,
+        href: f.href.split('#')[0] + '#' + id, profile: member.href, column: column + 1,
+        rank: rank === 0 ? '前排' : '后排', partner: pair[1 - rank] }];
+    }));
+    const alternatives = f.variants.map(index => {
+      const variant = data.variants[index];
+      const id = variantId(f.number, variant.members);
+      const note = changes.get(id)?.note;
+      if (changes.has(id)) required([note!], id);
+      seen.add(id);
+      return { ...variant, note, id, people: variant.members.map(key => actors.get(key)!) };
+    });
+    return { formation: f, plan, members, table, original, alternatives, compare: plan?.compare ? formations.get(plan.compare) : undefined };
+  });
+  for (const id of changes.keys()) check(seen.has(id), '未登记的战前变阵 ' + id);
+  for (const [id, route] of profiles) {
+    check(actors.has(id), '角色不存在 ' + id);
+    const companion = data.companions.find(c => c.identity === id);
+    const order = [...route.start, ...route.learn.map(s => s.name)];
+    check(route.start.length === 2 && route.learn.length === 5 && new Set(order).size === 7, id + ' 需要两项起步战技与五项新增战技');
+    if (companion) check(companion.skills.every(s => order.includes(s.name)), id + ' 学习路线与自有战技不符');
+    else required([route.transfer!], id + ' 转职');
+    required([route.stop, route.support, ...order], id);
+    for (const step of [...route.learn, ...route.equipment, ...route.active, ...route.passive, ...route.give]) required([step.name, step.why], id);
+    for (const step of route.give) {
+      const own = companion?.skills.find(s => s.name === step.name);
+      check(!own || own.mastery.canCreate, id + ' 无法制作 ' + step.name);
+    }
+    check(route.equipment.length && route.windows.length && route.give.length, id + ' 缺少装备、出场或制作说明');
+    for (const w of route.windows) {
+      check(formations.has(w.number), id + ' 未知阵容 ' + w.number);
+      required([w.text], id);
+    }
+    verifySlots(data, id, { active: route.active.map(s => s.name), passive: route.passive.map(s => s.name) }, id);
+  }
+  return { teams: new Map(entries.map(entry => [entry.formation.number, entry])), profiles };
+}
+export type TeamBuild = ReturnType<typeof buildBook>['teams'] extends Map<string, infer T> ? T : never;
+export type Seat = TeamBuild['members'][number];
