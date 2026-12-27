@@ -156,15 +156,33 @@ const anchor=(s:string)=>b.id+'-'+s;
   wide.addEventListener('change',resize);
   resize();
 
-  // A browser reload may restore a scroll offset without revealing a closed project.
+  // Reuse only the verified page-level destination. Keep it one Tab away
+  // after a same-topic comparison, including a reload inside a long table.
+  const nearby = document.createElement('a');
+  nearby.className = 'sample-link';
+  nearby.dataset.topicReturn = '';
   function revealTopic() {
+    nearby.remove();
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.closest('.build-page')) return;
+    // A reload may restore a scroll offset without revealing a closed project.
     const details = target.closest('details');
-    if (!details || details.open) return;
-    details.open = true;
-    target.scrollIntoView({block:'start'});
+    if (details && !details.open) {
+      details.open = true;
+      target.scrollIntoView({block:'start'});
+    }
+    if (!target.matches('[data-topic]:not(.build-quick), .projects, .project-content')) return;
+    const source = document.querySelector<HTMLAnchorElement>('.build-page > .sample-link[href]:not([hidden])');
+    if (!source) return;
+    nearby.setAttribute('href',source.getAttribute('href')!);
+    nearby.textContent = source.textContent;
+    const heading = target.querySelector<HTMLElement>(':scope > h2');
+    if (heading) heading.after(nearby);
+    else target.prepend(nearby);
+    const start = heading ?? target;
+    start.tabIndex = -1;
+    start.focus({preventScroll:true});
   }
-  revealTopic();
+  document.addEventListener('DOMContentLoaded',revealTopic,{once:true});
   window.addEventListener('hashchange',revealTopic);
 </script>

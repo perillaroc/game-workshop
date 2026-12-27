@@ -51,16 +51,39 @@ await browserTest(async open => {
     await activate(menu.locator('a[href="#sniper-kit"]'));
     await activate(L('#sniper-kit nav a'));
     assert.equal(new URL(page.url()).hash,'#bow-knight-kit');
-    await activate(L('[data-back]'));
+    await page.reload();
+    const nearby=L(':target > [data-topic-return]');
+    assert.equal(await nearby.count(),1);
+    assert.equal(await nearby.getAttribute('href'),await L('[data-back]').getAttribute('href'));
+    if (size[0]>1000) {
+      await page.keyboard.press('Tab');
+      assert(await nearby.evaluate(el=>el.matches(':focus-visible')));
+      await page.keyboard.press('Enter');
+      await page.waitForURL(url=>url.hash==='#academy');
+    } else await activate(nearby);
     assert(page.url().endsWith('?house=gd&chapter=7#academy'));
     await page.goto(houses.guide+'black-eagles/petra/builds/dragon-strike/');
     assert.deepEqual(await L('.build-tabs a').allInnerTexts(),['选练法','主动突袭','待命引敌']);
     await page.goto(houses.guide+'church/flayn/builds/dark-flier/?from=academy&house=be&chapter=12&route=ss&dlc=1');
     assert.match(await L('[data-back]').innerText(),/银雪/);
     assert.match(await L('[data-build-text] header').innerText(),/扩展票/);
+    await activate(L('.build-quick a[href="#dark-flier-arts"]'));
+    await nearby.waitFor();
+    assert.match(await nearby.innerText(),/银雪/);
+    await activate(L('#dark-flier-arts .project-jump a').first());
+    await L('.project-content:target > [data-topic-return]').waitFor();
+    assert.equal(await L('[data-topic-return]').count(),1);
+    assert.equal(await nearby.getAttribute('href'),await L('[data-back]').getAttribute('href'));
     await fits(page);
+    await page.goto(houses.guide+'golden-deer/leonie/builds/sniper/#sniper-kit');
+    assert.equal(await L('[data-topic-return]').count(),0);
+    await page.goto(houses.guide+'golden-deer/leonie/builds/sniper/?via=roster&name=雷欧妮#sniper-kit');
+    assert.equal(await nearby.getAttribute('href'),await L('[data-results-back]').getAttribute('href'));
+    assert.match(await nearby.innerText(),/名册/);
+    await page.goto(houses.guide+'golden-deer/leonie/builds/sniper/?from=academy&house=gd&chapter=7&chapter=8#sniper-kit');
+    assert.equal(await L('[data-topic-return]').count(),0);
     await page.close();
-    console.log(size[0],'目录、同项对照与章节回程，佩托拉同职分工与芙莲版本通过');
+    console.log(size[0],'目录、同项对照，刷新后在当前小节直接回章，佩托拉同职分工与芙莲版本通过');
   }
 
   for (const mode of ['关脚本','关图片','禁用存储']) {

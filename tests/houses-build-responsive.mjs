@@ -16,6 +16,9 @@ await browserTest(async open=>{
     await fits(page);
     await activate(page.locator('#sniper-kit nav a').first());
     assert.equal(new URL(page.url()).hash,'#bow-knight-kit');
+    const nearby=page.locator('#bow-knight-kit > [data-topic-return]');
+    assert.equal(await nearby.getAttribute('href'),await page.locator('[data-battle-return]').getAttribute('href'));
+    assert.match(await nearby.innerText(),/金鹿首战/);
     await fits(page);
     await page.goBack();
     assert.equal(new URL(page.url()).pathname,path('sniper'));
