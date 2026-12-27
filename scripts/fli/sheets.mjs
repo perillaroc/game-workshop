@@ -32,7 +32,9 @@ export function sheetPreview(entry, table, label, guarded) {
   const { visible, hits } = selectRows(table, entry);
   const rows = guarded ? hits : visible;
   const [, , query, , , hidden] = entry;
-  const name = [table.origin, label || table.name, query === '全表' ? '' : query.replaceAll('+', '、')].filter(Boolean).join(' · ');
+  const scope = query === '全表' ? '' : query.replaceAll('+', '、');
+  const title = label || table.name;
+  const name = [table.origin, title, title.endsWith(' · ' + scope) ? '' : scope].filter(Boolean).join(' · ');
   const fields = table.cols.filter(i => !table.hd[i].match(/链接|网址|页面|原址|原表|原始路径/)).slice(0, 5);
   const count = Math.min(5, rows.length);
   const suffix = !guarded && +hidden ? `，另有 ${hidden} 条涉及后期剧情` : '';

@@ -1,0 +1,41 @@
+---
+import { fliHub, fliPages, fliVolumes } from '../../lib/fli';
+import Icon from '../Icon.astro';
+import '../../styles/fli-reader.css';
+
+const { entry } = Astro.locals.starlightRoute;
+const { description, handbook } = entry.data;
+const page = fliPages.find(p => p.url === '/' + entry.id + '/');
+if (!page || !handbook) throw new Error('试读页未登记 ' + entry.id);
+const volume = fliVolumes.find(vol => vol.id === page.volume)!;
+---
+<div class="handbook-heading fli-head" id={handbook.anchor}>
+  <nav aria-label="攻略位置" data-pagefind-ignore>
+    <a href={fliHub}>幻想生活ｉ</a><Icon name="chevron" size={12} />
+    <a href={fliHub + '#guide-index'}>五卷试读目录</a><Icon name="chevron" size={12} />
+    <a href={fliHub + '#part-' + page.key.slice(0, 2)}>{handbook.section}</a>
+  </nav>
+  <div class="fli-chapter-label" data-pagefind-ignore>
+    <span>卷{volume.number}　{volume.name}</span>
+    <span>试读 {fliPages.indexOf(page) + 1} / {fliPages.length}</span>
+  </div>
+  <h1 id="_top"><span>{page.key}</span> {handbook.title}</h1>
+  <p>{description}</p>
+</div>
+<dialog class="fli-viewer" aria-label="查看插图" data-pagefind-ignore>
+  <div class="fli-controls">
+    <button type="button" data-change="out" aria-label="缩小插图">−</button>
+    <button type="button" data-change="fit">适应窗口</button>
+    <button type="button" data-change="in" aria-label="放大一级">＋</button>
+    <a data-original target="_blank" rel="noopener" aria-label="在新标签页打开原图">原图</a>
+    <form method="dialog"><button autofocus>关闭</button></form>
+  </div>
+  <div class="fli-canvas" role="region" tabindex="0" aria-label="插图，可用方向键移动"></div>
+  <p class="fli-caption"></p>
+</dialog>
+<script>
+  import { setupReader } from '../../lib/fli-reader';
+  const reader = document.querySelector<HTMLElement>('.fli-reader');
+  const viewer = document.querySelector<HTMLDialogElement>('.fli-viewer');
+  if (reader && viewer) setupReader(reader, viewer);
+</script>
