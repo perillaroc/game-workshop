@@ -1,0 +1,457 @@
+[
+  {
+    "key": "save",
+    "title": "全程 · 八十项总册",
+    "count": 80
+  },
+  {
+    "key": "chron",
+    "title": "存档年表 · 十二类留记",
+    "count": 120
+  },
+  {
+    "key": "routes",
+    "title": "进程 · 六条路线",
+    "count": 60
+  },
+  {
+    "key": "sections",
+    "title": "篇目 · 全书节次",
+    "count": 235
+  },
+  {
+    "key": "inventory",
+    "title": "图鉴 · 全部候选物号",
+    "count": 4237
+  },
+  {
+    "key": "career",
+    "title": "职业 · 十四张执照",
+    "count": 14
+  },
+  {
+    "key": "first",
+    "title": "职业 · 首职十二选一",
+    "count": 12
+  },
+  {
+    "key": "levels",
+    "title": "职业 · 百级",
+    "count": 14
+  },
+  {
+    "key": "controls",
+    "title": "手柄 · 分配与试招",
+    "count": 38
+  },
+  {
+    "key": "kits",
+    "title": "战斗 · 四职配装",
+    "count": 12
+  },
+  {
+    "key": "teams",
+    "title": "伙伴 · 三种同行与试战",
+    "count": 18
+  },
+  {
+    "key": "benefits",
+    "title": "伙伴 · 五百点能力",
+    "count": 50
+  },
+  {
+    "key": "souvenir",
+    "title": "交往 · 纪念物",
+    "count": 51
+  },
+  {
+    "key": "sites",
+    "title": "据点 · 发展评价",
+    "count": 1
+  },
+  {
+    "key": "houses",
+    "title": "据点 · 住宅与住户",
+    "count": 10
+  },
+  {
+    "key": "debris",
+    "title": "据点 · 清障",
+    "count": 23
+  },
+  {
+    "key": "openings",
+    "title": "旅程 · 功能开放",
+    "count": 35
+  },
+  {
+    "key": "fields",
+    "title": "据点 · 七种田",
+    "count": 7
+  },
+  {
+    "key": "plot",
+    "title": "工程 · 逐件放样",
+    "count": 150
+  },
+  {
+    "key": "tracks",
+    "title": "工程 · 回路与距离",
+    "count": 20
+  },
+  {
+    "key": "tracklog",
+    "title": "工程 · 三期和三图",
+    "count": 6
+  },
+  {
+    "key": "decor",
+    "title": "工程 · 室内外陈设",
+    "count": 93
+  },
+  {
+    "key": "order",
+    "title": "制作 · 成套工单",
+    "count": 24
+  },
+  {
+    "key": "meals",
+    "title": "食药 · 普通与极品",
+    "count": 142
+  },
+  {
+    "key": "money",
+    "title": "交易 · 按货号留账",
+    "count": 2408
+  },
+  {
+    "key": "port",
+    "title": "旅行 · 航班登记",
+    "count": 41
+  },
+  {
+    "key": "zones",
+    "title": "大陆 · 七档开放",
+    "count": 15
+  },
+  {
+    "key": "gratitude",
+    "title": "大陆 · 回塔领奖",
+    "count": 15
+  },
+  {
+    "key": "areas",
+    "title": "大陆 · 各区各档观察",
+    "count": 105
+  },
+  {
+    "key": "duels",
+    "title": "幻界 · 普通与进阶",
+    "count": 2
+  },
+  {
+    "key": "extras",
+    "title": "权益 · 单人及外部范围",
+    "count": 16
+  },
+  {
+    "key": "gifts",
+    "title": "领取 · 服装与特典",
+    "count": 35
+  },
+  {
+    "key": "codes",
+    "title": "领取 · 十一批公开暗号",
+    "count": 11
+  },
+  {
+    "key": "guides",
+    "title": "菜单 · 指南主题",
+    "count": 209
+  },
+  {
+    "key": "changes",
+    "title": "旧档 · 调整与订正",
+    "count": 21
+  },
+  {
+    "key": "expedition",
+    "title": "迷宫 · 年代",
+    "count": 10
+  },
+  {
+    "key": "ending",
+    "title": "迷宫 · 楼层终点",
+    "count": 61
+  },
+  {
+    "key": "offering",
+    "title": "迷宫 · 女神像供品",
+    "count": 65
+  },
+  {
+    "key": "aging",
+    "title": "熟成 · 原件与研磨件",
+    "count": 510
+  },
+  {
+    "key": "fruit",
+    "title": "女神果实交换",
+    "count": 56
+  },
+  {
+    "key": "return",
+    "title": "片尾前后",
+    "count": 15
+  },
+  {
+    "key": "research",
+    "title": "暗之研究 · 鉴定",
+    "count": 107
+  },
+  {
+    "key": "seals",
+    "title": "深层 · 八处封印",
+    "count": 8
+  },
+  {
+    "key": "legend",
+    "title": "四系装备 · 工单",
+    "count": 60
+  },
+  {
+    "key": "master",
+    "title": "终局 · 十四职业",
+    "count": 14
+  },
+  {
+    "key": "island",
+    "title": "长期岛居 · 回访",
+    "count": 19
+  },
+  {
+    "key": "dream",
+    "title": "梦境 · 行程",
+    "count": 16
+  },
+  {
+    "key": "guest",
+    "title": "梦境 · 当局搭档",
+    "count": 50
+  },
+  {
+    "key": "tasks",
+    "title": "梦境 · 各地见闻",
+    "count": 20
+  },
+  {
+    "key": "dreame",
+    "title": "梦境 · 敌人",
+    "count": 109
+  },
+  {
+    "key": "dreamg",
+    "title": "梦境 · 采集物",
+    "count": 139
+  },
+  {
+    "key": "monument",
+    "title": "梦境 · 石像",
+    "count": 30
+  },
+  {
+    "key": "mission",
+    "title": "梦境 · 教学与终点",
+    "count": 13
+  },
+  {
+    "key": "store",
+    "title": "梦境商店 · 两柜合并",
+    "count": 276
+  },
+  {
+    "key": "dreamgoals",
+    "title": "床边记录与店级",
+    "count": 12
+  },
+  {
+    "key": "standby",
+    "title": "幻界 · 七队试战",
+    "count": 7
+  },
+  {
+    "key": "proof",
+    "title": "幻界 · 两场战利品",
+    "count": 36
+  },
+  {
+    "key": "display",
+    "title": "回岛 · 模型展位",
+    "count": 15
+  },
+  {
+    "key": "story",
+    "title": "故事进程",
+    "count": 144
+  },
+  {
+    "key": "trials",
+    "title": "职业试炼",
+    "count": 770
+  },
+  {
+    "key": "board",
+    "title": "五地公告栏",
+    "count": 132
+  },
+  {
+    "key": "quests",
+    "title": "大家的委托",
+    "count": 169
+  },
+  {
+    "key": "games",
+    "title": "竞技场",
+    "count": 30
+  },
+  {
+    "key": "stock",
+    "title": "玛可进货",
+    "count": 25
+  },
+  {
+    "key": "resident",
+    "title": "住户配方",
+    "count": 121
+  },
+  {
+    "key": "skills",
+    "title": "技能面板",
+    "count": 896
+  },
+  {
+    "key": "team",
+    "title": "伙伴加入",
+    "count": 50
+  },
+  {
+    "key": "bond",
+    "title": "伙伴信赖",
+    "count": 50
+  },
+  {
+    "key": "boost",
+    "title": "伙伴强化",
+    "count": 49
+  },
+  {
+    "key": "enemies",
+    "title": "怪物与遭遇",
+    "count": 169
+  },
+  {
+    "key": "gather",
+    "title": "采集物",
+    "count": 137
+  },
+  {
+    "key": "rides",
+    "title": "坐骑",
+    "count": 31
+  },
+  {
+    "key": "district",
+    "title": "十五区",
+    "count": 15
+  },
+  {
+    "key": "helpers",
+    "title": "聚落援助",
+    "count": 6
+  },
+  {
+    "key": "challenges",
+    "title": "区域挑战",
+    "count": 119
+  },
+  {
+    "key": "isle",
+    "title": "诸岛开箱 · 内容",
+    "count": 109
+  },
+  {
+    "key": "ground",
+    "title": "诸岛与洞内 · 地点",
+    "count": 1105
+  },
+  {
+    "key": "leaves",
+    "title": "木叶灵",
+    "count": 80
+  },
+  {
+    "key": "temples",
+    "title": "神祠",
+    "count": 20
+  },
+  {
+    "key": "chests",
+    "title": "大陆宝箱 · 地点",
+    "count": 156
+  },
+  {
+    "key": "stone",
+    "title": "石像",
+    "count": 16
+  },
+  {
+    "key": "towers",
+    "title": "调查塔",
+    "count": 15
+  },
+  {
+    "key": "markers",
+    "title": "大陆 · 其他地点",
+    "count": 2327
+  },
+  {
+    "key": "drops",
+    "title": "大陆宝箱 · 内容",
+    "count": 150
+  },
+  {
+    "key": "recipes",
+    "title": "制作配方",
+    "count": 1911
+  },
+  {
+    "key": "crafted",
+    "title": "亲手制作",
+    "count": 1911
+  },
+  {
+    "key": "outfit",
+    "title": "武具与工具",
+    "count": 907
+  },
+  {
+    "key": "looks",
+    "title": "造型与换色",
+    "count": 160
+  },
+  {
+    "key": "home",
+    "title": "陈列与设计",
+    "count": 797
+  },
+  {
+    "key": "treasures",
+    "title": "梦境宝物",
+    "count": 124
+  },
+  {
+    "key": "special",
+    "title": "重要物品记录",
+    "count": 410
+  }
+]

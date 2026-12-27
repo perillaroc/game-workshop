@@ -7,6 +7,7 @@ import { cover, differences, inventory, loadBaseline, readImage, sourcePath } fr
 import { artName, render } from './render.mjs';
 import { home } from '../../src/lib/fli/shared.mjs';
 import { fileSet, exportTables } from './tables.mjs';
+import { exportJournals, journalFiles } from './journal.mjs';
 import { addAtlas, atlasFiles } from './atlas.mjs';
 import { summaries } from './reading.mjs';
 
@@ -14,7 +15,7 @@ const baseline = loadBaseline();
 const prefix = 'src/data/fli/';
 export const manifestPath = prefix + 'manifest.json';
 const imageName = name => 'public' + assets + name;
-export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg'), ...fileSet(baseline), ...atlasFiles]);
+export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg'), ...fileSet(baseline), ...atlasFiles, ...journalFiles]);
 for (const page of pages) {
   managed.add(pageFile(page));
   for (const img of baseline.chapters[page.sid].assets) managed.add(imageName(artName(img)));
@@ -134,7 +135,8 @@ export function compile({ input, texts, art }) {
     const target = targets.get(dest || url);
     assert(target && (!hash || target.has(hash)), `链接没有对应章节或落点 ${url} → ${link}`);
   }
-  exportTables(input, result);
+  const { ledgers, bySlug } = exportTables(input, result);
+  exportJournals(input.book.tables, ledgers, bySlug, result);
   addAtlas(input.book.tables, figures, result);
   const files = Object.fromEntries([...result].map(([name, content]) => [name, digest(content)]));
   const walks = [...new Set(input.visits.map(row => row[1]))].map(label => {
