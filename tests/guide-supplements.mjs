@@ -3,12 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-// Keep every migrated URL and bookmark in the frozen baseline. The new
-// walkthrough exists only when the Three Houses edition is installed.
+// Add the current edition's pages without changing the frozen migration baseline.
 export function checkPageSet(site,actual,baseline,active) {
   const expected=Object.keys(baseline);
   if (active && site.key==='houses') {
-    const rows=JSON.parse(readFileSync(path.resolve(site.dist,'../../../src/data/houses-guide.json'))).panels.characters.rows;
+    const {panels}=JSON.parse(readFileSync(path.resolve(site.dist,'../../../src/data/houses-guide.json')));
+    const rows=panels.characters.rows;
+    assert.deepEqual(panels.routes.gear.map(g=>g.id),['knowledge-gem','accuracy-ring']);
+    for (const item of panels.routes.gear) {
+      assert.equal(item.url,site.guide+'equipment/'+item.id+'/');
+      expected.push(item.url);
+      assert.equal(actual[item.url]?.title,item.name);
+      for (const id of ['sources','uses']) assert(actual[item.url].content.includes(id),item.url+'#'+id);
+    }
     for (const row of rows) for (const route of row.builds) {
       expected.push(route.url);
       assert.equal(actual[route.url]?.title,row.name+' · '+route.title);

@@ -7,6 +7,7 @@ import type { Builds } from '../../lib/houses-builds';
 import BattleReturn from './BattleReturn.astro';
 import RecruitTool from './RecruitTool.astro';
 import { school as handbook } from '../../lib/field-guides';
+import { availableRoutes } from '../../lib/houses.mjs';
 
 interface Props { data:{
   builds:Builds; id:string; name:string; group:string; paid:boolean; mode:string; school?:string; guide:string; direction:string;
@@ -21,7 +22,8 @@ const {name,builds}=Astro.props.data;
 const profile = handbook?.recruitment.profiles.find(p=>p.id === id);
 if (!profile) throw new Error('缺少人物招募资料 '+id);
 ---
-<section class="folio" data-officer={id} data-school={school} data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
+<section class="folio" data-officer={id} data-school={school} data-available-routes={availableRoutes(states)}
+  data-teams={guide + 'summary/teams/'} data-dedue={dedue ? 'true' : undefined}>
   <BattleReturn />
   <a hidden class="back" data-back></a>
   <a hidden class="sample-link" data-results-back></a>
@@ -66,7 +68,7 @@ if (!profile) throw new Error('缺少人物招募资料 '+id);
     if (state && state.n !== null && state.n > 12) {
       const availability = panel.querySelector<HTMLElement>('[data-route-state="' + state.route + '"][data-available=yes]');
       if (availability) availability.hidden = false;
-      if (panel.dataset.officer === 'dedue' && state.n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
+      if (panel.dataset.officer === 'dedue' && state.route === 'am' && state.n <= 15) panel.querySelector<HTMLElement>('[data-moon]')!.hidden = false;
     }
     const context = state ?? planState();
     const params = new URLSearchParams(location.search);

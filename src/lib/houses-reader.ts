@@ -78,12 +78,16 @@ export function readChapter(q:URLSearchParams, detail = false) {
   return state;
 }
 
-export function fromChapter(panel: HTMLElement) {
+export function fromChapter(panel: HTMLElement, crossReference=false) {
   const q = new URLSearchParams(location.search);
   const detail = panel.matches('[data-officer], .build-page');
   if (detail && (q.has('battle') || q.has('step'))) return;
   const state = readChapter(q,detail);
   if (!state) return;
+  // Direct mission links only refer to characters available on that route.
+  // Search results and equipment lists also include cross-route references.
+  const routes = panel.dataset.availableRoutes?.split(' ');
+  if (!crossReference && routes && state.n !== null && state.n > 12 && !routes.includes(state.route)) return;
   const back = panel.querySelector<HTMLAnchorElement>('[data-back]')!;
   const link = chapterBack(teams, state);
   back.href = link.href;

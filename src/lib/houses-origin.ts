@@ -41,8 +41,11 @@ export function setReadingLink(link:HTMLAnchorElement, params:URLSearchParams) {
 }
 
 export function connectReading(panel:HTMLElement) {
-  const state = fromChapter(panel);
   const params = new URLSearchParams(location.search);
+  const item = params.getAll('item');
+  const fromGear = item.length===1 && [...panel.querySelectorAll<HTMLElement>('[data-item-return]')]
+    .some(link=>link.dataset.itemReturn===item[0]);
+  const state = fromChapter(panel,fromGear || !!filterOrigin(params));
   const target = panel.querySelector<HTMLElement>('[data-battle-return]')!;
   const battle = battleOrigin(params,JSON.parse(target.dataset.battleReturn!));
   if (!battle && !state && ['battle','step','from','chapter'].some(key=>params.has(key))) return;

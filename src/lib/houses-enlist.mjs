@@ -1,4 +1,4 @@
-import { chapterName, schools, validChapter, wars } from './houses.mjs';
+import { chapterName, noFreeDay, schools, validChapter, wars } from './houses.mjs';
 
 export const skillRanks = ['E','E+','D','D+','C','C+','B','B+','A','A+','S','S+'];
 const lords = ['edelgard','dimitri','claude'];
@@ -70,7 +70,7 @@ export function enlistment(person, state) {
   if (n < row.first) return closed('尚未开放邀请','最早第 ' + row.first + ' 章散步时邀请。');
   if (n > row.last) return message('expired','已过邀请期限','最迟第 ' + row.last + ' 章散步时邀请。已招入的成员请按实际在队情况判断。');
   if (id === 'anna') {
-    if ((route === 'cf' && [12,18].includes(n)) || (n === 13 && route !== 'cf') || (route === 'am' && n === 22)) {
+    if (noFreeDay(route,n) || (route === 'cf' && [12,18].includes(n)) || (route === 'am' && n === 22)) {
       return message('rest','本章没有普通散步日','只能在有散步机会时邀请，已招入的成员仍按本章出击规则处理。');
     }
     return message('free','散步时直接邀请','在最后一次可散步的日子前找安娜，无需支援。');

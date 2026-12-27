@@ -4,23 +4,24 @@ import { school } from '../../../../../../../lib/field-guides';
 import { chapters } from '../../../../../../../../scripts/guides/builds.mjs';
 import type { Builds, Build, BodyKey } from '../../../../../../../lib/houses-builds';
 import { routeGear, uses } from '../../../../../../../lib/houses-gear';
+import { availableRoutes } from '../../../../../../../lib/houses.mjs';
 import BuildProjects from '../../../../../../../components/guides/BuildProjects.astro';
 import BattleReturn from '../../../../../../../components/guides/BattleReturn.astro';
 import '../../../../../../../styles/houses-builds.css';
 
-interface Props { name:string; home:string; data:Builds; build:Build; trait:string }
+interface Props { name:string; home:string; data:Builds; build:Build; trait:string; routes:string }
 export function getStaticPaths() {
   return (school?.characters.rows ?? []).flatMap(person=>{
-    const entry=(school as unknown as Record<string,{ builds:Builds; trait:string }>)[person.id];
+    const entry=(school as unknown as Record<string,{ builds:Builds; trait:string; states:{route:string;value:string}[] }>)[person.id];
     const data=entry.builds;
     const home=person.url.split('#')[0];
     const [group,id]=home.split('/guide/')[1].split('/');
     return data.routes.map(build=>({
-      params:{group,person:id,build:build.id},props:{name:person.name,home,data,build,trait:entry.trait},
+      params:{group,person:id,build:build.id},props:{name:person.name,home,data,build,trait:entry.trait,routes:availableRoutes(entry.states)},
     }));
   });
 }
-const {name,home,data,build:b,trait}=Astro.props;
+const {name,home,data,build:b,trait,routes}=Astro.props;
 const items = school?.routes.gear ?? [];
 const gear = routeGear(items,b.url);
 const title=name+' · '+b.title+'培养攻略';
@@ -36,7 +37,7 @@ const anchor=(s:string)=>b.id+'-'+s;
 ---
 <Portal title={title} description={name+' · '+b.title+'。'+b.plan+b.signature+'。'+b.cost} active="games" gameId="fire-emblem-three-houses" index={{kind:'guide',games:['fire-emblem-three-houses']}}>
   <meta slot="head" data-pagefind-meta="title[content]" content={title}/>
-  <div class="build-page" data-pagefind-body>
+  <div class="build-page" data-available-routes={routes} data-pagefind-body>
     <nav class="build-path" aria-label="攻略位置" data-pagefind-ignore>
       <a href="/games/fire-emblem-three-houses/">风花雪月</a>
       <a href="/games/fire-emblem-three-houses/guide/characters/#journal">培养目录</a>

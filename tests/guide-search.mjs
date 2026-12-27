@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { read } from '../scripts/guides/files.mjs';
+import { published } from '../scripts/guides/urls.mjs';
 import { activate, browserTest, houses, sky } from './guide-browser.mjs';
 
 await browserTest(async open => {
   const page = await open();
   for (const game of [sky,houses]) {
-    const urls = Object.keys(JSON.parse(read(path.join(game.archive,'url-baseline.json'))).pages);
+    const urls = Object.keys(published(game).pages);
     for (const url of urls) {
       const $ = load(read(path.join(game.dist,url.slice(game.hub.length),'index.html')));
       const canonical = $('link[rel=canonical]');
@@ -21,8 +22,8 @@ await browserTest(async open => {
       const { results } = await index.search(null,{ filters:{ game:id } });
       return Promise.all(results.map(async r => (await r.data()).url));
     },game.id);
-    for (const url of urls) assert.equal(paths.filter(p => p === url).length,1,url);
-    assert(!paths.some(p => /[?#]/.test(p)));
+    assert.deepEqual(paths.sort(),urls.sort(),game.key+' 每个公开页面须且仅须收录一次');
+    console.log(game.key,urls.length,'页规范地址和全文索引逐一一致');
   }
   for (const [site, term, target] of [
     [sky, '黄玉之盾','characters/olivier/'], [sky,'回复术·复','characters/estelle/'],

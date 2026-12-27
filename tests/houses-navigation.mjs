@@ -138,6 +138,25 @@ await browserTest(async open => {
     await activate(results);
     assert.equal(await L('[data-battle]').inputValue(),'19');
 
+    // A direct mission link cannot place Dedue in Crimson Flower. A player can
+    // still look him up explicitly and return to the search or their chapter.
+    const dedue=guide+'blue-lions/dedue/';
+    const conflict='?from=teams&route=cf&chapter=13';
+    for (const link of [dedue,dedue+'builds/fortress/']) {
+      await page.goto(link+conflict);
+      assert.equal(await back.count(),0);
+      assert.equal(await L('[data-moon]:visible').count(),0);
+    }
+    await page.goto(roster+conflict+'&name=杜笃#journal');
+    await activate(L('[data-member=dedue] h3 a'));
+    assert.equal(await L('[data-moon]:visible').count(),0);
+    await activate(L('[data-build-card]').first());
+    assert.equal(await back.count(),1);
+    await activate(results);
+    assert.equal(await L('[data-roster] > form [name=name]').inputValue(),'杜笃');
+    await activate(back);
+    assert.equal(local(page),teams+'?chapter=13#cf');
+
     const battle = houses.hub+'battles/gd-01/?house=gd&chapter=1#finish';
     await page.goto(battle);
     await activate(L('#finish [data-study-link=person]'));

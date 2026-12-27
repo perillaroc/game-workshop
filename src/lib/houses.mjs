@@ -35,6 +35,10 @@ export function validChapter({ n, route }) {
 
 export const chapterName = n => n ? '第 ' + n + ' 章' : '序章';
 
+export function availableRoutes(states) {
+  return states.filter(s=>s.value!=='—').map(s=>s.route).join(' ');
+}
+
 /** Search for chapter links or for a detail opened from that chapter. */
 export function chapterQuery(state, detail = false) {
   const { n, house, route, paid } = state;

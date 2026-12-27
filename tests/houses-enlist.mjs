@@ -49,6 +49,11 @@ for (const [id,chapter] of [['constance',2],['balthus',4],['hapi',5],['yuri',6]]
 }
 assert.equal(rule('anna',at('am',15)).code,'free');
 assert.equal(rule('anna',at('ss',13)).code,'rest');
+assert.equal(rule('anna',at('vw',19)).code,'free');
+assert.equal(rule('anna',at('vw',20)).code,'rest');
+assert.equal(field('anna',at('vw',20)).code,'check');
+assert.equal(rule('anna',at('vw',21)).code,'free');
+assert.equal(rule('anna',at('am',20)).code,'free');
 assert.equal(rule('jeritza',at('cf',13,false)).code,'auto');
 assert.equal(rule('jeritza',at('ss',13,false)).code,'closed');
 assert.equal(rule('catherine',at('ss',12)).code,'auto');
