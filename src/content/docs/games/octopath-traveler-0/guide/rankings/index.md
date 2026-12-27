@@ -12,6 +12,6 @@ sidebar:
 <a id="part_2"></a>
 
 - [3.1　按任务日志找同伴](/games/octopath-traveler-0/guide/rankings/recruitment/)
-- [3.2　同期资源先投给谁](/games/octopath-traveler-0/guide/rankings/stage-investment/)
+- [3.2　同期资源投入顺序](/games/octopath-traveler-0/guide/rankings/stage-investment/)
 - [3.3　角色职责速查](/games/octopath-traveler-0/guide/rankings/role-index/)
 - [3.4　全流程培养投入参考](/games/octopath-traveler-0/guide/rankings/training-priorities/)

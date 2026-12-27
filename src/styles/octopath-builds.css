@@ -9,6 +9,8 @@
 .ot-build :where(p, dl, dt, dd, ul, li, details, summary, nav, div, table, tr, th, td, span, strong) { margin: 0; }
 .ot-build a { color: var(--manual-copper); text-decoration: underline; text-underline-offset: .22em; }
 .ot-build :is(a, summary):focus-visible { outline: 2px solid var(--manual-copper); outline-offset: -2px; }
+.ot-build :is(.seat-body, .fold-body):focus-visible { outline: 2px solid var(--manual-copper); outline-offset: -2px; }
+.ot-build :is(dd, td, .resources) a { display: inline-block; max-width: 100%; }
 .ot-build .build-links, .ot-build .seat-links, .ot-build .seat-source {
   display: flex; flex-wrap: wrap; gap: .3rem .85rem; align-items: center; justify-content: space-between;
 }

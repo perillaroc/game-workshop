@@ -62,6 +62,7 @@ await browserTest(async open => {
   const stage = '/games/octopath-traveler-0/guide/teams/six-to-eight/#section-1-2-2';
   await page.goto(stage);
   await activate(page.locator('[data-stage-panel="1.2.2"]:visible .formation').getByRole('link',{name:'皮乌斯'}));
+  if (await page.locator('#kit-1-2-2-c10').count()) await activate(page.locator('#kit-1-2-2-c10 .full-training'));
   const skill = page.locator('.training-skill').filter({has:page.getByText('恢复魔法',{exact:true})});
   if (!await skill.evaluate(el => el.open)) await activate(skill.locator('summary'));
   assert.match(await skill.innerText(), /12 SP[\s\S]+整排前卫或整排后卫/);

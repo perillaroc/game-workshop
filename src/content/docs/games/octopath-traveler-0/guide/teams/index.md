@@ -27,13 +27,13 @@ sidebar:
 
 [1.4.5 临时伙伴离队](/games/octopath-traveler-0/guide/teams/master-of-all/#section-1-4-5) · [1.5.9 历战之剑挑战](/games/octopath-traveler-0/guide/teams/bestower-stories/#section-1-5-9)。标注玩家实战的队伍会注明采用了哪些站位。其余阵容、轮换与替补均按招募条件、技能和行动规则推演。
 
-- [1.0　第一次排四列：怎么看搭档、装备和精粹](/games/octopath-traveler-0/guide/teams/pairing-basics/)
-- [1.1　序章后只有两三人，第四列先让谁上场](/games/octopath-traveler-0/guide/teams/prologue/)
-- [1.2　初始三城跑完，先补整排治疗还是 BP](/games/octopath-traveler-0/guide/teams/six-to-eight/)
+- [1.0　初排四列的搭档、装备与精粹](/games/octopath-traveler-0/guide/teams/pairing-basics/)
+- [1.1　序章后补齐四列的入队顺序](/games/octopath-traveler-0/guide/teams/prologue/)
+- [1.2　初始三城后的整排治疗与 BP 补给](/games/octopath-traveler-0/guide/teams/six-to-eight/)
 - [1.3　初始三条主线，按已经打完的章节换人](/games/octopath-traveler-0/guide/teams/opening-stories/)
 - [1.4　穷极一切之人 × 点燃圣火之人，主线与故乡进度分开看](/games/octopath-traveler-0/guide/teams/master-of-all/)
 - [1.5　授予财富、权力、名望，按先完成的支线换人](/games/octopath-traveler-0/guide/teams/bestower-stories/)
-- [1.6　授予一切之人第 1～4 章，谁加入就换哪一列](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/)
+- [1.6　授予一切之人第 1～4 章的入队与换列](/games/octopath-traveler-0/guide/teams/bestower-of-all-early/)
 - [1.7　授予一切之人第 5 章至决战：守前排、双主攻或法术破盾](/games/octopath-traveler-0/guide/teams/finale/)
-- [1.8　通关后怎样补另一结局，怎样打祖龙](/games/octopath-traveler-0/guide/teams/postgame/)
+- [1.8　通关后的另一结局与祖龙打法](/games/octopath-traveler-0/guide/teams/postgame/)
 - [附表 1　搭档索引](/games/octopath-traveler-0/guide/teams/pair-index/)

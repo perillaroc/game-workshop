@@ -1,11 +1,15 @@
 ---
+import octopath from '../data/octopath-handbook.json';
 interface Props {
   gameId?: string;
 }
 const { gameId } = Astro.props;
+// A frequent party member can be mentioned more often on team pages than in their own guide.
+const travelers = gameId === 'octopath-traveler-0' ? [...octopath.companions, ...octopath.jobs]
+  .map(actor => [actor.name, actor.href.split('#')[0]]) : undefined;
 ---
 
-<workshop-search data-game={gameId} data-pagefind-ignore>
+<workshop-search data-game={gameId} data-travelers={travelers && JSON.stringify(travelers)} data-pagefind-ignore>
   <button class="trigger" type="button" aria-haspopup="dialog" aria-label="搜索">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" stroke-linecap="round" />
@@ -151,6 +155,7 @@ const { gameId } = Astro.props;
       const status = this.querySelector<HTMLElement>('.status')!;
       const list = this.querySelector('ul')!;
       const more = this.querySelector<HTMLButtonElement>('.more')!;
+      const profiles: [string, string][] = JSON.parse(this.dataset.travelers ?? '[]');
       let hits: Hit[] = [];
       let shown = 0;
       let revision = 0;
@@ -246,6 +251,12 @@ const { gameId } = Astro.props;
         timer = window.setTimeout(async () => {
           try {
             const game = local?.checked && this.dataset.game;
+            const profile = game && profiles.find(([name]) => name === term ||
+              (name.startsWith('主角') && name.slice(2) === term.replace(/主角$/, '')));
+            const traveler: Hit[] = profile ? [{ data: async () => ({
+              url: profile[1], exact: true, meta: { title: profile[0] },
+              excerpt: '培养路线 · 技能、装备与出场队伍', sub_results: [],
+            }) }] : [];
             const [direct, book, response] = await Promise.all([
               exactMatches(term, game),
               bookMatches(term, game),
@@ -253,9 +264,9 @@ const { gameId } = Astro.props;
                 rankedHits(index, term, game)).catch(() => null),
             ]);
             if (revision !== current) return;
-            if (!response && !direct.length && !book.length) return showError();
+            if (!response && !direct.length && !book.length && !traveler.length) return showError();
             partial = !response;
-            hits = [...direct, ...book, ...(response?.results ?? [])];
+            hits = [...traveler, ...direct, ...book, ...(response?.results ?? [])];
             await appendPage(current);
           } catch {
             if (revision === current) showError();

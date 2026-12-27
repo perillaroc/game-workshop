@@ -10,7 +10,7 @@ sidebar:
 <a id="section-3-1"></a>
 
 
-主线、圣火与当地支线可分别推进。先找已达到的剧情或设施条件，再看最右栏的最后一步与可用队伍。角色名直达本人培养卡。标为「替补」的链接给出换人位置，其余同伴的招募条件仍要逐一满足。若只想找人顶一个动作，直接看[同期怎么选](/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2)或[按职责查人](/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3)。[加入时点总表](https://game8.jp/octopathtraveler0/747770) · [相遇任务步骤](https://gamecap.jp/octopathtraveler0/quest_nakama.html)
+主线、圣火与当地支线可分别推进。先找已达到的剧情或设施条件，再看最右栏的最后一步与可用队伍。角色名直达本人培养卡。标为「替补」的链接给出换人位置，其余同伴的招募条件仍要逐一满足。若只想找人顶一个动作，直接看[同期人选](/games/octopath-traveler-0/guide/rankings/stage-investment/#section-3-2)或[按职责查人](/games/octopath-traveler-0/guide/rankings/role-index/#section-3-3)。[加入时点总表](https://game8.jp/octopathtraveler0/747770) · [相遇任务步骤](https://gamecap.jp/octopathtraveler0/quest_nakama.html)
 
 <a id="section-3-1-1"></a>
 
