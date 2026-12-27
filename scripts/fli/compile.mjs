@@ -135,8 +135,14 @@ export function compile({ input, texts, art }) {
     assert(target && (!hash || target.has(hash)), `链接没有对应样章或落点 ${url} → ${link}`);
   }
   const files = Object.fromEntries([...result].map(([name, content]) => [name, digest(content)]));
+  const sampleKeys = new Map(samples.map(p => [p.sid, p.key]));
+  const walks = [...new Set(input.visits.map(row => row[1]))].map(label => {
+    const visits = input.visits.filter(row => row[1] === label);
+    const keys = new Set(visits.map(row => sampleKeys.get(row[4])).filter(Boolean));
+    return { label, keys: [...keys] };
+  });
   const manifest = seal({ schema: 1, kind: 'pilot', gameId: id, version: edition.version,
-    inputs: digest(JSON.stringify(baseline)), pages: entries, files });
+    inputs: digest(JSON.stringify(baseline)), pages: entries, walks, files });
   verifyManifest(manifest);
   result.set(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   return result;

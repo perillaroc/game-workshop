@@ -1,0 +1,77 @@
+---
+import type { getGuideNavigation } from '../../lib/navigation';
+import { fliHref, fliPages, fliVolumes, fliWalks } from '../../lib/fli';
+import Icon from '../Icon.astro';
+import '../../styles/fli-hub.css';
+
+interface Props { title: string; navigation: ReturnType<typeof getGuideNavigation> }
+const { title, navigation } = Astro.props;
+const [short, name] = title.split(' ');
+const docs = new Map(navigation.chapters.map(doc => ['/' + doc.id + '/', doc.data.title]));
+const features = [
+  { key: '02.02', label: '职业培养', info: '升级与配点',
+    art: 'M13 3 4 13h6l-1 8 11-12h-7l1-6Z' },
+  { key: '04.03', label: '伙伴同行', info: '取得与配队',
+    art: 'M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m2 3q5 0 5 6' },
+  { key: '06.07', label: '据点建设', info: '住宅与岛屿布局',
+    art: 'M2 11 12 3l10 8M5 10v11h14V10M10 21v-7h4v7' },
+  { key: '08.09', label: '采集制作', info: '备料与木工',
+    art: 'M5 4h9l5 5-4 4-5-5H5ZM11 10 3 19l2 2 9-9M17 11l3 3 2-2-3-3' },
+];
+const other = [
+  { id: '03', name: '战斗与装备' }, { id: '09', name: '资源与经济' }, { id: '10', name: '王国与深坑' },
+];
+---
+<div class="fli-hub">
+  <section class="fli-cover">
+    <div class="fli-cover-copy">
+      <p class="fli-edition">Nintendo Switch 2 <span>简体中文 · 2.2.0</span></p>
+      <h1>{short}<span>{name}</span></h1>
+      <p class="fli-lead">拿到第一份职业执照，结识同行的伙伴。<br />从一间小屋开始，慢慢建起一座岛。</p>
+      <nav aria-label="开始阅读">
+        <a href={navigation.startHref} class="button button-orange">从卷首开始 <Icon name="arrow" size={17} /></a>
+        <a href="#guide-index" class="fli-contents"><Icon name="book" size={17} />五卷目录</a>
+      </nav>
+    </div>
+    <img src="/guides/fli/voyage.svg" alt="双桅船驶向钟塔与红顶村落" width="1580" height="630" fetchpriority="high" />
+  </section>
+
+  <nav id="tools" class="fli-features" aria-label="培养与建设直达">
+    {features.map(({ key, label, info, art }) => <a href={fliHref(key)}>
+      <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={art}/></svg>
+      <span><strong>{label}</strong><small>{info}</small></span><Icon name="chevron" size={16} />
+    </a>)}
+  </nav>
+
+  <section id="guide-index" class="fli-index">
+    <div class="section-heading"><h2>五卷试读目录</h2><span class="section-total">全书 235 节 · 本次选读 {navigation.chapters.length} 节</span></div>
+    <p class="fli-preface">按原书顺序翻页，或<a href="#routes">沿六条路线选读</a>。单人游玩包含游戏内伙伴，后期身份与结局默认收起。</p>
+    {fliVolumes.map(vol => {
+      const chapters = fliPages.filter(p => p.volume === vol.id);
+      return <div class="fli-volume">
+        <div class="fli-vol-name"><span>卷{vol.number}</span><h3>{vol.name}</h3><p>{vol.aside}</p></div>
+        <ol>
+          {chapters.map((p, i) => <li id={chapters[i-1]?.key.slice(0,2) === p.key.slice(0,2) ? undefined : 'part-' + p.key.slice(0,2)}>
+            <a href={p.url}><span class="fli-number">{p.key}</span><span>{docs.get(p.url)}
+              {p.key === '01.28' && <small>含结局</small>}</span><Icon name="chevron" size={14} /></a>
+          </li>)}
+        </ol>
+      </div>;
+    })}
+    <p class="fli-remaining">本次未选入的篇目有{other.map((part, i) => <span id={'part-' + part.id}>{i ? '、' : ''}{part.id} {part.name}</span>)}。</p>
+  </section>
+
+  <section id="routes" class="fli-routes">
+    <div class="section-heading"><h2>沿旅程选读</h2></div>
+    <p>保留各条路线在原书中的先后顺序，只列这次能打开的章节。</p>
+    <div class="fli-walks">{fliWalks.map(walk =>
+      <details><summary>{walk.label}<small>{walk.keys.length} 节</small></summary>
+        <ol>{walk.keys.map(key => <li><a href={fliHref(key)}>{key}　{docs.get(fliHref(key))}</a></li>)}</ol>
+      </details>)}</div>
+  </section>
+  <section id="reading" class="fli-reading">
+    <h2>关于本次试读</h2>
+    <p>依据 Nintendo Switch 2 Edition 简中 2.2.0 整理，资料截至 2026 年 12 月 26 日。原稿已做资料复核，17 组主机实测尚未执行。图中格数、按键与触发时机请以实际存档为准。</p>
+    <p>附表每个入口最多展示五条记录。12 月 27 日补订的<a href={fliHref('15.05') + '#item-review'}>九条物品考证</a>可按原物号对照，均不计入单人收集目标。</p>
+  </section>
+</div>

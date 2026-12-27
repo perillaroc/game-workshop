@@ -51,6 +51,8 @@
     "azuma:import": "node scripts/azuma/import.mjs",
     "fli:inventory": "node scripts/fli/inventory.mjs",
     "fli:import": "node scripts/fli/import.mjs",
+    "fli:build": "node scripts/fli/build.mjs",
+    "fli:preview": "astro preview --config scripts/fli/preview.config.mjs",
     "test:fli-import": "node tests/fli-import.mjs",
     "test:fli-catalog": "node tests/fli-catalog.mjs",
     "test:azuma": "node tests/azuma.mjs",

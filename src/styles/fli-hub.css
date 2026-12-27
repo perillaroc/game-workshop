@@ -1,0 +1,124 @@
+.fli-hub {
+  container-type: inline-size;
+  --water: #123e37;
+  --soft: light-dark(#eef1e6, #233d33);
+  --green: light-dark(#24634e, #a7d8c4);
+}
+.fli-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-block-size: 29cqi;
+  color: #fff9df;
+  background: var(--water);
+  border-radius: .4rem;
+}
+.fli-cover-copy { padding: clamp(1.8rem, 3.5cqi, 3rem); }
+.fli-cover img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 66%;
+  object-fit: cover;
+  object-position: 45% 50%;
+  z-index: -2;
+}
+.fli-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--water) 34%, rgb(18 62 55 / 93%) 35%, rgb(18 62 55 / 0%) 48%);
+}
+.fli-edition { color: #ffe29e; font-weight: 600; font-size: .85rem; letter-spacing: .02em; }
+.fli-edition span { padding-inline-start: .85em; margin-inline-start: .85em; border-inline-start: 1px solid #87ada1; }
+.fli-cover h1 { font-size: clamp(2.85rem, 1rem + 3.65cqi, 4rem); margin-block: .32em; line-height: 1.15; }
+.fli-cover h1 span { display: block; font: 600 clamp(1rem, .6rem + .85cqi, 1.34rem)/1.5 var(--sans); margin-top: .45em; }
+.fli-lead { color: #d9ede3; font-size: clamp(.94rem, .82rem + .28cqi, 1.05rem); line-height: 1.8; }
+.fli-cover nav, .fli-contents { display: flex; flex-wrap: wrap; align-items: center; }
+.fli-cover nav { margin-block-start: 1.45rem; gap: .5rem 1.4rem; }
+.fli-contents { gap: .5rem; text-underline-offset: .3em; min-height: 44px; font-size: .95rem; font-weight: 600; text-decoration: none; }
+.fli-contents:hover { text-decoration: underline; }
+.fli-cover :focus-visible { outline-color: #fff4ce; }
+.fli-features {
+  margin-block: 1.15rem 3rem;
+  border-block: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+}
+.fli-features a { display: flex; gap: clamp(.6rem, 1.3cqi, 1rem); align-items: center; padding: 1.1rem 1.6cqi; text-decoration: none; }
+.fli-features a + a { border-inline-start: 1px solid var(--line); }
+.fli-features svg:first-child { color: var(--rust); }
+.fli-features small, .fli-routes small { color: var(--muted); font-size: .85rem; display: block; }
+.fli-features svg:last-child, .fli-volume svg { margin-inline-start: auto; color: var(--muted); }
+.fli-features strong { font-size: 1.04rem; }
+.fli-hub :is(.fli-features, .fli-volume) a:hover { background: var(--tint); }
+.fli-hub .section-heading { margin-bottom: .65rem; }
+.fli-preface, .fli-routes > p { color: var(--muted); margin-bottom: 1.5rem; }
+.fli-preface a, .fli-reading a, .fli-walks a { color: var(--rust); text-underline-offset: .2em; }
+.fli-volume { display: grid; grid-template-columns: 24% 1fr; gap: 2cqi; padding: 1.7rem 0; border-top: 1px solid var(--line); }
+.fli-vol-name > span { font-size: .86rem; letter-spacing: .1em; color: var(--rust); font-weight: 650; }
+.fli-vol-name h3 { font: 700 clamp(1.23rem, .94rem + .75cqi, 1.6rem)/1.55 var(--display); }
+.fli-vol-name p, .fli-remaining { font-size: .89rem; color: var(--muted); }
+.fli-volume ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); list-style: none; gap: .35rem 1rem; padding: 0; margin: 0; align-content: start; }
+.fli-volume li { display: flex; }
+.fli-volume li:target a { box-shadow: inset 4px 0 var(--rust); background: var(--soft); }
+.fli-volume a { padding: .9rem 1rem; text-decoration: none; background: var(--surface); display: flex; gap: .8rem; align-items: center; width: 100%; min-height: 3.6rem; font-weight: 600; }
+.fli-volume small { font-size: .78rem; display: inline-block; color: var(--rust); margin-left: .6rem; }
+.fli-number { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--green); }
+.fli-remaining { padding-top: 1rem; border-top: 1px solid var(--line); }
+.fli-routes { margin: 3rem 0 2rem; }
+.fli-walks { display: grid; gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.fli-walks details { border: 1px solid var(--line); background: var(--surface); }
+.fli-walks summary { padding: .95rem 1.2rem; cursor: pointer; font-weight: 650; }
+.fli-walks summary:hover { background: var(--tint); }
+.fli-walks small { float: right; font-weight: 400; }
+.fli-walks ol { margin: 0 1rem .6rem 0; font-size: .95rem; }
+.fli-walks a { display: inline-block; padding-block: .55rem; }
+.fli-reading { border-inline-start: .22rem solid var(--green); padding: 1.1rem 1.4rem; background: var(--soft); }
+.fli-reading h2 { font-size: 1.2rem; }
+.fli-reading p { margin-top: .45rem; font-size: .94rem; }
+
+@container (width < 65rem) {
+  .fli-cover img { width: 62%; }
+  .fli-cover::before { background: linear-gradient(90deg, var(--water) 38%, transparent 56%); }
+  .fli-cover-copy { padding: 1.75rem; }
+  .fli-features svg:last-child { display: none; }
+  .fli-volume { grid-template-columns: 1fr; }
+  .fli-vol-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .85rem; }
+}
+@container (width < 52rem) {
+  .fli-cover { display: flex; flex-direction: column-reverse; align-items: stretch; }
+  .fli-cover img { position: static; width: 100%; height: auto; }
+  .fli-cover::before { content: none; }
+  .fli-cover-copy { padding: clamp(1.1rem, 4cqi, 1.8rem); }
+  .fli-cover h1 { font-size: clamp(2.25rem, 1.75rem + 2cqi, 2.8rem); }
+  .fli-features { grid-template-columns: 1fr 1fr; margin-bottom: 2.1rem; }
+  .fli-features a { padding: .85rem 3cqi; }
+  .fli-features a:nth-child(odd) { border-left: none; }
+  .fli-features a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .fli-walks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fli-volume ol { grid-template-columns: minmax(0, 1fr); }
+}
+@container (width < 34rem) {
+  .fli-lead br { display: none; }
+  .fli-walks { grid-template-columns: minmax(0,1fr); }
+  .fli-volume { padding: 1.1rem 0; gap: .7rem; }
+  .fli-volume a { padding: .8rem; gap: .6rem; font-size: .93rem; }
+  .fli-vol-name p { width: 100%; }
+  .fli-cover nav { gap: .85rem; margin-top: 1rem; }
+  .fli-cover .button { padding-inline: .8rem; gap: .45rem; }
+  .fli-contents { font-size: .9rem; }
+  .fli-hub .section-heading { row-gap: .25rem; }
+  .fli-features a { gap: .5rem; }
+  .fli-features strong { font-size: .98rem; }
+  .fli-features small { font-size: .78rem; }
+  .fli-edition { font-size: .74rem; }
+}
+@container (width < 20rem) {
+  .fli-features svg:first-child, .fli-volume svg { display: none; }
+  .fli-edition span { display: block; margin: 0; border: 0; padding: 0; }
+}

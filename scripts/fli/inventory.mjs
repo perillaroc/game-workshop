@@ -232,7 +232,7 @@ export function inventory(root = sourceRoot(), { planCheck = false } = {}) {
     }
   }
   const baseline = { edition: digest(JSON.stringify(edition)), hashes, chapters, data: book.counts };
-  return { baseline, book, entries, refs, review, plan };
+  return { baseline, book, entries, refs, review, plan, visits };
 }
 
 export const cover = work + '合订源/归航.svg';
