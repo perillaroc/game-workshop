@@ -1,0 +1,236 @@
+id	file	order	title	level
+00.01	start/version-and-solo	10	版本与单人游玩范围	常规
+00.02	start/character-and-saves	20	角色创建与存档	常规
+00.03	start/controls	30	手柄、视角与行动	常规
+00.04	start/strange-pad	40	奇怪的 Pad 与记录	常规
+00.05	start/time-and-travel	50	时空、旅行与地图	常规
+00.06	start/daily-cycle	60	一天的生活与全程年表	常规
+01.01	story/prologue	70	序幕 陌生岛屿	常规
+01.02	story/capital	80	第一章 · 岛上初探与王都	常规
+01.03	story/first-license	90	第一章 · 第一份职业执照	常规
+01.04	story/castle	100	第一章 · 城堡与出发整备	常规
+01.05	story/great-depths	110	第二章 · 巨大深坑与异地之旅	常规
+01.06	story/first-buddies	120	第二章 · 旅途中的同行者	常规
+01.07	story/desert-and-shrines	130	第二章 · 沙漠与神祠	常规
+01.08	story/first-home	140	第二章 · 广场与第一间小屋	常规
+01.09	story/eternia-and-grove	150	第三章 · 时音村与迷宫树洞	常规
+01.10	story/goddess-and-guild	160	第三章 · 女神像与工会	常规
+01.11	story/first-residence	170	第三章 · 首栋岛民住宅	常规
+01.12	story/mining-and-depths	180	第三章 · 时之采矿与再入深坑	常规
+01.13	story/eastward-voyage	190	第四章 · 海外航程与遥樱岛	常规
+01.14	story/forest-and-farm	200	第四章 · 森林与田梯农场	常规
+01.15	story/forest-village	210	第四章 · 精灵之乡与长老树	常规
+01.16	story/harvest-and-depths	220	第四章 · 收获与地下二层	常规
+01.17	story/tropical-islands	230	第五章 · 深坑与悦夏群岛	常规
+01.18	story/studio-and-artist	240	第五章 · 画室与艺术家	常规
+01.19	story/treasure-contest	250	第五章 · 寻宝与大赛	常规
+01.20	story/modern-restoration	260	第五章 · 现代修复	常规
+01.21	story/secret-room	270	第六章 · 地下密室与王都	常规
+01.22	story/colosseum	280	第六章 · 勇健岛与圆形竞技场	常规
+01.23	story/cave-trials	290	第六章 · 试炼洞窟与西北洞窟	常规
+01.24	story/base-defense	300	第六章 · 守卫战与据点整备	常规
+01.25	story/final-assembly	310	第七章 · 最后的集结	终章折叠
+01.26	story/story-materials	320	第七章 · 五类剧情素材	终章折叠
+01.27	story/final-components	330	第七章 · 四项部件与两道合成	终章折叠
+01.28	story/finale	340	第七章 · 决战与片尾	终章折叠
+01.29	story/homecoming	350	片尾后的第一轮返岛	终章折叠
+02.01	lives/licenses	360	执照、等级与阶级	常规
+02.02	lives/skill-board	370	技能面板与点数安排	常规
+02.03	lives/challenges	380	试炼和多职成长	常规
+02.04	lives/paladin	390	王国士兵 · 剑与盾	常规
+02.05	lives/mercenary	400	佣兵 · 大剑	常规
+02.06	lives/hunter	410	猎人 · 弓	常规
+02.07	lives/magician	420	魔法师 · 杖	常规
+02.08	lives/miner	430	采矿师 · 矿床	常规
+02.09	lives/woodcutter	440	伐木工 · 林木	常规
+02.10	lives/angler	450	钓鱼人 · 水域	常规
+02.11	lives/farmer	460	农民 · 田地	常规
+02.12	lives/carpenter	470	木匠 · 木工	常规
+02.13	lives/blacksmith	480	铁匠 · 金属工艺	常规
+02.14	lives/tailor	490	裁缝 · 布料与衣装	常规
+02.15	lives/alchemist	500	炼金术师 · 药品与饰品	常规
+02.16	lives/cook	510	厨师 · 料理	常规
+02.17	lives/artist	520	艺术家 · 创作	常规
+02.18	lives/mastery	530	阶段专精与全职业完成	常规
+03.01	combat/basics	540	交战基础	常规
+03.02	combat/sword	550	王国士兵 · 攻防转换	常规
+03.03	combat/greatsword	560	佣兵 · 蓄力与破绽	常规
+03.04	combat/bow	570	猎人 · 射程与箭种	常规
+03.05	combat/staff	580	魔法师 · 属性与支援	常规
+03.06	combat/damage	590	伤害、属性与异常状态	常规
+03.07	combat/field-bosses	600	野外遭遇与首领	常规
+03.08	combat/supplies	610	补给和同行支援	常规
+03.09	combat/equipment	620	装备取得与替换	常规
+03.10	combat/gear-skills	630	装备技能与品质	常规
+03.11	combat/remaking	640	重制、追加素材与研磨	常规
+03.12	combat/loadouts	650	从日常套装到终局配装	常规
+04.01	buddies/restoration	660	相遇、惊魂器与恢复	常规
+04.02	buddies/growth	670	伙伴的成长记录	常规
+04.03	buddies/paladins	680	王国士兵组	常规
+04.04	buddies/mercenaries	690	佣兵组	常规
+04.05	buddies/hunters	700	猎人组	常规
+04.06	buddies/magicians	710	魔法师组	局部折叠
+04.07	buddies/miners	720	采矿师组	常规
+04.08	buddies/woodcutters	730	伐木工组	常规
+04.09	buddies/anglers	740	钓鱼人组	常规
+04.10	buddies/farmers	750	农民组	常规
+04.11	buddies/carpenters	760	木匠组	常规
+04.12	buddies/blacksmiths	770	铁匠组	常规
+04.13	buddies/tailors	780	裁缝组	常规
+04.14	buddies/alchemists	790	炼金术师组	常规
+04.15	buddies/cooks	800	厨师组	常规
+04.16	buddies/artists	810	艺术家组	常规
+04.17	buddies/affinity	820	信赖、赠礼和个人交流	常规
+04.18	buddies/gear-and-style	830	装备、强化与造型	常规
+04.19	buddies/roster	840	特殊身份与全员结集	局部折叠
+05.01	party/formation	850	编组、行动与切换	常规
+05.02	party/story-teams	860	贯穿七章的常用队	常规
+05.03	party/exploration	870	日常探险与长途同行	常规
+05.04	party/boss-teams	880	四种主角的首领队	常规
+05.05	party/mining	890	采矿队	常规
+05.06	party/woodcutting	900	伐木队	常规
+05.07	party/fishing	910	钓鱼队	常规
+05.08	party/harvest	920	收获队	常规
+05.09	party/crafting	930	制作助手与代工	常规
+05.10	party/wood-and-metal	940	木匠与铁匠的助手	常规
+05.11	party/fabric-and-alchemy	950	裁缝与炼金术师的助手	常规
+05.12	party/cooking-and-art	960	厨师与艺术家的助手	常规
+05.13	party/endgame	970	终局队伍与场地限制	常规
+06.01	base/site-plan	980	起点勘察与分期计划	常规
+06.02	base/clearing	990	清障与空间扩展	常规
+06.03	base/home	1000	我的小屋	常规
+06.04	base/guild	1010	工会与岛务管理	常规
+06.05	base/bulletin-board	1020	公告栏与发展水平	常规
+06.06	base/goddess	1030	女神像与女神草	常规
+06.07	base/residences	1040	住宅从设计到竣工	常规
+06.08	base/moving-in	1050	岛民迁入与住宅扩容	常规
+06.09	base/visits	1060	居民交往与配方	常规
+06.10	base/bridges	1070	桥梁、楼梯与基础设施	常规
+06.11	base/permissions	1080	重齿与建设权限	常规
+06.12	base/farming	1090	农田与日常供给	常规
+06.13	base/gallery	1100	艺术馆、展品与来访	常规
+06.14	base/shops	1110	据点商贸与特别设施	常规
+06.15	base/renovation	1120	经营日历与旧岛改造	常规
+07.01	island/survey	1130	测绘、比例与视角	常规
+07.02	island/zoning	1140	整体分区与主路	常规
+07.03	island/terrain	1150	地形、水域和边坡	常规
+07.04	island/connections	1160	道路、桥梯与转角	常规
+07.05	island/phase-one	1170	第一期 · 落脚的小岛	常规
+07.06	island/phase-two	1180	第二期 · 街区成形	常规
+07.07	island/phase-three	1190	第三期 · 完整社区	常规
+07.08	island/interiors	1200	室内设计 · 居室与陈列	常规
+07.09	island/gardens	1210	户外设计 · 庭院与广场	常规
+07.10	island/production	1220	方案甲 · 生产便利	常规
+07.11	island/village	1230	方案乙 · 田园社区	常规
+07.12	island/waterfront	1240	方案丙 · 滨水港镇	常规
+07.13	island/comparison	1250	三套方案的取舍与改造	常规
+07.14	island/collections	1260	装饰收藏与成岛记录	常规
+08.01	crafting/gathering	1270	资源分布与采集基础	常规
+08.02	crafting/mining	1280	采矿师 · 矿脉与宝石	常规
+08.03	crafting/woodcutting	1290	伐木工 · 林区与木材	常规
+08.04	crafting/fishing	1300	钓鱼人 · 鱼影与水产	常规
+08.05	crafting/farming	1310	农民 · 野外与田园	常规
+08.06	crafting/processing	1320	材料加工与库存	常规
+08.07	crafting/workbench	1330	工作台与制作工序	常规
+08.08	crafting/recipes	1340	配方取得、等级与品质	常规
+08.09	crafting/carpentry	1350	木匠分册	常规
+08.10	crafting/smithing	1360	铁匠分册	常规
+08.11	crafting/tailoring	1370	裁缝分册	常规
+08.12	crafting/alchemy	1380	炼金术师分册	常规
+08.13	crafting/cooking	1390	厨师分册	常规
+08.14	crafting/art	1400	艺术家分册	常规
+08.15	crafting/advanced	1410	制作进阶与装备处理	常规
+08.16	crafting/projects	1420	四项综合制作	常规
+09.01	economy/currencies	1430	货币与兑换体系	常规
+09.02	economy/shops	1440	各地商店与货单	常规
+09.03	economy/base-shop	1450	据点进货与交易所	常规
+09.04	economy/merchants	1460	大陆商旅与无人便利店	常规
+09.05	economy/procurement	1470	采买、生产与自给	常规
+09.06	economy/inventory	1480	库存、出售与再利用	常规
+09.07	economy/budget	1490	职业成长与岛建预算	常规
+09.08	economy/long-term	1500	长期经营与收益复算	常规
+10.01	world/routes	1510	航路与时空交通	常规
+10.02	world/eternia	1520	时音村与周边	常规
+10.03	world/capital	1530	王都与王城	常规
+10.04	world/caves	1540	王都周边洞穴与树洞	常规
+10.05	world/east-island	1550	遥樱岛 · 聚落与田园	常规
+10.06	world/island-forest	1560	遥樱岛 · 森林与长老树	常规
+10.07	world/tropical-coast	1570	悦夏群岛 · 海岸与画室	常规
+10.08	world/tropical-caves	1580	悦夏群岛 · 地下探索	常规
+10.09	world/arena-island	1590	勇健岛 · 海滩与竞技场	常规
+10.10	world/arena-caves	1600	勇健岛 · 试炼洞窟	常规
+10.11	world/base	1610	现代据点与深坑入口	常规
+10.12	world/depths-one	1620	巨大深坑 · 地下一层	常规
+10.13	world/depths-two	1630	巨大深坑 · 地下二层	常规
+10.14	world/depths-three	1640	巨大深坑 · 地下三层与深处	常规
+10.15	world/tour	1650	诸岛巡游与收集整理	常规
+11.01	ginormosia/area-rank	1660	初探、往返与区域等级	常规
+11.02	ginormosia/desert-west	1670	干涸沙漠西部	常规
+11.03	ginormosia/desert-east	1680	干涸沙漠东部	常规
+11.04	ginormosia/grasslands	1690	绿意台地	常规
+11.05	ginormosia/plains-south	1700	巨腹大平原南部	常规
+11.06	ginormosia/plains-west	1710	巨腹大平原西部	常规
+11.07	ginormosia/plains-east	1720	巨腹大平原东部	常规
+11.08	ginormosia/peaks	1730	蜿蜒山峰	常规
+11.09	ginormosia/forest	1740	落羽之森	常规
+11.10	ginormosia/dragon-eye	1750	龙瞳山地	常规
+11.11	ginormosia/dragon-nose	1760	龙鼻山地	常规
+11.12	ginormosia/dragon-fang	1770	龙牙群岛	常规
+11.13	ginormosia/lava	1780	龙稠熔岩地带	常规
+11.14	ginormosia/highlands	1790	赤热山地	常规
+11.15	ginormosia/canyon	1800	翼尖峡谷	常规
+11.16	ginormosia/mushrooms	1810	菇菇秘境	常规
+11.17	ginormosia/caves	1820	大陆内部地图	常规
+11.18	ginormosia/shrines	1830	神祠与伙伴	常规
+11.19	ginormosia/collectibles	1840	木叶灵、宝箱与区域成果	常规
+11.20	ginormosia/challenges	1850	援助、区域与传奇挑战	常规
+11.21	ginormosia/merchants	1860	商旅、聚落与高等级回访	常规
+12.01	collections/timeline	1870	任务记录与全程年表	常规
+12.02	collections/capital-requests	1880	大家的委托 · 王都和时音村	常规
+12.03	collections/island-requests	1890	大家的委托 · 其余诸岛	常规
+12.04	collections/other-requests	1900	大家的委托 · 现代及其他地区	常规
+12.05	collections/guild-board	1910	工会公告栏	常规
+12.06	collections/island-tours	1920	岛屿体验之旅	常规
+12.07	collections/daily-requests	1930	进货、伙伴请求与日常活动	常规
+12.08	collections/colosseum	1940	勇健圆形竞技场	常规
+12.09	collections/research-and-dreams	1950	地区、研究与梦境任务	常规
+12.10	collections/enemies	1960	怪物、首领与掉落	常规
+12.11	collections/residents	1970	居民、伙伴与惊魂器	常规
+12.12	collections/mounts	1980	坐骑、出行与强化	常规
+12.13	collections/outfits	1990	衣装、外观与造型	常规
+12.14	collections/furniture	2000	家具、作品与岛屿收藏	常规
+12.15	collections/valuables	2010	宝物、重要物品与探索	常规
+12.16	collections/progress	2020	游戏记录与个人完成度	常规
+13.01	postgame/planting	2030	迷宫苗与首次种植	常规
+13.02	postgame/expeditions	2040	楼层、年代与远征	常规
+13.03	postgame/offerings	2050	特殊楼层与供品	常规
+13.04	postgame/aging	2060	熟成祭坛	常规
+13.05	postgame/grove-rewards	2070	迷宫成果与下一轮	常规
+13.06	postgame/new-events	2080	片尾存档与岛上新事件	局部折叠
+13.07	postgame/research	2090	暗之研究	常规
+13.08	postgame/rematches	2100	深层解封与再战	局部折叠
+13.09	postgame/time-equipment	2110	时之装备与后续强化	常规
+13.10	postgame/mastery	2120	终局的职业与伙伴	常规
+13.11	postgame/long-term	2130	长期岛居与完整存档	常规
+14.01	snoozaland/entrance	2140	帐篷、入口与通往梦境的床	常规
+14.02	snoozaland/first-run	2150	初入呼噜大陆	常规
+14.03	snoozaland/tools	2160	宝箱、工具与临时搭档	常规
+14.04	snoozaland/exploration	2170	区域探索与路线分支	常规
+14.05	snoozaland/facilities	2180	梦境设施与特殊事件	常规
+14.06	snoozaland/bosses	2190	首领区域与单局终点	常规
+14.07	snoozaland/shop	2200	梦境点数与商店成长	常规
+14.08	snoozaland/long-term	2210	梦境任务与长期目标	常规
+14.09	snoozaland/trials	2220	幻界试炼 · 开放与备战	常规
+14.10	snoozaland/trial-battles	2230	幻界试炼 · 逐场挑战	常规
+14.11	snoozaland/return	2240	重返本篇	常规
+15.01	reference/timeline	2250	全书年表与开放次序	局部折叠
+15.02	reference/lives-and-skills	2260	职业、技能与战斗资料	局部折叠
+15.03	reference/characters	2270	人物与伙伴资料	局部折叠
+15.04	reference/blueprints	2280	岛屿工程与设计图册	常规
+15.05	reference/items	2290	装备、道具与配方总目	常规
+15.06	reference/atlas	2300	地图、敌人与物产图集	局部折叠
+15.07	reference/requests	2310	委托、活动与奖品总目	局部折叠
+15.08	reference/version-scope	2320	单人范围与版本差别	常规
+15.09	reference/terminology	2330	简中名词与手柄图例	常规
+15.10	reference/updates	2340	版本沿革与参考说明	局部折叠
+15.11	reference/completion	2350	全程完成度总册	局部折叠
