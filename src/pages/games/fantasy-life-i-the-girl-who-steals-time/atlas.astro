@@ -1,0 +1,13 @@
+---
+import Desk from '../../../components/fli/Desk.astro';
+import { fliHref } from '../../../lib/fli';
+---
+<Desk title="地图与图册" part="10 — 11　探索" summary="从诸岛到无垠大陆，按区域阅读入口和路线。3,719 条记录有坐标，另有 38 条文字提示。">
+  <section id="fli-atlas"></section>
+  <noscript><p>启用脚本可使用本页工具。也可直接<a href={fliHref('10.01')}>阅读 10.01 的正文与表格</a>。</p></noscript>
+</Desk>
+<script>
+  import { atlas } from '../../../lib/fli/atlas.mjs';
+  import { mount } from '../../../lib/fli/ui.mjs';
+  mount(document.getElementById('fli-atlas'), atlas);
+</script>

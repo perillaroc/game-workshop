@@ -6,6 +6,8 @@ export const tools = [
   ['buddies', '伙伴与配队', '取得、信赖与同行'],
   ['island', '分期建设', '六套岛屿图纸与预算'],
   ['craft', '工坊备料', '六职配方与库存'],
+  ['atlas', '地图与图册', '按区域查图标、楼层与路线'],
+  ['collection', '单人收集', '4,237 条物号与二十组口径'],
   ['library', '随篇附表', '完整记录与出处'],
 ];
 
@@ -26,7 +28,22 @@ export function starters(key) {
       toTool('craft', { plan, recipe: key === '08.09' ? 'R09-001' : null }),
       plan ? '本期增量备料' : '工坊备料',
     ]);
-  return related;
+  if (['10', '11', '12'].includes(part) || ['01.11', '15.04', '15.06'].includes(key)) {
+    const n = +key.slice(-2);
+    const area =
+      part === '10'
+        ? ['', '', 'M11', 'M13', 'M16', 'M19', 'M22', 'M24', 'M26', 'M31', 'M33', 'H01', 'M39', 'M40', 'M42'][n]
+        : part === '11' && n > 1 && n < 17
+          ? 'R' + String(n - 1).padStart(2, '0')
+          : null;
+    related.push([toTool('atlas', { area }), '地图与图册']);
+  }
+  if (['12', '15'].includes(part)) related.push([toTool('library', { t: 'F01', scope: 'solo' }), '单人收集']);
+  return related.map(([href, title]) => [
+    href + (href.includes('?') ? '&' : '?') + 'from=S' + key.replace('.', ''),
+    title,
+  ]);
 }
 
-export const toolHome = (slug) => home + slug + '/';
+export const toolHome = (slug) =>
+  slug === 'collection' ? toTool('library', { t: 'F01', scope: 'solo' }) : home + slug + '/';

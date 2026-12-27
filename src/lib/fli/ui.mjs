@@ -127,6 +127,12 @@ export function retry(root, run, text = '暂时无法读取资料，请检查网
 
 export function mount(root, run) {
   if (!root) return;
+  const from = new URL(location.href).searchParams.get('from');
+  if (root.id !== 'library' && /^S\d{4}$/.test(from) && Object.hasOwn(catalog.anchors, from.toLowerCase())) {
+    root.before(
+      block('folio-actions', chapterLink(from, '← 回到 ' + from.slice(1, 3) + '.' + from.slice(3) + ' 正文'))
+    );
+  }
   let revision = 0;
   async function begin() {
     const now = ++revision;

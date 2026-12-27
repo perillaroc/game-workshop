@@ -1,0 +1,3082 @@
+[
+ {
+  "code": "0003a",
+  "chapter": "00.03",
+  "title": "00.03a　双手的分工 · 手柄正面 · 以游戏内配置为准",
+  "image": "/guides/fli/0003a.svg",
+  "width": 960,
+  "height": 227
+ },
+ {
+  "code": "0004a",
+  "chapter": "00.04",
+  "title": "00.04a　从 Pad 进入六组常用功能 · 按用途重排 · 菜单名称见下表",
+  "image": "/guides/fli/0004a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0005a",
+  "chapter": "00.05",
+  "title": "00.05a　三幅地图与后续旅程 · 关系图 · 按解锁先后阅读",
+  "image": "/guides/fli/0005a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0101a",
+  "chapter": "01.01",
+  "title": "01.01a　甲板上的六次交谈 · 甲板俯视 · 按交谈对象分组",
+  "image": "/guides/fli/0101a.svg",
+  "width": 960,
+  "height": 243
+ },
+ {
+  "code": "0102m",
+  "chapter": "01.02",
+  "title": "01.02m　海岸、时音村与王城 · M11／M13 · 上北，村与王都分区示意",
+  "image": "/guides/fli/0102m.svg",
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0102a",
+  "chapter": "01.02",
+  "title": "01.02a　海岸至王城的初行路线 · 从左到右 · 海岸往高地为北行",
+  "image": "/guides/fli/0102a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0102b",
+  "chapter": "01.02",
+  "title": "01.02b　初战动作概念图。保持外圈站位，侧移让开正面，再抓住落单的敌人。",
+  "image": "/guides/fli/0102b.png",
+  "width": 1892,
+  "height": 836
+ },
+ {
+  "code": "0103a",
+  "chapter": "01.03",
+  "title": "01.03a　十二份执照汇入同一夜 · 三行任选一行 · 只做所选职业",
+  "image": "/guides/fli/0103a.svg",
+  "width": 960,
+  "height": 238
+ },
+ {
+  "code": "0105m",
+  "chapter": "01.05",
+  "title": "01.05m　干涸沙漠西部与绿洲 · M01／R01 · 上北，按塔辨方向",
+  "image": "/guides/fli/0105m.svg",
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0105a",
+  "chapter": "01.05",
+  "title": "01.05a　从王城到千年后的深坑 · 时空接续 · 一次出发",
+  "image": "/guides/fli/0105a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0105b",
+  "chapter": "01.05",
+  "title": "01.05b　初访塔区与热沙边缘 · M01 · 先靠塔，再试探沙地",
+  "image": "/guides/fli/0105b.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0106a",
+  "chapter": "01.06",
+  "title": "01.06a　咚先生与绿洲的来回 · R01 · 去时步行，返程交水",
+  "image": "/guides/fli/0106a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0107a",
+  "chapter": "01.07",
+  "title": "01.07a　热沙中的衣物 · 沿目标标记前进 · 最后一件在上层",
+  "image": "/guides/fli/0107a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0107b",
+  "chapter": "01.07",
+  "title": "01.07b　第一座神祠 · 从入口往里看 · 战斗房",
+  "image": "/guides/fli/0107b.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0108a",
+  "chapter": "01.08",
+  "title": "01.08a　据点最初的三处地标 · H01 · 按来回顺序看，北面通深坑",
+  "image": "/guides/fli/0108a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0109m",
+  "chapter": "01.09",
+  "title": "01.09m　树洞与深坑的两个入口 · 过去与现代并列 · 按入口往深处读",
+  "image": "/guides/fli/0109m.svg",
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0109a",
+  "chapter": "01.09",
+  "title": "01.09a　树洞的主路与矿脉 · M17 入口层 · 中央战斗后继续向里",
+  "image": "/guides/fli/0109a.svg",
+  "width": 960,
+  "height": 202
+ },
+ {
+  "code": "0110a",
+  "chapter": "01.10",
+  "title": "01.10a　工会开张的第一天 · H01 · 先到女神像，再办住房",
+  "image": "/guides/fli/0110a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0111a",
+  "chapter": "01.11",
+  "title": "01.11a　从广场步行到阿栎家 · 俯视 · 同一层，网格表示相邻位置",
+  "image": "/guides/fli/0111a.svg",
+  "width": 960,
+  "height": 304
+ },
+ {
+  "code": "0111b",
+  "chapter": "01.11",
+  "title": "01.11b　概念图 · 从阿栎家门口去时音村，再带着木椅回家。",
+  "image": "/guides/fli/0111b.png",
+  "width": 1892,
+  "height": 822
+ },
+ {
+  "code": "0111c",
+  "chapter": "01.11",
+  "title": "01.11c　概念图 · 我的小屋的平面和角色视角。门与椅子之间留一段可走的通道。",
+  "image": "/guides/fli/0111c.png",
+  "width": 1892,
+  "height": 873
+ },
+ {
+  "code": "0112a",
+  "chapter": "01.12",
+  "title": "01.12a　重走深坑的第一条路 · M38 → M39 · 从入口向里",
+  "image": "/guides/fli/0112a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0113m",
+  "chapter": "01.13",
+  "title": "01.13m　遥樱岛的三条林路 · M19～M23 · 分岔示意，北向以桥区为准",
+  "image": "/guides/fli/0113m.svg",
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0113a",
+  "chapter": "01.13",
+  "title": "01.13a　渡海之前 · 现代地下往过去村中",
+  "image": "/guides/fli/0113a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0113b",
+  "chapter": "01.13",
+  "title": "01.13b　渡海以后 · M19 · 村口进入，向岛内调查",
+  "image": "/guides/fli/0113b.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0114a",
+  "chapter": "01.14",
+  "title": "01.14a　同一片森林的三次走法 · 先折返，再去农场，最后听歌",
+  "image": "/guides/fli/0114a.svg",
+  "width": 960,
+  "height": 210
+ },
+ {
+  "code": "0114b",
+  "chapter": "01.14",
+  "title": "01.14b　听歌的四个路口 · M22 · 从切换场景后的行进方向数",
+  "image": "/guides/fli/0114b.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0115a",
+  "chapter": "01.15",
+  "title": "01.15a　从精灵之乡到树口 · 村内至树外 · 过桥一带向北",
+  "image": "/guides/fli/0115a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0115b",
+  "chapter": "01.15",
+  "title": "01.15b　长老树内外 · M23 · 从外到里分段，回程反走",
+  "image": "/guides/fli/0115b.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0116a",
+  "chapter": "01.16",
+  "title": "01.16a　在小屋旁种一块田 · H01 · 现实时间，回看时点为参考",
+  "image": "/guides/fli/0116a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0117m",
+  "chapter": "01.17",
+  "title": "01.17m　悦夏群岛的画室和海湾 · M24～M26 · 上北，群岛与洞内分图区",
+  "image": "/guides/fli/0117m.svg",
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0117a",
+  "chapter": "01.17",
+  "title": "01.17a　从图样去找修复石像的人 · 一趟往返 · 东侧房间是回程目标",
+  "image": "/guides/fli/0117a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0118a",
+  "chapter": "01.18",
+  "title": "01.18a　群岛上的三处叉号 · M24 · 上北，按岛形定位，位置示意",
+  "image": "/guides/fli/0118a.svg",
+  "width": 960,
+  "height": 339
+ },
+ {
+  "code": "0119a",
+  "chapter": "01.19",
+  "title": "01.19a　号子洞窟通往海湾的出口 · 从左到右 · 先认出口再走弯路",
+  "image": "/guides/fli/0119a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0120a",
+  "chapter": "01.20",
+  "title": "01.20a　从石像走到下一层 · M41 · 沿主路，宝箱可绕取",
+  "image": "/guides/fli/0120a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0121m",
+  "chapter": "01.21",
+  "title": "01.21m　勇健岛与两座洞窟 · M31～M36／M11 · 按海岸和楼层读",
+  "image": "/guides/fli/0121m.svg",
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0121a",
+  "chapter": "01.21",
+  "title": "01.21a　一颗宝石把调查带回暗室 · 三层进，乘圆盘回一层",
+  "image": "/guides/fli/0121a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0122a",
+  "chapter": "01.22",
+  "title": "01.22a　第一次来到竞技场 · M31／M32 · 中间三场不出门",
+  "image": "/guides/fli/0122a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0123a",
+  "chapter": "01.23",
+  "title": "01.23a　从勇健岛下到救援层 · 洞内向下 · 回程按入口标记折返",
+  "image": "/guides/fli/0123a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0123b",
+  "chapter": "01.23",
+  "title": "01.23b　从会场转往米拉洞窟 · M32 → M11 · 这里已离开勇健岛",
+  "image": "/guides/fli/0123b.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0124a",
+  "chapter": "01.24",
+  "title": "01.24a　从守卫到三层出口 · M43 · 开路后可调查出口附近",
+  "image": "/guides/fli/0124a.svg",
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0125m",
+  "chapter": "01.25",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 437
+ },
+ {
+  "code": "0125a",
+  "chapter": "01.25",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0126a",
+  "chapter": "01.26",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0126b",
+  "chapter": "01.26",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0126c",
+  "chapter": "01.26",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0126d",
+  "chapter": "01.26",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0126e",
+  "chapter": "01.26",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0127a",
+  "chapter": "01.27",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 263
+ },
+ {
+  "code": "0128a",
+  "chapter": "01.28",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 188
+ },
+ {
+  "code": "0128b",
+  "chapter": "01.28",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0128c",
+  "chapter": "01.28",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 305
+ },
+ {
+  "code": "0128d",
+  "chapter": "01.28",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 305
+ },
+ {
+  "code": "0128e",
+  "chapter": "01.28",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 433
+ },
+ {
+  "code": "0129a",
+  "chapter": "01.29",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 960,
+  "height": 206
+ },
+ {
+  "code": "0201",
+  "chapter": "02.01",
+  "title": "02.01　一名角色的三条记录 · 以王国士兵为例",
+  "image": "/guides/fli/0201.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0202",
+  "chapter": "02.02",
+  "title": "02.02　剑盾前九步 · 方格内为本次支出，底行为余额",
+  "image": "/guides/fli/0202.svg",
+  "width": 1200,
+  "height": 253
+ },
+ {
+  "code": "0204",
+  "chapter": "02.04",
+  "title": "02.04　王国士兵 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0204.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0205",
+  "chapter": "02.05",
+  "title": "02.05　佣兵 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0205.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0206",
+  "chapter": "02.06",
+  "title": "02.06　猎人 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0206.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0207",
+  "chapter": "02.07",
+  "title": "02.07　魔法师 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0207.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0208",
+  "chapter": "02.08",
+  "title": "02.08　采矿师 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0208.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0209",
+  "chapter": "02.09",
+  "title": "02.09　伐木工 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0209.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0210",
+  "chapter": "02.10",
+  "title": "02.10　钓鱼人 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0210.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0211",
+  "chapter": "02.11",
+  "title": "02.11　农民 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0211.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0212",
+  "chapter": "02.12",
+  "title": "02.12　木匠 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0212.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0213",
+  "chapter": "02.13",
+  "title": "02.13　铁匠 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0213.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0214",
+  "chapter": "02.14",
+  "title": "02.14　裁缝 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0214.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0215",
+  "chapter": "02.15",
+  "title": "02.15　炼金术师 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0215.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0216",
+  "chapter": "02.16",
+  "title": "02.16　厨师 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0216.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0217",
+  "chapter": "02.17",
+  "title": "02.17　艺术家 · 从星号向外找盘位，圈内数字为前九步",
+  "image": "/guides/fli/0217.svg",
+  "width": 1200,
+  "height": 552
+ },
+ {
+  "code": "0218",
+  "chapter": "02.18",
+  "title": "02.18　四条供给线 · 箭头表示产物去向",
+  "image": "/guides/fli/0218.svg",
+  "width": 1200,
+  "height": 311
+ },
+ {
+  "code": "0301",
+  "chapter": "03.01",
+  "title": "03.01　以敌人正面为十二点 · 三次短练按顺序进行",
+  "image": "/guides/fli/0301.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0302",
+  "chapter": "03.02",
+  "title": "03.02　可挡正面与侧移方向 · 俯视练习图",
+  "image": "/guides/fli/0302.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0303",
+  "chapter": "03.03",
+  "title": "03.03　前摇、出手与收招 · 俯视练习图",
+  "image": "/guides/fli/0303.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0304",
+  "chapter": "03.04",
+  "title": "03.04　箭雨落区与贯穿路线 · 俯视练习图",
+  "image": "/guides/fli/0304.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0305",
+  "chapter": "03.05",
+  "title": "03.05　攻防回复三种站位 · 俯视练习图",
+  "image": "/guides/fli/0305.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0307",
+  "chapter": "03.07",
+  "title": "03.07　环形、直线、分散圆圈 · 斜线区先避开",
+  "image": "/guides/fli/0307.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0309",
+  "chapter": "03.09",
+  "title": "03.09　一把单手剑的四次比较 · 条带表示同档普通到最高品质",
+  "image": "/guides/fli/0309.svg",
+  "width": 1200,
+  "height": 252
+ },
+ {
+  "code": "0401",
+  "chapter": "04.01",
+  "title": "04.01　每点一人 · 阿栎归在神祠，片尾成员另计",
+  "image": "/guides/fli/0401.svg",
+  "width": 1200,
+  "height": 242
+ },
+ {
+  "code": "0402",
+  "chapter": "04.02",
+  "title": "04.02　成长、出战、居住分别记录 · 以阿栎为例",
+  "image": "/guides/fli/0402.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0405",
+  "chapter": "04.05",
+  "title": "04.05　射线与站位 · 主角带动目标，伙伴自行出手",
+  "image": "/guides/fli/0405.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0406",
+  "chapter": "04.06",
+  "title": "04.06　射线与站位 · 主角带动目标，伙伴自行出手",
+  "image": "/guides/fli/0406.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0501",
+  "chapter": "05.01",
+  "title": "05.01　三份名单 · 外出至多三名同伴，工作台至多两人，住户另排",
+  "image": "/guides/fli/0501.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0502",
+  "chapter": "05.02",
+  "title": "05.02　剧情获得五位，露天补三位，另过两座神祠",
+  "image": "/guides/fli/0502.svg",
+  "width": 1200,
+  "height": 233
+ },
+ {
+  "code": "0504",
+  "chapter": "05.04",
+  "title": "05.04　四组站位示意 · 实线是接敌方向，虚线为主角撤回路线",
+  "image": "/guides/fli/0504.svg",
+  "width": 1200,
+  "height": 300
+ },
+ {
+  "code": "0506",
+  "chapter": "05.06",
+  "title": "05.06　三种编组的同一路线 · 先普通树，再单列首领树",
+  "image": "/guides/fli/0506.svg",
+  "width": 1200,
+  "height": 270
+ },
+ {
+  "code": "0601",
+  "chapter": "06.01",
+  "title": "06.01　据点北向勘察 · 原图地标投影，虚线内为规划区",
+  "image": "/guides/fli/0601.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0602",
+  "chapter": "06.02",
+  "title": "06.02　瓦砾位置约图 · 按岛民总人数分批撤去，点位编号沿用图针",
+  "image": "/guides/fli/0602.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0603",
+  "chapter": "06.03",
+  "title": "06.03　小屋的外框、门廊和两次扩建 · 室内为功能示意",
+  "image": "/guides/fli/0603.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0606",
+  "chapter": "06.06",
+  "title": "06.06　一次返岛的收支 · 互动影响下一轮，发展水平影响花费",
+  "image": "/guides/fli/0606.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0607",
+  "chapter": "06.07",
+  "title": "06.07　四格屋身与两格门廊 · 两栋间留出拜访通道",
+  "image": "/guides/fli/0607.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0610",
+  "chapter": "06.10",
+  "title": "06.10　一座直桥和一段直梯 · 数的是图纸预留格",
+  "image": "/guides/fli/0610.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0612",
+  "chapter": "06.12",
+  "title": "06.12　一田九位 · 两次看苗的时间从现实时钟读",
+  "image": "/guides/fli/0612.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0613",
+  "chapter": "06.13",
+  "title": "06.13　四个立体展位、五处墙面 · 字母为登记顺序，位置示意",
+  "image": "/guides/fli/0613.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0701",
+  "chapter": "07.01",
+  "title": "07.01　岛屿空白方格 · 北向上，格线以社区两份量图为准",
+  "image": "/guides/fli/0701.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0702",
+  "chapter": "07.02",
+  "title": "07.02　三期总分区 · 主路接公共建筑，访屋与巡田各成一环",
+  "image": "/guides/fli/0702.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0703",
+  "chapter": "07.03",
+  "title": "07.03　西台剖面与一段四格河道 · 先留整面直岸，再修圆角",
+  "image": "/guides/fli/0703.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0704",
+  "chapter": "07.04",
+  "title": "07.04　十字路口、直桥与转角 · 留出上下桥的第一步",
+  "image": "/guides/fli/0704.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0705",
+  "chapter": "07.05",
+  "title": "07.05　P1 · 同岛一期，先放两户，工会和自宅沿用到第三期",
+  "image": "/guides/fli/0705.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0706",
+  "chapter": "07.06",
+  "title": "07.06　P2 · 同岛二期，新增四户、四田、一馆、一桥一梯",
+  "image": "/guides/fli/0706.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0707",
+  "chapter": "07.07",
+  "title": "07.07　P3 · 同岛三期，三座新桥分流，南侧始终留一块工地",
+  "image": "/guides/fli/0707.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0707a",
+  "chapter": "07.07",
+  "title": "07.07a　同一块地的三次放样 · 绿色为沿用，橙色为本期添置",
+  "image": "/guides/fli/0707a.svg",
+  "width": 1200,
+  "height": 462
+ },
+ {
+  "code": "0708",
+  "chapter": "07.08",
+  "title": "07.08　三种室内样板 · 每个方格为一单位，墙纸与地板单记",
+  "image": "/guides/fli/0708.svg",
+  "width": 1200,
+  "height": 501
+ },
+ {
+  "code": "0709",
+  "chapter": "07.09",
+  "title": "07.09　十格庭院与街口广场 · 灯和高树错开门线",
+  "image": "/guides/fli/0709.svg",
+  "width": 1200,
+  "height": 295
+ },
+ {
+  "code": "0710",
+  "chapter": "07.10",
+  "title": "07.10　甲 · 北街十户、东圃八田，南岸留作展馆和休息区",
+  "image": "/guides/fli/0710.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0710a",
+  "chapter": "07.10",
+  "title": "07.10a　甲 · 短篱留口与工会东侧九格路",
+  "image": "/guides/fli/0710a.svg",
+  "width": 1200,
+  "height": 453
+ },
+ {
+  "code": "0710b",
+  "chapter": "07.10",
+  "title": "07.10b　木工街与双台工坊 · 外侧低篱，内侧留出双格路",
+  "image": "/guides/fli/0710b.svg",
+  "width": 1200,
+  "height": 300
+ },
+ {
+  "code": "0711",
+  "chapter": "07.11",
+  "title": "07.11　乙 · 双台六户、河畔四户，三桥把田园接回中央街",
+  "image": "/guides/fli/0711.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0711a",
+  "chapter": "07.11",
+  "title": "07.11a　乙 · 西台八段、东台四盆、田边两处预留区",
+  "image": "/guides/fli/0711a.svg",
+  "width": 1200,
+  "height": 419
+ },
+ {
+  "code": "0711b",
+  "chapter": "07.11",
+  "title": "07.11b　田园配色 · 门外暖木和浅墙，室内用桌椅围合",
+  "image": "/guides/fli/0711b.svg",
+  "width": 1200,
+  "height": 300
+ },
+ {
+  "code": "0712",
+  "chapter": "07.12",
+  "title": "07.12　丙 · 六桥、两梯、两条支渠，田地退到工会东侧",
+  "image": "/guides/fli/0712.svg",
+  "width": 1200,
+  "height": 812
+ },
+ {
+  "code": "0712a",
+  "chapter": "07.12",
+  "title": "07.12a　丙 · 西桥头的陈列、跨渠桥和东南台阶",
+  "image": "/guides/fli/0712a.svg",
+  "width": 1200,
+  "height": 456
+ },
+ {
+  "code": "0712b",
+  "chapter": "07.12",
+  "title": "07.12b　滨水剖面与室内意向 · 一格岸、四格水、一格岸",
+  "image": "/guides/fli/0712b.svg",
+  "width": 1200,
+  "height": 300
+ },
+ {
+  "code": "0714",
+  "chapter": "07.14",
+  "title": "07.14　原点位与三期设计对照 · 同方向、同尺度，均为规划图",
+  "image": "/guides/fli/0714.svg",
+  "width": 1200,
+  "height": 302
+ },
+ {
+  "code": "0801",
+  "chapter": "08.01",
+  "title": "08.01　时音村一圈 · 先认资源，再选动作，最后数入袋量",
+  "image": "/guides/fli/0801.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0802",
+  "chapter": "08.02",
+  "title": "08.02　矿路 · 过去各岛与深坑按游玩顺序排，大陆另看区域等级",
+  "image": "/guides/fli/0802.svg",
+  "width": 1200,
+  "height": 323
+ },
+ {
+  "code": "0803",
+  "chapter": "08.03",
+  "title": "08.03　林区与去向 · 看原木、古木和果实三条分支",
+  "image": "/guides/fli/0803.svg",
+  "width": 1200,
+  "height": 323
+ },
+ {
+  "code": "0804",
+  "chapter": "08.04",
+  "title": "08.04　钓鱼水域 · 先看岛上代表鱼获，再看大陆分区",
+  "image": "/guides/fli/0804.svg",
+  "width": 1200,
+  "height": 323
+ },
+ {
+  "code": "0805",
+  "chapter": "08.05",
+  "title": "08.05　野生作物 · 先在田梯农场练习，再按地图号补货",
+  "image": "/guides/fli/0805.svg",
+  "width": 1200,
+  "height": 323
+ },
+ {
+  "code": "0806",
+  "chapter": "08.06",
+  "title": "08.06　软木订单 · 总需求五份方材加一根原木，库存各有余缺",
+  "image": "/guides/fli/0806.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0807",
+  "chapter": "08.07",
+  "title": "08.07　一次工作台练习 · 先看本轮组合，换位后按提示完成",
+  "image": "/guides/fli/0807.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0808",
+  "chapter": "08.08",
+  "title": "08.08　同一把铜镐 · 取得、配方档、小游戏级别与成品品质分别看",
+  "image": "/guides/fli/0808.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0809",
+  "chapter": "08.09",
+  "title": "08.09　南国椅子 · 选树、锯材、装配、留出椅前一格",
+  "image": "/guides/fli/0809.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0810",
+  "chapter": "08.10",
+  "title": "08.10　同一炉铜锭的三条去向 · 工具、武器和防具",
+  "image": "/guides/fli/0810.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0811",
+  "chapter": "08.11",
+  "title": "08.11　一件上装 · 棉与草线各自加工，绒线直接投入",
+  "image": "/guides/fli/0811.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0812",
+  "chapter": "08.12",
+  "title": "08.12　从草到药水和药粉 · 先做单体，再给全队备一份",
+  "image": "/guides/fli/0812.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0813",
+  "chapter": "08.13",
+  "title": "08.13　先按用途留份 · 食用、赠礼、交付和摆设分开",
+  "image": "/guides/fli/0813.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0814",
+  "chapter": "08.14",
+  "title": "08.14　创作台的三个出口 · 挂画、户外摆设与装备追加素材",
+  "image": "/guides/fli/0814.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0815",
+  "chapter": "08.15",
+  "title": "08.15　五种加工的实际投入 · 一件物品沿一种操作走到底",
+  "image": "/guides/fli/0815.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0816",
+  "chapter": "08.16",
+  "title": "08.16　木椅与铜镐 · 每一层都可以在已有半成品处停下",
+  "image": "/guides/fli/0816.svg",
+  "width": 1200,
+  "height": 262
+ },
+ {
+  "code": "0901",
+  "chapter": "09.01",
+  "title": "09.01　常驻余额与当轮结算 · 三枚黄金碎片换一颗闪亮石",
+  "image": "/guides/fli/0901.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0903",
+  "chapter": "09.03",
+  "title": "09.03　五轮各五项 · 上一轮交齐后再按下一档备材料",
+  "image": "/guides/fli/0903.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0904",
+  "chapter": "09.04",
+  "title": "09.04　十三处候选分六组 · 昼夜查人，现实时钟查换货",
+  "image": "/guides/fli/0904.svg",
+  "width": 1200,
+  "height": 229
+ },
+ {
+  "code": "0906",
+  "chapter": "09.06",
+  "title": "09.06　库存处理顺序 · 一件装备只能留用、换石或卖出一次",
+  "image": "/guides/fli/0906.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "0907",
+  "chapter": "09.07",
+  "title": "09.07　五段累计预算 · 把二楼单独画出，比较相同建设规模",
+  "image": "/guides/fli/0907.svg",
+  "width": 1200,
+  "height": 330
+ },
+ {
+  "code": "0908",
+  "chapter": "09.08",
+  "title": "09.08　从备料到回款 · 扣一次成本，卖出的数量才进收入",
+  "image": "/guides/fli/0908.svg",
+  "width": 1200,
+  "height": 209
+ },
+ {
+  "code": "1001a",
+  "chapter": "10.01",
+  "title": "10.01a　过去、现代与大陆的三次换乘",
+  "image": "/guides/fli/1001a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1002a",
+  "chapter": "10.02",
+  "title": "10.02a　时音村 · 从工会向四周认路",
+  "image": "/guides/fli/1002a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1002b",
+  "chapter": "10.02",
+  "title": "10.02b　新手矿洞 · 南归村、北上台",
+  "image": "/guides/fli/1002b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1003a",
+  "chapter": "10.03",
+  "title": "10.03a　秘斯特尼亚 · 南进城，西探洞，北到树根",
+  "image": "/guides/fli/1003a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1003b",
+  "chapter": "10.03",
+  "title": "10.03b　王都市街 · 住宅、工房和旅店",
+  "image": "/guides/fli/1003b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1004a",
+  "chapter": "10.04",
+  "title": "10.04a　城外三条支路和两次下层时点",
+  "image": "/guides/fli/1004a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1004b",
+  "chapter": "10.04",
+  "title": "10.04b　蕉湾洞窟 · 高台双箱与封印",
+  "image": "/guides/fli/1004b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1004c",
+  "chapter": "10.04",
+  "title": "10.04c　迷宫树洞 · 入口与前段房间",
+  "image": "/guides/fli/1004c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1005a",
+  "chapter": "10.05",
+  "title": "10.05a　遥樱岛 · 村东入林，树前接西林",
+  "image": "/guides/fli/1005a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1005b",
+  "chapter": "10.05",
+  "title": "10.05b　三处田地的先后与产物",
+  "image": "/guides/fli/1005b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1006a",
+  "chapter": "10.06",
+  "title": "10.06a　摇篮森林 · 三个东口和两条西路",
+  "image": "/guides/fli/1006a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1006b",
+  "chapter": "10.06",
+  "title": "10.06b　精灵小道 · 井侧与聚落侧",
+  "image": "/guides/fli/1006b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1006c",
+  "chapter": "10.06",
+  "title": "10.06c　长老树 · 出口与入口房三箱",
+  "image": "/guides/fli/1006c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1007a",
+  "chapter": "10.07",
+  "title": "10.07a　悦夏群岛 · 从度假村出发的三处海洞",
+  "image": "/guides/fli/1007a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1008a",
+  "chapter": "10.08",
+  "title": "10.08a　号子洞窟 · 从门02 到西北的门01",
+  "image": "/guides/fli/1008a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1008b",
+  "chapter": "10.08",
+  "title": "10.08b　幽邃洞窟 · 一处出口，沿水边核两种收获",
+  "image": "/guides/fli/1008b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1008c",
+  "chapter": "10.08",
+  "title": "10.08c　绘鲨洞窟 · 东北回海面，西南接下一层",
+  "image": "/guides/fli/1008c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1009a",
+  "chapter": "10.09",
+  "title": "10.09a　勇健岛 · 场外补给和三处临海洞口",
+  "image": "/guides/fli/1009a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1009b",
+  "chapter": "10.09",
+  "title": "10.09b　勇健圆形竞技场 · 从报名到开放自由参赛",
+  "image": "/guides/fli/1009b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1010a",
+  "chapter": "10.10",
+  "title": "10.10a　试炼洞窟入口层 · 一座下行阶梯，三处回到地面",
+  "image": "/guides/fli/1010a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1010b",
+  "chapter": "10.10",
+  "title": "10.10b　地下一层 · 从东北到西北，南侧另走",
+  "image": "/guides/fli/1010b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1010c",
+  "chapter": "10.10",
+  "title": "10.10c　地下二层 · 二层取毛，三层救援",
+  "image": "/guides/fli/1010c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1010d",
+  "chapter": "10.10",
+  "title": "10.10d　地下三层 · 先在东北记返回口，深入后再决定方向",
+  "image": "/guides/fli/1010d.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1010e",
+  "chapter": "10.10",
+  "title": "10.10e　地下四层 · 先拿外圈四箱，最后一对在瞌睡龙房",
+  "image": "/guides/fli/1010e.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1011a",
+  "chapter": "10.11",
+  "title": "10.11a　现代据点 · 从坑口到我的小屋",
+  "image": "/guides/fli/1011a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1011b",
+  "chapter": "10.11",
+  "title": "10.11b　地面一条北路，地下三个回廊",
+  "image": "/guides/fli/1011b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1012a",
+  "chapter": "10.12",
+  "title": "10.12a　地下一层 · 记住四次回来要找的东西",
+  "image": "/guides/fli/1012a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1012b",
+  "chapter": "10.12",
+  "title": "10.12b　M39 东侧 · 北入、折南、再北返",
+  "image": "/guides/fli/1012b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1013a",
+  "chapter": "10.13",
+  "title": "10.13a　二层往返 · 把修复和清障分开",
+  "image": "/guides/fli/1013a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1013b",
+  "chapter": "10.13",
+  "title": "10.13b　M41 内层 · 按房内特征复点",
+  "image": "/guides/fli/1013b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1014a",
+  "chapter": "10.14",
+  "title": "10.14a　M42 与 M43 · 圆台前的两次交手",
+  "image": "/guides/fli/1014a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1014b",
+  "chapter": "10.14",
+  "title": "10.14b　终章路线 · 确认要出发后再读",
+  "image": "/guides/fli/1014b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1015a",
+  "chapter": "10.15",
+  "title": "10.15a　四地五件 · 把第二次登岛排在同一趟",
+  "image": "/guides/fli/1015a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1101a",
+  "chapter": "11.01",
+  "title": "11.01a　十五座塔与六处聚落",
+  "image": "/guides/fli/1101a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1101b",
+  "chapter": "11.01",
+  "title": "11.01b　一名主角、常规伙伴与临时同行",
+  "image": "/guides/fli/1101b.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1102a",
+  "chapter": "11.02",
+  "title": "11.02a　干涸沙漠西部 · 落脚与出入口",
+  "image": "/guides/fli/1102a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1102b",
+  "chapter": "11.02",
+  "title": "11.02b　干涸沙漠西部 · 木叶灵与开箱",
+  "image": "/guides/fli/1102b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1102c",
+  "chapter": "11.02",
+  "title": "11.02c　干涸沙漠西部 · 采集与高等级目标",
+  "image": "/guides/fli/1102c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1103a",
+  "chapter": "11.03",
+  "title": "11.03a　干涸沙漠东部 · 落脚与出入口",
+  "image": "/guides/fli/1103a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1103b",
+  "chapter": "11.03",
+  "title": "11.03b　干涸沙漠东部 · 木叶灵与开箱",
+  "image": "/guides/fli/1103b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1103c",
+  "chapter": "11.03",
+  "title": "11.03c　干涸沙漠东部 · 采集与高等级目标",
+  "image": "/guides/fli/1103c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1104a",
+  "chapter": "11.04",
+  "title": "11.04a　绿意台地 · 落脚与出入口",
+  "image": "/guides/fli/1104a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1104b",
+  "chapter": "11.04",
+  "title": "11.04b　绿意台地 · 木叶灵与开箱",
+  "image": "/guides/fli/1104b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1104c",
+  "chapter": "11.04",
+  "title": "11.04c　绿意台地 · 采集与高等级目标",
+  "image": "/guides/fli/1104c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1105a",
+  "chapter": "11.05",
+  "title": "11.05a　巨腹大平原南部 · 落脚与出入口",
+  "image": "/guides/fli/1105a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1105b",
+  "chapter": "11.05",
+  "title": "11.05b　巨腹大平原南部 · 木叶灵与开箱",
+  "image": "/guides/fli/1105b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1105c",
+  "chapter": "11.05",
+  "title": "11.05c　巨腹大平原南部 · 采集与高等级目标",
+  "image": "/guides/fli/1105c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1106a",
+  "chapter": "11.06",
+  "title": "11.06a　巨腹大平原西部 · 落脚与出入口",
+  "image": "/guides/fli/1106a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1106b",
+  "chapter": "11.06",
+  "title": "11.06b　巨腹大平原西部 · 木叶灵与开箱",
+  "image": "/guides/fli/1106b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1106c",
+  "chapter": "11.06",
+  "title": "11.06c　巨腹大平原西部 · 采集与高等级目标",
+  "image": "/guides/fli/1106c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1107a",
+  "chapter": "11.07",
+  "title": "11.07a　巨腹大平原东部 · 落脚与出入口",
+  "image": "/guides/fli/1107a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1107b",
+  "chapter": "11.07",
+  "title": "11.07b　巨腹大平原东部 · 木叶灵与开箱",
+  "image": "/guides/fli/1107b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1107c",
+  "chapter": "11.07",
+  "title": "11.07c　巨腹大平原东部 · 采集与高等级目标",
+  "image": "/guides/fli/1107c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1108a",
+  "chapter": "11.08",
+  "title": "11.08a　蜿蜒山峰 · 落脚与出入口",
+  "image": "/guides/fli/1108a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1108b",
+  "chapter": "11.08",
+  "title": "11.08b　蜿蜒山峰 · 木叶灵与开箱",
+  "image": "/guides/fli/1108b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1108c",
+  "chapter": "11.08",
+  "title": "11.08c　蜿蜒山峰 · 采集与高等级目标",
+  "image": "/guides/fli/1108c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1109a",
+  "chapter": "11.09",
+  "title": "11.09a　落羽之森 · 落脚与出入口",
+  "image": "/guides/fli/1109a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1109b",
+  "chapter": "11.09",
+  "title": "11.09b　落羽之森 · 木叶灵与开箱",
+  "image": "/guides/fli/1109b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1109c",
+  "chapter": "11.09",
+  "title": "11.09c　落羽之森 · 采集与高等级目标",
+  "image": "/guides/fli/1109c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1110a",
+  "chapter": "11.10",
+  "title": "11.10a　龙瞳山地 · 落脚与出入口",
+  "image": "/guides/fli/1110a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1110b",
+  "chapter": "11.10",
+  "title": "11.10b　龙瞳山地 · 木叶灵与开箱",
+  "image": "/guides/fli/1110b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1110c",
+  "chapter": "11.10",
+  "title": "11.10c　龙瞳山地 · 采集与高等级目标",
+  "image": "/guides/fli/1110c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1111a",
+  "chapter": "11.11",
+  "title": "11.11a　龙鼻山地 · 落脚与出入口",
+  "image": "/guides/fli/1111a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1111b",
+  "chapter": "11.11",
+  "title": "11.11b　龙鼻山地 · 木叶灵与开箱",
+  "image": "/guides/fli/1111b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1111c",
+  "chapter": "11.11",
+  "title": "11.11c　龙鼻山地 · 采集与高等级目标",
+  "image": "/guides/fli/1111c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1112a",
+  "chapter": "11.12",
+  "title": "11.12a　龙牙群岛 · 落脚与出入口",
+  "image": "/guides/fli/1112a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1112b",
+  "chapter": "11.12",
+  "title": "11.12b　龙牙群岛 · 木叶灵与开箱",
+  "image": "/guides/fli/1112b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1112c",
+  "chapter": "11.12",
+  "title": "11.12c　龙牙群岛 · 采集与高等级目标",
+  "image": "/guides/fli/1112c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1113a",
+  "chapter": "11.13",
+  "title": "11.13a　龙稠熔岩地带 · 落脚与出入口",
+  "image": "/guides/fli/1113a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1113b",
+  "chapter": "11.13",
+  "title": "11.13b　龙稠熔岩地带 · 木叶灵与开箱",
+  "image": "/guides/fli/1113b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1113c",
+  "chapter": "11.13",
+  "title": "11.13c　龙稠熔岩地带 · 采集与高等级目标",
+  "image": "/guides/fli/1113c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1114a",
+  "chapter": "11.14",
+  "title": "11.14a　赤热山地 · 落脚与出入口",
+  "image": "/guides/fli/1114a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1114b",
+  "chapter": "11.14",
+  "title": "11.14b　赤热山地 · 木叶灵与开箱",
+  "image": "/guides/fli/1114b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1114c",
+  "chapter": "11.14",
+  "title": "11.14c　赤热山地 · 采集与高等级目标",
+  "image": "/guides/fli/1114c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1115a",
+  "chapter": "11.15",
+  "title": "11.15a　翼尖峡谷 · 落脚与出入口",
+  "image": "/guides/fli/1115a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1115b",
+  "chapter": "11.15",
+  "title": "11.15b　翼尖峡谷 · 木叶灵与开箱",
+  "image": "/guides/fli/1115b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1115c",
+  "chapter": "11.15",
+  "title": "11.15c　翼尖峡谷 · 采集与高等级目标",
+  "image": "/guides/fli/1115c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1116a",
+  "chapter": "11.16",
+  "title": "11.16a　菇菇秘境 · 落脚与出入口",
+  "image": "/guides/fli/1116a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1116b",
+  "chapter": "11.16",
+  "title": "11.16b　菇菇秘境 · 木叶灵与开箱",
+  "image": "/guides/fli/1116b.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1116c",
+  "chapter": "11.16",
+  "title": "11.16c　菇菇秘境 · 采集与高等级目标",
+  "image": "/guides/fli/1116c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117a",
+  "chapter": "11.17",
+  "title": "11.17a　穿越大陆 · 外口接内图",
+  "image": "/guides/fli/1117a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117b",
+  "chapter": "11.17",
+  "title": "11.17b　心城要塞 · 三张楼层图与对面塔楼",
+  "image": "/guides/fli/1117b.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1117c",
+  "chapter": "11.17",
+  "title": "11.17c　龙牙洞窟 · 南岸与深处",
+  "image": "/guides/fli/1117c.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117d",
+  "chapter": "11.17",
+  "title": "11.17d　龙腔洞窟 · 金矿与真假箱",
+  "image": "/guides/fli/1117d.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117e",
+  "chapter": "11.17",
+  "title": "11.17e　扬唐洞窟 · 两个门与一把锤",
+  "image": "/guides/fli/1117e.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117f",
+  "chapter": "11.17",
+  "title": "11.17f　扬唐洞窟 · 调哪座塔再进哪边",
+  "image": "/guides/fli/1117f.svg",
+  "width": 1160,
+  "height": 600
+ },
+ {
+  "code": "1117g",
+  "chapter": "11.17",
+  "title": "11.17g　落羽树海 · 普通林地与尽头侧",
+  "image": "/guides/fli/1117g.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117h",
+  "chapter": "11.17",
+  "title": "11.17h　巨脐洞窟 · 出入沿原路",
+  "image": "/guides/fli/1117h.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1117i",
+  "chapter": "11.17",
+  "title": "11.17i　龙臀洞窟 · 从骸骨口到黑狼玩偶",
+  "image": "/guides/fli/1117i.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1118a",
+  "chapter": "11.18",
+  "title": "11.18a　二十神祠 · 逐祠取回惊魂器",
+  "image": "/guides/fli/1118a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1118b",
+  "chapter": "11.18",
+  "title": "11.18b　S01 愉悦神祠 · 大姐头衣柜与阿栎",
+  "image": "/guides/fli/1118b.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118c",
+  "chapter": "11.18",
+  "title": "11.18c　S02 悲伤神祠 · 调皮帽与劳拉",
+  "image": "/guides/fli/1118c.svg",
+  "width": 1160,
+  "height": 561
+ },
+ {
+  "code": "1118d",
+  "chapter": "11.18",
+  "title": "11.18d　S03 愤怒神祠 · 幸运玩偶猫与奈克",
+  "image": "/guides/fli/1118d.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118e",
+  "chapter": "11.18",
+  "title": "11.18e　S04 恐惧神祠 · 黑暗骑士之剑与奥丁",
+  "image": "/guides/fli/1118e.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118f",
+  "chapter": "11.18",
+  "title": "11.18f　S05 害羞神祠 · 回旋胡子盔与马斯塔格",
+  "image": "/guides/fli/1118f.svg",
+  "width": 1160,
+  "height": 440
+ },
+ {
+  "code": "1118g",
+  "chapter": "11.18",
+  "title": "11.18g　S06 喜悦神祠 · 小弟胸像与哈波",
+  "image": "/guides/fli/1118g.svg",
+  "width": 1160,
+  "height": 440
+ },
+ {
+  "code": "1118h",
+  "chapter": "11.18",
+  "title": "11.18h　S07 嫌恶神祠 · 微风风信鹰与霍克",
+  "image": "/guides/fli/1118h.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118i",
+  "chapter": "11.18",
+  "title": "11.18i　S08 安心神祠 · 大哥胸像与格鲁切",
+  "image": "/guides/fli/1118i.svg",
+  "width": 1160,
+  "height": 440
+ },
+ {
+  "code": "1118j",
+  "chapter": "11.18",
+  "title": "11.18j　S09 羡慕神祠 · 狩猎贝雷帽靶与伊穆卡",
+  "image": "/guides/fli/1118j.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118k",
+  "chapter": "11.18",
+  "title": "11.18k　S10 喜爱神祠 · 优雅冰狼像与克里夫",
+  "image": "/guides/fli/1118k.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118l",
+  "chapter": "11.18",
+  "title": "11.18l　S11 寂寞神祠 · 冷峻水晶与希尔维娅",
+  "image": "/guides/fli/1118l.svg",
+  "width": 1160,
+  "height": 561
+ },
+ {
+  "code": "1118m",
+  "chapter": "11.18",
+  "title": "11.18m　S12 慵懒神祠 · 安乐之篮与莫妮卡",
+  "image": "/guides/fli/1118m.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118n",
+  "chapter": "11.18",
+  "title": "11.18n　S13 乐趣神祠 · 渔夫头巾与艾萨克",
+  "image": "/guides/fli/1118n.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118o",
+  "chapter": "11.18",
+  "title": "11.18o　S14 干劲神祠 · 偶像雪人与白雪",
+  "image": "/guides/fli/1118o.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118p",
+  "chapter": "11.18",
+  "title": "11.18p　S15 枯燥神祠 · 绒绒河狸玩偶与霍依芙",
+  "image": "/guides/fli/1118p.svg",
+  "width": 1160,
+  "height": 561
+ },
+ {
+  "code": "1118q",
+  "chapter": "11.18",
+  "title": "11.18q　S16 快乐神祠 · 沉甸大熊木雕与贝尔哈特",
+  "image": "/guides/fli/1118q.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118r",
+  "chapter": "11.18",
+  "title": "11.18r　S17 怨恨神祠 · 前卫蝙蝠帽与克劳斯",
+  "image": "/guides/fli/1118r.svg",
+  "width": 1160,
+  "height": 440
+ },
+ {
+  "code": "1118s",
+  "chapter": "11.18",
+  "title": "11.18s　S18 幸福神祠 · 蓝色鬼面瓦与布莱依",
+  "image": "/guides/fli/1118s.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1118t",
+  "chapter": "11.18",
+  "title": "11.18t　S19 期待神祠 · 皇家美味锅与艾朗",
+  "image": "/guides/fli/1118t.svg",
+  "width": 1160,
+  "height": 440
+ },
+ {
+  "code": "1118u",
+  "chapter": "11.18",
+  "title": "11.18u　S20 不安神祠 · 恩爱之灯与狄蜜艾尔",
+  "image": "/guides/fli/1118u.svg",
+  "width": 1160,
+  "height": 561
+ },
+ {
+  "code": "1119a",
+  "chapter": "11.19",
+  "title": "11.19a　到场先认箱，再决定要不要回来",
+  "image": "/guides/fli/1119a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1120b",
+  "chapter": "11.20",
+  "title": "11.20b　遇到一片新区域，四种活动分开做",
+  "image": "/guides/fli/1120b.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1120a",
+  "chapter": "11.20",
+  "title": "11.20a　各地传奇与三场高等级挑战",
+  "image": "/guides/fli/1120a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1120c",
+  "chapter": "11.20",
+  "title": "11.20c　一场采材活动的两条生产线",
+  "image": "/guides/fli/1120c.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1120d",
+  "chapter": "11.20",
+  "title": "11.20d　先算缺额，再决定追哪种蓝标",
+  "image": "/guides/fli/1120d.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1121a",
+  "chapter": "11.21",
+  "title": "11.21a　十三段商路 · 六个补给村落",
+  "image": "/guides/fli/1121a.svg",
+  "width": 1160,
+  "height": 731
+ },
+ {
+  "code": "1121b",
+  "chapter": "11.21",
+  "title": "11.21b　高等级巡游 · 每天挑一段就能出发",
+  "image": "/guides/fli/1121b.svg",
+  "width": 1160,
+  "height": 600
+ },
+ {
+  "code": "1201a",
+  "chapter": "12.01",
+  "title": "12.01a　五条记录各回各处",
+  "image": "/guides/fli/1201a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1202a",
+  "chapter": "12.02",
+  "title": "12.02a　时音村与王都 · 一圈收下第一批",
+  "image": "/guides/fli/1202a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1203a",
+  "chapter": "12.03",
+  "title": "12.03a　三处落脚点和两条反向航线",
+  "image": "/guides/fli/1203a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1204a",
+  "chapter": "12.04",
+  "title": "12.04a　先换出行能力，再拿六位伙伴",
+  "image": "/guides/fli/1204a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1205a",
+  "chapter": "12.05",
+  "title": "12.05a　从第一间小屋到第十户",
+  "image": "/guides/fli/1205a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1206a",
+  "chapter": "12.06",
+  "title": "12.06a　返航之前 · 四次到岛的第一圈",
+  "image": "/guides/fli/1206a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1207a",
+  "chapter": "12.07",
+  "title": "12.07a　返岛活动 · 四种时间",
+  "image": "/guides/fli/1207a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1208a",
+  "chapter": "12.08",
+  "title": "12.08a　同一座赛场 · 三种记录",
+  "image": "/guides/fli/1208a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1208b",
+  "chapter": "12.08",
+  "title": "12.08b　初级 · A01～A05",
+  "image": "/guides/fli/1208b.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1208c",
+  "chapter": "12.08",
+  "title": "12.08c　中级 · A06～A10",
+  "image": "/guides/fli/1208c.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1208d",
+  "chapter": "12.08",
+  "title": "12.08d　上级 · A11～A15",
+  "image": "/guides/fli/1208d.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1208e",
+  "chapter": "12.08",
+  "title": "12.08e　超级 · A16～A20",
+  "image": "/guides/fli/1208e.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1208f",
+  "chapter": "12.08",
+  "title": "12.08f　决赛一轮的站位和撤离",
+  "image": "/guides/fli/1208f.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1208g",
+  "chapter": "12.08",
+  "title": "12.08g　冠军 · A22～A26",
+  "image": "/guides/fli/1208g.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1208h",
+  "chapter": "12.08",
+  "title": "12.08h　冠军 · A27～A30",
+  "image": "/guides/fli/1208h.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1209a",
+  "chapter": "12.09",
+  "title": "12.09a　一份行动的去处",
+  "image": "/guides/fli/1209a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1210a",
+  "chapter": "12.10",
+  "title": "12.10a　同一头龙的四种行程",
+  "image": "/guides/fli/1210a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1210b",
+  "chapter": "12.10",
+  "title": "12.10b　同组只取一件 · 石匠巨像 N004",
+  "image": "/guides/fli/1210b.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1211a",
+  "chapter": "12.11",
+  "title": "12.11a　港口、工会与女神像",
+  "image": "/guides/fli/1211a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1212a",
+  "chapter": "12.12",
+  "title": "12.12a　两项诀窍各自生效",
+  "image": "/guides/fli/1212a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1213a",
+  "chapter": "12.13",
+  "title": "12.13a　主角发色与瞳色 · 自选配对",
+  "image": "/guides/fli/1213a.svg",
+  "width": 1160,
+  "height": 674
+ },
+ {
+  "code": "1214a",
+  "chapter": "12.14",
+  "title": "12.14a　一面收集墙 · 先排大框，再补小画",
+  "image": "/guides/fli/1214a.svg",
+  "width": 1160,
+  "height": 636
+ },
+ {
+  "code": "1214b",
+  "chapter": "12.14",
+  "title": "12.14b　五台仿制品 · 双排露天展场",
+  "image": "/guides/fli/1214b.svg",
+  "width": 1160,
+  "height": 636
+ },
+ {
+  "code": "1215a",
+  "chapter": "12.15",
+  "title": "12.15a　金龟子 · 同名物分三次认",
+  "image": "/guides/fli/1215a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1215b",
+  "chapter": "12.15",
+  "title": "12.15b　最后一件交给谁 · 顺着材料走",
+  "image": "/guides/fli/1215b.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1216a",
+  "chapter": "12.16",
+  "title": "12.16a　时音村的三笔交付 · 一件事记在合适的地方",
+  "image": "/guides/fli/1216a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1301a",
+  "chapter": "13.01",
+  "title": "13.01a　从二层大厅回到岛上",
+  "image": "/guides/fli/1301a.svg",
+  "width": 1160,
+  "height": 558
+ },
+ {
+  "code": "1301b",
+  "chapter": "13.01",
+  "title": "13.01b　把首领放在前面挑队伍",
+  "image": "/guides/fli/1301b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1302a",
+  "chapter": "13.02",
+  "title": "13.02a　从起点到百年前的一条支线",
+  "image": "/guides/fli/1302a.svg",
+  "width": 1160,
+  "height": 475
+ },
+ {
+  "code": "1302b",
+  "chapter": "13.02",
+  "title": "13.02b　从现代到一千年前的目标等级",
+  "image": "/guides/fli/1302b.svg",
+  "width": 1160,
+  "height": 476
+ },
+ {
+  "code": "1303a",
+  "chapter": "13.03",
+  "title": "13.03a　四种特殊层 · 进门要办的事",
+  "image": "/guides/fli/1303a.svg",
+  "width": 1160,
+  "height": 496
+ },
+ {
+  "code": "1303b",
+  "chapter": "13.03",
+  "title": "13.03b　答对后的一次抽取",
+  "image": "/guides/fli/1303b.svg",
+  "width": 1160,
+  "height": 492
+ },
+ {
+  "code": "1304a",
+  "chapter": "13.04",
+  "title": "13.04a　从一件铜剑到一件熟成装备",
+  "image": "/guides/fli/1304a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1304b",
+  "chapter": "13.04",
+  "title": "13.04b　两格门槛 · 四种混合投入",
+  "image": "/guides/fli/1304b.svg",
+  "width": 1160,
+  "height": 482
+ },
+ {
+  "code": "1304c",
+  "chapter": "13.04",
+  "title": "13.04c　铜剑 · 九档中的物理攻击",
+  "image": "/guides/fli/1304c.svg",
+  "width": 1160,
+  "height": 544
+ },
+ {
+  "code": "1305a",
+  "chapter": "13.05",
+  "title": "13.05a　十次首通的女神果实账",
+  "image": "/guides/fli/1305a.svg",
+  "width": 1160,
+  "height": 476
+ },
+ {
+  "code": "1305b",
+  "chapter": "13.05",
+  "title": "13.05b　同样一棵树，四种取舍",
+  "image": "/guides/fli/1305b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1306a",
+  "chapter": "13.06",
+  "title": "13.06a　在同一个岛上接续三段生活",
+  "image": "/guides/fli/1306a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1306b",
+  "chapter": "13.06",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 1160,
+  "height": 474
+ },
+ {
+  "code": "1307a",
+  "chapter": "13.07",
+  "title": "13.07a　一趟出发，回来分三处交接",
+  "image": "/guides/fli/1307a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1307b",
+  "chapter": "13.07",
+  "title": "13.07b　深坑一层 · 一大四小的两次清点",
+  "image": "/guides/fli/1307b.svg",
+  "width": 1160,
+  "height": 421
+ },
+ {
+  "code": "1307c",
+  "chapter": "13.07",
+  "title": "13.07c　单档权重与鉴定机会",
+  "image": "/guides/fli/1307c.svg",
+  "width": 1160,
+  "height": 444
+ },
+ {
+  "code": "1308a",
+  "chapter": "13.08",
+  "title": "13.08a　王都近郊与现代深坑 · 四条岔路",
+  "image": "/guides/fli/1308a.svg",
+  "width": 1160,
+  "height": 564
+ },
+ {
+  "code": "1308b",
+  "chapter": "13.08",
+  "title": "13.08b　遥樱、悦夏与勇健 · 带对四件工具",
+  "image": "/guides/fli/1308b.svg",
+  "width": 1160,
+  "height": 564
+ },
+ {
+  "code": "1308c",
+  "chapter": "13.08",
+  "title": "剧情插图，进入原节后展开",
+  "image": null,
+  "width": 1160,
+  "height": 428
+ },
+ {
+  "code": "1309a",
+  "chapter": "13.09",
+  "title": "13.09a　时之剑与暗黑龙魔剑 · 做到下一把要不要交旧剑",
+  "image": "/guides/fli/1309a.svg",
+  "width": 1160,
+  "height": 448
+ },
+ {
+  "code": "1309b",
+  "chapter": "13.09",
+  "title": "13.09b　猎人兼伐木工 · 两把工具轮流备料",
+  "image": "/guides/fli/1309b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1309c",
+  "chapter": "13.09",
+  "title": "13.09c　无垠大陆的蓝标 · 八处装备材料，另五处做料理",
+  "image": "/guides/fli/1309c.svg",
+  "width": 1160,
+  "height": 580
+ },
+ {
+  "code": "1309d",
+  "chapter": "13.09",
+  "title": "13.09d　最高品质的单手剑、弓与制作工具 · 研磨前后",
+  "image": "/guides/fli/1309d.svg",
+  "width": 1160,
+  "height": 485
+ },
+ {
+  "code": "1310a",
+  "chapter": "13.10",
+  "title": "13.10a　从职业大师到绝世英雄 · 每一门职业都要走一遍",
+  "image": "/guides/fli/1310a.svg",
+  "width": 1160,
+  "height": 438
+ },
+ {
+  "code": "1310b",
+  "chapter": "13.10",
+  "title": "13.10b　同一个职业的三条进度 · 等级、总经验和技能点",
+  "image": "/guides/fli/1310b.svg",
+  "width": 1160,
+  "height": 540
+ },
+ {
+  "code": "1310c",
+  "chapter": "13.10",
+  "title": "13.10c　从家门口到试炼 · 三套队伍的出发顺序",
+  "image": "/guides/fli/1310c.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1311a",
+  "chapter": "13.11",
+  "title": "13.11a　同一座岛 · 短返岛与长回访",
+  "image": "/guides/fli/1311a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1311b",
+  "chapter": "13.11",
+  "title": "13.11b　木香八件 · 先把大件靠边，再留出进门通道",
+  "image": "/guides/fli/1311b.svg",
+  "width": 1160,
+  "height": 564
+ },
+ {
+  "code": "1311c",
+  "chapter": "13.11",
+  "title": "13.11c　三幅鱼拓和两件墙饰 · 用本篇的渔获布展",
+  "image": "/guides/fli/1311c.svg",
+  "width": 1160,
+  "height": 472
+ },
+ {
+  "code": "1311d",
+  "chapter": "13.11",
+  "title": "13.11d　从片尾到长住 · 三次回看",
+  "image": "/guides/fli/1311d.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1401a",
+  "chapter": "14.01",
+  "title": "14.01a　据点两端的入口与帐篷旁的床",
+  "image": "/guides/fli/1401a.svg",
+  "width": 1160,
+  "height": 525
+ },
+ {
+  "code": "1401b",
+  "chapter": "14.01",
+  "title": "14.01b　甘栗按重选次数和出发次数分开扣",
+  "image": "/guides/fli/1401b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1402a",
+  "chapter": "14.02",
+  "title": "14.02a　按屏幕剩余时间安排一场单人探索",
+  "image": "/guides/fli/1402a.svg",
+  "width": 1160,
+  "height": 546
+ },
+ {
+  "code": "1402b",
+  "chapter": "14.02",
+  "title": "14.02b　从梦中背包到岛上仓库",
+  "image": "/guides/fli/1402b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1403a",
+  "chapter": "14.03",
+  "title": "14.03a　第一件拿武器，接着补齐沿途的工具",
+  "image": "/guides/fli/1403a.svg",
+  "width": 1160,
+  "height": 471
+ },
+ {
+  "code": "1403b",
+  "chapter": "14.03",
+  "title": "14.03b　换武器会重排这局能用的招式",
+  "image": "/guides/fli/1403b.svg",
+  "width": 1160,
+  "height": 480
+ },
+ {
+  "code": "1404a",
+  "chapter": "14.04",
+  "title": "14.04a　六圈的一场梦，第四处完成时打开终点",
+  "image": "/guides/fli/1404a.svg",
+  "width": 1160,
+  "height": 561
+ },
+ {
+  "code": "1404b",
+  "chapter": "14.04",
+  "title": "14.04b　熔岩和山地先分高低层，再查纸箱",
+  "image": "/guides/fli/1404b.svg",
+  "width": 1160,
+  "height": 502
+ },
+ {
+  "code": "1404c",
+  "chapter": "14.04",
+  "title": "14.04c　先过四道任务，再按终点和出货选择去向",
+  "image": "/guides/fli/1404c.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1405a",
+  "chapter": "14.05",
+  "title": "14.05a　五台机器的单人容量和常见产物",
+  "image": "/guides/fli/1405a.svg",
+  "width": 1160,
+  "height": 532
+ },
+ {
+  "code": "1405b",
+  "chapter": "14.05",
+  "title": "14.05b　噩梦鱼在不同机器里的充能变化",
+  "image": "/guides/fli/1405b.svg",
+  "width": 1160,
+  "height": 513
+ },
+ {
+  "code": "1406a",
+  "chapter": "14.06",
+  "title": "14.06a　最后一趟从航班落点走到魔法阵",
+  "image": "/guides/fli/1406a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1406b",
+  "chapter": "14.06",
+  "title": "14.06b　近战从侧边进，远程留一条横移线",
+  "image": "/guides/fli/1406b.svg",
+  "width": 1160,
+  "height": 456
+ },
+ {
+  "code": "1406c",
+  "chapter": "14.06",
+  "title": "14.06c　四类采集以目标为中心，外围逐渐受干扰",
+  "image": "/guides/fli/1406c.svg",
+  "width": 1160,
+  "height": 455
+ },
+ {
+  "code": "1406d",
+  "chapter": "14.06",
+  "title": "14.06d　完成目标、时间到和倒地分别记结果",
+  "image": "/guides/fli/1406d.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1407a",
+  "chapter": "14.07",
+  "title": "14.07a　同一场梦的四个数字",
+  "image": "/guides/fli/1407a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1407b",
+  "chapter": "14.07",
+  "title": "14.07b　六次各得五万，也只把最高纪录推到五万",
+  "image": "/guides/fli/1407b.svg",
+  "width": 1160,
+  "height": 517
+ },
+ {
+  "code": "1407c",
+  "chapter": "14.07",
+  "title": "14.07c　店级五，假设本次拿到 32 万点和 4 枚碎片",
+  "image": "/guides/fli/1407c.svg",
+  "width": 1160,
+  "height": 465
+ },
+ {
+  "code": "1408a",
+  "chapter": "14.08",
+  "title": "14.08a　教学之外的十二个梦境目标",
+  "image": "/guides/fli/1408a.svg",
+  "width": 1160,
+  "height": 524
+ },
+ {
+  "code": "1408b",
+  "chapter": "14.08",
+  "title": "14.08b　二十分钟野外，只做一件最要紧的事",
+  "image": "/guides/fli/1408b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1408c",
+  "chapter": "14.08",
+  "title": "14.08c　进阶目标分两行算，横轴是已装备的总加成",
+  "image": "/guides/fli/1408c.svg",
+  "width": 1160,
+  "height": 526
+ },
+ {
+  "code": "1408d",
+  "chapter": "14.08",
+  "title": "14.08d　每次只把一个阶段的收获写进存档",
+  "image": "/guides/fli/1408d.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1409a",
+  "chapter": "14.09",
+  "title": "14.09a　同一张床，出发前做不同准备",
+  "image": "/guides/fli/1409a.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1409b",
+  "chapter": "14.09",
+  "title": "14.09b　从零做真·时之弓和真·时之斧",
+  "image": "/guides/fli/1409b.svg",
+  "width": 1160,
+  "height": 474
+ },
+ {
+  "code": "1409c",
+  "chapter": "14.09",
+  "title": "14.09c　第一位吸引注意，第二位决定回复或强化",
+  "image": "/guides/fli/1409c.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1409d",
+  "chapter": "14.09",
+  "title": "14.09d　六种常规品的练习采购单",
+  "image": "/guides/fli/1409d.svg",
+  "width": 1160,
+  "height": 503
+ },
+ {
+  "code": "1410a",
+  "chapter": "14.10",
+  "title": "14.10a　第一次追龙，第二次先砍树",
+  "image": "/guides/fli/1410a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1410b",
+  "chapter": "14.10",
+  "title": "14.10b　绕至尾侧，第一次转场直取短条",
+  "image": "/guides/fli/1410b.svg",
+  "width": 1160,
+  "height": 519
+ },
+ {
+  "code": "1410c",
+  "chapter": "14.10",
+  "title": "14.10c　跑向场中的树，砍倒就回到龙身边",
+  "image": "/guides/fli/1410c.svg",
+  "width": 1160,
+  "height": 519
+ },
+ {
+  "code": "1410d",
+  "chapter": "14.10",
+  "title": "14.10d　追踪火球、环形冲击和连续压地",
+  "image": "/guides/fli/1410d.svg",
+  "width": 1160,
+  "height": 517
+ },
+ {
+  "code": "1410e",
+  "chapter": "14.10",
+  "title": "14.10e　先记击破，再逐项核对陈列品",
+  "image": "/guides/fli/1410e.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1411a",
+  "chapter": "14.11",
+  "title": "14.11a　一场梦结束后，哪些东西留在存档里",
+  "image": "/guides/fli/1411a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1411b",
+  "chapter": "14.11",
+  "title": "14.11b　每张做一次，五个职业一共要 569 件直接材料",
+  "image": "/guides/fli/1411b.svg",
+  "width": 1160,
+  "height": 471
+ },
+ {
+  "code": "1411c",
+  "chapter": "14.11",
+  "title": "14.11c　五个 4×4 展位，绿点留给观赏者",
+  "image": "/guides/fli/1411c.svg",
+  "width": 1160,
+  "height": 579
+ },
+ {
+  "code": "1411d",
+  "chapter": "14.11",
+  "title": "14.11d　金点是返岛位，深线串起五个白点",
+  "image": "/guides/fli/1411d.svg",
+  "width": 1160,
+  "height": 530
+ },
+ {
+  "code": "1501a",
+  "chapter": "15.01",
+  "title": "15.01a　七章与事件号",
+  "image": "/guides/fli/1501a.svg",
+  "width": 1160,
+  "height": 591
+ },
+ {
+  "code": "1502a",
+  "chapter": "15.02",
+  "title": "15.02a　交清各批时，辉星怎样带到下一阶",
+  "image": "/guides/fli/1502a.svg",
+  "width": 1160,
+  "height": 580
+ },
+ {
+  "code": "1502b",
+  "chapter": "15.02",
+  "title": "15.02b　从一行效果回到能做的装备",
+  "image": "/guides/fli/1502b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1503a",
+  "chapter": "15.03",
+  "title": "15.03a　从初遇到住进小岛",
+  "image": "/guides/fli/1503a.svg",
+  "width": 1160,
+  "height": 633
+ },
+ {
+  "code": "1503b",
+  "chapter": "15.03",
+  "title": "15.03b　同一位伙伴的三条进度",
+  "image": "/guides/fli/1503b.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1504l",
+  "chapter": "15.04",
+  "title": "15.04l　拿一块空地试量",
+  "image": "/guides/fli/1504l.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1504a",
+  "chapter": "15.04",
+  "title": "15.04a　空白底图 · 78 × 62",
+  "image": "/guides/fli/1504a.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504b",
+  "chapter": "15.04",
+  "title": "15.04b　P1　一期 · 落脚",
+  "image": "/guides/fli/1504b.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504c",
+  "chapter": "15.04",
+  "title": "15.04c　P2　二期 · 街区",
+  "image": "/guides/fli/1504c.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504d",
+  "chapter": "15.04",
+  "title": "15.04d　P3　三期 · 社区",
+  "image": "/guides/fli/1504d.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504e",
+  "chapter": "15.04",
+  "title": "15.04e　A　甲 · 生产便利",
+  "image": "/guides/fli/1504e.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504f",
+  "chapter": "15.04",
+  "title": "15.04f　B　乙 · 田园社区",
+  "image": "/guides/fli/1504f.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504g",
+  "chapter": "15.04",
+  "title": "15.04g　C　丙 · 滨水港镇",
+  "image": "/guides/fli/1504g.svg",
+  "width": 1160,
+  "height": 1162
+ },
+ {
+  "code": "1504h",
+  "chapter": "15.04",
+  "title": "15.04h　I1　南国起居室",
+  "image": "/guides/fli/1504h.svg",
+  "width": 1160,
+  "height": 753
+ },
+ {
+  "code": "1504i",
+  "chapter": "15.04",
+  "title": "15.04i　I2　双台工坊",
+  "image": "/guides/fli/1504i.svg",
+  "width": 1160,
+  "height": 753
+ },
+ {
+  "code": "1504j",
+  "chapter": "15.04",
+  "title": "15.04j　I3　港城展示间",
+  "image": "/guides/fli/1504j.svg",
+  "width": 1160,
+  "height": 753
+ },
+ {
+  "code": "1504k",
+  "chapter": "15.04",
+  "title": "15.04k　空白室内底图",
+  "image": "/guides/fli/1504k.svg",
+  "width": 1160,
+  "height": 753
+ },
+ {
+  "code": "1505a",
+  "chapter": "15.05",
+  "title": "15.05a　十一类物品的原始规模",
+  "image": "/guides/fli/1505a.svg",
+  "width": 1160,
+  "height": 843
+ },
+ {
+  "code": "1505b",
+  "chapter": "15.05",
+  "title": "15.05b　按手上要做的事挑一行",
+  "image": "/guides/fli/1505b.svg",
+  "width": 1160,
+  "height": 402
+ },
+ {
+  "code": "1505c",
+  "chapter": "15.05",
+  "title": "15.05c　实木工作台 · 用一件成品倒推",
+  "image": "/guides/fli/1505c.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1506i",
+  "chapter": "15.06",
+  "title": "15.06i　从一张地图查到一个掉落物",
+  "image": "/guides/fli/1506i.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1506a",
+  "chapter": "15.06",
+  "title": "15.06a　王都内外与起程地",
+  "image": "/guides/fli/1506a.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506b",
+  "chapter": "15.06",
+  "title": "15.06b　遥樱岛至悦夏群岛",
+  "image": "/guides/fli/1506b.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506c",
+  "chapter": "15.06",
+  "title": "15.06c　洞窟与勇健岛竞赛区",
+  "image": "/guides/fli/1506c.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506d",
+  "chapter": "15.06",
+  "title": "15.06d　试炼深处、现代与龙牙洞窟",
+  "image": "/guides/fli/1506d.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506e",
+  "chapter": "15.06",
+  "title": "15.06e　大陆洞窟与树海",
+  "image": "/guides/fli/1506e.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506f",
+  "chapter": "15.06",
+  "title": "15.06f　西部沙漠至大平原",
+  "image": "/guides/fli/1506f.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506g",
+  "chapter": "15.06",
+  "title": "15.06g　东部平原至龙鼻山地",
+  "image": "/guides/fli/1506g.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506h",
+  "chapter": "15.06",
+  "title": "15.06h　龙牙群岛至菇菇秘境",
+  "image": "/guides/fli/1506h.svg",
+  "width": 1160,
+  "height": 1071
+ },
+ {
+  "code": "1506j",
+  "chapter": "15.06",
+  "title": "15.06j　石匠巨像 · 以 1～60 档同组择一为例",
+  "image": "/guides/fli/1506j.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1507a",
+  "chapter": "15.07",
+  "title": "15.07a　任务库里的五类记录",
+  "image": "/guides/fli/1507a.svg",
+  "width": 1160,
+  "height": 465
+ },
+ {
+  "code": "1507b",
+  "chapter": "15.07",
+  "title": "15.07b　时音村两份委托怎样互相补料",
+  "image": "/guides/fli/1507b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1508a",
+  "chapter": "15.08",
+  "title": "15.08a　从取得方式判断单人档能否使用",
+  "image": "/guides/fli/1508a.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1508b",
+  "chapter": "15.08",
+  "title": "15.08b　先确定传输方式，再核最新进度",
+  "image": "/guides/fli/1508b.svg",
+  "width": 1160,
+  "height": 574
+ },
+ {
+  "code": "1509a",
+  "chapter": "15.09",
+  "title": "15.09a　握持手柄时的动作分布",
+  "image": "/guides/fli/1509a.svg",
+  "width": 1160,
+  "height": 676
+ },
+ {
+  "code": "1509b",
+  "chapter": "15.09",
+  "title": "15.09b　诸岛、据点与洞窟的十二层",
+  "image": "/guides/fli/1509b.svg",
+  "width": 1160,
+  "height": 515
+ },
+ {
+  "code": "1509c",
+  "chapter": "15.09",
+  "title": "15.09c　无垠大陆的二十五层",
+  "image": "/guides/fli/1509c.svg",
+  "width": 1160,
+  "height": 955
+ },
+ {
+  "code": "1510a",
+  "chapter": "15.10",
+  "title": "15.10a　Switch 2 Edition 的十次配信",
+  "image": "/guides/fli/1510a.svg",
+  "width": 1160,
+  "height": 619
+ },
+ {
+  "code": "1510b",
+  "chapter": "15.10",
+  "title": "15.10b　按上次离开的时间补三次检查",
+  "image": "/guides/fli/1510b.svg",
+  "width": 1160,
+  "height": 488
+ },
+ {
+  "code": "1511a",
+  "chapter": "15.11",
+  "title": "15.11a　这份存档的三种记录",
+  "image": "/guides/fli/1511a.svg",
+  "width": 1160,
+  "height": 488
+ }
+]

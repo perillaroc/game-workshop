@@ -1,0 +1,100 @@
+{
+ "id": "M04",
+ "name": "心城要塞·三层",
+ "chapter": "11.17",
+ "group": "无垠大陆 · 洞窟",
+ "count": 0,
+ "info": [
+  [
+   "首次",
+   "承 M03"
+  ],
+  [
+   "进入",
+   "二层上阶"
+  ],
+  [
+   "关键处",
+   "三层黑暗怖希摩斯，过桥另战龙心守卫"
+  ],
+  [
+   "离开与回访",
+   "依门阶退回大陆，再返七章主线"
+  ]
+ ],
+ "points": [],
+ "figures": [
+  {
+   "code": "1117a",
+   "chapter": "11.17",
+   "title": "11.17a　穿越大陆 · 外口接内图",
+   "image": "/guides/fli/1117a.svg",
+   "width": 1160,
+   "height": 731
+  },
+  {
+   "code": "1117b",
+   "chapter": "11.17",
+   "title": "11.17b　心城要塞 · 三张楼层图与对面塔楼",
+   "image": "/guides/fli/1117b.svg",
+   "width": 1160,
+   "height": 574
+  },
+  {
+   "code": "1117c",
+   "chapter": "11.17",
+   "title": "11.17c　龙牙洞窟 · 南岸与深处",
+   "image": "/guides/fli/1117c.svg",
+   "width": 1160,
+   "height": 731
+  },
+  {
+   "code": "1117d",
+   "chapter": "11.17",
+   "title": "11.17d　龙腔洞窟 · 金矿与真假箱",
+   "image": "/guides/fli/1117d.svg",
+   "width": 1160,
+   "height": 731
+  },
+  {
+   "code": "1117e",
+   "chapter": "11.17",
+   "title": "11.17e　扬唐洞窟 · 两个门与一把锤",
+   "image": "/guides/fli/1117e.svg",
+   "width": 1160,
+   "height": 731
+  },
+  {
+   "code": "1117f",
+   "chapter": "11.17",
+   "title": "11.17f　扬唐洞窟 · 调哪座塔再进哪边",
+   "image": "/guides/fli/1117f.svg",
+   "width": 1160,
+   "height": 600
+  },
+  {
+   "code": "1117g",
+   "chapter": "11.17",
+   "title": "11.17g　落羽树海 · 普通林地与尽头侧",
+   "image": "/guides/fli/1117g.svg",
+   "width": 1160,
+   "height": 731
+  },
+  {
+   "code": "1117h",
+   "chapter": "11.17",
+   "title": "11.17h　巨脐洞窟 · 出入沿原路",
+   "image": "/guides/fli/1117h.svg",
+   "width": 1160,
+   "height": 731
+  },
+  {
+   "code": "1117i",
+   "chapter": "11.17",
+   "title": "11.17i　龙臀洞窟 · 从骸骨口到黑狼玩偶",
+   "image": "/guides/fli/1117i.svg",
+   "width": 1160,
+   "height": 731
+  }
+ ]
+}

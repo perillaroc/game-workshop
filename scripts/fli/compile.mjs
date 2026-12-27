@@ -7,13 +7,14 @@ import { cover, differences, inventory, loadBaseline, readImage, sourcePath } fr
 import { artName, render } from './render.mjs';
 import { home } from '../../src/lib/fli/shared.mjs';
 import { fileSet, exportTables } from './tables.mjs';
+import { addAtlas, atlasFiles } from './atlas.mjs';
 import { summaries } from './reading.mjs';
 
 const baseline = loadBaseline();
 const prefix = 'src/data/fli/';
 export const manifestPath = prefix + 'manifest.json';
 const imageName = name => 'public' + assets + name;
-export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg'), ...fileSet(baseline)]);
+export const managed = new Set([manifestPath, gameFile, imageName('voyage.svg'), ...fileSet(baseline), ...atlasFiles]);
 for (const page of pages) {
   managed.add(pageFile(page));
   for (const img of baseline.chapters[page.sid].assets) managed.add(imageName(artName(img)));
@@ -53,7 +54,7 @@ export function frontmatter(p, toc) {
   return '---\n# 由书稿生成，更新方法见 scripts/fli/README.md。\n' + stringify(data, { lineWidth: 0 }) + '---\n\n';
 }
 
-function verifyPage(page, result, art, targets, links) {
+function verifyPage(page, result, art, targets, links, figures) {
   const { body, toc } = result;
   const ch = baseline.chapters[page.sid];
   const $ = load(body, null, false);
@@ -81,6 +82,10 @@ function verifyPage(page, result, art, targets, links) {
   for (const [anchor] of toc) check('h2#' + anchor, 1);
   for (const el of $('img')) {
     const { src, alt, width, height } = el.attribs;
+    const hidden = $(el).closest('.fli-spoiler').length > 0;
+    const code = src.slice(assets.length).split('.')[0];
+    figures.push({ code, chapter: page.key, title: hidden ? '剧情插图，进入原节后展开' : alt,
+      image: hidden ? null : src, width: +width, height: +height });
     assert(src.startsWith(assets) && art.has(src.slice(assets.length)) && alt && +width && +height, page.key + ' 图片 ' + src);
   }
   for (const el of $('a')) {
@@ -113,14 +118,14 @@ export function verifyManifest(manifest, updating = false) {
 }
 
 export function compile({ input, texts, art }) {
-  const result = new Map(), links = [], targets = new Map(), entries = [];
+  const result = new Map(), links = [], targets = new Map(), entries = [], figures = [];
   const config = { ...game, cover: assets + 'voyage.svg' };
   result.set(gameFile, '# 由书稿生成，更新方法见 scripts/fli/README.md。\n' + stringify(config, { lineWidth: 0 }));
   for (const [name, value] of art) result.set(imageName(name), value);
   for (const page of pages) {
     const { key, sid, url } = page;
     const output = render(page, input, texts.get(sid), art);
-    verifyPage(page, output, art, targets, links);
+    verifyPage(page, output, art, targets, links, figures);
     result.set(pageFile(page), frontmatter(page, output.toc) + output.body + '\n');
     entries.push({ key, url, volume: baseline.chapters[sid].volume, toc: output.toc, title: page.title, partName: page.section });
   }
@@ -130,6 +135,7 @@ export function compile({ input, texts, art }) {
     assert(target && (!hash || target.has(hash)), `链接没有对应章节或落点 ${url} → ${link}`);
   }
   exportTables(input, result);
+  addAtlas(input.book.tables, figures, result);
   const files = Object.fromEntries([...result].map(([name, content]) => [name, digest(content)]));
   const walks = [...new Set(input.visits.map(row => row[1]))].map(label => {
     const stages = input.walks.filter(row => row[1] === label).map(([id, , title, start, action, choice, done, , , n, , next]) => {

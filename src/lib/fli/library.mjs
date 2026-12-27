@@ -1,3 +1,4 @@
+import { itemRanges, inRange } from './scopes.mjs';
 import { toTool } from './shared.mjs';
 import catalog from '../../data/fli/tables.json';
 import {
@@ -51,6 +52,7 @@ function relation([kind, id, value, mode, label], from) {
   }
   if (kind === 'pack') return link(toTool('craft', { pack: id }), '整单备料 · ' + id);
   if (kind === 'recipe') return link(toTool('craft', { recipe: id }), value || '试算用料 · ' + id);
+  if (kind === 'map') return link(toTool('atlas', { area: id, pick: value, from }), mode || '查看地图');
   if (kind === 'points') return link(toTool('skills', { job: id }), '试算配点');
   if (kind === 'read') return link(chapter(id), value);
   if (kind === 'figure') return link(chapter('fig-' + id), '在正文查看这张图纸');
@@ -91,6 +93,16 @@ async function details(root, table, index, params) {
           items.unshift(link(toTool('buddies', { id: row[0] }), '人物与配队'));
         if (['F22', 'F25', 'C40'].includes(t) && /^(P[123]|[ABC])$/.test(row[0]))
           items.unshift(link(toTool('island', { plan: row[0] }), '查看施工图与本期预算'));
+        if (t === 'D01' && row[6] === '—')
+          items.unshift(
+            link(toTool('atlas', { area: row[1], pick: row[0], from: source(params) }), '在区域列表查看提示')
+          );
+        if (t === 'D04' && !targets.some((x) => x[0] === 'map'))
+          items.unshift(link(toTool('atlas', { area: row[0], from: source(params) }), '查看楼层路线'));
+        if (t === 'F01') {
+          if (row[4] === '留档') items.unshift(link(chapter(row[0]), '留档已阅 · 查看考证'));
+          items.unshift(link(tableUrl('F48', row[4], 1, source(params)), '查看本组计数口径'));
+        }
         if (t === 'F09') items.unshift(link(chapter(row[0]), '阅读物品考证'));
         related.replaceChildren(...items);
         related.hidden = items.length === 0;
@@ -153,6 +165,55 @@ export async function library(params) {
     const download = btn('导出筛选结果', () => saveTsv(t, [table.hd, ...found.map((i) => rows[i])]));
     target.append(bar);
     if (intro) target.append(intro);
+    if (t === 'F01') {
+      state.scope ??= params.get('scope') === 'solo' ? 'solo' : 'all';
+      const range = select(
+        'item-range',
+        Object.entries(itemRanges).map(([k, [label]]) => [
+          k,
+          label + ' · ' + total(rows.filter((r) => inRange(k, r[4])).length),
+        ]),
+        state.scope
+      );
+      range.onchange = () => {
+        state.scope = range.value;
+        state.facets = {};
+        filters();
+        refresh();
+      };
+      const rule = el('details', {}, el('summary', {}, '二十组物号的取舍与计数'));
+      const panel = block('item-criteria');
+      rule.append(panel);
+      async function rules() {
+        try {
+          const groups = (await data('F48')).rows;
+          panel.replaceChildren(
+            p(
+              '单人实收按物号统计。本篇、终局、外观、交往、设施与设计共 3,069 条。同名、品质档和换色请回详表确认。'
+            ),
+            facts(
+              groups.map((r) => [
+                r[1],
+                [
+                  strong(r[2] + ' · ' + total(+r[3]) + ' 条'),
+                  '　',
+                  r[1] === '留档' ? '只记已阅。最新考证请查 15.05。' : r[8],
+                  el('br'),
+                  link(tableUrl('F01', r[1], 4, from), '查看本组'),
+                ],
+              ])
+            ),
+            link(chapter('item-review'), '九条物品考证')
+          );
+        } catch {
+          retry(panel, rules);
+        }
+      }
+      rule.addEventListener('toggle', () => {
+        if (rule.open && !panel.hasChildNodes()) rules();
+      });
+      target.append(block('folio-tools', field('收集范围', range), rule));
+    }
     const refine = el(
       'details',
       { open: Object.values(state.facets).some(Boolean) },
@@ -194,6 +255,7 @@ export async function library(params) {
       let hidden = 0;
       rows.forEach((r, i) => {
         if (
+          (t === 'F01' && !inRange(state.scope, r[4])) ||
           !preset(r, i) ||
           !terms.every((s) => texts[i].includes(s)) ||
           Object.entries(state.facets).some(([n, v]) => v && r[n] !== v)
