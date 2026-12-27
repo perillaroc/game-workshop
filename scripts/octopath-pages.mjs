@@ -62,9 +62,9 @@ const localText = (part, page) => part.markdown.replaceAll('](' + page + '#', ']
 const rendered = (part, text, older) => heading(part, older) + '\n\n' + text;
 const bookmarks = ids => [...new Set(ids)].map(id => '<a id="' + id + '"></a>');
 
-function fold(number, label, content) {
+function fold(number, label, content, displayLabel = label) {
   const id = sectionId(number) + '-' + slug(label);
-  return content ? '<details class="stage-fold">\n<summary id="' + id + '" data-pagefind-title="' + number + '　' + label + '">' + label + '</summary>\n\n' + content + '\n\n</details>' : '';
+  return content ? '<details class="stage-fold">\n<summary id="' + id + '" data-pagefind-title="' + number + '　' + displayLabel + '">' + displayLabel + '</summary>\n\n' + content + '\n\n</details>' : '';
 }
 
 function stagePage(data, stage, order, byHref) {
@@ -93,7 +93,7 @@ function stagePage(data, stage, order, byHref) {
         '<Formation id="' + f.id + '" />',
         '<div class="stage-tactics">\n<strong>回合安排与破防</strong>\n\n' + local(f.inBattle) + '\n\n</div>',
         fold(part.number, '招募与开战准备', local(preparation)), fold(part.number, '技能、装备与精粹', local(f.equipment)),
-        fold(part.number, '替补与拆列', local(f.adjustments)),
+        fold(part.number, '替补与拆列', local(f.adjustments), part.number === '1.8.1' ? '替补与拆列（含试炼后剧情）' : undefined),
         fold(part.number, '搭档详解', references(part, 'pair-guide', f.details)),
         fold(part.number, '逐人配装', references(part, 'loadout', f.loadouts)));
     }
