@@ -1,0 +1,7 @@
+# Keep the generated Fantasy Life i snapshot byte-identical on Windows and Unix.
+public/guides/fli/**/*.json text eol=lf
+public/guides/fli/**/*.svg text eol=lf
+public/guides/fli/**/*.png binary
+src/content/games/fantasy-life-i-the-girl-who-steals-time.yaml text eol=lf
+src/content/docs/games/fantasy-life-i-the-girl-who-steals-time/**/*.md text eol=lf
+src/data/fli/**/*.json text eol=lf

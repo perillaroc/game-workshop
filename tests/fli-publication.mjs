@@ -82,7 +82,7 @@ const manifest = verifyManifest(JSON.parse(read(path.join(project, manifestPath)
 for (const [source, hash] of Object.entries(manifest.files))
   if (source.startsWith('public/')) {
     const file = path.join(dist, source.slice(7));
-    assert.equal(digest(source.endsWith('.png') ? readFileSync(file) : read(file)), hash, source);
+    assert.equal(digest(readFileSync(file)), hash, source);
   }
 const { tables } = JSON.parse(read(path.join(project, 'src/data/fli/tables.json')));
 for (const { code } of tables) {
