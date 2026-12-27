@@ -52,6 +52,7 @@ export interface Route {
   active: Step[];
   passive: Step[];
   give: Step[];
+  noMastery?: string;
   windows: { number: string; text: string; label?: string }[];
   transfer?: string;
 }
@@ -210,7 +211,10 @@ export function buildBook(data: Handbook, extra: Notes = notes) {
       const source = data.sections[step.name]?.markdown.match(/\*\*自带可制\*\*([^\n*]+)/)?.[1];
       if (source) check(source.includes(actors.get(id)!.href), id + ' 不在可制来源中 ' + step.name);
     }
-    check(route.equipment.length && route.windows.length && route.give.length, id + ' 缺少装备、出场或制作说明');
+    const cannotTeach = companion && !companion.skills.some(s => s.mastery.canCreate);
+    check(cannotTeach ? !route.give.length && !!route.noMastery?.trim() : route.give.length && !route.noMastery,
+      id + ' 制作说明与自有技能资格不符');
+    check(route.equipment.length && route.windows.length, id + ' 缺少装备或出场说明');
     for (const w of route.windows) {
       check(formations.has(w.number), id + ' 未知阵容 ' + w.number);
       required([w.text], id);

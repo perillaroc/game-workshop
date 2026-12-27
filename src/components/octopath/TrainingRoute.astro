@@ -60,14 +60,18 @@ const windows = (route?.windows ?? []).map(w => {
     <summary>精粹借用、换槽与制作</summary>
     <div class="fold-body" id={'mastery-' + id}>
       <p class="build-hint">按各类槽内的推荐先后排列。开槽依次花 0、200、500、1,000、2,000 JP，开满三战技和两支援共 3,700 JP。缺成品时先用自有技能。</p>
-      {(['active', 'passive', 'give'] as const).map(kind => <>
+      {(['active', 'passive', 'give'] as const).filter(kind => route[kind].length).map(kind => <>
         <strong>{kind === 'active' ? '自己装 · 额外战技' : kind === 'passive' ? '自己装 · 额外支援' : '制给队友或留作转职'}</strong>
         <dl class="build-rows">{route[kind].map(step => <div>
           <dt>{refs.has(step.name) ? <a href={refs.get(step.name)}>{step.name}</a> : step.name}</dt>
           <dd>{step.why}</dd>
         </div>)}</dl>
       </>)}
-      <p class="build-hint">建成训练所，制作者学全自有战技并确认可制作。学齐加首次制作共 2,730 ＋ 500 ＝ 3,230 JP。以后按同一制作者的制作次数计费，接收者开槽另算。<a href={base + 'basics/skills-and-training/#section-2-4-2'}>费用明细</a></p>
+      {route.noMastery ? <>
+        <strong>制作限制与替代来源</strong>
+        <p>{route.noMastery}</p>
+        <a href={base + 'basics/skills-and-training/#section-2-4-2'}>精粹来源与开槽费用</a>
+      </> : <p class="build-hint">建成训练所，制作者学全自有战技并确认可制作。学齐加首次制作共 2,730 ＋ 500 ＝ 3,230 JP。以后按同一制作者的制作次数计费，接收者开槽另算。<a href={base + 'basics/skills-and-training/#section-2-4-2'}>费用明细</a></p>}
     </div>
   </details>
   {route.transfer && <details class="build-fold">
