@@ -52,6 +52,16 @@ for (const stage of data.stages) {
     assert.equal(board.prev().attr('class'), 'stage-condition', number);
     const kits = board.next('.team-build');
     assert.equal((kits.length ? kits : board).next().attr('class'), 'stage-tactics', number);
+    if (number === '1.7.3') {
+      const tactics = panel.find('.stage-tactics');
+      assert.equal(tactics.find('table').length, 1);
+      assert.match(tactics.find('details:not([open]) > summary').text(), /收尾提示.*剧透/);
+      assert.match(tactics.find('details:not([open])').text(), /盾突然升至 99/);
+      assert.doesNotMatch(tactics.clone().find('details').remove().end().text(), /盾突然升至 99/);
+    }
+    if (number === '1.8.1') {
+      assert.match(panel.find('details:not([open]) > summary[id$="-替补与拆列"]').text(), /含试炼后剧情/);
+    }
     if (kits.length) assert.equal(kits.find('.seat').length, f.columns.flat().filter(Boolean).length);
     assert.ok(board.nextAll('details').length, number);
     assert.equal(board.find('li').length, 4, number);

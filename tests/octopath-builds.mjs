@@ -45,6 +45,27 @@ invalid((_, m) => m.passive = ['战斗后恢复', '战斗后恢复（赶路）']
 invalid((_, m) => m.active = ['紧急回避', '格挡', '稍作休息', '治疗'], /超限/);
 invalid(n => n.variants.push({ number: '1.5.4', members: ['c24'], note: '错误的替补关系' }), /未登记/);
 const seats = teams.flatMap(t => t.members);
+assert.equal(teams.length, 36);
+assert.equal(seats.length, 276);
+assert.equal(new Set(seats.map(s => s.id)).size, seats.length);
+assert.equal(seats.filter(s => s.identity === 'c02').length, 32);
+assert.ok(!book.teams.has('1.4.5') && !book.teams.has('1.7.5'));
+for (const t of teams) {
+  assert.equal(t.members.length, t.formation.columns.flat().filter(Boolean).length, t.formation.number);
+  assert.ok(t.plan.entry && t.plan.resources.length >= 2 && t.plan.action.length >= 2 && t.plan.reserve);
+  for (const v of t.alternatives) assert.ok(v.note, v.condition);
+}
+const seatAt = (number, actor) => book.teams.get(number).members.find(s => s.identity === actor);
+assert.equal(seatAt('1.5.6', 'c14'), undefined);
+assert.ok(seatAt('1.5.7', 'c14'));
+assert.equal(seatAt('1.5.8', 'c17').partner.identity, 'c10');
+assert.equal(seatAt('1.6.2', 'c29').partner.identity, 'c14');
+assert.notEqual(seatAt('1.7.6', 'c33').column, seatAt('1.7.6', 'c19').column);
+assert.equal(seatAt('1.8.1', 'c34'), undefined);
+assert.notEqual(seatAt('1.8.4', 'c11').column, seatAt('1.8.4', 'hunter').column);
+assert.deepEqual(seatAt('1.8.4', 'hunter').active, ['箭雨']);
+assert.deepEqual(seatAt('1.8.4', 'c11').passive, ['突然必杀充能']);
+assert.deepEqual(seatAt('1.8.4', 'c29').passive, ['突然必杀充能（第二枚）']);
 const explorers = book.teams.get('1.2.3');
 assert.equal(explorers.members.length, 8);
 assert.ok(explorers.members.every(m => !m.active.length && !m.passive.length && m.slots));
