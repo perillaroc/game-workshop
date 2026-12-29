@@ -1,0 +1,62 @@
+---
+import { find, link } from '../../lib/fortunes/catalog';
+import { home } from '../../lib/fortunes/paths';
+import { battleFor, groupLabels, namesFor, people, progress, recruitment, weapons } from '../../lib/fortunes/library';
+import Profile from './Profile.astro';
+import Build from './Build.astro';
+import Pricing from './Pricing.astro';
+import Checklist from './Checklist.astro';
+import './reader.css';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const page = find(id);
+const scene = progress.find(n => n.id === page.stage);
+const battle = scene && battleFor(scene.id);
+const team = scene?.encounters[0];
+const lowSpoiler = scene && (scene.part >= 2 || id === 'leda-9');
+const weapon = weapons.find(w => w.id === id);
+const hasTools = ['classes','learn','compare','armory','atlas'].includes(id);
+const goal = recruitment.find(g => g.id === id);
+const person = page.group === 'people' && people.find(p => p.id === (page.person ?? id));
+---
+<header class="fw-read fw-top" data-fw-id={id}>
+  <nav class="fw-nav" aria-label="本次查阅" data-pagefind-ignore>
+    <a id="fw-origin" hidden></a>
+    <a id="fw-via" hidden></a>
+    <a href={home + '#quick'}>回专区快查</a>
+    {page.group === 'reference' && id !== 'evidence' && <a href={hasTools?'#fw-interactive':'#records'}>直达{hasTools ? '核对工具' : '资料表'} ↓</a>}
+    {id==='merge' && <>
+      <a href="#carry-check" data-carry-link hidden>对照两种操作 ↓</a>
+      <a href="#merge-stat">能力试算 ↓</a>
+    </>}
+    {hasTools && <a href="#records">查表筛选 ↓</a>}
+  </nav>
+  <p class="fw-kicker">{groupLabels[page.group]}　·　1.2.0　·　含扩充票第 1、2 弹</p>
+  <p class="fw-lead">{page.summary}</p>
+  {person && <p class="fw-subline">{person.en}　/　{person.jp}　·　{person.mode}</p>}
+  {person && <Profile id={person.id} />}
+  {page.group === 'builds' && <Build id={id} />}
+  {scene && team && battle && <div class="fw-block fw-scene">
+    <dl class="fw-specs">
+      <div><dt>{scene.part === 2 ? '整备' : scene.part===3 ? '整备阶段' : '自由行动'}</dt><dd>{scene.free?.[0] || (scene.part===2 ? scene.no<=4?'据点军行动':'战前整备' : '随剧情推进')}{battle.turns && ' · '+battle.turns+' 回合'}</dd></div>
+      <div><dt>出击参考</dt><dd>{scene.recommended ? '等级 ' + scene.recommended : id==='salvation-6' ? '首战等级 63' : '按战前提示'}</dd></div>
+      {battle.search && <div><dt>海上搜索</dt><dd>{scene.free?.[1]} · {battle.search} 回合</dd></div>}
+      {scene.operation && <div><dt>破门作战</dt><dd>{scene.operation}</dd></div>}
+      {!lowSpoiler && <>
+        <div><dt>本队</dt><dd>{namesFor(team.fixed)}{team.freeSlots ? ' ＋ 自选 ' + team.freeSlots + ' 人' : team.freeSlots===null?' · 地图上限 '+team.limit+' 人':''}</dd></div>
+        <div><dt>本场客将</dt><dd>{team.guests?.length ? namesFor(team.guests) : team.guests===null?'名单待核':'无额外客将'}</dd></div>
+      </>}
+      {lowSpoiler && <div><dt>战斗安排</dt><dd>{scene.encounters.length} 场 · 详见展开区</dd></div>}
+    </dl>
+    {scene.note && !lowSpoiler && <p class="fw-fine">{scene.note}</p>}
+    {id==='salvation-5' && <p class="fw-fine">整备终点有 4/10 与 4/25 两种记录。重要事务尽量前置，按本档倒计时调整。</p>}
+    {page.weapon && <a class="fw-entry" href={link(page.weapon)}>{scene.no === 4 ? '本章起可接' : '继续核对'}　试作品 {weapons.find(w => w.id === page.weapon)?.number} 号的委托与强化 →</a>}
+    {id === 'cai-3' && <a class="fw-entry" href={link('cai-4')}>下一章开放　试作品 7 号委托 →</a>}
+  </div>}
+  {weapon && <Pricing weapon={weapon} />}
+  {goal && <Checklist goal={goal} />}
+</header>
+<script>
+  import './return';
+</script>

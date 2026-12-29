@@ -1,0 +1,112 @@
+---
+import Wear from './Wear.astro';
+import { link } from '../../lib/fortunes/catalog';
+import { material, namesFor, taskName, weapons } from '../../lib/fortunes/library';
+import { total } from '../../lib/fortunes/math.mjs';
+
+interface Props { weapon: typeof weapons[number] }
+const { weapon: w } = Astro.props;
+const level = ['基础', '+1', '+2', '+3'];
+const money = (price: number) => price.toLocaleString('zh-CN') + ' 金';
+---
+<section class="fw-block fw-smith" aria-label="武器核对与预算" data-prices={JSON.stringify(w.tiers)}>
+  <div class="fw-key"><strong>{w.kind === '弓' ? '箭' : w.kind}术 {w.rank}</strong>
+    <span>{w.effective ? '克制' + w.effective : '普通攻击射程 ' + w.tiers[0].range}</span>
+    <a href={link(w.owner + '-4')}>{namesFor([w.owner])}篇第 4 章 →</a>
+  </div>
+  <p><b>「{taskName(w.quest)}」</b>　{w.accept}，第一部结束前。{w.complete}奖励为{w.rewards.join('与')}。</p>
+  <details>
+    <summary>领取、持有与装备核对</summary>
+    <p>{w.catchup}同一把武器只安排给一人。未确认补领前，先按现有装备编成。</p>
+    <fieldset class="fw-self" data-pagefind-ignore>
+      <legend>按当前记录确认，可直接核对补领的武器</legend>
+      {['已接取委托','任务已经结算','当前确实持有','预定队员满足装备条件'].map((text, i) =>
+        <label><input type="checkbox" name={'state-' + i} />{text}</label>)}
+      <span>{w.equip}。</span>
+      <output aria-live="polite"></output>
+    </fieldset>
+  </details>
+  <div class="fw-budget" hidden data-pagefind-ignore>
+    <div class="fw-controls">
+      <label for="fw-have">当前强化
+        <select id="fw-have">{level.map((text, i) => <option value={i}>{text}</option>)}</select>
+      </label>
+      <span aria-hidden="true">→</span>
+      <label for="fw-want">目标强化
+        <select id="fw-want">{level.map((text, i) => <option value={i} selected={i === 2}>{text}</option>)}</select>
+      </label>
+    </div>
+    <output for="fw-have fw-want" class="fw-total" aria-live="polite" aria-atomic="true"></output>
+  </div>
+  <div class="fw-scroll" tabindex="0" role="region" aria-label="四段武器数值，可横向滚动">
+    <table class="fw-grid">
+      <caption>各段实际属性</caption>
+      <thead><tr>{['等级','威力','命中','必杀','重量','射程','耐久'].map(t => <th scope="col">{t}</th>)}</tr></thead>
+      <tbody>{w.tiers.map((t,i) => <tr data-tier={i}>
+        <th scope="row">{level[i]}</th><td>{t.power}</td><td>{t.hit}</td><td>{t.crit}</td>
+        <td>{t.weight}</td><td>{t.range}</td><td>{t.durability}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>
+  <div class="fw-scroll" tabindex="0" role="region" aria-label="逐段和累计开销，可横向滚动">
+    <table class="fw-grid fw-costs">
+      <caption>锻造支出　·　累计从基础算起</caption>
+      <thead><tr><th scope="col">强化</th><th scope="col">本段消耗</th><th scope="col">累计消耗</th></tr></thead>
+      <tbody>{w.tiers.slice(1).map((t,i) => {
+        const cumulative = total(w.tiers, 0, i + 1);
+        return <tr data-tier={i + 1}><th scope="row">{level[i + 1]}</th>
+          <td>{money(t.gold)}<small>{material(t.material)}</small></td>
+          <td>{money(cumulative.gold)}<small>{cumulative.costs.join('、')}</small></td>
+        </tr>;
+      })}</tbody>
+    </table>
+  </div>
+  <p class="fw-fine">四段回避均为 0。{w.tiers[3].effect ? '末段效果为' + w.tiers[3].effect + '。' : ''}
+    基础维修为 {money(w.repair.base)}、{material(w.repair.material)}。强化后维修价缺少第二份分级记录，未计入锻造预算。</p>
+  <details class="fw-use-weapon">
+    <summary>出击前的耐久与战技顺序<small>耐久为 0 时要先修理</small></summary>
+    <p>以下用基础武器举例。请根据武器栏填写现有耐久和战技菜单所示消耗，强化目标不会改变手中的实际余量。</p>
+    <Wear mode="smith" remaining={w.tiers[0].durability} />
+  </details>
+</section>
+<script>
+  import { total } from '../../lib/fortunes/math.mjs';
+  document.querySelectorAll<HTMLElement>('.fw-smith').forEach(block => {
+    const tiers = JSON.parse(block.dataset.prices!) as {gold:number;material:(string|number)[] | null;power:number;hit:number;durability:number;range:string}[];
+    const current = block.querySelector<HTMLSelectElement>('#fw-have')!;
+    const target = block.querySelector<HTMLSelectElement>('#fw-want')!;
+    const result = block.querySelector<HTMLOutputElement>('.fw-total')!;
+    const own = block.querySelector('fieldset')!;
+    const flags = [...own.querySelectorAll('input')];
+    function refresh() {
+      const first = Number(current.value);
+      if (Number(target.value) < first) target.value = current.value;
+      for (const option of target.options) option.disabled = Number(option.value) < first;
+      const last = Number(target.value);
+      const due = total(tiers, first, last);
+      const t = tiers[last];
+      result.replaceChildren();
+      const label = document.createElement('strong');
+      label.textContent = first === last ? '已在目标等级，无需追加' : '还需 ' + due.gold.toLocaleString('zh-CN') + ' 金';
+      const sub = document.createElement('span');
+      sub.textContent = due.costs.join('、');
+      const stats = document.createElement('span');
+      stats.textContent = '目标威力 ' + t.power + '　命中 ' + t.hit + '　射程 ' + t.range + '　耐久 ' + t.durability;
+      result.append(label, sub, stats);
+      block.querySelectorAll<HTMLElement>('tr[data-tier]').forEach(el =>
+        el.classList.toggle('fw-mark', Number(el.dataset.tier) === last));
+    }
+    function inventory() {
+      const [accepted, closed, owned, permitted] = flags.map(f => f.checked);
+      own.querySelector('output')!.textContent = owned ? permitted ? '已确认持有和装备条件，再核对本场出击与剩余耐久。' :
+        '已确认持有，先核对兵种和技能许可。' : closed ? '任务已结算，继续查仓库和队员背包。' :
+        accepted ? '已接取，先办完交谈与结算。' : '尚未确认库存。第一部可接，救世篇查补领。';
+    }
+    current.addEventListener('change', refresh);
+    target.addEventListener('change', refresh);
+    own.addEventListener('change', inventory);
+    block.querySelector<HTMLElement>('.fw-budget')!.hidden = false;
+    refresh();
+    inventory();
+  });
+</script>

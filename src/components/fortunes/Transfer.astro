@@ -1,0 +1,56 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { facts, sourceById } from '../../lib/fortunes/library';
+import { fee } from '../../lib/fortunes/transfer.mjs';
+const scenarios = facts.transfer;
+---
+<section class="fw-read fw-transfer" aria-label="路线操作与同伴培养">
+  <section id="carry-check" class="fw-block" data-transfer hidden data-pagefind-ignore>
+    <p class="fw-kicker">继承对照　·　按操作查变化</p>
+    <div class="fw-controls">
+      {['第一种操作','第二种操作'].map((label,i)=><label for={'fw-case-'+i}>{label}
+        <select id={'fw-case-'+i} data-field>
+          {scenarios.map((s,j)=><option value={s.id} selected={j===i}>{s.name}</option>)}
+        </select>
+      </label>)}
+      <label for="fw-compare-what">查看项目
+        <select id="fw-compare-what" data-what>
+          {scenarios[0].fields.map(([name],i)=><option value={i} selected={i===4}>{name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="fw-sidebyside" aria-live="polite"></div>
+  </section>
+  <p class="fw-kicker">九种操作的保留与回退范围</p>
+  {scenarios.map(s=><details id={'carry-'+s.id} data-operation={s.id}>
+    <summary>{s.name}</summary>
+    <p>{s.when}</p><p><b>确认前</b>　{s.care}</p>
+    <dl class="fw-fields">
+      {s.fields.map(([name,text])=><div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
+    <div class="fw-footnotes" data-pagefind-ignore>{s.sources.map(id=>
+      <a href={sourceById.get(id)!.url} rel="noreferrer">{sourceById.get(id)!.label}</a>)}</div>
+  </details>)}
+  <div class="fw-block" id="merge-stat">
+    <p class="fw-kicker">普通同伴　·　单项能力预览</p>
+    <p>举例，同一项速度，现职面板 39、兵种修正 +3，另一份 41、修正 +6。先比 36 和 35，留在现职仍是 39。另一份面板更高，融合这项没有收益。</p>
+    <p class="fw-fine">先去掉装备等临时修正。兵种修正可填负值，当前上限不清楚时留空，最终看祭坛预览。不要把成长率当作固定修正。</p>
+    <div data-stat hidden data-pagefind-ignore>
+      {['队里这版','另一条线'].map((label,i)=><fieldset>
+        <legend>{label}</legend><div class="fw-controls">
+          <label for={'fw-stat-'+i}>能力面板<input type="number" id={'fw-stat-'+i} min="0" step="1" required /></label>
+          <label for={'fw-mod-'+i}>兵种修正<input type="number" id={'fw-mod-'+i} step="1" required /></label>
+        </div>
+      </fieldset>)}
+      <div class="fw-controls">
+        <label for="fw-stat-cap">现职上限（选填）<input type="number" id="fw-stat-cap" min="0" step="1" /></label>
+        <button type="button" data-example>使用例子</button><button type="button" data-wipe>清空</button>
+      </div>
+      <output class="fw-total" id="fw-merged" aria-live="polite"></output>
+    </div>
+    <p>一次手动合入一份记录按 {fee} 碎片预留。<a href={link('boons')+'#budget'}>与祝福、圣柜一起算余额 →</a></p>
+  </div>
+</section>
+<script>
+  import './transfer';
+</script>

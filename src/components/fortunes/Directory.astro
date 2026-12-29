@@ -1,0 +1,140 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { profileId } from '../../lib/fortunes/planning.mjs';
+import { abilityStats, byTerm, examText, facts, jobs, milestone, profiles, roleById, roleLabel, roleName, sourceById } from '../../lib/fortunes/library';
+interface Props { id: string }
+const {id} = Astro.props;
+const profile = (k:string) => link(profileId(k));
+const person = (k:string) => { const p=roleById.get(k)!; return [p.name,p.jp,p.en].join(' '); };
+const query = (id:string,word:string) => byTerm(link(id),word);
+type Track = { name:string; skill:string; students:{id:string; rank:string}[]; mastery:string[] };
+const catalog = new Map<string,Track>();
+function add(name:string, skill:string) {
+  const key = skill+'-'+name;
+  if (!catalog.has(key)) catalog.set(key,{name,skill,students:[],mastery:[]});
+  return catalog.get(key)!;
+}
+if (id === 'learn') {
+  for (const row of facts.training) {
+    for (const line of row.lines) for (const [rank,name] of line.learned)
+      add(name,line.skill).students.push({id:row.id,rank});
+    for (const [skill,name] of row.secret) add(name,skill).students.push({id:row.id,rank:'挑战秘传'});
+  }
+  for (const job of facts.classes) {
+    const prior = Array.from(catalog.values()).find(t => t.name === job.master);
+    (prior || add(job.master,'master')).mastery.push(job.name);
+  }
+}
+const learning = Array.from(catalog.values()).sort((a,b) => a.name.localeCompare(b.name,'zh-Hans-CN'));
+const bonds = id === 'supports' ? facts.profiles.flatMap(x => x.bonds
+  .filter(([who]) => x.id < who).map(([who,rank]) => ({ id:x.id, who,rank }))) : [];
+const roleCodes = [...new Set(facts.builds.map(b => b.role))];
+const slug = (kind:string) => ['马','飞鸵','天马','飞龙','战象'].indexOf(kind);
+const jobFor:Record<string,string[]> = { '马':['轻骑兵','战车兵','荣光骑士'],'飞鸵':['飞鸵兵','骑甲鸵兵','神鸵兵'],'天马':['天翼兵','圣天翼兵'],'飞龙':['驭龙兵','飞龙将领'],'战象':['战象兵'] };
+const sign = (v:number) => v > 0 ? '+'+v : String(v);
+const owner = new Map(facts.weapons.map(w=>[w.id,w]));
+---
+{id === 'classes' && <>
+  <details><summary>考试票证 · 商店价与补货</summary>
+    {facts.tickets.map(t => <div class="fw-row"><strong>{t.name}　{t.price.toLocaleString('zh-CN')} 金</strong>
+      <span>第一部　{t.first}</span><span>救世篇　{t.last}</span></div>)}
+    <p class="fw-fine">表列未折扣价。上架与本线教学分别核对，库存以当局商店为准。</p>
+  </details>
+  {facts.classes.map((j,i) => <details data-entry={'job-'+i} id={'job-'+i} data-line={'tier-'+['基础','初级','中级','上级','最上级','神将'].indexOf(j.stage)}
+    data-terms={[j.name,j.alias,j.stage,j.type,j.en,...j.benefit,j.master,...j.use.map(roleLabel),examText(j),j.ticket,j.note].join(' ')}>
+    <summary><b>{j.name}</b>　{j.stage} · 移动 {j.move}<small>{examText(j)}</small></summary>
+    <p>{j.en}{j.alias && ' · 又译 '+j.alias}　{j.type}{j.female && ' · 女性限定'}</p>
+    <p><b>考前</b>　{[j.level&&'推荐 Lv. '+j.level,j.renown&&'名声 '+j.renown,j.ticket].filter(Boolean).join(' · ') || '初始身份'}</p>
+    {j.note && <p>{j.note}</p>}
+    {facts.temples.filter(t=>t.job===j.name).map(t=><p><a href={link('temples')+'#'+t.id}>复兴材料与委托步骤 →</a></p>)}
+    <p><b>可用科目</b>　{j.use.map(roleLabel).join('、')}</p>
+    {j.benefit.length > 0 && <p><b>兵种特技</b>　{j.benefit.join('、')}</p>}
+    <p><b>精通</b>　<a href={query('learn',j.master)}>{j.master}</a>{j.points ? ' · '+j.points+' 点':' · 点数待核'}</p>
+    <nav class="fw-appearances" aria-label={j.name+'相关查阅'}>
+      {j.ticket && <a href={link('classes')+'?job='+encodeURIComponent(j.name)+'#exam-check'}>载入资格核对</a>}
+      {facts.builds.some(x => x.path.includes(j.name)) && <a href={query('compare',j.name)}>看采用该兵种的练法</a>}
+    </nav>
+  </details>)}
+</>}
+{id === 'learn' && learning.map((r,i) => <details id={'ability-'+i} data-entry={'ability-'+i} data-line={r.skill}
+  data-terms={[r.name,roleLabel(r.skill),...r.students.map(s=>person(s.id)),...r.mastery].join(' ')}>
+  <summary><b>{r.name}</b>　{r.skill==='master'?'兵种精通':roleLabel(r.skill)}
+    <small>{r.students.length ? r.students.length+' 人' : r.mastery.join('、')}{r.students.some(s => s.rank==='挑战秘传')?' · 另需挑战':''}</small>
+  </summary>
+  {abilityStats(r.name) && <p>{abilityStats(r.name)}</p>}
+  {r.mastery.length > 0 && <p>精通取得　{r.mastery.map(j => <a class="fw-other" href={query('classes',j)}>{j}　</a>)}</p>}
+  <div class="fw-reader-list">{r.students.map(s => <div>
+    <a href={profile(s.id)+'#training'}>{roleName(s.id)}</a><b>{s.rank}</b>
+    {s.rank!=='挑战秘传' && <a class="fw-fine" href={link('learn')+'?unit='+s.id+'&move='+encodeURIComponent(r.name)+'#use-check'} aria-label={'核对'+roleName(s.id)+'能否用'+r.name}>查可用</a>}
+  </div>)}</div>
+</details>)}
+{id==='compare' && <>
+  {facts.builds.map(b => {
+    const data=profiles.get(b.person)!;
+    const candidate=roleById.get(b.person)!;
+    return <div class="fw-row fw-candidate" id={'pick-'+b.id} data-entry={'pick-'+b.id} data-unit={b.person} data-line={'role-'+roleCodes.indexOf(b.role)}
+      data-terms={[person(b.person),b.role,b.title,...b.path,...b.focus,data.ability,candidate.mode].join(' ')}>
+      <div class="fw-key"><strong>{b.role}</strong><b><a href={profile(b.person)}>{candidate.name}</a>　{b.title}</b></div>
+      <p>{candidate.mode}　·　{data.ability}　·　{b.type}</p>
+      <p>{b.path.join(' → ')}</p>
+      <p class="fw-fine">{b.focus.map(n => n+' · '+milestone(b.person,n)).join('　/　')}</p>
+      <details><summary>第一步投入与交涉</summary>
+        <p>{candidate.join}</p>
+        {b.path[0] === data.job ? <p>起始资格已列 {data.job}，先按编成画面核对。</p> :
+          <p>{b.path[0]}　{examText(jobs.get(b.path[0])!)} · {jobs.get(b.path[0])!.ticket}</p>}
+        <p>选定路线后再查高级资格。{candidate.uncertain}</p>
+      </details>
+      <a href={link(b.id)}>阅读{candidate.name}的行动顺序 →</a>
+    </div>;
+  })}
+  {facts.profiles.filter(p=>p.access==='deity').map(p => <div class="fw-row" id={'fix-'+p.id} data-entry={'fix-'+p.id} data-line="fixed" data-terms={[person(p.id),p.job,p.ability,'神祇 固定战力'].join(' ')}>
+    <b>{roleName(p.id)}　·　固定战力</b><p>{p.job}　{p.ability} · 无培养和转职路线</p><a href={profile(p.id)}>查入队与固定战术 →</a>
+  </div>)}
+</>}
+
+{id==='supports' && <>
+  {facts.profiles.filter(p=>p.presents.length || p.other.length).map(p => <details id={'gifts-'+p.id} data-entry={'gifts-'+p.id} data-line="gifts" data-terms={[person(p.id),...p.presents,...p.other].join(' ')}>
+    <summary>{roleName(p.id)} · 礼物<small>{p.presents.slice(0,2).join('、')}</small></summary>
+    <p><b>非常喜欢</b>　{p.presents.join('、') || '待核'}</p>
+    <p><b>喜欢</b>　{p.other.join('、') || '待核'}</p>
+    <div class="fw-appearances">
+      <a href={profile(p.id)}>查看个人资料</a>
+      {p.sources.filter(k => k.startsWith('cn-')).map(k=><a href={sourceById.get(k)!.url}>偏好来源</a>)}
+    </div>
+  </details>)}
+  {bonds.map(b => <div data-entry={'bond-'+b.id+'-'+b.who} id={'bond-'+b.id+'-'+b.who} class="fw-row fw-bond" data-line={'bonds rank-'+b.rank} data-terms={person(b.id)+' '+person(b.who)+' 支援 '+b.rank}>
+    <a href={profile(b.id)}>{roleName(b.id)}</a><b>上限 {b.rank}</b><a href={profile(b.who)}>{roleName(b.who)}</a>
+  </div>)}
+</>}
+{id==='armory' && facts.armory.map(w => <details id={'item-'+w.id} data-entry={'item-'+w.id} data-line={w.skill}
+  data-terms={[w.name,w.alias,roleLabel(w.skill),w.grade,...w.shops.map(s=>s[0])].join(' ')}>
+  <summary><b>{w.name}</b>　{w.grade ?? '等级待核'}<small>{roleLabel(w.skill)} · 威力 {w.power} · 射程 {w.range} · 耐久 {w.durability}</small></summary>
+  <p>命中 {w.hit}　必杀 {w.crit}　重量 {w.weight}　回避 {sign(w.avoid)}{w.curse!==null && '　怨咒 '+w.curse}</p>
+  <p>{w.price ? '基础价 '+w.price.toLocaleString('zh-CN')+' 金' : '常规售价未列'}{w.alias && ' · 另见译名 '+w.alias}</p>
+  {w.shops.length > 0 && <p><b>据点与参考库存</b>　{w.shops.map(([s,q])=>s+' ×'+q).join('、')}</p>}
+  {owner.has(w.id) && <a href={link(w.id)}>查委托、维修与逐段强化 →</a>}
+  <p class="fw-appearances"><a href={query('classes',roleLabel(w.skill))}>查可用兵种</a>
+    {facts.dungeons.filter(d=>Object.values(d.chests).flat().some(n=>n?.split('+')[0]===w.name)).length>0 && <a href={query('dungeons',w.name)}>查宝箱</a>}</p>
+</details>)}
+{id==='mounts' && facts.mounts.map(m => <details id={m.id} data-entry={m.id} data-line={'beast-'+slug(m.kind)}
+  data-terms={[m.name,m.kind,m.place,m.food,m.adjust,...(jobFor[m.kind]??[])].join(' ')}>
+  <summary><b>{m.name}</b>{m.temp && '（暂译）'}<small>{m.kind}　·　{m.food}</small></summary>
+  <p>属性分布　{m.adjust}　·　按当前友好等级复核</p>
+  <p>{m.place ?? '未列可靠诱捕点，查随行加入或特殊取得。'}</p>
+  <p class="fw-appearances">兵种示例　{jobFor[m.kind]?.map(n=><a href={query('classes',n)}>{n}</a>)}</p>
+</details>)}
+{id==='materials' && facts.materials.map(m => <details id={m.id} data-entry={m.id} data-line={[...new Set(m.spots.flatMap(s => s.path==='all'?['cai','dietrich','theodora','leda']:s.path.split(' ')))].join(' ')}
+  data-terms={[m.name,...m.spots.map(s=>s.name)].join(' ')}>
+  <summary><b>{m.name}</b><small>{m.spots.length} 处探索线索 · {m.spots[0]?.name}</small></summary>
+  {m.spots.map(s => {
+    const d=facts.dungeons.find(d=>d.name===s.name);
+    return <div class="fw-spot" data-spot={s.path}>
+      {d ? <a href={link('dungeons')+'#'+d.id}>{s.name}</a>:<span>{s.name}</span>}
+      <small>{s.path==='all'?'第一部四线':s.path==='shared'?'救世篇':s.path.split(' ').map(roleName).join('、')}</small>
+    </div>;
+  })}
+  <p class="fw-appearances">
+    {facts.weapons.filter(w=>w.tiers.some(t=>t.material?.[0]===m.name) || w.repair.material[0]===m.name).map(w=>
+      <a href={link(w.id)}>试作品 {w.number} 号{w.repair.material[0]===m.name?'维修':'强化'}</a>)}
+  </p>
+</details>)}

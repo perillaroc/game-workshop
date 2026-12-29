@@ -1,0 +1,49 @@
+---
+import { facts, routeNames } from '../../lib/fortunes/library';
+const stations = facts.places.filter(p=>p.type==='驿站');
+const code = (s:string)=>stations.find(p=>p.id===s+'-posthouse')!;
+type Coord = [string,number,number];
+const east:Coord[] = [['east-amalthea',175,38],['carmenta',64,132],['eochaid',286,132],['feronia',87,229],['urka',263,229]];
+const west:Coord[] = [['west-amalthea',175,38],['callisto',60,134],['chiron',175,196],['salacia',60,249],['aragona',290,134],['cartodo',290,249]];
+---
+<details class="fw-graph" open id="stations">
+  <summary>驿站线路与分段移动</summary>
+  <figure>
+    <div class="fw-stations">
+      {[east,west].map((group,i)=>
+        <svg viewBox="0 0 350 288" role="img" aria-labelledby={'fw-map-'+i}>
+          <title id={'fw-map-'+i}>{i?'西部':'东部'}驿站简图。下方有文字版。</title>
+          {group.flatMap(([k,x,y],idx)=>group.slice(idx+1).filter(([a])=>code(k).next.includes(code(a).id)).map(([a,u,v])=>
+            <path d={'M'+x+' '+y+' L'+u+' '+v} class="fw-road" data-road={code(k).id+' '+code(a).id} />))}
+          {group.map(([key,x,y],j)=>{
+            const item=code(key),width=item.name.length*16+22;
+            return <g transform={'translate('+x+' '+y+')'} class:list={['fw-stop',{'fw-central':!j}]} data-stop={item.id}>
+              <rect rx="7" x={-width/2} y="-20" width={width} height="40" />
+              <text text-anchor="middle" y="6">{item.name}</text>
+            </g>;
+          })}
+        </svg>)}
+    </div>
+    <figcaption class="fw-fine">自绘示意。线段只表示直达，不表示方向、票价或回合。淡色站点在所选路线未列。西侧的凯隆、亚拉格纳、卡尔托多三站未列凯伊篇。</figcaption>
+  </figure>
+  <div class="fw-block fw-rail-tool" data-stations={JSON.stringify(stations.map(({id,name,routes,next})=>({id,name,routes,next})))} data-pagefind-ignore hidden>
+    <div class="fw-controls">
+      <label for="fw-zone">搭车视角<select id="fw-zone">{Object.entries(routeNames).map(([k,v])=>
+        <option value={k}>{k==='shared'?'救世篇':v+'篇'}</option>)}</select></label>
+      {['出发站','到达站'].map((caption,i)=><label for={'fw-rail-'+i}>{caption}
+        <select id={'fw-rail-'+i}>
+          {stations.map(s=><option selected={s.id===(i?'urka':'east-amalthea')+'-posthouse'} value={s.id}>{s.name}</option>)}
+        </select>
+      </label>)}
+    </div>
+    <output class="fw-total" id="fw-transfer" aria-live="polite"></output>
+    <p class="fw-fine">仅按直达次数找少换车的走法。还需在游戏中核对解锁、车站是否完工和票价。</p>
+    <label class="fw-boxed" for="fw-legs">步行每段格数，用空格隔开
+      <input id="fw-legs" type="text" maxlength="75" placeholder="如 2 4" autocomplete="off" /></label>
+    <output class="fw-total" id="fw-walk" aria-live="polite">不含出城、搭车和目的地操作。</output>
+  </div>
+  <details>
+    <summary>十一座驿站的文字线路</summary>
+    <ul>{stations.map(s=><li><strong>{s.name}</strong>　直达 {s.next.map(k=>stations.find(x=>x.id===k)!.name).join('、')}</li>)}</ul>
+  </details>
+</details>

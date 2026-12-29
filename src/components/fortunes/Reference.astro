@@ -1,0 +1,170 @@
+---
+import World from './World.astro';
+import Rails from './Rails.astro';
+import Agenda from './Agenda.astro';
+import Academy from './Academy.astro';
+import Compare from './Compare.astro';
+import Directory from './Directory.astro';
+import Distribution from './Distribution.astro';
+import { profileId, subjects } from '../../lib/fortunes/planning.mjs';
+import { link, pages } from '../../lib/fortunes/catalog';
+import { facts, battleFor, displayStage, roleLabel, namesFor, people, progress, routeNames, sources, stepName } from '../../lib/fortunes/library';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const searchable = !['outfits', 'evidence'].includes(id);
+const views = [{ value: '0-shared', name: '序幕' }, ...[1,2].flatMap(part =>
+  ['cai','dietrich','theodora','leda'].map(route => ({ value: part + '-' + route,
+    name: (part === 2 ? '战争篇 · ' : '第一部 · ') + routeNames[route] }))), { value:'3-shared', name:'救世篇' }];
+const individuals = new Map(pages.filter(p => p.group === 'people').map(p => [p.person ?? p.id, p]));
+const featured = new Map(pages.filter(p => p.stage).map(p => [p.stage, p]));
+const progressById = new Map(progress.map(n => [n.id,n]));
+const resourceTable = ['atlas','battalions','rebuild','boons','graces'].includes(id);
+const timetable = id === 'quests' || id === 'paralogues';
+const appearances = (id: string, kind: 'guests' | 'fixed' | 'allies') =>
+  progress.filter(slot => slot.encounters.some(e => e[kind]?.includes(id)));
+const listings = [['guests','客将出战'], ['fixed','固定出战'], ['allies','友军参战']] as const;
+const scoutTerms = (p: typeof people[number]) => Object.entries(p.scout).map(([route,r]) =>
+  [routeNames[route], r.extra, r.chapter && '第' + r.chapter + '章'].join(' ')).join(' ');
+const scenario = (slot: typeof progress[number]) => link('calendar') + '?line=' + slot.part + '-' + slot.route + '#' + slot.id;
+const label: Record<string, string> = {
+  atlas:'查地名、地区、车站、类别或物资',battalions:'查军团兵、计策、能力或招募地点',rebuild:'查复兴地点、地区或所需材料',
+  graces:'查神名、效果或吉日',boons:'查项目、技能或设施',roster:'查姓名、加入方式或所需物品', calendar:'查章名、视角或出战成员', quests:'查委托、人物、地点或奖励', dungeons:'查地点、宝箱或采集素材', paralogues:'查外传、人物、地点或奖励',
+  classes:'查兵种、条件、武器科目或精通', compare:'查人物、岗位、目标兵种或招式',
+  learn:'查招式、科目或人物', supports:'输入一到两个人名，或查礼物', armory:'查武器、科目或据点',
+  mounts:'查坐骑、地点、口味或食材', materials:'查材料或地点'};
+const makeCodes = (a:string[],prefix:string) => a.map((label,i)=>[prefix+'-'+i,label]);
+const self=(items:string[])=>items.map(t=>[t,t]);
+const filters:Record<string,[string,string[][]]> = {
+  atlas:['资料收录视角',Object.entries(routeNames).map(([k,t])=>[k,k==='shared'?'救世篇':t+'篇'])],
+  battalions:['军团类型',self(['物理','魔法','防御','支援'])],
+  rebuild:['复兴对象',self(['神殿','据点','车站'])],
+  boons:['祝福类别',self(['经验','技能','商店','设施','迷宫','加护'])],
+  classes:['兵种阶级',makeCodes(['基础','初级','中级','上级','最上级','神将'],'tier')],
+  compare:['岗位',[...makeCodes([...new Set(facts.builds.map(b=>b.role))],'role'),['fixed','固定战力']]],
+  learn:['科目',[...subjects.map(k=>[k,roleLabel(k)]),['master','兵种精通']]],
+  supports:['记录类型',[['gifts','礼物'],['bonds','支援搭档'],...['A','B','C'].map(t=>['rank-'+t,'上限 '+t])]],
+  mounts:['坐骑类别',makeCodes(['马','飞鸵','天马','飞龙','战象'],'beast')],
+  materials:['地点视角',Object.entries(routeNames).map(([k,t])=>[k,k==='shared'?'救世篇':t+'篇'])],
+  armory:['武器种类',subjects.slice(0,5).map(k=>[k,roleLabel(k)])],
+};
+const source = (key: string) => sources.find(s => s.id === key)!;
+const nameMap = (id: string) => { const p = people.find(v => v.id === id); return p ? [p.name,p.jp,p.en].join(' ') : ''; };
+---
+<section class="fw-read fw-ref" aria-label="资料表">
+  <div id="fw-interactive" class="fw-scroll-target"></div>
+  {id === 'atlas' && <Rails />}
+  {id === 'compare' && <Compare />}
+  {(id === 'learn' || id === 'classes') && <Academy exam={id==='classes'} />}
+  {id === 'armory' && <Distribution />}
+  <div id="records" class="fw-scroll-target"></div>
+  {searchable && <div class="fw-filter" data-pagefind-ignore hidden>
+    <label for="fw-find">{label[id]}<input type="search" id="fw-find" maxlength="80" autocomplete="off" /></label>
+    {(id === 'calendar' || timetable) && <label for="fw-line">进度视角
+      <select id="fw-line">
+        <option value="">全部视角</option>
+        {views.filter(v => id === 'calendar' || v.value.startsWith('1-') || id === 'quests' && v.value === '3-shared').map(v => <option value={v.value}>{v.name}</option>)}
+      </select>
+    </label>}
+    {id === 'roster' && <label for="fw-line">挖角视角
+      <select id="fw-line">
+        <option value="">全部人物</option>
+        {Object.keys(routeNames).filter(k => k !== 'shared').map(k => <option value={k}>{routeNames[k]}篇挖角</option>)}
+      </select>
+    </label>}
+    {filters[id] && <label for="fw-line">{filters[id][0]}
+      <select id="fw-line"><option value="">全部</option>
+        {filters[id][1].map(([key,name])=><option value={key}>{name}</option>)}
+      </select>
+    </label>}
+    {timetable && <div class="fw-dates">
+      <label for="fw-day">游戏月日
+        <input id="fw-day" type="text" placeholder="如 9/17" maxlength="8" autocomplete="off" aria-describedby="fw-day-note" />
+      </label>
+      <label for="fw-when">按日期缩小范围
+        <select id="fw-when">
+          <option value="">全部记录</option>
+          <option value="urgent">今明后三天内到期</option>
+          <option value="check">可查接取与前置</option>
+          <option value="later">另有后续时段</option>
+          <option value="past">已过所列接取日</option>
+          {id==='quests' && <option value="unknown">接取末日待核</option>}
+        </select>
+      </label>
+      <span class="fw-fine" id="fw-day-note">仅比较所列日期。仍需核对章节、队伍和实际任务日志。</span>
+    </div>}
+    <button type="button">清空</button>
+    <output aria-live="polite"></output>
+  </div>}
+  {filters[id] && !resourceTable && <Directory id={id} />}
+  {resourceTable && <World id={id} />}
+  {id === 'roster' && people.map(p => <details id={p.id} data-entry={p.id} data-line={Object.keys(p.scout).join(' ')} data-terms={nameMap(p.id) + ' ' + p.mode + ' ' + p.join + ' ' + scoutTerms(p)}>
+    <summary><b>{p.name}</b>　{p.jp} · {p.en}<small>{p.mode}</small></summary>
+    <p>{p.join}</p>
+    {Object.keys(p.scout).length > 0 && <ul>
+      {Object.entries(p.scout).map(([key, value]) => <li data-scout={key}>
+        <strong>{routeNames[key]}篇</strong>　{value.chapter ? '第 ' + value.chapter + ' 章起核对' : '初见章节待核'}<br />
+        名声 {value.renown ?? '待核'}　支援 {value.support ?? '待核'}{value.extra && <span>　{value.extra}</span>}
+      </li>)}
+    </ul>}
+    {p.uncertain && <p>待复查　{p.uncertain}</p>}
+    {listings.map(([kind, caption]) => {
+      const matches = appearances(p.id, kind);
+      return matches.length > 0 && <p class="fw-appearances"><b>{caption}</b>
+        {matches.map(slot => <a href={scenario(slot)}>{stepName(slot)}</a>)}
+      </p>;
+    })}
+    {individuals.has(p.id) && <a href={link(profileId(p.id))}>阅读{p.name}攻略 →</a>}
+    <div class="fw-footnotes" data-pagefind-ignore>{p.sources.map(s =>
+      <a href={source(s).url} rel="noreferrer">{source(s).label}</a>)}</div>
+  </details>)}
+  {id === 'calendar' && progress.map(n => <details id={n.id} data-entry={n.id} data-line={n.part + '-' + n.route}
+      data-terms={[stepName(n), n.title, n.battle, n.free, n.operation, ...n.encounters.map(e => [namesFor(e.fixed), namesFor(e.guests),e.allies && namesFor(e.allies),e.map])].join(' ')}>
+    <summary>{stepName(n)}　<b>{displayStage(n)}</b><small>{n.free?.length ? n.free[0]+' · '+battleFor(n.id).turns+' 回合' : n.part === 2 ? '章间整备' : '见出击记录'}</small></summary>
+    <p>{n.part>=2&&<strong>{n.title}　</strong>}剧情起点 {n.start || (n.part === 2 ? '按章推进' : '日期待核')}　·　{n.battle || '战斗日期'} {n.date || '未单列'}</p>
+    {battleFor(n.id).search && <p>海上搜索　{n.free?.[1]} · {battleFor(n.id).search} 回合</p>}
+    {n.operation && <p>自由整备 {n.free?.[0]}　·　破门作战 {n.operation}</p>}
+    {n.encounters.map(e => <p>{e.map && <strong>{e.map}　</strong>}{e.freeSlots === null
+        ? <strong>地图上限 {e.limit ?? '待核'} 人　</strong>
+        : <strong>本队{e.freeSlots>0?'最多':''} {e.fixed.length + e.freeSlots} 人　</strong>}固定 {namesFor(e.fixed)}　·　自选 {e.freeSlots ?? '待核'}　·　客将 {namesFor(e.guests)}{e.allies && '　·　友军（不可操作）' + namesFor(e.allies)}</p>)}
+    {n.recommended && <p>资料建议等级 {n.recommended}</p>}
+    {n.note && <p class="fw-fine">{n.note}</p>}
+    {n.id==='p3-shared-05' && <p class="fw-fine">{battleFor(n.id).exception}</p>}
+    {featured.has(n.id) && <p><a href={featured.get(n.id)!.url}>本章行动与出战建议 →</a></p>}
+    {n.also && <p>同场视角　{n.also.map(key =>
+      <a class="fw-other" href={'?line=' + key.slice(1,-3) + '#' + key}>{stepName(progressById.get(key)!)}　</a>)}</p>}
+    <div class="fw-footnotes">{n.sources.map(s => <a href={source(s).url} rel="noreferrer">{source(s).label}</a>)}</div>
+  </details>)}
+  {timetable && <Agenda side={id==='paralogues'} />}
+  {id === 'dungeons' && facts.dungeons.map(d => {
+    const materials = facts.materials.filter(m=>m.spots.some(s=>s.name===d.name));
+    const chests = Object.values(d.chests).flat().join(' ');
+    return <details id={d.id} data-entry={d.id} data-terms={[d.name,chests,...materials.map(m=>m.name)].join(' ')}>
+      <summary>{d.name}<small>第一部 {d.part1 ?? '未标等级'}　·　救世篇 {d.part3 ?? '未标等级'}</small></summary>
+      <p><b>第一部宝箱</b>　{d.chests.part1?.join('、') || '待核'}</p>
+      <p><b>救世篇宝箱</b>　{d.chests.part3?.join('、') || '待核'}</p>
+      {!!materials.length && <p class="fw-appearances"><b>探索线索 · 另查所在路线</b>
+        {materials.map(m => <a href={link('materials')+'#'+m.id}>{m.name}</a>)}</p>}
+    </details>;
+  })}
+  {id === 'outfits' && <div class="fw-scroll" role="region" aria-label="四种服装效果" tabindex="0">
+    <table class="fw-grid"><caption>按实际持有分配</caption>
+      <thead><tr><th scope="col">服装</th><th scope="col">效果</th><th scope="col">单线上限</th><th scope="col">四线合计</th></tr></thead>
+      <tbody>{facts.outfits.map(o => <tr><th scope="row">{o.name}</th><td>{o.effect}</td><td>{o.perRoute}</td><td>{o.limit}</td></tr>)}</tbody>
+    </table>
+  </div>}
+  {id === 'evidence' && facts.reviews.map(row => <details id={row.id.toLowerCase()}>
+    <summary><b>{row.id}　{row.name}</b><small>{row.status}</small></summary>
+    <p>{row.adopt}</p><p><b>保留项</b>　{row.limit}</p>
+    <p><b>当下做法</b>　{row.fallback}</p>
+    <p><b>待实机复核</b>　{row.capture}</p>
+    <nav class="fw-appearances" aria-label={row.id+' 受影响的页面'}>
+      {row.affected.map(key=><a href={link(key)}>{pages.find(p=>p.id===key)!.title}</a>)}
+    </nav>
+    <div class="fw-footnotes">{row.sources.map(s => <a href={source(s).url} rel="noreferrer">{source(s).label}</a>)}</div>
+  </details>)}
+</section>
+<script>
+  import './reference';
+  import './world';
+</script>

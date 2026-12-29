@@ -14,6 +14,7 @@ const base = isolatedProject();
 const origin = 'https://preview.invalid';
 const env = { ...process.env, SITE_URL:origin, OCTOPATH_GUIDE_MODE: 'snapshot', AZUMA_GUIDE_MODE:'snapshot' };
 delete env.AZUMA_GUIDE_SOURCE;
+delete env.FORTUNES_GUIDE_SOURCE;
 try {
   assert(!existsSync(path.join(base,'dist')));
   for (const key of Object.keys(games)) {
@@ -29,6 +30,18 @@ try {
   assert.equal(result.status,0);
   const xml = load(read(path.join(base,'dist','sitemap-0.xml')), { xml:true });
   const sitemap = xml('url > loc').toArray().map(node=>xml(node).text());
+  const fortunes = JSON.parse(read(path.join(base,'src/data/fortunes/catalog.json')));
+  const urls = ['/games/fire-emblem-fortunes-weave/', ...fortunes.map(p => p.url)];
+  for (const url of urls) {
+    const target = new URL(url,origin).href;
+    const page = root => load(read(path.join(root, 'dist', url, 'index.html')));
+    const standalone = page(base);
+    assert.equal(standalone('link[rel=canonical]').attr('href'), target);
+    assert.equal(sitemap.filter(loc => loc === target).length, 1, '站点地图 ' + url);
+    const content = $ => $('main').clone().find('script,style').remove().end().text().replace(/\s/g,'');
+    assert.equal(content(standalone), content(page(path.resolve('.'))), url);
+  }
+  console.log('万紫千红独立构建', urls.length,'个地址的正文、规范地址与站点地图一致。');
   let pageCount=0;
   for (const key of Object.keys(games)) {
     const real = locations(key), copy = locations(key,base);

@@ -35,12 +35,17 @@ const sky = edition === 'sky';
       </nav>
     </aside>
   </div> : !sky && <SchoolHub guide={guide} title={title} start={navigation.startHref} />}
+  {!sky && <nav class="sister" aria-label="系列作品">
+    <a href="/games/fire-emblem-fortunes-weave/">系列攻略　火焰纹章 万紫千红 <span aria-hidden="true">→</span></a>
+  </nav>}
   <section class="directory-section" id="guide-index">
     <div class="section-heading"><h2>攻略目录</h2><span class="section-total">{navigation.chapters.length} 篇</span></div>
     <GuideTree nodes={navigation.tree} />
   </section>
 </div>
 <style>
+  .sister { margin-top: 1.5rem; }
+  .sister a { color: var(--rust); border-bottom: 1px solid var(--line); }
   .field { --deep: #16433c; --glow: #f9d99b; }
   .houses {
     --deep: #182e4b;

@@ -40,6 +40,7 @@ const { gameId } = Astro.props;
 </workshop-search>
 
 <script>
+  import { gameId as fwId, home as fwHome, isTitle as fwTitle } from '../lib/fortunes/paths';
   import { gameId as fliId, home as fliHome } from '../lib/fli/shared.mjs';
   import { guide as sentinelGuide } from '../lib/sentinels.mjs';
   import { azumaId, guide as azumaGuide, hub as azumaHub } from '../lib/azuma/paths';
@@ -135,6 +136,15 @@ const { gameId } = Astro.props;
     }));
   }
 
+  async function fortuneMatches(term: string, scope: string | false | undefined): Promise<{ hits: Hit[]; scoped: boolean }> {
+    if (scope !== fwId && (scope || !fwTitle(term))) return { hits: [], scoped: false };
+    const { query, isBuildQuery } = await import('../lib/fortunes/catalog');
+    const hits = query(term).map(p => ({ data: async () => ({
+      url: p.url, exact: true, meta: { title: p.title }, excerpt: p.summary, sub_results: [],
+    }) }));
+    return { hits, scoped: scope === fwId && isBuildQuery(term) };
+  }
+
   function matchingSections(result: SearchResult, term: string) {
     const sections = result.sub_results.filter(section => section.anchor && section.anchor.element !== 'h1');
     if (!sections.length) return;
@@ -218,7 +228,7 @@ const { gameId } = Astro.props;
             const path = dest.pathname;
             const azuma = path.startsWith(azumaHub);
             const sections = matchingSections(result, input.value.trim());
-            if (azuma || /^\/games\/fire-emblem-three-houses\/(guide|battles)\//.test(path) || path.startsWith(sentinelGuide)) {
+            if (azuma || path.startsWith(fwHome) || /^\/games\/fire-emblem-three-houses\/(guide|battles)\//.test(path) || path.startsWith(sentinelGuide)) {
               const fold = document.createElement('details');
               const title = document.createElement('summary');
               title.textContent = '展开匹配内容（可能含剧情）';
@@ -230,10 +240,10 @@ const { gameId } = Astro.props;
                 fold.append(full);
               }
               fold.append(excerpt);
-              if (azuma && sections) fold.append(sections);
+              if ((azuma || path.startsWith(fwHome)) && sections) fold.append(sections);
               item.append(fold);
             } else item.append(excerpt);
-            if (!azuma && sections) item.append(sections);
+            if (!azuma && !path.startsWith(fwHome) && sections) item.append(sections);
             list.append(item);
           }
           shown += page.length;
@@ -263,17 +273,19 @@ const { gameId } = Astro.props;
         timer = window.setTimeout(async () => {
           try {
             const game = local?.checked && this.dataset.game;
-            const [traveler, direct, book, response] = await Promise.all([
+            const [traveler, direct, book, fortunes, response] = await Promise.all([
               handbookMatches(term, game),
               exactMatches(term, game),
               bookMatches(term, game),
+              fortuneMatches(term, game),
               import(/* @vite-ignore */ bundle).then((index: Pagefind) =>
                 rankedHits(index, term, game)).catch(() => null),
             ]);
             if (revision !== current) return;
-            if (!response && !direct.length && !book.length && !traveler.length) return showError();
+            if (!response && !fortunes.hits.length && !direct.length && !book.length && !traveler.length) return showError();
             partial = !response;
-            hits = [...traveler, ...direct, ...book, ...(response?.results ?? [])];
+            // A teammate mentioned in a guide does not confer that teammate's learned spell.
+            hits = [...fortunes.hits, ...traveler, ...direct, ...book, ...(fortunes.scoped ? [] : response?.results ?? [])];
             await appendPage(current);
           } catch {
             if (revision === current) showError();

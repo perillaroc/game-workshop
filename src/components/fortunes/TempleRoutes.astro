@@ -1,0 +1,62 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { facts, roleName, sourceById, taskName } from '../../lib/fortunes/library';
+import { templePayment } from '../../lib/fortunes/world.mjs';
+const gold = (n:number)=>n.toLocaleString('en-US')+' 金';
+---
+<section class="fw-read fw-temples" data-temples aria-label="神殿、委托与考官" id="temple-list">
+  <p class="fw-kicker">按神殿查材料和后续</p>
+  <div class="fw-block" id="temple-cost" hidden data-prep-tool data-pagefind-ignore>
+    <strong>未办事项合计</strong>
+    <p>在下方选择还没领过报酬的项目。材料只统计主殿，委托物品另备。每座主殿和每份委托只算一次。</p>
+    <div class="fw-controls">
+      <button type="button" data-three>三名神祇的复兴与兵种委托</button>
+      <button type="button" data-reset-prep>清空</button>
+    </div>
+    <output class="fw-total" id="fw-prep-sum" aria-live="polite" aria-atomic="true"></output>
+    <p class="fw-fine">盛托利翁救援与三份入队任务不计入。此处的主殿报酬与复兴页相同，合并预算时只记一笔。</p>
+    <div class="fw-appearances"><a href={link('anna')+'#anna-shop'}>核对安娜店价</a>
+      <a href={link('graces')+'#budget'}>另算白沙</a>
+      <a href={link('boons')+'#budget'}>另算碎片</a></div>
+  </div>
+  {facts.temples.map(t=>{
+    const place=facts.places.find(p=>p.id===t.id)!;
+    const r=facts.rebuild.find(p=>p.id===t.restore)!;
+    const g=facts.graces.find(v=>v.id===t.grace)!;
+    const q=facts.quests.find(q=>q.id===t.request);
+    const j=facts.classes.findIndex(j=>j.name===t.job);
+    const {id,gold:money,points,cost}=r;
+    const payment=q?templePayment(q):null;
+    return <section class="fw-stop fw-block" id={t.id} data-stop={t.id} data-recruit={t.person}
+        data-orders={JSON.stringify({restore:{id,gold:money,points,cost},request:payment})}>
+      <strong><a href={link('atlas')+'#'+t.id}>{place.name}</a>　·　{place.region}</strong>
+      <p><a href={link('rebuild')+'#'+t.restore}>{cost.map(v=>v.join(' ×')).join('、')}</a>　复兴报酬 {gold(money)}，救世值 +{points}</p>
+      {q && payment && <Fragment>
+        <p><b><a href={link('quests')+'#'+q.id}>{q.name}</a></b>　{q.place}</p>
+        {q.needs.some(id=>id==='rescue-centurio') && <p>先完成<a href={link('centurio')}>来自盛托利翁的救援请求</a>。</p>}
+        <p>{q.objective}</p>
+        <p>交单另得 {gold(payment.gold)}，救世值 +{payment.points}。查<a href={link('classes')+'#job-'+j}>{t.job}的考试</a>。</p>
+      </Fragment>}
+      {t.final && t.person && <p>入队另查　<a href={link('quests')+'#'+t.final}>{taskName(t.final)}</a>
+        <span aria-hidden="true"> → </span><a href={link(t.person)}>{roleName(t.person)}的招募步骤</a></p>}
+      {!q && <p>芙托娜固定占一个加护位。这里仅列主殿复兴，不另计兵种委托。</p>}
+      <p><a href={link('graces')+'#'+g.id}>{g.name}</a>　每次普通 {g.normal}，困难 {g.hard} 份白沙</p>
+      <div class="fw-controls" hidden data-prep-tool>
+        <label for={'fw-prep-'+id}>{g.name.split('的')[0]}的待办
+          <select id={'fw-prep-'+id} autocomplete="off">
+            <option value="none">不计入</option>
+            <option value="restore">只复兴主殿</option>
+            {q && <option value="request">已复兴，只办兵种委托</option>}
+            {q && <option value="both">复兴并办兵种委托</option>}
+          </select>
+        </label>
+        <a href="#temple-cost">回合计 ↑</a>
+      </div>
+      <details data-pagefind-ignore>
+        <summary>本处资料</summary>
+        <div class="fw-footnotes">{t.sources.map(s=><a href={sourceById.get(s)!.url} rel="noreferrer">{sourceById.get(s)!.label}</a>)}</div>
+      </details>
+    </section>;
+  })}
+</section>
+<script>import './temples';</script>

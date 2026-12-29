@@ -1,0 +1,79 @@
+---
+import { profileId } from '../../lib/fortunes/planning.mjs';
+import { link } from '../../lib/fortunes/catalog';
+import { chapterFor, taskCaption, facts, progress, roleName, routeNames, sourceById, stepName } from '../../lib/fortunes/library';
+interface Props { side: boolean }
+const { side } = Astro.props;
+const guides = new Map(facts.weapons.map(w => [w.quest, w.id]));
+guides.set('lost-hair-clip','cai-3');
+guides.set('rescue-centurio','centurio');
+for (const g of facts.recruitment) for (const s of g.conditions) if (s.quest && !guides.has(s.quest)) guides.set(s.quest, g.id);
+const stages = new Map(progress.map(s => [s.id,s]));
+const entry = (k:string) => stages.get(k)!;
+const periods = (a:string[][]) => a.map(([x,y]) => x === y ? x : x + '～' + y).join('、');
+const ext = (k:string) => sourceById.get(k)!;
+const pins = new Map(facts.quests.map(q=>[q.id,q.name]));
+const cash = (n:number) => n.toLocaleString('en-US') + ' 金';
+---
+{side && facts.paralogues.map(e => {
+  const reward = [e.prize,cash(e.gold),'名声 +' + e.renown].join(' · ');
+  const tags = [e.name,roleName(e.person),e.place,e.goal,reward,e.after,...e.contacts.map(roleName)].join(' ');
+  return <details class="fw-docket" id={e.id} data-entry={e.id} data-terms={tags}
+    data-line={e.periods.map(t=>'1-'+t.route).join(' ')}>
+    <summary><b>{e.name}</b>　{roleName(e.person)}外传
+      <small>{e.prize}　·　{e.periods.map(t=>routeNames[t.route]).join(' / ')}</small>
+      <span data-agenda-hint></span>
+    </summary>
+    <p><b>接取地点</b>　{e.place}。</p>
+    {e.periods.map(t => {
+      const calendar = (e.windows as Record<string,string[]>)[t.route].join('、');
+      return <div class="fw-time" data-slot={'1-'+t.route} data-windows={JSON.stringify(t.pickup)} data-finish={t.finish} data-check={t.check}>
+        <b>{routeNames[t.route]}篇</b>　接取 {periods(t.pickup)}
+        <br />{t.finish ? '完成期限 ' + t.finish : '完成日未另列，接取后当天查日志'}
+        {periods(t.pickup)!==calendar && <p class="fw-fine">日历原记 {calendar}，请在 {t.check} 当天或之前先核对。</p>}
+        {t.route==='cai' && e.person==='orchel' && <p class="fw-fine">另表列至 10/19，建议提早一天。</p>}
+      </div>;
+    })}
+    <p><b>战斗目标</b>　{e.goal}</p>
+    <p>{e.plan}</p>
+    <p><b>结算一次</b>　{reward}</p>
+    <p><b>后续</b>　{e.after}</p>
+    <p class="fw-appearances">{[...new Set([e.person,...e.contacts])].map(p=>
+      <a href={link(profileId(p))}>{roleName(p)}的条件与培养 →</a>)}</p>
+    <div class="fw-footnotes" data-pagefind-ignore>{e.sources.map(k=><a href={ext(k).url} rel="noreferrer">{ext(k).label}</a>)}</div>
+  </details>;
+})}
+{!side && facts.quests.map(q => {
+  const tags = [q.name,taskCaption(q),q.kind,q.giver,q.objective,q.requires,...q.rewards,...q.contacts.map(roleName)].join(' ');
+  const note = q.rewards.join(' · ');
+  return <details class="fw-docket" id={q.id} data-entry={q.id}
+    data-line={q.appears.map(key => key.slice(1,-3)).join(' ')} data-terms={tags}>
+    <summary><span class="fw-task-name">{taskCaption(q)}</span>　{q.kind}
+      <small>{q.giver || q.place}　·　{note || '查任务结算'}</small>
+      <span data-agenda-hint></span>
+    </summary>
+    {taskCaption(q) !== q.name && <p>游戏内名称「{q.name}」</p>}
+    {q.requires && <p><b>前置</b>　{q.requires}</p>}
+    {q.needs.length>0 && <p class="fw-appearances"><b>前一项</b>{q.needs.map(k=>
+      <a href={link('quests') + '#' + k}>{pins.get(k)}</a>)}</p>}
+    {q.periods.map(t => {
+      const n = entry(t.stage);
+      const count = n.part===1 ? ' 章' : ' 区分';
+      return <div class="fw-time" data-slot={t.stage.slice(1,-3)} data-windows={JSON.stringify([[null,t.acceptBy]])} data-finish={t.finish}>
+        <a href={chapterFor(n.id) ? link(chapterFor(n.id)!.id) : link('calendar')+'#'+n.id}>{stepName(n)}</a>　{t.notice && t.notice!==n.no ? '日历登记，条件表另列第 ' + t.notice + count : '起查前置'}
+        <p>接取 {t.acceptBy ? '至 ' + t.acceptBy : t.chapterEnd ? '第 ' + t.chapterEnd + ' 章主战前' : '末日待核'}
+          <br />交付 {t.finish || t.limit || '未单列，请在任务日志核对'}</p>
+        <p>{t.place || q.place}{t.target && ' → ' + t.target}</p>
+      </div>;
+    })}
+    {q.objective && <p><b>行动</b>　{q.objective}</p>}
+    {note && <p><b>结算与后续</b>　{note}</p>}
+    <p class="fw-appearances">
+      {facts.temples.filter(t=>t.request===q.id || t.final===q.id).map(t=>
+        <a href={link('temples')+'#'+t.id}>主殿、考试与委托 →</a>)}
+      {guides.has(q.id) && <a href={link(guides.get(q.id)!)}>查看办理步骤 →</a>}
+      {q.contacts.map(p => <a href={link(profileId(p))}>{roleName(p)}的条件与培养 →</a>)}
+    </p>
+    <div class="fw-footnotes" data-pagefind-ignore>{q.sources.map(s=><a href={ext(s).url} rel="noreferrer">{ext(s).label}</a>)}</div>
+  </details>;
+})}

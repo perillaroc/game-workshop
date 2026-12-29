@@ -4,6 +4,7 @@ import { gameUrl } from '../lib/content';
 import Icon from './Icon.astro';
 import { azumaId } from '../lib/azuma/paths';
 import { fliId } from '../lib/fli';
+import { gameId as fortunesId } from '../lib/fortunes/paths';
 interface Props {
   game: CollectionEntry<'games'>;
   guideCount: number;
@@ -11,7 +12,9 @@ interface Props {
 }
 const { game, guideCount, toolCount } = Astro.props;
 const isFli = game.id === fliId;
-const direct = (game.id === azumaId || isFli) && game.data.guideEntry;
+const isFortunes = game.id === fortunesId;
+const direct = (game.id === azumaId || isFli || isFortunes) && game.data.guideEntry;
+const start = isFortunes ? '从序幕开始' : isFli ? '从卷首开始' : '一周目从这里开始';
 const Card = direct ? 'article' : 'a';
 ---
 <Card href={direct ? undefined : gameUrl(game.id)} class="game-card">
@@ -23,7 +26,7 @@ const Card = direct ? 'article' : 'a';
     <p>{game.data.summary}</p>
     {(guideCount > 0 || toolCount > 0) && <div class="card-meta">
       {guideCount > 0 && <span><Icon name="book" size={15} />{guideCount} 篇攻略</span>}
-      {direct && <a class="card-start" href={direct}>{isFli ? '从卷首开始' : '一周目从这里开始'} →</a>}
+      {direct && <a class="card-start" href={direct}>{start} →</a>}
       {toolCount > 0 && <span><Icon name="wrench" size={15} />{toolCount} 个工具</span>}
     </div>}
   </div>

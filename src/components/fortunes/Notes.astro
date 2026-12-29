@@ -1,0 +1,43 @@
+---
+import { find } from '../../lib/fortunes/catalog';
+import { facts, manuscripts, profiles, sources } from '../../lib/fortunes/library';
+import Wear from './Wear.astro';
+import TempleRoutes from './TempleRoutes.astro';
+import AnnaStock from './AnnaStock.astro';
+import Transfer from './Transfer.astro';
+import Battle from './Battle.astro';
+import Reference from './Reference.astro';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const page = manuscripts.find(p => p.id === id)!;
+const linkReview = (code:string) => find('evidence').url+'#'+code.toLowerCase();
+const unit = find(id).person ?? id;
+const profile = page.group === 'people' ? profiles.get(unit) : null;
+const training = facts.training.find(p => p.id === unit);
+const references = [...new Set([...page.sources, ...(profile?.sources ?? []), ...(training?.sources ?? [])])].map(ref => sources.find(s => s.id === ref)!);
+---
+{id === 'workshop' && <div class="fw-read"><div class="fw-block"><Wear move="旋风枪" /></div></div>}
+{id === 'merge' && <Transfer />}
+{id === 'anna' && <AnnaStock />}
+{id === 'temples' && <TempleRoutes />}
+{page.group === 'story' && 'stage' in page && page.stage && <Battle stage={page.stage} />}
+{(page.group === 'reference' || id === 'outfits') && <Reference id={id} />}
+<footer class="fw-read fw-notes" data-pagefind-ignore>
+  <nav aria-label="接着查阅">
+    <strong>接着查阅</strong>
+    <div class="fw-related">{page.related.map(key => {
+      const entry = find(key);
+      return <a href={entry.url}>{entry.title}<span aria-hidden="true"> →</span></a>;
+    })}</div>
+  </nav>
+  <details>
+    <summary>核对依据与适用范围 · {references.length} 份资料</summary>
+    <p>2026 年 12 月 29 日核对。含扩充票，按普通难度首次游玩撰写。走位和资源顺序是编者建议，未在实机存档逐一复现。</p>
+    <ul>{references.map(s => <li><a href={s.url} rel="noreferrer">{s.label}</a></li>)}</ul>
+    {facts.reviews.filter(row=>row.affected.includes(id)).map(row=>
+      <p><a href={linkReview(row.id)}>{row.id}　{row.name} · 证据与保留项</a></p>)}
+    {id !== 'evidence' && <a href={find('evidence').url}>查看版本与六项争议的处理</a>}
+  </details>
+  <p class="fw-subline">公开资料整理　·　未逐项实机验证</p>
+</footer>

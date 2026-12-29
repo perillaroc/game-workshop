@@ -7,6 +7,7 @@ import { editionFor, shortcuts } from './lib/field-guides';
 import { sentinelId } from './lib/sentinels.mjs';
 import { azumaId, entry, resume } from './lib/azuma/paths';
 import { findChapter } from './lib/azuma/chapters';
+import { pages as fortunesPages, link as fortunesLink } from './lib/fortunes/catalog';
 import { fliHub, fliId, fliPages } from './lib/fli';
 
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -83,6 +84,27 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       { depth: 1, slug: '_top', text: '本节开头', children: [] },
       ...headings.map(h => ({ ...h, children: [] })),
     ] } : undefined;
+  } else if (game && gameId === 'fire-emblem-fortunes-weave') {
+    const hub = gameUrl(gameId);
+    const current = fortunesPages.find(p=>p.url===path);
+    const local = fortunesPages.filter(p => current?.stage
+      ? p.stage && p.stage.slice(0,-2)===current.stage.slice(0,-2)
+      : current && (current.group==='people' || current.group==='builds')
+        ? (p.id===current.id || (p.person ?? p.id)===(current.person ?? current.id))
+        : p.group===current?.group).sort((a,b)=>a.order-b.order);
+    route.sidebar = [
+      link('返回万紫千红专区', hub),
+      link('人物与练法快查', hub + '#quick'),
+      link('四线日历与出击',fortunesLink('calendar')),
+      link('名册与挖角条件',fortunesLink('roster')),
+      link('同岗与练法对照',fortunesLink('compare')),
+      link('习得反查',fortunesLink('learn')),
+      link('武器分配与预算',fortunesLink('armory')),
+      { type:'group', label:current?.stage?current.title.split('　')[0].replace(/第 \d+ (章|区分)$/,'').trim():'本组攻略', collapsed:false, badge:undefined,
+        entries:local.map(p=>link(p.stage ?
+          Number(p.stage.slice(-2))+' · '+p.title.split('　').at(-1) : p.title,p.url)) },
+      link('完整目录',hub+'#guide-index'),
+    ];
   } else if (game && gameId === sentinelId) {
     route.sidebar = [
       link('返回游戏专区', gameUrl(gameId)),
@@ -119,6 +141,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   }
   route.hasSidebar = !!game;
   route.pagination = { prev: pageAt(-1), next: pageAt(1) };
+  if (gameId === 'fire-emblem-fortunes-weave') {
+    const current = fortunesPages.find(p=>p.url===path);
+    if (current?.stage) {
+      const list = fortunesPages.filter(p => p.stage?.slice(0,-2)===current.stage!.slice(0,-2)).sort((a,b)=>a.order-b.order);
+      const pos = list.findIndex(p=>p.id===current.id);
+      const chapter = (i:number) => list[i] ? link(list[i].title,list[i].url) : undefined;
+      route.pagination = {prev:chapter(pos-1),next:chapter(pos+1)};
+    }
+  }
   route.head = [
     ...route.head,
     ...(!context.site && (route.entry.data.handbook || edition) ? [{ tag: 'link' as const, attrs: { rel: 'canonical', href: path } }] : []),

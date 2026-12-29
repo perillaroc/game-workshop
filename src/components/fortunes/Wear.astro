@@ -1,0 +1,31 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { combatWear } from '../../lib/fortunes/wear.mjs';
+interface Props { remaining?: number; cost?:number; move?:string; mode?:'build'|'smith'|'example' }
+const { remaining=5, cost=2, move='同一战技',mode='example' }=Astro.props;
+const result=combatWear(remaining,cost)!;
+---
+<section class="fw-wear" data-wear={mode} id="wear" aria-label="战技耐久">
+  <p><strong>战技耐久</strong>　{move}每次耗 {cost}，{remaining} 点可以用 {result.uses} 次。若战后要留耐久直接强化，最多用 {result.safe} 次，剩 {result.left} 点。</p>
+  <div hidden data-wear-tool data-pagefind-ignore>
+    <div class="fw-fields">
+      <label for="fw-dur">现有耐久<input type="number" id="fw-dur" min="0" max="999" step="1" value={remaining} required inputmode="numeric" /></label>
+      <label for="fw-spend">每次战技消耗<input type="number" id="fw-spend" min="1" max="999" step="1" value={cost} required inputmode="numeric" /></label>
+    </div>
+    <output id="fw-capacity" class="fw-wear-output" for="fw-dur fw-spend" aria-live="polite"></output>
+    <details>
+      <summary>依次使用不同战技</summary>
+      <label for="fw-sequence">按出手顺序填每次消耗，最多 12 次
+        <input id="fw-sequence" type="text" maxlength="72" placeholder="例　2 2 4" aria-describedby="fw-seq-note" autocomplete="off" />
+      </label>
+      <p class="fw-fine" id="fw-seq-note">用空格或逗号隔开，从上面的现有耐久开始算。点击例子会把现有耐久改为 5。</p>
+      <div class="fw-controls">
+        <button type="button" data-sequence="2 2 4">试 2、2、4</button>
+        <button type="button" data-sequence="4 2 2">试 4、2、2</button>
+      </div>
+      <output id="fw-seq-bill" class="fw-wear-output" aria-live="polite"></output>
+    </details>
+  </div>
+  <p class="fw-fine">只算同一把武器上已经能用的战技。普通攻击不计，瘴气和减免另查。耐久归零要先修理才能强化。{mode!=='example' && <a href={link('workshop')}>看实战例子 →</a>}</p>
+</section>
+<script>import './wear';</script>

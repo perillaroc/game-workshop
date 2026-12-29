@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { parse } from 'yaml';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { read, root } from '../scripts/guides/files.mjs';
@@ -21,11 +22,16 @@ async function capture(p, file) {
   if (shots) await p.screenshot({ path: path.join(shots, file + '.png') });
 }
 assert(existsSync(path.join(dist, hub, 'index.html')), '请先运行 pnpm fli:build');
+const gameDirectory = path.join(root, 'src/content/games');
+const expectedHubs = readdirSync(gameDirectory).filter(name => /\.ya?ml$/.test(name))
+  .filter(name => parse(read(path.join(gameDirectory, name))).published)
+  .map(name => '/games/' + path.parse(name).name + '/').sort();
 for (const url of ['/', '/games/']) {
   const $ = html(url);
   assert.equal($(`.game-card a[href="${hub}"]`).length, 1);
   assert.equal($(`.game-card .card-start[href="${game.guideEntry}"]`).length, 1);
-  assert.equal($('.game-card').length, 7);
+  const hubs = $('.game-card').toArray().map(card => $(card).attr('href') ?? $(card).find('h3 a').attr('href'));
+  assert.deepEqual(hubs.sort(), expectedHubs, url + ' 游戏目录与发布清单不符');
 }
 const home = html(hub);
 if (existsSync(path.join(dist, 'sitemap-0.xml'))) {

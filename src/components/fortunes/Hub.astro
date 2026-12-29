@@ -1,0 +1,220 @@
+---
+import type { getGuideNavigation } from '../../lib/navigation';
+import { pages, link } from '../../lib/fortunes/catalog';
+import { facts, progress, routeNames, routeStarts } from '../../lib/fortunes/library';
+import { aliases, gameId, home } from '../../lib/fortunes/paths';
+import Icon from '../Icon.astro';
+import './hub.css';
+
+interface Props { title: string; navigation: ReturnType<typeof getGuideNavigation> }
+const { title, navigation } = Astro.props;
+const stories = pages.filter(p => p.group === 'story').sort((a, b) => a.order - b.order);
+const targets = [
+  ['aurora', '欧若拉', '救援、主殿与发饰'],
+  ['smyrnos', '史米尔诺斯', '灭火与魔道具'],
+  ['jurah', '茱拉', '神盾与心声'],
+  ['anna', '安娜', '外传与秘密商店'],
+];
+const groups = navigation.tree.filter(g => g.type === 'group');
+const study = [
+  ['compare','同岗对照',facts.builds.length+' 套练法'],
+  ['learn','习得反查','战技 · 魔法'],
+  ['classes','兵种考试',facts.classes.length+' 个兵种'],
+  ['armory','武器分配',facts.armory.length+' 件武器'],
+];
+const early = stories.filter(p => p.id.startsWith('prologue-'));
+const end = stories.filter(p => p.id.startsWith('salvation-'));
+---
+<div class="fw-hub">
+  <div class="fw-intro">
+    <img width="650" height="350" src={'/images/' + gameId + '.svg'} alt="" fetchpriority="high" />
+    <div class="fw-copy">
+      <div class="fw-eyebrow"><i aria-hidden="true"></i> Nintendo Switch 2　/　Ver. 1.2.0</div>
+      <h1 data-pagefind-meta="title">火焰纹章 <span>万紫千红</span></h1>
+      <p>含扩充票第 1、2 弹　·　四线流程与全员培养指南</p>
+      <form id="quick" action={home} role="search" aria-label="万紫千红攻略快查" data-pagefind-ignore>
+        <label for="fw-kw">查找人物、练法或武器</label>
+        <div class="fw-bar">
+          <input id="fw-kw" type="search" name="q" maxlength="100" autocomplete="off" placeholder="人物、练法、武器或委托" />
+          <button type="submit">查攻略 <Icon name="arrow" size={17} /></button>
+        </div>
+      </form>
+      <nav class="fw-samples" aria-label="常用查询" data-pagefind-ignore>
+        {['凯伊 枪骑', '远程圣疗', '7 号枪'].map((keyword, i) =>
+          <a data-example={keyword} href={link(['cai', 'tialla', 'prototype-7'][i])}>{keyword}</a>)}
+        <a href="#guide-index">全部 {pages.length} 篇 ↓</a>
+      </nav>
+      <noscript><a href="#guide-index">按下方完整目录浏览内容</a></noscript>
+    </div>
+  </div>
+  <section class="fw-matches" aria-label="查询结果" data-pagefind-ignore hidden>
+    <div class="fw-flex">
+      <strong role="status" id="fw-count" aria-live="polite"></strong>
+      <button type="button" id="fw-reset">清空查询</button>
+    </div>
+    <div id="fw-found"></div>
+  </section>
+  <nav class="fw-study" aria-label="培养工具">
+    {study.map(([id,name,desc],i)=><a href={link(id)}>
+      <span aria-hidden="true">0{i+1}</span>
+      <strong>{name}</strong><small>{desc}</small><Icon name="arrow" size={17} />
+    </a>)}
+  </nav>
+  <div class="fw-choices">
+    <section id="journey">
+      <div class="fw-flex fw-title"><h2>按进度查行动</h2><a href={link('calendar')}>四线日历 <Icon name="arrow" size={16} /></a></div>
+      <div class="fw-switch" role="group" aria-label="第一部视角" hidden>
+        {routeStarts.map(({id}, i) => <button type="button" data-route={id} aria-pressed={i === 0}>{routeNames[id]}</button>)}
+      </div>
+      {routeStarts.map(({id, focus, chapter, moment}) => {
+        const weapon = facts.weapons.find(w => w.owner === id)!;
+        const gear = weapon.number + ' 号' + weapon.kind;
+        return <div data-journey={id}>
+        <div class="fw-journey-meta">
+          <span>{routeNames[id]}篇 · {focus}</span>
+          <a href={link(weapon.id)}>试作品 {gear} ↗</a>
+        </div>
+        {early.length>0 && <div class="fw-chapters">{stories.filter(p=>p.id.startsWith(id+'-')).map(p => {
+          const scene=progress.find(s=>s.id===p.stage)!;
+          return <a href={p.url} aria-label={routeNames[id]+'第'+scene.no+'章 '+scene.title} title={scene.title}>{scene.no}</a>;
+        })}</div>}
+        {stories.filter(p => p.id.startsWith(id + '-') && [1,4,chapter].includes(progress.find(s=>s.id===p.stage)!.no)).map(p => {
+          const scene = progress.find(s => s.id === p.stage)!;
+          return <a class="fw-story" href={p.url}>
+            <span class="fw-num" aria-hidden="true">{String(scene.no).padStart(2, '0')}</span>
+            <span><strong>第 {scene.no} 章　{scene.title}</strong><small>{scene.no === 1 ? '开局站位与培养' : scene.no === 4 ? '可接试作品 ' + gear + ' 委托' : moment}{scene.free?.length ? '　·　' + scene.free.join('、') : ''}</small></span>
+            <Icon name="arrow" size={19} />
+          </a>
+        })}
+        {early.length>0 && <details class="fw-later">
+          <summary>战争篇 · {routeNames[id]}线</summary>
+          {stories.filter(p=>p.id.startsWith('war-'+id+'-')).map(p=><a href={p.url}>{p.title}</a>)}
+        </details>}
+      </div>})}
+      {early.length>0 && <nav class="fw-crossing" aria-label="共同进度">
+        <a href={early[0].url}>从序幕开始</a>
+        <a href={link('merge')}>换线与合流</a>
+        {end.length>0 && <a href={end[0].url}>救世篇准备</a>}
+      </nav>}
+    </section>
+    <section class="fw-goals" id="goals">
+      <div class="fw-flex fw-title"><h2>按目标查招募</h2><a href={link('temples')}>主殿材料 <Icon name="arrow" size={16} /></a></div>
+      <p>救世篇　·　第 2 区分起</p>
+      {targets.map(([id, name, brief], i) =>
+        <a class="fw-target" href={link(id)}>
+          <span class="fw-sigil" aria-hidden="true"><svg viewBox="0 0 30 30" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d={['M15 2l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM6 6l2 2m14 14 2 2M6 24l2-2M22 8l2-2',
+            'M15 8L4 5v17l11 3 11-3V5L15 8v17M8 10l4 1M8 14l4 1m6-4 4-1m-4 5 4-1',
+            'M15 3c-3 3-6 4-11 4 0 10 5 16 11 20 6-4 11-10 11-20-5 0-8-1-11-4ZM15 8v13M10 13h10',
+            'M4 13h22L23 5H7l-3 8ZM6 14v11h18V14M11 24v-7h8v7M10 13l1-7m9 7-1-7'][i]} />
+          </svg></span>
+          <strong>{name}</strong><span>{brief}</span><Icon name="arrow" size={17} />
+        </a>)}
+    </section>
+  </div>
+  <nav class="fw-tools" aria-label="常用查表">
+    {[
+      ['roster', '人物名册', facts.people.length + ' 人'],
+      ['paralogues', '外传日期', facts.paralogues.length + ' 项'],
+      ['dungeons', '迷宫宝箱', facts.dungeons.length + ' 处'],
+      ['quests', '委托索引', facts.quests.length + ' 条'],
+      ['supports','支援与礼物',facts.profiles.reduce((sum,p)=>sum+p.bonds.length,0)/2+' 组'],
+      ['mounts','坐骑与喂养',facts.mounts.length+' 种'],
+      ['materials','探索素材',facts.materials.length+' 种'],
+      ['calendar','四线进度',facts.progress.length+' 处'],
+    ].map(([id, label, size]) => <a href={link(id)}><strong>{label}</strong><span>{size}</span><Icon name="chevron" size={16} /></a>)}
+  </nav>
+  <section id="guide-index">
+    <div class="fw-flex fw-title"><h2>攻略目录</h2><a href={link('evidence')}>版本与核对记录 <Icon name="arrow" size={16} /></a></div>
+    <div class="fw-shelves">
+      {groups.map(g => <details open={g.children.length<=16}>
+        <summary>{g.label}<span>{g.children.length}</span></summary>
+        <div>{g.children.map(child => child.type === 'link' && <a href={child.href}>{child.label}</a>)}</div>
+      </details>)}
+    </div>
+  </section>
+  <p class="fw-caption">{title}　·　{aliases.slice(3).join('　/　')}</p>
+  <p class="fw-caption">依据公开资料编写，未在实机逐项验证。<a href="/games/fire-emblem-three-houses/">系列攻略　火焰纹章 风花雪月</a></p>
+</div>
+<script>
+  import { query } from '../../lib/fortunes/catalog';
+  import { home } from '../../lib/fortunes/paths';
+  const hub = document.querySelector<HTMLElement>('.fw-hub');
+  if (hub) {
+    const input = hub.querySelector<HTMLInputElement>('#fw-kw')!;
+    const matches = hub.querySelector<HTMLElement>('.fw-matches')!;
+    const list = hub.querySelector<HTMLElement>('#fw-found')!;
+    const count = hub.querySelector<HTMLElement>('#fw-count')!;
+    const buttons = Array.from(hub.querySelectorAll<HTMLButtonElement>('[data-route]'));
+    const routes = Array.from(hub.querySelectorAll<HTMLElement>('[data-journey]'));
+    hub.querySelector<HTMLElement>('.fw-switch')!.hidden = false;
+    function setParam(key: string, value: string) {
+      const url = new URL(location.href);
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+      history.replaceState(history.state, '', url);
+    }
+    function select(route: string) {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.route === route)));
+      routes.forEach(panel => panel.hidden = panel.dataset.journey !== route);
+    }
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const key = b.dataset.route!;
+      setParam('route', key === 'cai' ? '' : key);
+      select(key);
+    }));
+    function search() {
+      const term = input.value.trim();
+      setParam('q', term);
+      list.replaceChildren();
+      matches.hidden = !term;
+      if (!term) return;
+      const results = query(term);
+      count.textContent = results.length ? '找到 ' + results.length + ' 篇攻略' : '没有匹配的条目，试试单独查人名或技能名。';
+      for (const r of results) {
+        const result = document.createElement('a');
+        const heading = document.createElement('strong');
+        heading.textContent = r.title;
+        const text = document.createElement('span');
+        text.textContent = r.summary;
+        const dest = new URL(r.url, location.origin);
+        if (r.url !== home) {
+          dest.searchParams.set('from', 'quick');
+          dest.searchParams.set('q', term);
+        }
+        result.href = dest.href;
+        result.append(heading, text);
+        list.append(result);
+      }
+      if (!results.length) {
+        const fallback = document.createElement('a');
+        fallback.href = home + 'guide/reference/roster/?find=' + encodeURIComponent(term);
+        fallback.textContent = '在完整名册中查找 →';
+        list.append(fallback);
+      }
+    }
+    input.addEventListener('input', event => { if (!(event as InputEvent).isComposing) search(); });
+    input.addEventListener('compositionend', search);
+    hub.querySelector('#quick')!.addEventListener('submit', e => {
+      e.preventDefault(); search();
+      if (input.value.trim()) list.querySelector('a')?.focus();
+      else input.focus();
+    });
+    hub.querySelectorAll<HTMLAnchorElement>('[data-example]').forEach(a => a.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault(); input.value = a.dataset.example!; search(); input.focus();
+    }));
+    hub.querySelector('#fw-reset')!.addEventListener('click', () => {
+      input.value = ''; search(); input.focus();
+    });
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      const route = params.get('route');
+      select(route && buttons.some(b => b.dataset.route === route) ? route : 'cai');
+      input.value = (params.get('q') || '').slice(0, 100);
+      search();
+    }
+    window.addEventListener('popstate', restore);
+    restore();
+  }
+</script>

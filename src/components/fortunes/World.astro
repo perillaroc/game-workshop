@@ -1,0 +1,110 @@
+---
+import { facts, routeNames, sourceById } from '../../lib/fortunes/library';
+import { link } from '../../lib/fortunes/catalog';
+interface Props { id:string }
+const { id }=Astro.props;
+const stations = new Map(facts.places.map(p=>[p.id,p]));
+const location=(k:string)=>stations.get(k)!;
+const ref=(key:string)=>sourceById.get(key)!;
+const to=(k:string,q:string)=>link(k)+'?find='+encodeURIComponent(q)+'#records';
+const route=(k:string)=>k==='shared'?'救世篇':routeNames[k]+'篇';
+const stats=['力量','魔力','速度','技巧','防守','魔防','幸运','魅力'];
+const tags=(a:string[])=>a.map(route).join(' / ');
+const steps=(p:typeof facts.rebuild[number])=>p.cost.map(x=>x.join(' ×')).join('、');
+const nameOf=(n:typeof facts.places[number])=>n.name.replace(' 主殿','主殿');
+const views=(t:string[])=>t.join(' ');
+const merged=(a:string)=>a.replace('死将之冢','死将之塚').replace('禊之祭坛','祓禊祭坛').replace('梅古雷兹聚落遗址','梅古雷兹聚落残迹').replace('·主殿','主殿');
+const questIndex=id==='atlas'?facts.quests.map(q=>[q,merged([q.place,q.objective,...q.periods.flatMap(p=>[p.place,p.target])].join(' '))] as const):[];
+---
+{(id==='rebuild'||id==='boons'||id==='graces') && <div class="fw-block fw-ledger" id="budget" data-budget={id} data-pagefind-ignore hidden>
+  {id==='boons' && <div class="fw-controls">
+    <label for="fw-wallet">持有碎片<input type="number" id="fw-wallet" min="0" max="999999" value="0" /></label>
+    <label for="fw-keep">圣柜及其他预留<input type="number" id="fw-keep" min="0" max="999999" value="0" /></label>
+    <label for="fw-combine">手动融合次数<input type="number" id="fw-combine" min="0" max="999" value="0" /></label>
+    <label for="fw-changed">已改变因果的主角数
+      <select id="fw-changed">{[0,1,2,3,4].map(n=><option value={n}>{n} 人</option>)}</select>
+    </label>
+  </div>}
+  <p class="fw-fine">{id==='graces'?'芙托娜固定，另选至多三个。按每项各发动一次、减免前计算。':id==='boons'?
+    '在表内填写已购和目标档。每次手动融合预留 300 片。召回和主角自动融合填 0，不要再把融合费算入其他预留。':'只勾还要修的地点。同名素材合并，报酬按全部完工估算。'}</p>
+  <output class="fw-total" id="fw-estimate" aria-live="polite"></output>
+  <p class="fw-fine">筛选不会清除已选内容。离开本页后不保留。</p>
+  <button type="button" data-clear-ledger>清空本次试算</button>
+</div>}
+{id==='atlas' && facts.places.map(p=>{
+  const title=nameOf(p);
+  const supplies=facts.armory.filter(w=>w.shops.some(([store])=>store===p.name));
+  const troops=facts.army.filter(a=>a.locations.includes(p.id));
+  const chores=questIndex.filter(([,terms])=>terms.includes(title)).map(([q])=>q);
+  const ore=facts.materials.filter(m=>m.spots.some(s=>s.name===p.name));
+  const plan=facts.rebuild.find(r=>r.town===p.id);
+  const d=facts.dungeons.find(d=>d.name===p.name);
+  const legs=p.next.map(k=>location(k).name);
+  const keywords=[p.name,p.type,p.region,tags(p.routes),plan?.alias,plan&&steps(plan),
+    ...supplies.map(t=>t.name),...troops.map(t=>t.name),...ore.map(t=>t.name),...chores.map(q=>q.name),...legs].join(' ');
+  return <details data-entry={p.id} id={p.id} data-line={views(p.routes)} data-terms={keywords}>
+    <summary><b>{p.name}</b><small>{p.region}　·　{p.type}</small></summary>
+    <p><b>收录视角</b>　{tags(p.routes)}</p>
+    {legs.length>0 && <p><b>驿站直达</b>　{legs.join('、')}</p>}
+    {plan && <p><a href={link('rebuild')+'#'+plan.id}>救世篇复兴</a>　{steps(plan)}</p>}
+    {d && <p><a href={link('dungeons')+'#'+d.id}>分部等级与宝箱 →</a></p>}
+    {supplies.length>0 && <p><a href={to('armory',p.name)}>武器候选</a>　{supplies.map(t=>t.name).join('、')}</p>}
+    {troops.length>0 && <p><a href={to('battalions',p.name)}>军团招募</a>　{troops.length} 队供核对</p>}
+    {ore.length>0 && <p><a href={to('materials',p.name)}>按路线查材料</a>　{ore.map(m=>m.name).join('、')}</p>}
+    {chores.length>0 && <p><a href={to('quests',p.name)}>相关委托</a>　{[...new Set(chores.map(q=>q.name))].join('、')}</p>}
+    <div class="fw-footnotes" data-pagefind-ignore><a href={ref(p.sources[0]).url} rel="noreferrer">地点记录与可用路线 →</a></div>
+  </details>;
+})}
+{id==='battalions' && facts.army.map(s=>{
+  const bonus=s.stats.map((n,i)=>n?stats[i]+' +'+n:'').filter(Boolean).join('　');
+  const places=s.locations.map(k=>location(k).name);
+  return <details id={s.id} data-entry={s.id} data-line={s.type} data-terms={[s.name,s.type,s.rank,s.action,bonus,...places,s.tutorial?'指南':''].join(' ')}>
+    <summary><b>{s.name}</b><small>{s.type}　·　指挥 {s.rank}　·　{s.action}</small></summary>
+    <p><b>能力修正</b>　{bonus}</p>
+    <p><b>计策</b>　{s.action}　{s.rank==='A'?'救世篇查招募':'按本章名声查名单'}</p>
+    {s.tutorial && <p>另见教学指南和现有名单。</p>}
+    {places.length>0 && <p class="fw-appearances"><b>候选地</b>{s.locations.map(k=>
+      <a href={link('atlas')+'#'+k}>{location(k).name}</a>)}</p>}
+  </details>;
+})}
+{id==='rebuild' && facts.rebuild.map(p=>{
+  const town = location(p.town);
+  return <div class="fw-row fw-pick" id={p.id} data-entry={p.id} data-line={p.type} data-terms={[town.name,town.region,p.alias,p.type,steps(p)].join(' ')}>
+    <strong><label><input hidden data-check-restore type="checkbox" value={p.id} data-data={JSON.stringify(p)} /> {town.name}</label>　·　{p.type}</strong>
+    <span>{steps(p)}</span>
+    <small>完工预计　救世值 +{p.points}　·　{p.gold.toLocaleString('en-US')} 金</small>
+    {p.alias && <small>{p.alias}</small>}
+    <div class="fw-footnotes"><a href={link('atlas')+'#'+p.town}>{town.region} · 地点记录 →</a>
+      {p.type==='神殿' && <a href={link('temples')+'#'+p.town}>神殿与后续 →</a>}
+      <a href={ref(p.sources[0]).url} rel="noreferrer">材料与报酬</a>
+      <a href="#budget" data-ledger-link hidden>查看合计 ↑</a>
+    </div>
+  </div>;
+})}
+{id==='graces' && facts.graces.map((g,i)=>
+  <div class="fw-row fw-pick" id={g.id} data-entry={g.id} data-terms={[g.name,g.day,...g.effects].join(' ')}>
+    <strong><label><input hidden data-check-grace type="checkbox" value={g.id} checked={i===0} disabled={i===0}
+      data-normal={g.normal} data-hard={g.hard} data-label={g.name} /> {g.name}</label>　·　{g.day?'吉日 '+g.day:'固定'}</strong>
+    <span>天刻的白沙　普通 {g.normal}　·　困难 {g.hard}</span>
+    {g.effects.map((v,j)=><span>等级 {j+1}　{v}</span>)}
+    <p class="fw-fine">{g.example}</p>
+    <a href={link('temples')+'#'+facts.temples.find(t=>t.grace===g.id)!.id}>主殿与委托 →</a>
+    <a href="#budget" data-ledger-link hidden>核对白沙 ↑</a>
+  </div>
+)}
+{id==='boons' && facts.boons.map(p=>
+  <div class="fw-row fw-pick" data-entry={p.id} id={p.id} data-line={p.kind} data-terms={p.name+' '+p.kind}>
+    <strong>{p.name}　·　{p.kind}</strong>
+    {p.steps.map((s,i)=><span>{i+1} 档　{s.benefit}　·　{s.cost} 碎片　·　{s.clears===0?'初始可查':'需 '+s.clears+' 人'}</span>)}
+    <div class="fw-controls" data-boon={JSON.stringify(p.steps)} data-label={p.name} hidden>
+      {['已购','目标'].map((caption,i)=><label for={p.id+'-'+i}>{caption}
+        <select id={p.id+'-'+i} aria-label={p.name+' '+caption}>
+          <option value="0">未购</option>{p.steps.map((s,j)=><option value={j+1}>{j+1} 档 · {s.benefit}</option>)}
+        </select>
+      </label>)}
+    </div>
+    {p.id===facts.secretShop.boon && <a href={link('anna')+'#anna-shop'}>算秘密商店的剩余金额 →</a>}
+    <span data-boon-diff></span>
+    <a href="#budget" data-ledger-link hidden>查看碎片预算 ↑</a>
+  </div>
+)}

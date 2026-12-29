@@ -1,0 +1,25 @@
+title: 火焰纹章 万紫千红
+summary: 沿四条主角路线安排行动，查阅含扩充票的角色培养、试作品强化、神祇招募与合流准备。
+published: true
+order: 21
+cover: /images/fire-emblem-fortunes-weave.svg
+guideEntry: /games/fire-emblem-fortunes-weave/guide/story/prologue-1/
+guideGroups:
+  - id: story
+    label: 四线行动
+    order: 10
+  - id: people
+    label: 人物与培养
+    order: 20
+  - id: builds
+    label: 个人练法
+    order: 30
+  - id: weapons
+    label: 试作品工房
+    order: 40
+  - id: systems
+    label: 招募与机制
+    order: 50
+  - id: reference
+    label: 查阅表
+    order: 60

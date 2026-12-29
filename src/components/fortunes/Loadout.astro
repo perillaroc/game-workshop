@@ -1,0 +1,49 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { facts, profiles, actionByName, roleName, roleLabel, milestone } from '../../lib/fortunes/library';
+import { profileId } from '../../lib/fortunes/planning.mjs';
+import Wear from './Wear.astro';
+interface Props { plan: typeof facts.builds[number] }
+const {plan}=Astro.props;
+const kit = facts.loadouts.find(k=>k.id===plan.id)!;
+const weapons=kit.gear.map(id=>facts.armory.find(w=>w.id===id)!);
+const art=actionByName.get(kit.move);
+const mate=profiles.get(plan.person)!.bonds.find(([id])=>id===kit.mate);
+const grace=facts.graces.find(g=>g.id===kit.grace)!;
+const inspect=(name:string)=>link('learn')+'?unit='+plan.person+'&job='+encodeURIComponent(kit.job)+'&move='+encodeURIComponent(name)+'#use-check';
+---
+<section id="loadout" class="fw-block fw-loadout" aria-label="成型后的出击安排">
+  <p class="fw-kicker">出击示例　·　{kit.job}</p>
+  <p>{kit.advice}</p>
+  <details>
+    <summary>{kit.type==='elephant'?'猛攻与战象':kit.type==='weapon'?'两把常规武器与耐久':'法术与行动次数'}
+      <small>{[kit.move,...weapons.map(w=>w.name)].join(' · ')}</small>
+    </summary>
+    {kit.type==='weapon' && <>
+      <p class="fw-fine">按未强化的面板比较，先查仓库。两把任选，不要求一起买。重量变化后看攻速，战技另看武器限制。</p>
+      {weapons.map(w=><div class="fw-row">
+        <span><b><a href={link('armory')+'#item-'+w.id}>{w.name}</a></b>　{roleLabel(w.skill)} {w.grade}　·　{w.price?.toLocaleString('zh-CN')} 金</span>
+        <span>威力 {w.power}　命中 {w.hit}　重量 {w.weight}　射程 {w.range}　耐久 {w.durability}</span>
+      </div>)}
+      <p><a href={inspect(kit.move)}>核对{kit.move} · {milestone(plan.person,kit.move)}</a></p>
+      <Wear mode="build" remaining={weapons[0].durability!} cost={Number(art?.uses)} move={weapons[0].name+'配'+kit.move} />
+    </>}
+    {kit.type==='spell' && <>
+      <p class="fw-fine">以表列基础次数为参照。切换兵种后先看许可，剩余次数依战场菜单。一次行动只安排一项。</p>
+      {[kit.move,...kit.alternatives].map(n=>{
+        const a=actionByName.get(n);
+        return <div class="fw-row">
+          <b><a href={inspect(n)}>{n}</a>　{milestone(plan.person,n)}</b>
+          <span>{a?.kind==='魔法'?'射程 '+a.range+'　基础 '+a.uses+' 次':a?.kind==='战技'?'另占行动，检查对应战技条件':'按特技触发要求核对'}</span>
+        </div>;
+      })}
+    </>}
+    {kit.type==='elephant' && <>
+      <p>保持战象兵时，「战象的进击」让猛攻多 1 次。先看菜单显示的剩余次数，已计入加成时不再加一次。</p>
+      <p><a href={link('mounts')+'?find='+encodeURIComponent('战象')+'#records'}>查战象与喂养</a>　<a href={link('anna')+'#anna-shop'}>秘密商店备款</a></p>
+    </>}
+    {kit.mate && mate && <p><b>同队搭档</b>　<a href={link(profileId(kit.mate))}>{roleName(kit.mate)}</a>　支援上限 {mate[1]}。分线未到队时，按岗位补人，不预支支援效果。</p>}
+    {!mate && <p>本表没有登记固定的支援搭档。只按实际在队的人分配岗位。</p>}
+    <p><b>救世篇备选</b>　<a href={link('graces')+'#'+grace.id}>{grace.name}</a>　一级效果为{grace.effects[0]}。减免前普通 {grace.normal}、困难 {grace.hard} 份白沙。全队共用选位。</p>
+  </details>
+</section>

@@ -1,0 +1,50 @@
+---
+import Loadout from './Loadout.astro';
+import { link } from '../../lib/fortunes/catalog';
+import { abilityStats, byTerm, examText, facts, jobs, milestone, profiles, roleName, roleLabel } from '../../lib/fortunes/library';
+import { profileId } from '../../lib/fortunes/planning.mjs';
+interface Props { id: string }
+const {id} = Astro.props;
+const plan = facts.builds.find(b => b.id === id)!;
+const person = plan.person;
+const profile = profiles.get(person)!;
+const plans = facts.builds.filter(b => b.person === person);
+const owner = link(profileId(person));
+const query = (page:string, token:string) => byTerm(link(page),token);
+const badges = plan.path.map(n => jobs.get(n)!);
+---
+<nav aria-label="同人练法切换" class="fw-related fw-switch">
+  <a href={owner}>{roleName(person)} · 人物</a>
+  {plans.map(b => <a href={link(b.id)+'#plan'} aria-current={id === b.id?'page':undefined} data-switch>{b.title}</a>)}
+</nav>
+<section id="plan" class="fw-block fw-plan" aria-label="练法条件">
+  <div class="fw-key"><strong>{plan.role}</strong><b>{plan.path.join(' → ')}</b>
+    {profile.access !== 'locked' && <a href={link('classes')+'?unit='+person+'&job='+encodeURIComponent(plan.path[0])+'#exam-check'}>核对考试</a>}
+  </div>
+  <div class="fw-steps">{plan.focus.map(n => <div>
+    <b>{milestone(person,n)}</b>
+    <span>{person === 'anna' ? n : <a href={query('learn',n)}>{n}</a>}
+      {abilityStats(n) && <small>{abilityStats(n)}</small>}</span>
+  </div>)}</div>
+  <details>
+    <summary>兵种许可与精通顺序<small>已有资格可跳过</small></summary>
+    {badges.map((j,i) => <div class="fw-row">
+      <b>{i+1}　<a href={query('classes',j.name)}>{j.name}</a>　·　移动 {j.move}</b>
+      {profile.access !== 'locked' && j.name !== profile.job && <>
+        <span>{examText(j)}{j.level && ' · 推荐 Lv. '+j.level}{j.renown && ' · 名声 '+j.renown}</span>
+        <span>{j.ticket}　{j.note ?? ''}</span>
+      </>}
+      {j.name === profile.job && <span>{profile.access === 'locked'?'固定兵种':'资料所列初始兵种'}，按现有资格使用。</span>}
+      <span>可用　{j.use.map(roleLabel).join('、')}</span>
+      <span>精通　{j.master}{j.points ? ' · '+j.points+' 点' : ' · 点数待核'}</span>
+    </div>)}
+    <p class="fw-fine">这是投资顺序，资格不必逐张买齐。核对技能与当局条件后，可直接考目标兵种。</p>
+  </details>
+  <nav class="fw-appearances" aria-label="检查装备和行动">
+    {person!=='anna' && <a href={link('learn')+'?unit='+person+'&move='+encodeURIComponent(plan.focus[0])+'&job='+encodeURIComponent(plan.path.at(-1)!)+'#use-check'}>检查已学与可用</a>}
+    <a href={link('armory')+'#distribution'}>武器与预算</a>
+    {badges.some(j => /骑兵|飞行/.test(j.type)) && <a href={link('mounts')}>坐骑</a>}
+    <a href={owner+'#training'}>全部习得</a>
+  </nav>
+</section>
+<Loadout plan={plan} />

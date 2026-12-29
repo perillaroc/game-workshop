@@ -1,0 +1,51 @@
+---
+import { facts,roleName } from '../../lib/fortunes/library';
+const list = facts.builds;
+---
+<section hidden data-choice id="compare-picks" class="fw-block" aria-label="并排比较">
+  <div class="fw-key"><strong>两套练法并排看</strong></div>
+  <div class="fw-fields">
+    {['build-tialla','build-ninae'].map((v,i)=><label>{i ? '第二套' : '第一套'}
+      <select name={'choice'+i}>{list.map(b=><option value={b.id} selected={b.id===v}>{roleName(b.person)} · {b.title}</option>)}</select>
+    </label>)}
+  </div>
+  <output class="fw-total" aria-live="polite"></output>
+  <div class="fw-pair"></div>
+</section>
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-choice]');
+  if (panel) {
+    const selects = [...panel.querySelectorAll('select')];
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.fw-candidate'));
+    const output = panel.querySelector('output')!;
+    const pair = panel.querySelector('.fw-pair')!;
+    const opts = new URLSearchParams(location.search);
+    const initial = opts.get('find');
+    const options = rows.filter(row => initial && row.dataset.terms?.split(' ').includes(initial));
+    selects.forEach((s,i) => {
+      const supplied = opts.get(i ? 'right' : 'left');
+      const row = rows.find(r=>supplied && r.id==='pick-'+supplied) ?? options[i];
+      if (row) s.value=row.id.slice(5);
+    });
+    function update() {
+      const selected=selects.map(s=>rows.find(r=>r.id==='pick-'+s.value)!);
+      const url=new URL(location.href);
+      output.textContent = selected[0].dataset.unit===selected[1].dataset.unit ?
+        '同一人物只占一席，选择其中一条路线。装备、训练和已持有资格共用。':
+        '按本线名册取舍。再查战前空位和装备占用。';
+      pair.replaceChildren(...selected.map((row,i) => {
+        const card = document.createElement('div');
+        card.className='fw-row fw-candidate';
+        card.append(...Array.from(row.children).map(n=>n.cloneNode(true)));
+        card.querySelector('details')!.open=true;
+        url.searchParams.set(i?'right':'left',selects[i].value);
+        return card;
+      }));
+      history.replaceState(history.state,'',url);
+      document.dispatchEvent(new Event('fortunes-change'));
+    }
+    selects.forEach(s=>s.addEventListener('change',update));
+    panel.hidden=false;
+    update();
+  }
+</script>

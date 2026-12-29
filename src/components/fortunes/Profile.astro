@@ -1,0 +1,71 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { byTerm, facts, profiles, roleName, roleById, study, routeNames, roleLabel, sourceById } from '../../lib/fortunes/library';
+import { profileId } from '../../lib/fortunes/planning.mjs';
+interface Props { id: string }
+const {id} = Astro.props;
+const p = roleById.get(id)!;
+const data = profiles.get(id)!;
+const training = study.get(id);
+const builds = facts.builds.filter(x => x.person === id);
+const growth = ['生命','力量','魔力','速度','技巧','防守','魔防','幸运','魅力'];
+const access:Record<string,string> = {
+  locked:'保持原兵种，训练与设施按当局菜单。', ground:'个人限制骑兵与飞行兵种，只安排地面路线。',
+  anna:'资格考试可转职，部分设施受限。', deity:'固定战力，无经验与转职路线。',normal:'按可用资格转职。'
+};
+const learn = (term:string) => byTerm(link('learn'),term);
+const later = ['救世篇加入','战争篇招募','外传合流'].includes(p.mode);
+---
+{training && <section class="fw-block fw-cast" aria-label="选择个人练法">
+  <div class="fw-key"><strong>{builds[0]?.role}</strong><b>{data.ability}</b><a href={byTerm(link('compare'),p.name)}>同岗与分支对照</a></div>
+  <div class="fw-routes">{builds.map(plan => <a href={link(plan.id)}>
+    <span>{plan.type}　{plan.title} <span aria-hidden="true">→</span></span>
+    <small>{plan.path.join(' → ')}　·　{plan.focus.slice(0,2).join(' / ')}</small>
+  </a>)}</div>
+  <small class="fw-fine">{access[data.access]}</small>
+</section>}
+<details data-pagefind-ignore={later || undefined}>
+  <summary>入队记录与交涉条件<small>{p.mode}{later ? ' · 含后期条件' : ''}</small></summary>
+  <p>{p.join}</p>
+  {Object.entries(p.scout).map(([k,s]) => <p><strong>{routeNames[k]}篇</strong>　
+    {s.chapter ? '第 '+s.chapter+' 章起' : '章节待核'} · 名声 {s.renown ?? '待核'} · 支援 {s.support ?? '待核'}{s.extra ? ' · '+s.extra : ''}
+  </p>)}
+  {p.uncertain && <p>待核　{p.uncertain}</p>}
+  <a href={link('roster')+'#'+id}>在名册核对客将与固定出战</a>
+</details>
+<details>
+  <summary>个人能力与兵种<small>{data.job} · {data.ability}</small></summary>
+  <p><b>资料起点</b>　{training ? <a href={byTerm(link('classes'),data.job)}>{data.job}</a> : data.job}{data.level && ' · Lv. '+data.level}。{access[data.access]}</p>
+  {training && <p class="fw-fine">数值是资料所列基准，非当前存档的等级。晚招与合流以编成画面为准。</p>}
+  {data.good.length > 0 && <p><b>擅长</b>　{data.good.join('、')}</p>}
+  {data.weak.length > 0 && <p><b>不擅长</b>　{data.weak.join('、')}</p>}
+  {data.growth && <>
+    <p><b>个人成长率</b>　{p.id === 'mu' ? '未含成长的预兆等加成' : '未计兵种与坐骑修正'}</p>
+    <dl class="fw-growth">{data.growth.map((n,i) => <div><dt>{growth[i]}</dt><dd>{n}%</dd></div>)}</dl>
+  </>}
+  {data.equip.length > 0 && <p><b>可装备特技</b>　{data.equip.join('、')}</p>}
+  {data.seal.length > 0 && <p><b>血印</b>　{data.seal.join('、')}</p>}
+  {data.auto.length > 0 && <p><b>圣焰特技</b>　{data.auto.join('、')}</p>}
+  {data.blaze.length > 0 && <p><b>圣焰战技</b>　{data.blaze.join('、')}</p>}
+  <a href={sourceById.get(data.sources[0])!.url} rel="noreferrer">查阅个人数据来源</a>
+</details>
+{training && <details id="training">
+  <summary>起步技能与关键习得表<small>12 科 · 点招式反查</small></summary>
+  <p class="fw-fine">初始等级为资料基准。个人学习记录不等于本场能施放，另查已学、兵种许可、装备与次数。</p>
+  {training.lines.map(line => <p><b>{roleLabel(line.skill)} · 初始 {line.base}</b>
+    <span class="fw-progress">{line.learned.length ? line.learned.map(([rank,skill]) =>
+      <a href={learn(skill)}>{rank} {skill}</a>) : '未列个人学习节点'}</span></p>)}
+  {training.secret.length > 0 && <p><b>挑战秘传 · 另查挑战书</b><span class="fw-progress">{training.secret.map(([s,n]) =>
+    <a href={learn(n)}>{roleLabel(s)} · {n}</a>)}</span></p>}
+  <a href={link('learn')+'?unit='+id+'#use-check'}>核对当前兵种与使用条件 →</a>
+</details>}
+{(data.presents.length || data.other.length || data.bonds.length) ? <details>
+  <summary>礼物偏好与支援搭档<small>{data.bonds.length ? data.bonds.length+' 组支援' : '查已知喜好'}</small></summary>
+  {data.presents.length > 0 && <p><b>非常喜欢</b>　{data.presents.join('、')}</p>}
+  {data.other.length > 0 && <p><b>喜欢</b>　{data.other.join('、')}</p>}
+  {['A','B','C'].map(t => {
+    const rows = data.bonds.filter(([,r]) => r === t);
+    return rows.length > 0 && <p class="fw-appearances"><b>上限 {t}</b>{rows.map(([k]) => <a href={link(profileId(k))}>{roleName(k)}</a>)}</p>;
+  })}
+  <a href={byTerm(link('supports'),p.name)}>反查搭档与礼物去向</a>
+</details> : null}

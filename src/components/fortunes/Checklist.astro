@@ -1,0 +1,71 @@
+---
+import { link, find } from '../../lib/fortunes/catalog';
+import { recruitment, facts } from '../../lib/fortunes/library';
+interface Props { goal: typeof recruitment[number] }
+const { goal } = Astro.props;
+const temple = facts.temples.find(t=>t.person===goal.id);
+---
+<section class="fw-block fw-goal" aria-label="招募步骤" data-check={goal.id} data-next={goal.action}>
+  <strong>救世篇第 2 区分起　·　{goal.role}</strong>
+  <p class="fw-fine">{goal.id === 'anna' ? '可参加资格考试。部分设施受限，训练权限逐项看菜单。' : '不升级，不转职，不能使用设施。击破所得经验战后分给其他同伴。'}</p>
+  {goal.id==='anna' && <a href="#anna-shop">按剩余库存计算备款 ↓</a>}
+  <fieldset class="fw-steps">
+    <legend>按任务日志核对</legend>
+    {goal.conditions.map((step, i) => <div class="fw-step">
+      <label for={'fw-step-' + i}>
+        <input type="checkbox" id={'fw-step-' + i} value={step.id} data-needs={step.needs.join(' ')} autocomplete="off"/>
+        <span>{step.label}</span><small aria-hidden="true"></small>
+      </label>
+      {step.page && step.page !== goal.conditions[i - 1]?.page && step.page!=='paralogues' &&
+        <a href={link(step.page)+(step.page==='temples' && temple ? '#'+temple.id:'')}>{find(step.page).title} →</a>}
+      {step.quest && <a href={link(step.page==='paralogues'?'paralogues':'quests')+'#'+step.quest}>{step.page==='paralogues'?'外传日期与战斗':'地点、时限与报酬'} →</a>}
+      {temple && step.id==='main' && <a href={link('rebuild')+'#'+temple.restore}>复兴清单 →</a>}
+    </div>)}
+  </fieldset>
+  <output id="fw-next" aria-live="polite" aria-atomic="true"></output>
+  <div class="fw-clear" hidden>
+    <small>只按你的勾选推演，链接会保留勾选。</small>
+    <button type="button">重新核对</button>
+  </div>
+  <p class="fw-footnotes">{temple && <a href={link('graces')+'#'+temple.grace}>另查加护消耗</a>}
+    <a href={link('salvation-6')+'#late-party'}>查看终盘替换席位（含战场信息）</a></p>
+  <noscript>按从上到下的顺序核对，页面不会读取存档。</noscript>
+</section>
+<script>
+  import { evaluateSteps } from '../../lib/fortunes/math.mjs';
+  document.querySelectorAll<HTMLElement>('[data-check]').forEach(box => {
+    const inputs = [...box.querySelectorAll<HTMLInputElement>('input')];
+    const steps = inputs.map(el => ({ id: el.value, needs: el.dataset.needs!.split(' ').filter(Boolean) }));
+    const note = box.querySelector('output')!;
+    const prefix = box.dataset.check + '.';
+    function render(requested: Set<string>) {
+      const { allowed, done } = evaluateSteps(steps, requested);
+      const active = inputs.filter(input => allowed.has(input.value) && !done.has(input.value));
+      inputs.forEach(el => {
+        el.checked = done.has(el.value);
+        el.disabled = !allowed.has(el.value);
+        el.closest('label')!.querySelector('small')!.textContent = el.disabled ? '需前置' : el.checked ? '已确认' : '待确认';
+      });
+      const text = active.map(input => input.closest('label')!.querySelector('span')!.textContent!.replace(/^已核对|^已/, ''));
+      note.textContent = done.has('roster') ? '你已确认我军名单，出战前再核对本场席位。' :
+        done.has('final') ? '最后一步已办结，请在我军名单中确认。' :
+        allowed.has('final') ? box.dataset.next! : '待核对　' + text.join('　／　');
+      const url = new URL(location.href);
+      if (done.size) url.searchParams.set('done', prefix + [...done].join('.'));
+      else url.searchParams.delete('done');
+      history.replaceState(history.state, '', url);
+      document.dispatchEvent(new Event('fortunes-change'));
+    }
+    const restore = () => {
+      const state = new URLSearchParams(location.search).get('done') ?? '';
+      render(new Set(state.startsWith(prefix) ? state.slice(prefix.length).split('.') : []));
+    };
+    box.querySelector<HTMLElement>('.fw-clear')!.hidden = false;
+    box.querySelector('button')!.addEventListener('click', () => {
+      render(new Set()); inputs[0].focus();
+    });
+    box.addEventListener('change', () => render(new Set(inputs.filter(el => el.checked).map(el => el.value))));
+    window.addEventListener('pageshow', restore);
+    restore();
+  });
+</script>

@@ -8,6 +8,7 @@
 | --- | --- |
 | [火焰纹章：结合](https://game-workshop.perillaroc.workers.dev/games/fire-emblem-engage/) | 超难经典模式下的转职时机、技能继承和纹章士搭配 |
 | [火焰纹章 风花雪月](https://game-workshop.perillaroc.workers.dev/games/fire-emblem-three-houses/) | 学院日历、招募条件、外传期限和各条路线的出击阵容 |
+| [火焰纹章 万紫千红](https://game-workshop.perillaroc.workers.dev/games/fire-emblem-fortunes-weave/) | 含扩充票的四线流程、全员培养、委托时限、战争与救世篇合流、[离线攻略和出击手册](docs/fortunes.md) |
 | [歧路旅人0](https://game-workshop.perillaroc.workers.dev/games/octopath-traveler-0/) | 各阶段的队伍搭配、前后排站位、装备和精粹出处 |
 | [空之轨迹 the 1st](https://game-workshop.perillaroc.workers.dev/games/trails-in-the-sky-1st-chapter/) | 各地区的队伍配装、回路与魔法搭配、宝箱和委托 |
 | [十三机兵防卫圈](https://game-workshop.perillaroc.workers.dev/games/13-sentinels-aegis-rim/) | 低剧透剧情分支、机兵培养、各波次的任务与奖励、文件及事件编号反查 |

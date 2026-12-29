@@ -1,0 +1,56 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { facts } from '../../lib/fortunes/library';
+import { shoppingList } from '../../lib/fortunes/shop.mjs';
+const { price, items, boon } = facts.secretShop;
+const steps = facts.boons.find(b => b.id===boon)!.steps;
+const options = [{benefit:'0%',cost:0,clears:0},...steps];
+const pretty = (n:number) => n.toLocaleString('en-US');
+---
+<section class="fw-read fw-transfer fw-stock" aria-label="秘密商店备款" id="anna-shop">
+  <p class="fw-kicker">秘密商店　·　按剩余库存备款</p>
+  <p>救世篇第 2 区分起，按每种一件、每件 {pretty(price)} 金估算。货架与下表有出入时，按店内标价结算。</p>
+  <div class="fw-block" data-stock data-price={price}>
+    <p class="fw-fine" data-shop-tool hidden>只勾选还在卖的商品。金额仅在此页试算，招募步骤仍由你确认。</p>
+    <div class="fw-items">
+      {items.map(([item,stat],i)=>
+        <label for={'fw-stock-'+i}><input id={'fw-stock-'+i} type="checkbox" value={i} checked autocomplete="off" hidden data-shop-tool/>
+          <span><b>{item}</b>　{stat}</span>
+        </label>)}
+    </div>
+    <div hidden data-shop-tool data-pagefind-ignore>
+      <div class="fw-controls">
+        <button type="button" data-stock-all>六件都在</button>
+        <button type="button" data-stock-none>已购空</button>
+      </div>
+      <div class="fw-fields">
+        <label for="fw-stock-discount">已生效的道具折扣
+          <select id="fw-stock-discount">{options.map(s=>
+            <option value={parseInt(s.benefit)}>{s.cost?'减 '+s.benefit:'原价'}</option>)}
+          </select>
+        </label>
+        <label for="fw-stock-money">持有金（选填）<input type="number" id="fw-stock-money" min="0" step="1" inputmode="numeric"/></label>
+        <label for="fw-stock-keep">另留金（修理等）<input type="number" id="fw-stock-keep" min="0" step="1" value="0" required inputmode="numeric"/></label>
+      </div>
+      <output class="fw-total" id="fw-stock-sum" aria-live="polite" aria-atomic="true"></output>
+    </div>
+  </div>
+  <details>
+    <summary>六件齐全时的总价与解锁门槛</summary>
+    <dl class="fw-fields">{options.map((s,i)=>{
+      const result=shoppingList(price,items.length,parseInt(s.benefit))!;
+      return <div>
+        <dt>{s.cost?'减 '+s.benefit:'原价'}　{pretty(result.total)} 金</dt>
+        <dd>每件 {pretty(result.unit)} 金</dd>
+        <dd>{s.cost?'累计 '+steps.slice(0,i).reduce((a,x)=>a+x.cost,0)+' 碎片':'不花碎片'}
+          {s.clears>0?'，需 '+s.clears+' 位主角各完成第一部':''}</dd>
+      </div>;
+    })}</dl>
+    <p>道具折扣每升一档，每件再省 {pretty(price/10)} 金。已买过的部分不返还差价。</p>
+  </details>
+  <div class="fw-footnotes"><a href={link('boons')+'#'+boon}>查看道具折扣与碎片余额 →</a>
+    <a href={link('paralogues')+'#golden-secret'}>查第一部外传 →</a>
+    <a href="#fw-step-0">回招募步骤 ↑</a>
+  </div>
+</section>
+<script>import './stock';</script>

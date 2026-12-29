@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>火焰纹章 万紫千红 · 离线攻略</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+:root{font:1rem/1.55 system-ui,"Microsoft YaHei",sans-serif;--bg:#fbf8f0;--fg:#203c33;--muted:#6e655c;--accent:#793748;--line:#dcd4c6}
+:root[data-theme=dark]{--bg:#192820;--fg:#ebede6;--muted:#d0ccbf;--accent:#ffbcb5;--line:#4c5a4f}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:.22rem;align-items:center;margin:auto;max-width:76rem;padding:.35rem clamp(.25rem,2.5vw,1.2rem)}
+nav span{flex:1;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+nav b{font:700 1.08rem Georgia,SimSun,serif;padding-inline-end:.55rem}
+button,input{color:inherit;background:var(--bg);font:inherit;border:1px solid var(--line);border-radius:.36rem}
+button{min-height:2.68rem;white-space:nowrap;padding:.45rem .8rem;cursor:pointer}
+input{width:100%;min-width:0;padding:.55rem}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover,button:focus-visible,a:focus-visible{color:var(--accent);border-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#search{background:var(--fg);color:var(--bg)}
+#content{flex:1;min-height:0;position:relative}
+iframe{width:100%;height:100%;display:block;border:0}
+#status{padding:2rem;max-width:42rem;margin:auto}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:.8rem;width:min(44rem,95%);max-width:95%;padding:1rem}
+dialog::backdrop{background:#15261f80}
+form{display:flex;align-items:center;gap:.6rem}
+#result{height:min(60vh,35rem);overflow:auto}
+#result a{display:block;padding:.8rem .25rem;border-block-start:1px solid var(--line);text-decoration:none;color:var(--accent)}
+#result a:hover b{text-decoration:underline}
+#result span{display:block;color:var(--muted);font-size:.91rem;margin-top:.2rem}
+#count{margin:.5rem 0;font-size:.88rem;color:var(--muted)}
+@media(max-width:48rem){nav b{display:none}nav span{font-size:.8rem}}
+@media(max-width:34rem){nav span{display:none}nav button{flex:1;font-size:.94rem;padding-inline:.3rem}nav{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav aria-label="离线阅读">
+<b>万紫千红</b>
+<span id="label">含扩充票　·　离线攻略</span>
+<button type="button" id="back">返回</button>
+<button type="button" id="home">首页</button>
+<button type="button" id="search" aria-haspopup="dialog">全文查找</button>
+<button type="button" id="theme">深色</button>
+<button type="button" id="top">顶部</button>
+</nav></header>
+<div id="content"><p role="status" id="status">正在载入离线攻略。若系统预览只显示这一行，请将文件保存到本机，再用新版浏览器打开。<noscript>单文件阅读需要 JavaScript。</noscript></p></div>
+<dialog id="finder" aria-label="在本书中查找">
+  <form id="query"><input type="search" id="q" placeholder="查正文、地点或人物" aria-label="全文查找" maxlength="100" autocomplete="off"><button id="close" type="button">关闭</button></form>
+  <p id="count" role="status"></p><div id="result"></div>
+</dialog>
+<script id="archive" type="application/octet-stream"><!--GUIDE--></script>
+<script>
+'use strict';
+const el = id=>document.getElementById(id);
+const base = 'https://offline.invalid';
+const surface=el('content');
+const label=el('label');
+const finder=el('finder');
+const input=el('q');
+let documents,book,frame,active,current;
+const pathIds = new Map();
+const root=document.documentElement;
+function theme(name){
+  root.dataset.theme=name;
+  root.style.colorScheme=name;
+  el('theme').textContent=name==='dark'?'浅色':'深色';
+  if (frame?.contentDocument?.documentElement) {
+    const html=frame.contentDocument.documentElement;
+    html.dataset.theme=name;
+    html.style.colorScheme=name;
+  }
+}
+theme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+el('theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+const parseHash=()=>{
+  const [,key,postfix]=location.hash.match(/^#([a-z0-9-]+)(.*)$/)||[];
+  const id=Object.hasOwn(documents,key)?key:'home';
+  return {id,url:new URL(documents[id].url+(postfix && /^[?#]/.test(postfix)?postfix:''),base)};
+};
+function address(url){
+  return '#'+pathIds.get(url.pathname)+url.search+url.hash;
+}
+function remember(url,y=0){
+  history.replaceState({at:y,depth:history.state?.depth||0},'',address(url));
+}
+function visit(href){
+  const url=new URL(href,base);
+  if(!pathIds.has(url.pathname) || url.origin!==base)return;
+  if(finder.open)finder.close();
+  remember(current,frame?.contentWindow?.scrollY||0);
+  history.pushState({depth:(history.state?.depth||0)+1},'',address(url));
+  show();
+}
+function reveal(doc,hash){
+  if(!hash)return;
+  let id;
+  try {id=decodeURIComponent(hash.slice(1))}catch{return}
+  const target=doc.getElementById(id);
+  if (!target)return;
+  for(let x=target;x;x=x.parentElement) if (x.tagName==='DETAILS')x.open=true;
+  target.scrollIntoView({block:'start'});
+  if(target.matches('input,button,select'))target.focus({preventScroll:true});
+}
+function attach(w,run){
+  if(frame.contentWindow!==w)return;
+  const doc=w.document;
+  const virtual=new URL(current.href);
+  const localHistory={state:null,replaceState(state,title,href){
+    const u=new URL(href,virtual);
+    if(u.origin!==base || u.pathname!==virtual.pathname)return;
+    virtual.href=u.href;
+    current=new URL(virtual.href);
+    doc.querySelector('base').href=current.href;
+    remember(current,history.state?.at||0);
+  }};
+  doc.querySelector('base').href=virtual.href;
+  doc.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a || event.defaultPrevented || event.button!==0)return;
+    const url=new URL(a.href,virtual);
+    if(url.origin!==base)return;
+    event.preventDefault();
+    if(!pathIds.has(url.pathname))return;
+    if(event.shiftKey||event.ctrlKey||event.metaKey){
+      const copy=new URL(location.href);
+      copy.hash=address(url);
+      window.open(copy.href,'_blank','noopener');
+    } else if(url.pathname===virtual.pathname && url.search===virtual.search && url.hash) {
+      // Keep transient selections intact for same-page jumps, including calculator inputs.
+      virtual.hash=url.hash;
+      current.hash=url.hash;
+      remember(current);
+      reveal(doc,url.hash);
+    } else visit(url);
+  });
+  doc.addEventListener('keydown',searchKey);
+  run(virtual,localHistory);
+  const y=history.state?.at;
+  const hash=current.hash;
+  w.requestAnimationFrame(()=>{
+    if(frame.contentWindow!==w)return;
+    if(Number.isFinite(y)&&y>0)w.scrollTo(0,y);
+    else reveal(doc,hash);
+    frame.dataset.ready=active;
+  });
+}
+function code(scripts){
+  // Only include the dependencies of the current document. Their DOM and lifecycle
+  // stay inside the frame so leaving a chapter removes all of its event handlers.
+  const needed=new Set(scripts);
+  for(const name of needed){
+    const src=book.modules[name];
+    for (const dep of src.matchAll(/require\("([^"]+)"\)/g))needed.add(dep[1]);
+  }
+  const compiled=Array.from(needed,id=>JSON.stringify(id)+':function(module,exports,require,location,history){\n'+book.modules[id]+'\n}').join(',\n');
+  return 'parent.attach(window,(location,history)=>{const modules={'+compiled+'},cache=new Map();'+
+    'function load(id){if(cache.has(id))return cache.get(id).exports;const m={exports:{}};cache.set(id,m);modules[id](m,m.exports,load,location,history);return m.exports}'+
+    JSON.stringify(scripts)+'.forEach(load);});';
+}
+function show() {
+  const {id,url}=parseHash();
+  active=id;
+  el('back').disabled=id==='home' && !history.state?.depth;
+  current=url;
+  const d=documents[id];
+  const scheme=root.dataset.theme;
+  label.textContent=id==='home'?'含扩充票　·　离线攻略':d.title;
+  document.title=d.title+' · 万紫千红离线攻略';
+  const css=d.css.map(key=>book.styles[key]).join('\n') + `
+    html{scroll-padding-top:1rem!important;scroll-behavior:auto!important}
+    :root{--sl-nav-height:0rem;--sl-mobile-toc-height:0rem}
+    body{padding:0!important;margin:0!important}
+    main.offline{max-width:70rem;margin:auto;padding:clamp(.7rem,3vw,2rem) clamp(.9rem,3vw,2rem) 5rem}
+    main.article{max-width:55rem}
+    main.article .handbook-heading{padding-bottom:1rem;border-bottom:1px solid var(--manual-line);margin-bottom:1.2rem}
+    .offline-mark{font-size:.86rem;color:var(--fw-muted,currentColor);margin:2rem auto;border-top:1px solid var(--manual-line,#aaa);padding-top:1rem;text-align:center}
+    .offline :is([id],details){scroll-margin-top:.5rem}
+    .offline .sl-markdown-content :is(h2,h3){scroll-margin-top:.5rem!important}
+    @media print{main.offline{max-width:none}}
+  `;
+  const markup='<!doctype html><html lang="zh-CN" data-theme="'+scheme+'" style="color-scheme:'+scheme+'">'+
+    '<head><meta charset="utf-8"><base href="'+base+'/"><style>'+css+'</style></head><body>'+
+    '<main class="offline '+(id==='home'?'':'article')+'">'+d.content+
+    '<p class="offline-mark">万紫千红　·　Ver. 1.2.0 含扩充票　·　外部资料需联网</p></main>'+
+    '<script>'+code(d.scripts)+'<\/script></body></html>';
+  const next=document.createElement('iframe');
+  next.title=d.title;
+  next.srcdoc=markup;
+  frame=next;
+  surface.replaceChildren(frame);
+}
+const normalized=s=>s.normalize('NFKC').toLowerCase();
+let searchable=[];
+function search() {
+  const term=normalized(input.value.trim());
+  const terms=term.split(/\s+/).filter(Boolean);
+  const results=[];
+  const choices=['roster','classes','compare','calendar','quests','temples','merge','anna','evidence'];
+  for (const row of searchable){
+    if (!terms.length && !choices.includes(row.id))continue;
+    if(terms.length && !terms.every(s=>row.full.includes(s)))continue;
+    const score=t=>terms.reduce((n,k)=>n+Number(t.includes(k)),0);
+    const titleHits=score(row.title);
+    let best=0,weight=-1;
+    for(let index=0;index<row.parts.length;index++){
+      const part=row.parts[index];
+      const points=score(part)*5+Number(part.includes(term))*2+Number(part.indexOf(terms[0])===0);
+      if(points>weight){best=index;weight=points;}
+    }
+    const rank=terms.length?titleHits*20+weight+Number(row.title.includes(term))*10:-choices.indexOf(row.id);
+    results.push({id:row.id,best,rank});
+  }
+  results.sort((a,b)=>b.rank-a.rank);
+  el('count').textContent=terms.length?'正文命中 '+results.length+' 页。点击可直达查表条目。':'常用入口　·　空格分隔多个词，折叠的剧情战术不显示在摘要中';
+  const list=el('result');
+  list.replaceChildren(...results.map(row=>{
+    const d=documents[row.id];
+    const [target,plain]=d.parts[row.best];
+    const a=document.createElement('a');
+    const hash=terms.length&&target?'#'+target:'';
+    a.href='#'+row.id+hash;
+    const b=document.createElement('b'),s=document.createElement('span');
+    b.textContent=d.title;
+    const term=terms.find(t=>normalized(plain).includes(t))||'';
+    const start=Math.max(0,normalized(plain).indexOf(term)-28);
+    s.textContent=(start?'…':'')+plain.slice(start,start+90)+(plain.length>start+90?'…':'');
+    a.append(b,s);
+    a.addEventListener('click',ev=>{ev.preventDefault();visit(d.url+hash);});
+    return a;
+  }));
+  list.scrollTop=0;
+}
+function openSearch(){
+  if(!documents)return;
+  finder.showModal();
+  input.focus();
+  input.select();
+  search();
+}
+function searchKey(e) {
+  if((e.metaKey || e.ctrlKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    openSearch();
+  }
+}
+async function start(){
+  const data=atob(el('archive').textContent.trim());
+  const bytes=Uint8Array.from(data,c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  book=await new Response(stream).json();
+  documents=book.documents;
+  for(const [id,d] of Object.entries(documents)){
+    pathIds.set(d.url,id);
+    const parts=d.parts.map(p=>normalized(p[1]));
+    if(id!=='home')searchable.push({id,title:normalized(d.title),parts,full:[normalized(d.title),...parts].join(' ')});
+  }
+  el('archive').remove();
+  el('home').onclick=()=>visit(documents.home.url);
+  el('top').onclick=()=>frame.contentWindow.scrollTo(0,0);
+  el('back').onclick=()=>history.state?.depth?history.back():visit(documents.home.url);
+  el('search').onclick=openSearch;
+  document.addEventListener('keydown',searchKey);
+  input.oninput=search;
+  el('query').onsubmit=e=>{e.preventDefault();el('result').querySelector('a')?.click();};
+  el('close').onclick=()=>finder.close();
+  window.addEventListener('popstate',show);
+  show();
+}
+start().catch(error=>{
+  console.error(error);
+  if (el('status'))el('status').textContent='无法解压本地攻略。请用支持 gzip 解压的新版 Chrome、Edge、Safari 或 Firefox 打开原文件。';
+});
+</script>
+</body>
+</html>

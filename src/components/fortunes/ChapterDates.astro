@@ -1,0 +1,41 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { facts, taskCaption, progress } from '../../lib/fortunes/library';
+import { day, overlap } from '../../lib/fortunes/schedule.mjs';
+interface Props { scene: typeof progress[number] }
+const { scene } = Astro.props;
+const [window] = scene.free ?? [];
+const line = scene.id.slice(1,-3);
+const place = (list: string, id: string) => link(list)+'?line='+line+'#'+id;
+const side = facts.paralogues.flatMap(q => q.periods
+  .filter(t=>scene.part===1 && t.route===scene.route && window && overlap(window, t.pickup))
+  .map(t=>({ q, t })));
+const inRange = (date: string | null) => !!(window && date && overlap(window,[[date,date]]));
+const rows = facts.quests.flatMap(q=>q.periods
+  .filter(t=>t.stage.slice(1,-3) === line && Number(t.stage.slice(-2)) <= scene.no)
+  .map(t=>({q,t,now:t.stage===scene.id,end:inRange(t.acceptBy)||inRange(t.finish)||t.chapterEnd === scene.no})))
+  .filter(row=>row.now || row.end)
+  .sort((a,b)=>Number(b.end)-Number(a.end) || (day(a.t.acceptBy)??400)-(day(b.t.acceptBy)??400));
+const first = window?.split('～')[0];
+const fresh = rows.filter(r=>r.now).length;
+const urgent = rows.filter(r=>r.end).length;
+---
+{(rows.length > 0 || side.length > 0) && <details class="fw-daybook" id="field-dates" data-pagefind-ignore>
+  <summary>本段委托与外传<small>{fresh} 项起查 · {urgent} 项临近期限 · {side.length} 个外传窗口</small></summary>
+  <p class="fw-fine">起查表示本章开始核对前置。临期含接取或交付日落在当前行动期内的项目，两类可能重叠。按本线任务日志确认进度。</p>
+  {first && <a href={link('quests')+'?line='+line+'&day='+first+'#records'}>带入 {first} 查看本线期限 →</a>}
+  {side.length>0 && <ul class="fw-scenelist">
+    {side.map(({q,t})=><li>
+      <a href={place('paralogues',q.id)}>{q.name}</a>
+      <span>外传 · {t.pickup.filter(w=>overlap(window,[w])).map(([a,b])=>a===b?a:a+'～'+b).join('、')}
+        {t.check && ' · '+t.check+' 先核对'}{t.finish && ' · '+t.finish+' 前办完'}</span>
+    </li>)}
+  </ul>}
+  {rows.length>0 && <ul class="fw-scenelist">
+    {rows.map(({q,t,end,now})=><li>
+      <a href={place('quests',q.id)}>{taskCaption(q)}</a>
+      <span>{end && <strong>临期　</strong>}{now?'本段起查':'承接前章'} · {t.acceptBy?'最迟 '+t.acceptBy+' 接':t.chapterEnd?'第 '+t.chapterEnd+' 章主战前接':'接取末日待核'}
+        {t.finish ? ' · '+t.finish+' 交付截止' : t.limit ? ' · '+t.limit : ''}</span>
+    </li>)}
+  </ul>}
+</details>}

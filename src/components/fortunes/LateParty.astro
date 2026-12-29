@@ -1,0 +1,33 @@
+---
+import { link } from '../../lib/fortunes/catalog';
+import { deployment, facts, namesFor, progress, roleName } from '../../lib/fortunes/library';
+const stage=progress.find(s=>s.id==='p3-shared-06')!;
+const sortie=deployment.get(stage.id)!;
+const examples=stage.encounters.map(({fixed,freeSlots,map},i)=>{
+  const s=sortie.maps[i];
+  const crew=[...fixed,...s.crew];
+  return {map,crew,roles:[...s.fills,...s.extraRoles],limit:fixed.length+freeSlots!};
+});
+const choices=facts.lateSeats.map(({id,seats})=>({id,seats,name:roleName(id)}));
+---
+<section id="late-party" class="fw-late fw-block" data-late={JSON.stringify({examples,choices})}>
+  <h3>终盘两场的补位与取舍</h3>
+  <p>例中保留{namesFor(examples[0].crew)}。只换相应的自选位，缺员就照上方的岗位补回。两场分别看可用名单，实际出击服从当场限制。</p>
+  <div class="fw-controls" data-late-controls hidden>
+    <button type="button" data-late-all>代入四人</button>
+    <button type="button" data-late-zero>恢复原例</button>
+  </div>
+  {facts.lateSeats.map(s=><div class="fw-row">
+    <label for={'fw-late-'+s.id}><input type="checkbox" id={'fw-late-'+s.id} hidden value={s.id} autocomplete="off"/>
+      <strong>{roleName(s.id)}</strong>　首战替「{s.seats[0]}」，决战替「{s.seats[1]}」
+    </label>
+    <span>{s.advice} <a href={link(s.id)}>查招募 →</a></span>
+  </div>)}
+  <div hidden data-late-result aria-live="polite" aria-atomic="true"></div>
+  <div class="fw-appearances">
+    <a href={link('temples')+'#temple-list'}>回查复兴和委托</a>
+    <a href={link('graces')+'#budget'}>加护与白沙</a>
+    <a href={link('boons')+'#budget'}>祝福与融合预留</a>
+  </div>
+</section>
+<script>import './late-party';</script>

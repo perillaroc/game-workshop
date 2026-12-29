@@ -1,0 +1,59 @@
+---
+import { facts, inspectors, jobs, roleLabel, weapons } from '../../lib/fortunes/library';
+import { link } from '../../lib/fortunes/catalog';
+import { usable } from '../../lib/fortunes/planning.mjs';
+const kit = weapons.map(w => ({ id:w.id, tiers:w.tiers.map(t=>({gold:t.gold,material:t.material})) }));
+const rank = ['基础','+1','+2','+3'];
+---
+<form hidden class="fw-block" id="distribution" data-assign={JSON.stringify(kit)}>
+  <div class="fw-key"><strong>本次配发与未付差额</strong><button type="reset">清空配发</button></div>
+  <p class="fw-fine">只登记在本线物品栏中看到的实物。每件只能选一个持有人。只计升段差额，未含维修。刷新后重新核对。</p>
+  {weapons.map(w => {
+    const skill=facts.armory.find(a=>a.id===w.id)!.skill;
+    const choices = inspectors.filter(p=>Array.from(jobs.values()).some(j=>usable(p,j,skill)));
+    return <fieldset class="fw-item" data-allot={w.id}>
+      <legend><a href={link(w.id)}>试作品 {w.number} 号 · {roleLabel(skill)} E</a></legend>
+      <label class="fw-accept"><input type="checkbox" name="owned" />已领取，有可用兵种与资格</label>
+      <div class="fw-fields">
+        <label>持有人<select name="owner" disabled><option value="">未分配</option>
+          {choices.map(p=><option value={p.id}>{p.name}</option>)}
+        </select></label>
+        {['当前','目标'].map((label,i)=><label>{label}<select name={i?'target':'current'} disabled>
+          {rank.map((name,n)=><option value={n}>{name}</option>)}
+        </select></label>)}
+      </div>
+    </fieldset>;
+  })}
+  <output aria-live="polite" class="fw-total"></output>
+</form>
+<script>
+  import {splitCost} from '../../lib/fortunes/planning.mjs';
+  const form=document.querySelector<HTMLFormElement>('#distribution');
+  if (form) {
+    const list=JSON.parse(form.dataset.assign!);
+    const out=form.querySelector('output')!;
+    const sections=[...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+    function calculate() {
+      const picks=sections.map(row=>{
+        const owned=row.querySelector('input')!.checked;
+        const [owner,current,target]=row.querySelectorAll('select');
+        for (const select of [owner,current,target]) {
+          select.disabled=!owned;
+          if (!owned) select.selectedIndex=0;
+        }
+        for (const opt of target.options) opt.disabled=Number(opt.value)<Number(current.value);
+        if (Number(target.value)<Number(current.value)) target.value=current.value;
+        return {id:row.dataset.allot,owned,owner:owner.value,current:Number(current.value),target:Number(target.value)};
+      });
+      const budget=splitCost(list,picks);
+      const count=picks.filter(w=>w.owned && w.owner).length;
+      const materials=Object.entries(budget.materials).map(([k,n])=>k+' ×'+n).join('、');
+      out.textContent='已分配 '+count+' / 4 件 · '+budget.gold.toLocaleString('zh-CN')+' 金 · '+(materials || '暂无材料差额');
+    }
+    form.addEventListener('input', calculate);
+    form.addEventListener('reset',()=>queueMicrotask(calculate));
+    form.addEventListener('submit',e=>e.preventDefault());
+    form.hidden=false;
+    calculate();
+  }
+</script>

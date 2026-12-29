@@ -1,0 +1,43 @@
+---
+import { inspectors, facts, roleLabel, roleName } from '../../lib/fortunes/library';
+import { subjects, ranks } from '../../lib/fortunes/planning.mjs';
+interface Props { exam: boolean }
+const { exam } = Astro.props;
+const jobs = facts.classes.map(({name,type,use,stage,renown,level,female,all,any,ticket,note}) =>
+  ({name,type,use,stage,renown,level,female,all,any,ticket,note}));
+const data = { people:inspectors, jobs, terms:facts.vocabulary.terms,
+  training:exam ? null : Object.fromEntries(facts.training.map(p => [p.id,p.lines.flatMap(l => l.learned.map(([rank,name]) => [name,l.skill,rank]))])) };
+const numbers = exam ? [['level','当前等级'],['renown','当前名声等级'],['rate','考官显示及格率（%）']] : [];
+---
+<form class="fw-block fw-lab" id={exam ? 'exam-check' : 'use-check'} hidden data-academy={exam ? 'exam':'use'}>
+  <script is:inline type="application/json" set:html={JSON.stringify(data).replaceAll('<','\\u003c')}></script>
+  <div class="fw-key"><strong>{exam ? '资格核对' : '出击前核对'}</strong><button type="reset">恢复资料起点</button></div>
+  <p class="fw-fine">{exam ? '先按资料起点填入，请改成当局的等级和科目。考试结果只看游戏。' : '仅列此人的等级习得。勾选当前存档能确认的条件，换人或换招式后重新核对。'}</p>
+  <div class="fw-fields">
+    <label>人物<select name="unit">{inspectors.map(p => <option value={p.id} selected={p.id === (exam ? 'cai' : 'tialla')}>{roleName(p.id)}</option>)}</select></label>
+    <label>{exam?'目标兵种':'当前兵种'}<select name="job">{jobs.filter(j => !exam || j.stage !== '基础').map(j =>
+      <option value={j.name} selected={j.name === (exam ? '飞鸵兵' : '诅咒师')}>{j.stage} · {j.name}</option>)}</select></label>
+    {numbers.map(([name,label]) => <label>{label}<input type="number" name={name} min={name==='level' ? 1 : 0} max={name==='rate' ? 100 : undefined} inputmode="numeric" step="1" placeholder="未填" /></label>)}
+    {!exam && <>
+      <label>本人的招式或特技<select name="move" /></label>
+      <label><span data-subject>当前科目等级</span><select name="rank">{ranks.map(r => <option>{r}</option>)}</select></label>
+    </>}
+  </div>
+  {exam ? <>
+    <div class="fw-fields">{subjects.map(key => <label data-require={key}>{roleLabel(key)}<select name={key}>{ranks.map(r => <option>{r}</option>)}</select></label>)}</div>
+    <fieldset class="fw-ticks">
+      <legend data-need>前置与库存</legend>
+      <label><input name="open" type="checkbox" />考官已列出该资格，特殊条件也已满足</label>
+      <label><input name="hasTicket" type="checkbox" />持有对应票证或未占用的专用物品</label>
+    </fieldset>
+  </> : <fieldset class="fw-ticks">
+    <legend>只勾本场已经确认的项目</legend>
+    <label><input type="checkbox" name="learned" />已在该人物的习得列表确认</label>
+    <label><input type="checkbox" name="equipped" />装备、武器、场合与剩余次数均符合</label>
+    <label><input type="checkbox" name="deployed" />该人物可控，已有出击席位</label>
+  </fieldset>}
+  <output class="fw-total" aria-live="polite" aria-atomic="true"></output>
+</form>
+<script>
+  import './academy';
+</script>

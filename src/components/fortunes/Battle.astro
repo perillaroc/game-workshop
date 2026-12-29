@@ -1,0 +1,104 @@
+---
+import { link, find } from '../../lib/fortunes/catalog';
+import { battleFor, deployment, labels, progress, routeNames, routeStarts, roleById, stepName, storyLink } from '../../lib/fortunes/library';
+import { profileId } from '../../lib/fortunes/planning.mjs';
+import LateParty from './LateParty.astro';
+import ChapterDates from './ChapterDates.astro';
+
+interface Props { stage: string }
+const { stage } = Astro.props;
+const n = progress.find(s=>s.id===stage)!;
+const row = deployment.get(stage)!;
+const b = battleFor(stage);
+const line = stage.slice(1,-3);
+const label = (id:string) => labels[id] || id;
+const other = (id:string) => progress.find(s=>s.id===id)!;
+const adjacent = (delta:number) => progress.find(s=>s.route===n.route && s.part===n.part && s.no===n.no+delta);
+const prev = adjacent(-1);
+const next = adjacent(1);
+const routeOut = n.part===1 && n.no===12 ? 'war-'+n.route+'-1' : n.part===2 && n.no===6 ? 'salvation-1' : null;
+const fixed = n.encounters.every(e=>e.freeSlots===0);
+const protectedByDefault = n.part>=2 || stage==='p1-leda-09';
+const targets = ['未通关战士线','只完成一条线','多线汇合'];
+const back = link('calendar')+'?line='+line+'#'+stage;
+---
+<section class="fw-read fw-battle" aria-label="行动和战术" data-battle={row.battle} data-stage={stage}>
+  <ChapterDates scene={n} />
+  {row.plans.length>0 &&
+    <div>
+      <p class="fw-kicker">按自己的进度选读</p>
+      {row.plans.map((plan,i)=><details class="fw-branch" data-pagefind-ignore>
+        <summary>{targets[i]}</summary><p>{plan}</p>
+      </details>)}
+      <p class="fw-fine">只用已到队者。没打过战士篇也可从序幕后的入口开始，阵容越小越要为主角留回复。</p>
+    </div>}
+  <details class="fw-tactics" open={!protectedByDefault} id="field-tactics" data-pagefind-ignore>
+    <summary>出击与战术{n.encounters.length>1?' · '+n.encounters.length+' 场':''}
+      <small>{protectedByDefault?'含敌将、队伍变化与战后去向':'胜败条件、行动顺序与替补'}</small>
+    </summary>
+    <p class="fw-kicker">{n.title}{n.battle && '　/　'+n.battle}{n.date && '　·　'+n.date}</p>
+    {row.line && <p><strong>{routeNames[n.route]}带队</strong>　{row.line}</p>}
+    <p><strong>开局站位</strong>　{b.position}</p>
+    {n.encounters.map((e,i)=>{
+      const m = row.maps[i];
+      const goal = b.goals[i];
+      const count = e.freeSlots;
+      const split = m.extraRoles.length && n.part===3;
+      return <section class="fw-force" data-order={i+1}>
+        <h3>{m.where || '本场编成'}{e.map && ' · '+e.map}</h3>
+        <p><b>达成目标</b>　{goal.win}</p>
+        <p><b>败走与风险</b>　{goal.loss}</p>
+        <dl class="fw-party">
+          <dt>固定</dt><dd>{e.fixed.map(k=><a href={link(profileId(k))}>{label(k)}</a>)}</dd>
+          <dt>可选</dt><dd>{count===null?'地图上限 '+e.limit+' 人 · 细分待核':count===0?'无额外自选位':(split?'会合时最多 ':'')+count+' 人'}{count!==null && count>0 && ' · 本队合计 '+(count+e.fixed.length)+' 人'}</dd>
+          {e.guests===null?<><dt>客将</dt><dd>待核</dd></>:e.guests.length>0 && <>
+            <dt>另列客将</dt><dd>{e.guests.map(k=>roleById.has(k) ? <a href={link(profileId(k))}>{label(k)}</a> : <span>{label(k)}</span>)}</dd>
+          </>}
+          {!!e.allies?.length && <><dt>不可操作</dt><dd>{e.allies.map(k=><a href={link(profileId(k))}>{label(k)}（友军）</a>)}</dd></>}
+          {m.crew.length>0 && <>
+            <dt>{count===null?'候选':'优先带'}</dt><dd>{m.crew.map(k=><a href={link(profileId(k))}>{label(k)}</a>)}</dd>
+          </>}
+          {m.conditional.length>0 && <>
+            <dt>有条件</dt><dd>{m.conditional.map(k=><a href={link(profileId(k))}>{label(k)}</a>)}<span class="fw-fine">完成交涉或特殊加入后再选</span></dd>
+          </>}
+          {m.fills.length>0 && <><dt>再补岗位</dt><dd>{m.fills.join('、')}</dd></>}
+          {m.extraRoles.length>0 && <><dt>余位再补</dt><dd>{m.extraRoles.join('、')}</dd></>}
+        </dl>
+        {m.action && <p><strong>这一场</strong>　{m.action}</p>}
+      </section>;
+    })}
+    {row.battle==='salvation-6' && <LateParty />}
+    {b.exception && <p class="fw-alert">{b.exception}</p>}
+    {!fixed && <p class="fw-fine">按本线仍在队的成员举例，名字和岗位各算一席，额外人选从末位减。固定、客将、友军不重复选，同一件装备只交给一人。两场之间按实际整备权限调换。</p>}
+    {!fixed && <p><b>缺员调整</b>　{row.swap}</p>}
+    <div class="fw-orders">
+      <p><b>普通首轮</b>{b.fight}</p>
+      <p><b>困难经典</b>{b.backup}</p>
+      <p><b>结束后</b>{b.after}</p>
+    </div>
+    {row.battle==='war-2' && ['dietrich','leda'].includes(n.route) && <p><a href={link('quests')+'?line=1-'+n.route+'#my-late-sisters-accessory'}>回查亡妹的饰品</a>　<a href={link('creek')}>齐利科加入条件</a></p>}
+    {row.battle==='war-3' && ['dietrich','leda'].includes(n.route) && <a href={link('nathan')}>核对内森的最后一击</a>}
+    {row.battle==='salvation-2' && <p><a href={link('temples')+'#temple-list'}>复兴与委托</a>　<a href={link('anna')+'#anna-shop'}>秘密商店</a>　<a href={link('boons')+'#budget'}>碎片分配</a></p>}
+    {row.battle==='salvation-4' && <p><a href={link('aswan')}>亚丝望</a>　<a href={link('tahonia')}>塔霍尼雅</a></p>}
+    {['salvation-5','salvation-6'].includes(row.battle) && <a href={link('klapka')}>库拉普卡的队伍条件</a>}
+    {n.also && <p>同场视角　{n.also.map(id=><a class="fw-other" href={link(storyLink(id))}>{stepName(other(id))}　</a>)}</p>}
+  </details>
+  {n.part===0 && !next && <section class="fw-depart" aria-labelledby="fw-road-title">
+    <h3 id="fw-road-title">序幕后的五个起点</h3>
+    <p>想先练一支队伍，就按喜欢的行动选主角。也能直接进入救世篇，先用开场能到队的人。</p>
+    <nav aria-label="选一条路线">
+      {routeStarts.map(({id,focus})=>
+        <a href={link(id+'-1')}><strong>{routeNames[id]}篇</strong><span>{focus}</span></a>
+      )}
+      <a href={link('salvation-1')}><strong>救世篇</strong><span>从三人的整备开始</span></a>
+    </nav>
+    <a href={link('merge')}>换线前先核对能带走的东西 →</a>
+  </section>}
+  <nav aria-label="同一条路线" class="fw-proceed" data-pagefind-ignore>
+    {prev && <a href={link(storyLink(prev.id))}>← {stepName(prev)}</a>}
+    <a href={back}>日历定位</a>
+    {next ? <a href={link(storyLink(next.id))}>{stepName(next)} →</a> :
+      routeOut ? <a href={link(routeOut)}>{find(routeOut).title.split('　')[0]} →</a> :
+      n.part===0 && <a href={link('week')}>安排第一周 →</a>}
+  </nav>
+</section>
